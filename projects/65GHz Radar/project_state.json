@@ -10,8 +10,8 @@
       "last_task": "RES_002"
     },
     "circuit-designer": {
-      "status": "not_started",
-      "note": "CD_001 stopped (architecture change)"
+      "status": "completed",
+      "last_task": "CD_002"
     },
     "simulation-engineer": {
       "status": "not_started"
@@ -34,18 +34,6 @@
   },
   "open_issues": [
     {
-      "id": "TH-1",
-      "severity": "major",
-      "description": "Thermal: AOPEVM limited to 50% duty for Tj 105 C at 50 C ambient.",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "PDN-1",
-      "severity": "major",
-      "description": "RF rail ripple 2-22 uVrms; rail mode must match firmware.",
-      "owner": "circuit-designer"
-    },
-    {
       "id": "U-10",
       "severity": "minor",
       "description": "Verify FCC 15.255 text verbatim; certification path open",
@@ -58,16 +46,46 @@
       "owner": "design-reviewer"
     },
     {
-      "id": "ANT-1",
-      "severity": "major",
-      "description": "Series-fed patch bandwidth vs 3.25 GHz Mode N chirp (REQ-001a)",
-      "owner": "circuit-designer"
-    },
-    {
       "id": "FAB-2",
       "severity": "major",
       "description": "Hybrid RO4835/FR-4 fab cost/availability and 60 GHz tolerances unconfirmed",
       "owner": "pcb-engineer"
+    },
+    {
+      "id": "ANT-1",
+      "severity": "major",
+      "description": "Single patch BW ~2.1% vs 5.2% Mode N ramp; REQ-001a S11 predicted to fail",
+      "owner": "user"
+    },
+    {
+      "id": "CHIRP-1",
+      "severity": "major",
+      "description": "Proposed chirp start shift: Mode N 60.25 GHz, Mode F 61.55 GHz",
+      "owner": "user"
+    },
+    {
+      "id": "TH-1",
+      "severity": "major",
+      "description": "Tj 89 C at 48% duty > 80 C derating; ~24% duty limit",
+      "owner": "user"
+    },
+    {
+      "id": "PDN-2",
+      "severity": "major",
+      "description": "1.0 V RF rail DC margin 12 mV; chirp droop risk (sim S5)",
+      "owner": "simulation-engineer"
+    },
+    {
+      "id": "PDN-3",
+      "severity": "major",
+      "description": "~190 uF/phase output C vs 100 uF LP87524J max",
+      "owner": "user"
+    },
+    {
+      "id": "ANT-FAB-1",
+      "severity": "major",
+      "description": "59 um series line below 75 um assumed fab minimum",
+      "owner": "circuit-designer"
     }
   ],
   "approved_artifacts": [
