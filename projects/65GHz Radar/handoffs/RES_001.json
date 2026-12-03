@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_001",
+  "revision": "0.1",
+  "status": "completed",
+  "artifacts": ["research/research_report.md", "handoffs/RES_001.json"],
+  "findings": [
+    {"severity": "major", "description": "U-9 confirmed: TI reference AOP chirp (60.75 GHz start, 54.71 MHz/us slope, 2.95 Msps, 96 samples) has ADC-limited Rmax of about 8.1 m, so REQ-005 (20 m) is not met by the reference config. A slope of about 18 MHz/us (Rmax about 24.6 m, range resolution about 26 cm) may reach 20 m, with link margin of only about 3-5 dB at 10 dBm EIRP (estimate)."},
+    {"severity": "major", "description": "FCC 15.255(c)(2): general radar limit is 10 dBm peak EIRP (14 dBm only with at least 25.5 ms off per 33 ms). IWR6843AOP datasheet typical EIRP is 16 dBm; TI AOP cfg appears to use 6 dB TX back-off. Compliance path (back-off, 61.0-61.5 GHz narrowband option, duty limit) and applicability of the conducted -10 dBm clause to an AOP must be resolved. Rule text was read through a summariser and needs a verbatim check."},
+    {"severity": "major", "description": "Thermal: TI states AOPEVM max duty 50 percent to stay under Tj 105 C; the reference people-tracking frame is about 47 percent chirp duty; REQ-016 asks for 50 C ambient. Heatsink or thermal design needed."},
+    {"severity": "major", "description": "RF rail ripple limits are very tight (1.0 V bypass rail 2-22 uVrms from 137.5 kHz to 6.6 MHz; datasheet Table 7-2). Rail mode (1.0 V bypass vs 1.3 V LDO) must match firmware configuration."},
+    {"severity": "minor", "description": "Chirp, frame and tracker values come from secondary sources (TI slide deck, TIDUE71, E2E-quoted profile line) because Radar Toolbox docs and cfg files could not be fetched; max tracks and angular resolution not verified."},
+    {"severity": "minor", "description": "A-1 (FR-4) conditionally confirmed: no mmWave routing on PCB, but EVM stack-up (SPRR418) and layout checklist (SWRR197) not opened. EVM schematic SWRR166 (decoupling values) not opened. Mouser stock not confirmed for any part; no SPICE models found for PMIC."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": ["REQ-005"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

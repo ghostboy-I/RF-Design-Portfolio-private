@@ -1,0 +1,31 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_002",
+  "revision": "0.3",
+  "status": "completed",
+  "artifacts": [
+    "circuit_design/schematic_design.md",
+    "circuit_design/component_calculations.md",
+    "circuit_design/component_selection.csv",
+    "circuit_design/simulation_handoff.md",
+    "circuit_design/pdn.cir"
+  ],
+  "findings": [
+    {"severity": "major", "description": "ANT-1: closed-form single-patch bandwidth on 4 mil RO4835IND is about 2.1 % (1.31 GHz); the Mode N full ramp is 3.23 GHz (5.2 %), so REQ-001a is predicted to FAIL for Mode N. Mode F is feasible only if the chirp is centred on the antenna (61.55 GHz start). Manufacturing corners shift resonance by about +/-0.8 GHz."},
+    {"severity": "major", "description": "CHIRP-1: proposed start-frequency shifts (Mode N 60.75->60.25 GHz, Mode F 60.75->61.55 GHz) to centre the ADC-valid bands on the 62.4 GHz antenna; deviation from the TI reference, needs orchestrator/user acceptance. REQ-001a band definition (full ramp vs ADC-valid band) needs clarifying."},
+    {"severity": "major", "description": "TH-1: U1 Tj = 50 + 1.75 x 22.3 = 89.0 C at 48 % duty; fails the 80 C derating rule (passes 105 C abs by 16 C). Needs P <= 1.35 W (about 24 % duty) or thermal mitigation."},
+    {"severity": "major", "description": "PDN-2: 1.0 V RF rail DC margin is only 12 mV at 2 A (0.962 V vs 0.95 V); estimated chirp-step droop (about 57 mV for an assumed 1.4 A step at 41 mohm peak Z) may violate the window. Simulation PDN-S5 is critical; option: Buck2 VSET 1.010-1.015 V via I2C, or a lower-DCR FB1."},
+    {"severity": "major", "description": "PDN-3: about 190 uF per phase on Buck2/Buck3 (including the 100 uF polymer damping behind the bead) exceeds the SNVSAW2B limit of 100 uF total output capacitance per phase; loop stability and soft start are not verifiable with the behavioural model."},
+    {"severity": "major", "description": "ANT-PORT: IWR6843 RF port impedance and reference plane are not in SWRS219F; a 50 ohm single-ended port is assumed for the feed, S11 and EIRP."},
+    {"severity": "minor", "description": "RF ball map CONFIRMED against the SWRS219F 6.2.2 signal table: TX1 B4, TX2 B6, TX3 B8, RX1 M2, RX2 K2, RX3 H2, RX4 F2 (VSSA G-S-G neighbours)."},
+    {"severity": "minor", "description": "EIRP: initial TX back-off 14 dB per TX (code 0x0E0E0E = 921102, encoding unverified); nominal EIRP about 6 dBm, worst case 9 dBm. Far-mode 20 m SNR about 19.7 dB (23.7 dB once measured EIRP allows 10 dBm)."},
+    {"severity": "minor", "description": "ANT-FAB-1: 100 ohm series line is 59 um wide, below the 75 um RF fab minimum assumed in RES_002; use about 85 ohm or confirm fab capability."},
+    {"severity": "minor", "description": "L-1: Buck2 inductor (IHLP1616AB-1A, Isat 6 A typ) has no margin at ILIM_FWD max 6.0 A (TI-listed part). TVS-1: SMF5.0A stand-off is 5.0 V vs 5.25 V USB max."},
+    {"severity": "minor", "description": "Unverified items: CP2105 pinout/REGIN, MX25R1635F datasheet, MSS_UARTB_TX ball F14, crystal CL/ESR of the NDK code, FB1/FB2 bead ratings, decoupling values at U1 (no ISK files), actual people-tracking image size (fit argued from the 1.75 MB RAM bound vs 2 MB flash)."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "simulation-engineer",
+  "human_approval_required": true
+}

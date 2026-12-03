@@ -1,0 +1,24 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_002",
+  "revision": "0.3",
+  "status": "completed",
+  "artifacts": ["research/antenna_research_report.md"],
+  "findings": [
+    {"severity": "major", "description": "Under the 10 dBm EIRP cap only RX gain improves Far-mode link margin; estimated gain over AOP is +2.7 dB (ISK-style 7 dBi) to about +5 to +6.7 dB (custom 6 to 8 patch RX columns, gain targets are estimates)."},
+    {"severity": "major", "description": "Series-fed patch columns are narrowband; Mode N chirp needs about 5.2% S11 bandwidth (3.25 GHz). Taller (higher gain) columns put REQ-001a at risk."},
+    {"severity": "major", "description": "REQ-001c: ISK-style layout gives 14.3 deg azimuth at broadside but 16.5 deg at 30 deg; only the 12-element azimuth-only layout (9.5 deg) gives margin, and it loses elevation (REQ-008)."},
+    {"severity": "major", "description": "Fab tolerance at 60 GHz and hybrid RF/FR-4 stack-up cost/availability unknown; RO4835IND 4 mil thickness tolerance is +/-17% (verified)."},
+    {"severity": "major", "description": "No 60 GHz VNA assumed available; S11/pattern verification of REQ-001a may be simulation plus indirect measurement only."},
+    {"severity": "medium", "description": "IWR6843 TX is 12 dBm typ and NF 12 dB at the chip port (not AOP EIRP 16 dBm / EINF 9 dB); required TX back-off about 8 to 10 dB for 10 dBm EIRP. Datasheet gives no TX power min/max."},
+    {"severity": "medium", "description": "PDN rails, currents, ripple table and power table of IWR6843 match IWR6843AOP values in RES_001, so LP87524J-based PDN and pdn.cir remain valid; package is ABL0161 FCBGA 161 balls 10.4x10.4 mm 0.65 mm pitch, RthetaJA 22.3 C/W, so AOPEVM layout is not reusable and RES_001 orderable part number no longer applies."},
+    {"severity": "medium", "description": "TX phase shifter (6-bit, 5.625 deg steps) gives no range benefit under the EIRP cap; TX1/TX2/TX3 at lambda pitch limits azimuth steering by grating lobes. Recommend TDM-MIMO only."},
+    {"severity": "medium", "description": "openEMS 0.37 reported installed on this machine by the coordinator (not run by this agent). Report section 8 gives an openEMS verification plan (line, single patch, series-fed column, 4-RX coupling, full board, BGA transition, tolerance sweeps) with mesh/boundary/cell-count estimates per config/simulation_standards.md; full-board runs are hours, others minutes. scikit-rf for line math. Sonnet Lite not usable on aarch64."},
+    {"severity": "minor", "description": "TI RF design guide read is a preliminary NDA-labelled draft hosted on E2E (secondary); ISK Altium files, RO3003 60 GHz loss and copper roughness not retrieved."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

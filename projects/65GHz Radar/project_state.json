@@ -1,0 +1,78 @@
+{
+  "project_id": "65GHz Radar",
+  "project_name": "60-64 GHz People-Tracking Radar (IWR6843 + patch arrays)",
+  "current_revision": "0.3",
+  "current_stage": "circuit_design",
+  "release_status": "not_released",
+  "agents": {
+    "research-engineer": {
+      "status": "completed",
+      "last_task": "RES_002"
+    },
+    "circuit-designer": {
+      "status": "not_started",
+      "note": "CD_001 stopped (architecture change)"
+    },
+    "simulation-engineer": {
+      "status": "not_started"
+    },
+    "pcb-engineer": {
+      "status": "not_started"
+    },
+    "design-reviewer": {
+      "status": "not_started"
+    }
+  },
+  "approval_gates": {
+    "requirements": "approved",
+    "research": "approved",
+    "circuit_design": "pending",
+    "simulation": "pending",
+    "pcb": "pending",
+    "independent_review": "pending",
+    "human_release": "pending"
+  },
+  "open_issues": [
+    {
+      "id": "TH-1",
+      "severity": "major",
+      "description": "Thermal: AOPEVM limited to 50% duty for Tj 105 C at 50 C ambient.",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "PDN-1",
+      "severity": "major",
+      "description": "RF rail ripple 2-22 uVrms; rail mode must match firmware.",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "U-10",
+      "severity": "minor",
+      "description": "Verify FCC 15.255 text verbatim; certification path open",
+      "owner": "user"
+    },
+    {
+      "id": "U-11",
+      "severity": "major",
+      "description": "Far-mode 20 m link margin thin at 10 dBm EIRP; field test required",
+      "owner": "design-reviewer"
+    },
+    {
+      "id": "ANT-1",
+      "severity": "major",
+      "description": "Series-fed patch bandwidth vs 3.25 GHz Mode N chirp (REQ-001a)",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "FAB-2",
+      "severity": "major",
+      "description": "Hybrid RO4835/FR-4 fab cost/availability and 60 GHz tolerances unconfirmed",
+      "owner": "pcb-engineer"
+    }
+  ],
+  "approved_artifacts": [
+    "requirements/requirements.md@0.3",
+    "research/research_report.md@0.3 (PDN sections)",
+    "research/antenna_research_report.md@0.3"
+  ]
+}

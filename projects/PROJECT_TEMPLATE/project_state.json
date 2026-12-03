@@ -1,0 +1,25 @@
+{
+  "project_id": "PROJECT_001",
+  "project_name": "PROJECT_NAME",
+  "current_revision": "0.1",
+  "current_stage": "requirements",
+  "release_status": "not_released",
+  "agents": {
+    "research-engineer": {"status": "not_started"},
+    "circuit-designer": {"status": "not_started"},
+    "simulation-engineer": {"status": "not_started"},
+    "pcb-engineer": {"status": "not_started"},
+    "design-reviewer": {"status": "not_started"}
+  },
+  "approval_gates": {
+    "requirements": "pending",
+    "research": "pending",
+    "circuit_design": "pending",
+    "simulation": "pending",
+    "pcb": "pending",
+    "independent_review": "pending",
+    "human_release": "pending"
+  },
+  "open_issues": [],
+  "approved_artifacts": []
+}

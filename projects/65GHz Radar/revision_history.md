@@ -1,0 +1,12 @@
+# Revision History
+
+| Rev | Date | Change | Invalidated gates | Author |
+|---|---|---|---|---|
+| 0.1 | | Initial concept | — | orchestrator |
+
+## 0.1 — 2026-12-03
+- Requirements created; G1 approved by user. Band 60–64 GHz (IWR6843AOP), US/FCC 15.255, TI defaults.
+- 0.2 — 2026-12-03: RES_001 complete. REQ-005/006 changed to two range modes; REQ-018 10 dBm EIRP. Architecture A selected. G2 approved.
+- 0.3 — 2026-12-03: Architecture change to IWR6843 + PCB patch arrays. G2 reset to pending; CD_001 stopped before completion (no circuit artifacts approved). RES_001 PDN/rail findings likely still valid (same die), to be confirmed.
+- 0.3 — 2026-12-03: RES_002 complete; antenna Architecture A, RO4835 4 mil, test coupons. G2 approved.
+- 2026-12-03: Deleted partial CD_001 (AOP-based, unreviewed) circuit_design files at user request.
