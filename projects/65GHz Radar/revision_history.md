@@ -13,3 +13,4 @@
 - 2026-12-03: User requested simulations before G3 approval to settle ANT-1/PDN-2. SIM_001 (LTspice PDN) and EM_001 (openEMS line/patch/column) run as pre-G3 exploratory evidence; G3 still pending.
 
 - 2026-12-03 (rev 0.3): REQ-001a reworded for Mode N (user decision, RES_003); U-14 added.
+- 2026-12-03: CD_003 rev 0.4 candidate received (not verified). User rejected FW-2 VSET write; CD_004 opened.

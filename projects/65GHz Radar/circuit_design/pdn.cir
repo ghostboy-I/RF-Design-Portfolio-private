@@ -8,8 +8,9 @@
 *       C33 polymer 40 mohm -> low-ESR polymer, ESR <= 25 mohm max (model 15 mohm nominal; corner 10/25 mohm);
 *       C30-C32 kept; C24 + C26 (2nd and 3rd 22 uF local at Buck2) added (cut the ripple source; recover the 4 MHz attenuation lost with L5);
 *       Buck2 VSET 1.000 V (OTP default) -> 1.010 V written over I2C by U1 firmware at boot (FW-2). Param VO2.
-*  F-5  1.8 V: C25 (second 22 uF local at Buck3) added; FB2 bead 100 nH -> L6 0.15 uH, DCR <= 25 mohm;
-*       C52 polymer removed (PDN-3, Buck3 capacitance).
+*  F-5  1.8 V: C25 (second 22 uF local at Buck3) added; FB2 bead 100 nH -> L6 0.15 uH (DCR <= 10 mohm) + R92 15 mohm
+*       series damping resistor (total 25 mohm, modelled in XL6 RDC); C52 polymer removed (PDN-3, Buck3 capacitance);
+*       Buck3 VSET 1.800 -> 1.820 V by the same U1 I2C write (FW-2). Param VO3.
 *  F-3  VCO/CLK sub-filters: R-C dampers added: C90+R90 (VCO), C91+R91 (CLK), 4.7 uF + 0.68 ohm.
 *  Model: SIM_001 calibrations adopted as defaults (loop KS=10 -> KP 20, KI 2e5; buck-node capacitor ESL 0.9 nH;
 *       energy-conserving input current Bin; enable gating). See ltspice/simulation_plan.md section 2-3.
@@ -34,6 +35,8 @@
 .param KS=10 KPB={2*KS} KIB={2e4*KS} RIB=0.05 ESLB=0.9n
 * Buck2 set-point: 1.010 V after the U1 I2C write (FW-2). Set VO2=1.000 to model the OTP default (no write).
 .param VO2=1.010
+* Buck3 set-point: 1.820 V after the U1 I2C write (FW-2); 1.800 V = OTP default.
+.param VO3=1.820
 .param TE=1u CH=1 TL=0.3m
 
 * ---------------- behavioural buck (SIM_001 calibrated) ----------------
@@ -85,7 +88,7 @@ XB0 VIN_5V VDD_3V3 VDD_3V3 0 BUCK params: VO=3.3 TDEL={D0} KP={KPB} KI={KIB} RI=
 XB1 VIN_5V VDD_1V2 VDD_1V2 0 BUCK params: VO=1.2 TDEL={D1} KP={KPB} KI={KIB} RI={RIB}
 * Buck2 senses at C22 (R47 fitted). Remote-sense option R48 (DNP) is NOT modelled as default (see C-4.6).
 XB2 VIN_5V VB2_1V0 VB2_1V0 0 BUCK params: VO={VO2} TDEL={D2} KP={KPB} KI={KIB} RI={RIB}
-XB3 VIN_5V VB3_1V8 VB3_1V8 0 BUCK params: VO=1.8 TDEL={D3} KP={KPB} KI={KIB} RI={RIB}
+XB3 VIN_5V VB3_1V8 VB3_1V8 0 BUCK params: VO={VO3} TDEL={D3} KP={KPB} KI={KIB} RI={RIB}
 * local COUT 22 uF 1206 X7R, effective at bias [E]; ESL calibrated 0.9 nH (SIM_001)
 XC20 VDD_3V3 0 CAPR params: C=12u ESR=3m ESL={ESLB}
 XC21 VDD_1V2 0 CAPR params: C=19u ESR=3m ESL={ESLB}
@@ -113,6 +116,7 @@ XC40 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 XC41 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 
 * ---------------- 1.8 V filters (L6, FB3 VCO, FB4 CLK) ----------------
+* L6 0.15 uH (DCR <= 10 mohm) in series with R92 15 mohm: modelled as one element, RDC = 25 mohm total
 XL6 VB3_1V8 n18a BEAD params: L=150n RDC=25m RP=50
 RPCB18 n18a VDD_1V8_RF 3m
 XC50 VDD_1V8_RF 0 CAPR params: C=16u ESR=3m ESL=0.5n
@@ -141,7 +145,7 @@ XC68b VDD_1V2 0 CAPR params: C=3.5u ESR=5m ESL=0.4n
 XC73 VDD_3V3 0 CAPR params: C=0.7u ESR=10m ESL=0.3n
 
 * ---------------- PGOOD -> NRESET (window on buck nodes; Buck2 window follows VSET) ----------------
-Bok OK 0 V=u(V(VDD_3V3)-3.26)*u(3.35-V(VDD_3V3))*u(V(VDD_1V2)-1.16)*u(1.25-V(VDD_1V2))*u(V(VB2_1V0)-({VO2}-0.04))*u(({VO2}+0.05)-V(VB2_1V0))*u(V(VB3_1V8)-1.76)*u(1.85-V(VB3_1V8))
+Bok OK 0 V=u(V(VDD_3V3)-3.26)*u(3.35-V(VDD_3V3))*u(V(VDD_1V2)-1.16)*u(1.25-V(VDD_1V2))*u(V(VB2_1V0)-({VO2}-0.04))*u(({VO2}+0.05)-V(VB2_1V0))*u(V(VB3_1V8)-({VO3}-0.04))*u(({VO3}+0.05)-V(VB3_1V8))
 Bdb 0 DB I=V(OK)-(1-V(OK))*1e3*V(DB)
 Cdb DB 0 1
 Rdb DB 0 1G
@@ -161,7 +165,7 @@ I12 VDD_1V2 0 PWL(0 0 {TL} 0 {TL+10u} 0.3 {TL+0.6m} 0.3 {TL+0.6m+TE} 1.0 {TL+1.0
 I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
 
 * ---------------- initial conditions (SCEN 2/3; comment out for SCEN 1) ----------------
-.ic V(VDD_3V3)=3.3 V(VDD_1V2)=1.2 V(VB2_1V0)=1.01 V(VDD_1V0_RF)=1.01 V(VB3_1V8)=1.8 V(VDD_1V8_RF)=1.8 V(VDD_1V8_VCO)=1.8 V(VDD_1V8_CLK)=1.8 V(VIN_5V)=4.5 V(VIN_OR)=4.6 V(VBUS_USB)=5
+.ic V(VDD_3V3)=3.3 V(VDD_1V2)=1.2 V(VB2_1V0)=1.01 V(VDD_1V0_RF)=1.01 V(VB3_1V8)=1.82 V(VDD_1V8_RF)=1.82 V(VDD_1V8_VCO)=1.82 V(VDD_1V8_CLK)=1.82 V(VIN_5V)=4.5 V(VIN_OR)=4.6 V(VBUS_USB)=5
 
 * ---------------- analysis (SCEN 3 default) ----------------
 .options cshunt=1e-12 method=gear reltol=1e-4

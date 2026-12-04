@@ -73,7 +73,7 @@
     {
       "id": "PDN-3",
       "severity": "major",
-      "description": "~190 uF/phase output C vs 100 uF LP87524J max",
+      "description": "Buck2 236 uF > TI ~100 uF/phase: ACCEPTED by user pending TI confirmation and LTspice loop-stability check",
       "owner": "user"
     },
     {
@@ -121,13 +121,19 @@
     {
       "id": "PWR-1",
       "severity": "minor",
-      "description": "Input current up to 1.2 A; revisit >=1 A adapter (REQ-015)",
+      "description": "Supply: 5 V >=2 A barrel jack (user decision); USB data only",
       "owner": "circuit-designer"
     },
     {
       "id": "CAL-1",
       "severity": "major",
       "description": "Per-board chirp start-frequency calibration procedure needed (coupon VNA + corner-reflector fallback)",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "FW-2",
+      "severity": "major",
+      "description": "Rails must meet limits at PMIC default VSET with no I2C write (user decision); CD_004",
       "owner": "circuit-designer"
     }
   ],

@@ -8,7 +8,7 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
-| 0.4 (CD_003) | Part (a) rewritten for the rev 0.4 PDN: L5/L6 replace FB1/FB2; C24/C26 (Buck2) and C25 (Buck3) added; C52 removed (C32 kept); C33 low-ESR (corner 10/25 mohm); C90/R90, C91/R91 VCO/CLK dampers; Buck2 VO2 = 1.010 V (plus 1.000 V no-write case); SIM_001 calibrations (KS 10, ESLB 0.9 nH, Bin) are now in pdn.cir; new scenarios PDN-S10 (VSET-write failure), PDN-S11 (remote-sense DNP option, informative), PDN-S12 (F-3 check); corners updated. Part (b): back-off now 16 dB; antenna geometry pending ANT-1 (no new EM work requested from this task) |
+| 0.4 (CD_003) | Part (a) rewritten for the rev 0.4 PDN: L5/L6 replace FB1/FB2; C24/C26 (Buck2) and C25 (Buck3) added; C52 removed (C32 kept); C33 low-ESR (corner 10/25 mohm); C90/R90, C91/R91 VCO/CLK dampers; Buck2 VO2 = 1.010 V and Buck3 VO3 = 1.820 V (plus the 1.000 / 1.800 V no-write case); R92 15 mohm in series with L6; SIM_001 calibrations (KS 10, ESLB 0.9 nH, Bin) are now in pdn.cir; new scenarios PDN-S10 (VSET-write failure), PDN-S11 (remote-sense DNP option, informative), PDN-S12 (F-3 check); corners updated. Part (b): back-off now 16 dB; antenna geometry pending ANT-1 (no new EM work requested from this task) |
 | 0.3 (CD_002) | initial |
 
 ---
@@ -19,10 +19,10 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Item | Model in pdn.cir | Class | Upgrade for record |
 |---|---|---|---|
-| LP87524J-Q1 bucks (XB0-XB3) | SIM_001 behavioural buck, now the pdn.cir default: KS 10 (KP 20, KI 2e5), RI 0.05, buck-node capacitor ESL 0.9 nH (ESLB), energy-conserving input current (Bin), enable gating | behavioural, calibrated to 2 datasheet points (SIM_001 CAL_RIPPLE / CAL_LOOP) | Re-run CAL_RIPPLE with the rev 0.4 local capacitance (2 x 22 uF per RF buck, which is the datasheet bench condition). Keep KS 1 as slow-loop sensitivity (F-4). TI SIMPLIS / TI data (C-4.10) for anything about stability |
+| LP87524J-Q1 bucks (XB0-XB3) | SIM_001 behavioural buck, now the pdn.cir default: KS 10 (KP 20, KI 2e5), RI 0.05, buck-node capacitor ESL 0.9 nH (ESLB), energy-conserving input current (Bin), enable gating | behavioural, calibrated to 2 datasheet points (SIM_001 CAL_RIPPLE / CAL_LOOP) | Re-run CAL_RIPPLE if needed; rev 0.4 local capacitance is 3 x 22 uF (Buck2) and 2 x 22 uF (Buck3; the datasheet bench condition). Keep KS 1 as slow-loop sensitivity (F-4). TI SIMPLIS / TI data (C-4.10) for anything about stability |
 | Ceramic caps | R-L-C at assumed DC-bias C [E] | generic | Murata SimSurfing models (GCM31CR71A226KE02, GRM21BR70J226ME, GRM155R70J105KA12D, GRM188R60J475KE19D). **Important:** the 4 MHz result depends on the ESL ratio of the 22 uF and 1 uF parts (antiresonance near fsw, C-4.9); vendor models are needed for the result of record |
 | C33 polymer | 100 uF, ESR 15 mohm nominal, 1.5 nH | generic | KEMET K-SIM model of the chosen part (candidate T520V107M006ATE015 [U]); corners ESR 10 / 25 mohm |
-| L5, L6 | L + DCR // 50 ohm (BEAD subckt): L5 33 nH / 3 mohm, L6 150 nH / 25 mohm | generic | vendor model once RQ-1 selects the parts; include L vs DC bias (L5 carries 2 A) |
+| L5, L6 (+R92) | L + DCR // 50 ohm (BEAD subckt): L5 33 nH / 3 mohm; L6 150 nH with 25 mohm = L6 DCR (<= 10) + R92 15 mohm | generic | vendor model once RQ-1 selects the parts; include L vs DC bias (L5 carries 2 A) |
 | FB3/FB4 | 0.5 uH + 0.1 ohm // 220 ohm | generic | Murata BLM18PG221SN1D model (F-3 depends on its real Q at 100-300 kHz) |
 | R90/R91 | 0.68 ohm ideal | ideal | none |
 | IWR6843 loads | unchanged from rev 0.3: 1.0 V 0.6 A + 1.4 A chirp, 1.8 V 0.30 + 0.45 A, VCO 0.05 A, CLK 0.03 A, 1.2 V 0.3 -> 1.0 -> 0.1 A, 3.3 V 75 mA; TE 1 us and 100 ns | behavioural [E] | replace with the TI chirp current profile when available (C-4.10 item 6) |
@@ -36,15 +36,15 @@ VBUS_USB, VIN_OR, VIN_5V, VDD_3V3, VDD_1V2, VB2_1V0, VDD_1V0_RF, VB3_1V8, VDD_1V
 
 | Net / quantity | Expected | Source |
 |---|---|---|
-| VB2_1V0 | 1.010 V (VO2); 1.000 V in the no-write case | C-4.5 |
+| VB2_1V0 / VB3_1V8 | 1.010 V (VO2) / 1.820 V (VO3); 1.000 / 1.800 V in the no-write case | C-4.5, C-4.9 |
 | VDD_1V0_RF static | 1.010 - 0.6 A x 5 mohm = 1.007 V; at 2.0 A: 1.000 V | C-4.3 |
-| VDD_1V0_RF under chirp, nominal parts, KS 10 | about 0.975-1.025 V (designer sweep, C-4.9) | C-4.9 |
-| VDD_1V8_RF static at 0.85 A | 1.800 - 0.85 x 28 mohm = 1.776 V | C-4.9 |
-| VCO / CLK static | 1.771 / 1.773 V | C-4.9 |
+| VDD_1V0_RF under chirp, nominal parts, KS 10 | 0.980-1.022 V (designer full-netlist sanity run); worst corner 0.9577-1.0448 V (designer sweep H6) | C-4.4, C-4.9 |
+| VDD_1V8_RF static at 0.85 A | 1.820 - 0.85 x 28 mohm = 1.796 V; under chirp (nominal) 1.778-1.826 V | C-4.9 |
+| VCO min under chirp (nominal) | 1.771 V; worst corner about 1.721 V (derived from sweep E3 + 20 mV) | C-4.9 |
 | Input current, S0 load set (all Table 7-3 maxima) | 1.2 A in the behavioural model (conduction losses only); up to 1.59 A with eta 0.80 at 4.75 V (hand calc) | C-2 |
-| 4 MHz tone at VDD_1V0_RF | 3.9 uVrms nominal, 4.9-5.1 uVrms worst (closed form with the SIM_001-calibrated source; closed form was 0.4 dB pessimistic vs SIM_001 for 1.0 V) | C-4.2 |
+| 4 MHz tone at VDD_1V0_RF | 4.6 uVrms nominal (+7.5 dB), 5.6-5.8 uVrms worst with L x0.8 (+5.6 to +5.8 dB; +4.5 dB with L x0.7) (closed form, 0.7 dB pessimistic vs SIM_001) | C-4.2 |
 | 4 MHz tone at VDD_1V8_RF | 4.0 uVrms nominal, 6.9 uVrms worst (closed form was about 2 dB pessimistic vs SIM_001 for 1.8 V) | C-4.9 |
-| 1.0 V filter: H(3.6/4.0/4.4 MHz), peaking | -52.6 / -51.1 / -49.7 dB; +5.3 dB at 40 kHz (ESR 15 mohm), +6.5 dB at ESR 10 mohm, +3.8 dB at 25 mohm | C-4.2 |
+| 1.0 V filter: H(3.6/4.0/4.4 MHz), peaking | -47.8 / -46.5 / -45.2 dB; +1.9 dB at 57 kHz (ESR 15 mohm), +2.6 dB at 10 mohm, +1.2 dB at 25 mohm | C-4.2 |
 | 1.8 V filter peaking | +4.0 dB nominal, +5.4 dB worst corner (about 60 kHz) | C-4.9 |
 | VCO/RF and CLK/RF transfer peak | +1.4 dB nominal, +2.1 dB worst corner (was +16.9 dB); at 275 kHz -3.1 dB | C-4.8 |
 | NRESET release | 16-19 ms after VIN, unchanged | schematic 4 |
@@ -52,7 +52,7 @@ VBUS_USB, VIN_OR, VIN_5V, VDD_3V3, VDD_1V2, VB2_1V0, VDD_1V0_RF, VB3_1V8, VDD_1V
 ### a.4 Expected waveforms
 
 - SCEN 1: as rev 0.3. Buck2 comes up at 1.000 V (OTP); the 1.010 V write happens after U1 boot and is not part of S1 unless modelled explicitly (S10).
-- SCEN 2: buck-node ripple about half of rev 0.3 (2 x 22 uF local): roughly 5-6 mVpp. Pin tones per a.3.
+- SCEN 2: buck-node ripple about one third (Buck2, 3 x 22 uF local) and one half (Buck3, 2 x 22 uF) of rev 0.3. Pin tones per a.3.
 - SCEN 3: 1.0 V droop at each chirp start, well-damped (C33 ESR close to the filter Z0 of 27 mohm), overshoot at chirp end. 1.8 V: damped response; the VCO/CLK nodes follow VDD_1V8_RF without the rev 0.3 ring at 250 kHz.
 
 ### a.5 Scenarios and pass limits (re-run everything; SIM_001 numbering kept)
@@ -68,7 +68,7 @@ VBUS_USB, VIN_OR, VIN_5V, VDD_3V3, VDD_1V2, VB2_1V0, VDD_1V0_RF, VB3_1V8, VDD_1V
 | PDN-S7 | Worst case | 64-corner factorial (or more): setpoint +/-2 % on all bucks, ceramic C x0.8/1.0, L5/L6 L x0.8/1.2 (inductor +/-20 %; also run x0.7/1.3 as in SIM_001 for comparability), FB3/FB4 L x0.7/1.3, DCR x1.0/1.3 (L5/L6 modelled at their max DCR, so x1.3 is extra pessimism), ceramic ESR x1/2, **C33 ESR 10/25 mohm**, TE 100 ns; plus Monte Carlo; VO2 = 1.010 V | as S2 and S5 at every corner; report the 1.0 V min/max and the excursion distribution | REQ-014 |
 | PDN-S8 | Damping sensitivity | C33 ESR 5/10/15/25/40 mohm; R90/R91 0.47/0.68/1.0 ohm | report peaking, droop, H(4 MHz) | F-2, F-3 |
 | PDN-S9 | Power | as SIM_001 | report; REQ-015 still needs TI efficiency curves | REQ-015 |
-| **PDN-S10** | VSET write missing (FW-2 failure) | S7 with VO2 = 1.000 V | report; designer expects the low corners to miss 0.95 V by up to about 8 mV (C-4.5) - this is the documented degraded mode, not a pass condition | REQ-014 |
+| **PDN-S10** | VSET write missing (FW-2 failure) | S7 with VO2 = 1.000 V and VO3 = 1.800 V | report; designer sweep: 1.0 V low corners miss 0.95 V by up to 2.1 mV, VCO/CLK miss 1.71 V by up to 8.8 mV - documented degraded mode, not a pass condition | REQ-014 |
 | **PDN-S11** | Remote-sense option (R48 fitted, R47 removed), informative | FB of XB2 tied to VDD_1V0_RF | report only. The behavioural loop is not TI's; a stable or unstable result here does not qualify R48 (C-4.6) | - |
 | **PDN-S12** | F-3 check in the time domain | S5 load set; FFT of V(VDD_1V8_VCO) and V(VDD_1V8_CLK) at 134.7/269.4 kHz (O-1 method) | VCO/RF line ratio at 269 kHz <= 0 dB (was +13.6 dB) | REQ-014 |
 

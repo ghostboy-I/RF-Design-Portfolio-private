@@ -1,0 +1,47 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_003",
+  "revision": "0.4",
+  "status": "requires_review",
+  "label": "rev 0.4 candidate, PDN only; NOT simulation verified",
+  "artifacts": [
+    "circuit_design/schematic_design.md",
+    "circuit_design/component_calculations.md",
+    "circuit_design/component_selection.csv",
+    "circuit_design/simulation_handoff.md",
+    "circuit_design/pdn.cir"
+  ],
+  "decisions": [
+    "1.0 V: FB1 bead -> L5 33 nH +/-20 %, DCR <= 3 mohm; C24 + C26 added (3 x 22 uF local on Buck2); C30-C32 kept; C33 -> 100 uF polymer ESR <= 25 mohm; PCB path <= 2 mohm (LC-1)",
+    "Buck2 VSET 1.010 V and Buck3 VSET 1.820 V written by U1 over I2C at boot (FW-2); R45/R46 link PMIC I2C to U1 I2C (U1 balls [U])",
+    "Remote sense evaluated and not adopted: R47 local sense fitted, R48 remote-sense footprint DNP (behavioural loop unstable at some corners)",
+    "1.8 V: FB2 -> L6 0.15 uH DCR <= 10 mohm + R92 15 mohm damping resistor; C25 added; C52 polymer removed; C57/C58 DNP",
+    "F-3: R-C dampers C90/R90 and C91/R91 (4.7 uF + 0.68 ohm) on VDD_1V8_VCO / VDD_1V8_CLK",
+    "PWR-1: supply requirement 5 V >= 2 A; F1 hold >= 2.0 A at 50 C (part TBD); J2 must be rated >= 2.5 A",
+    "TX back-off 14 -> 16 dB per TX, profileCfg field 6 = 1052688",
+    "Antenna series line 75 um (89 ohm) adopted; EM_001-tuned dimensions recorded; all antenna geometry and chirp bandwidth pending ANT-1"
+  ],
+  "findings": [
+    {"severity": "critical", "description": "F-1 addressed in design only. Designer LTspice sweep (1.0 V sub-network, SIM_001 buck KS 10, 32 corners, 100 ns edges, VSET 1.010 V): VDD_1V0_RF 0.9577-1.0448 V (+7.7 / +5.2 mV). Not of record; formal S5/S7 required. Depends on the [E] 1.4 A chirp step and on the FW-2 VSET write."},
+    {"severity": "major", "description": "PDN-3 not closed and larger: Buck2 now 236.4 uF nominal (rev 0.3: 192 uF). Every network inside 100 uF/phase gave 80-94 mV excursion vs a 59.6 mV budget, so F-1 and the SNVSAW2B 100 uF limit cannot both be met with the [E] load. Needs TI data (C-4.10) or an orchestrator decision. Buck3 103.8 uF nominal / ~80 uF effective."},
+    {"severity": "major", "description": "FW-2 dependency: if the boot-time I2C write fails (OTP 1.000 / 1.800 V), designer sweeps show 1.0 V low corners 2.1 mV below 0.95 V and VCO/CLK up to 8.8 mV below 1.71 V. U1 I2C ball pair not verified."},
+    {"severity": "major", "description": "PWR-2: D1/D2 PMEG3030EP at the 1.59 A worst-case input: 0.94 W, Tj 144-191 C with the assumed SOD-128 RthJA [U]; at the chirp-average current 0.38-0.53 W. Needs a datasheet check or a larger diode / ideal-diode OR-ing."},
+    {"severity": "minor", "description": "1.0 V 4 MHz ripple margin is closed-form +5.6 to +5.8 dB at the worst corner (L x0.8), about +6.3 dB expected in LTspice; marginal against the 6 dB target. 1.8 V: +5.5 dB closed form (about +7.5 dB expected in LTspice)."},
+    {"severity": "minor", "description": "L5, L6, F1, R92, R90/R91, C33 MPNs or ratings not verified from manufacturer datasheets in this task (RQ-1)."},
+    {"severity": "info", "description": "F-3: VCO/CLK transfer peak +17.1 dB -> +1.4 dB nominal (+2.1 dB worst), -3.1 dB at 275 kHz (closed form)."},
+    {"severity": "info", "description": "Full pdn.cir rev 0.4 nominal sanity run (LTspice 26.1.1, SCEN 3 averaged): VDD_1V0_RF 0.9801-1.0223 V, VDD_1V8_RF 1.7783-1.8258 V, VCO min 1.7707 V, VDD_1V2 1.1816-1.2236 V, USB input 0.885 A avg / 1.205 A peak."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "requirements_affected": ["REQ-013", "REQ-014", "REQ-015", "REQ-018"],
+  "open_questions": [
+    "Accept PDN-3 deviation (Buck2 236 uF) pending TI confirmation, or relax REQ-014 / obtain the real chirp current step? (F-1 and the 100 uF limit conflict)",
+    "Accept the firmware dependency FW-2 (U1 writes Buck2 1.010 V and Buck3 1.820 V at boot) and the U1 I2C connection to the PMIC?",
+    "Accept the supply requirement 5 V >= 2 A (no 500 mA / 1 A USB operation)?",
+    "Raise the TI question list in component_calculations.md C-4.10 (loop data, 100 uF limit definition, accuracy breakdown, VSET volatility, chirp current profile, efficiency curves)"
+  ],
+  "invalidated": ["All SIM_001 PDN results (rev 0.3) are void for rev 0.4"],
+  "next_recommended_agent": "research-engineer (RQ-1 part selection: L5, L6, F1, R92, C33, J2, D1 thermal; U1 I2C balls) in parallel with simulation-engineer (re-run PDN-S0..S12 on rev 0.4)",
+  "human_approval_required": true
+}
