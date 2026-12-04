@@ -135,6 +135,12 @@
       "severity": "major",
       "description": "2-section feeds circuit-model only; EM_003 openEMS verification; fallback chirp pre-approved",
       "owner": "simulation-engineer"
+    },
+    {
+      "id": "PARTS-1",
+      "severity": "major",
+      "description": "RES_004: no 33 nH/<=1 mohm inductor; XGL4020-400MEC 40 nH proposed (SIM_002 variant). Human must verify from PDFs: F1 MF-MSMF300 50C derating, D1 PMEG3050EP Rth (needs ~6 cm2 Cu), J2 PJ-202AH pin dia. LP87524J confirmed (no OTP variant helps).",
+      "owner": "circuit-designer"
     }
   ],
   "approved_artifacts": [

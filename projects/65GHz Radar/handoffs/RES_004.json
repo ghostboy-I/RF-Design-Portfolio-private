@@ -1,0 +1,19 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_004",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["research/parts_research_rq1.md"],
+  "findings": [
+    {"severity": "major", "description": "No 33 nH part with DCR<=1 mohm found; nearest Coilcraft XGL4020-400MEC is 40 nH, DCR max 0.78 mohm, Isat 16.7 A. Needs re-simulation or custom part. XEL4020/4030 not available."},
+    {"severity": "major", "description": "RQ-2: no LP87524 OTP variant has Buck2/3 default 1.010/1.820 V. B=1.8/2.3 V, J=P=1.000/1.800 V (SNVU663A Table 3-1). OTP route closed."},
+    {"severity": "major", "description": "IWR6843 I2C ball names not confirmed from SWRS219F; mirror excerpt suggests SCL G14/N4, SDA F13/N5 (unverified)."},
+    {"severity": "minor", "description": "F1 MF-MSMF300/6X-2 hold at 50 C not verified (est 2.2-2.4 A); D1 PMEG3050EP VF 0.36 V max at 5 A verified via SPICE header, Rth(j-a) not retrieved (needs ~6 cm2 Cu); J2 PJ-202AH pin 2.0 vs 2.1 mm conflicting; PDFs of Coilcraft/Bourns/KEMET/Diodes not text-extractable."},
+    {"severity": "info", "description": "L6 Bourns SRP4021HMT-R15M 150 nH, 3.5 mohm max, Isat 22 A (Digi-Key). C33 KEMET T520B/V107M006ATE015 (15 mohm; V case 21 wk lead). C52 T520B107M006ATE040."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer (update CSV after human PDF check) and simulation-engineer (40 nH L5 re-run)",
+  "human_approval_required": true
+}

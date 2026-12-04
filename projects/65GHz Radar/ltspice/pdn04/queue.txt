@@ -1,0 +1,5 @@
+21:00:49 S0_op_rev0.4 simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S0_op_rev0.4.log
+QUEUE DONE S0_op_rev0.4
+21:02:41 S0_op_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S0_op_rev0.4.log
+QUEUE DONE S0_op_rev0.4
+21:03:12 T_speed simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_speed.log
