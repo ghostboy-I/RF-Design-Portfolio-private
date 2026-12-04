@@ -1,0 +1,45 @@
+H  c 0 nom                1V0 pk +1.64 dB @  35.5k  H3.6/4/4.4M  -55.8/ -54.9/ -54.1 | 1V8 pk -0.00 @   1.0k H  -52.5/ -51.4/ -50.4 | VCO H4M -100.1 CLK -100.1
+Zp c 0 nom                1V0 |Z|pk   36.9 mohm @  52.5k | 1V8   32.0 mohm @   1.0k
+Zb c 0 nom                vb2 30k |Z|   29.5m Ceff  119.4u ; vb2 100k |Z|   94.0m Ceff   -9.7u ; vb2 300k |Z|   29.1m Ceff   17.9u ; vb2 1000k |Z|    4.6m Ceff   17.0u ; vb3 30k |Z|   50.8m Ceff   59.2u ; vb3 100k |Z|   79.9m Ceff    0.2u ; vb3 300k |Z|   32.8m Ceff   15.8u ; vb3 1000k |Z|    5.1m Ceff   19.1u
+H  c 1 C x0.8             1V0 pk +1.45 dB @  35.9k  H3.6/4/4.4M  -56.8/ -55.9/ -55.0 | 1V8 pk -0.00 @   1.0k H  -53.6/ -52.5/ -51.5 | VCO H4M  -99.2 CLK  -99.2
+Zp c 1 C x0.8             1V0 |Z|pk   37.9 mohm @  57.5k | 1V8   32.2 mohm @  77.6k
+Zb c 1 C x0.8             vb2 30k |Z|   33.3m Ceff  106.4u ; vb2 100k |Z|   77.7m Ceff  -13.2u ; vb2 300k |Z|   38.3m Ceff   13.6u ; vb2 1000k |Z|    5.9m Ceff   19.6u ; vb3 30k |Z|   54.5m Ceff   54.2u ; vb3 100k |Z|   79.5m Ceff   -2.0u ; vb3 300k |Z|   43.3m Ceff   12.0u ; vb3 1000k |Z|    6.8m Ceff   18.8u
+H  c 2 L x1.3             1V0 pk +2.28 dB @  31.6k  H3.6/4/4.4M  -58.1/ -57.2/ -56.3 | 1V8 pk -0.00 @   1.0k H  -54.7/ -53.7/ -52.6 | VCO H4M -104.7 CLK -104.7
+Zp c 2 L x1.3             1V0 |Z|pk   42.9 mohm @  42.7k | 1V8   34.9 mohm @  45.7k
+Zb c 2 L x1.3             vb2 30k |Z|   27.2m Ceff  105.0u ; vb2 100k |Z|  189.2m Ceff   -2.7u ; vb2 300k |Z|   28.0m Ceff   18.6u ; vb2 1000k |Z|    4.6m Ceff   17.0u ; vb3 30k |Z|   49.6m Ceff   52.2u ; vb3 100k |Z|  118.6m Ceff    1.0u ; vb3 300k |Z|   31.7m Ceff   16.5u ; vb3 1000k |Z|    5.1m Ceff   19.2u
+H  c 3 L x0.7             1V0 pk +0.87 dB @  41.7k  H3.6/4/4.4M  -52.8/ -51.8/ -51.0 | 1V8 pk -0.00 @   1.0k H  -49.4/ -48.3/ -47.3 | VCO H4M  -93.9 CLK  -93.9
+Zp c 3 L x0.7             1V0 |Z|pk   30.9 mohm @  69.2k | 1V8   32.0 mohm @   1.0k
+Zb c 3 L x0.7             vb2 30k |Z|   32.2m Ceff  123.9u ; vb2 100k |Z|   44.6m Ceff  -19.2u ; vb2 300k |Z|   31.2m Ceff   16.6u ; vb2 1000k |Z|    4.6m Ceff   16.8u ; vb3 30k |Z|   52.3m Ceff   64.3u ; vb3 100k |Z|   54.1m Ceff    3.5u ; vb3 300k |Z|   34.8m Ceff   14.7u ; vb3 1000k |Z|    5.1m Ceff   19.0u
+H  c 4 ESR x2             1V0 pk +1.60 dB @  35.1k  H3.6/4/4.4M  -55.7/ -55.4/ -55.3 | 1V8 pk -0.00 @   1.0k H  -52.5/ -52.2/ -52.0 | VCO H4M -100.4 CLK -100.4
+Zp c 4 ESR x2             1V0 |Z|pk   36.5 mohm @  51.9k | 1V8   32.0 mohm @   1.0k
+Zb c 4 ESR x2             vb2 30k |Z|   29.5m Ceff  118.6u ; vb2 100k |Z|   91.3m Ceff   -9.5u ; vb2 300k |Z|   29.7m Ceff   16.9u ; vb2 1000k |Z|    7.4m Ceff    6.5u ; vb3 30k |Z|   50.7m Ceff   59.0u ; vb3 100k |Z|   78.2m Ceff    0.2u ; vb3 300k |Z|   33.3m Ceff   15.1u ; vb3 1000k |Z|    7.7m Ceff    8.3u
+H  c 5 PESR 20m           1V0 pk +2.69 dB @  34.3k  H3.6/4/4.4M  -56.1/ -55.1/ -54.2 | 1V8 pk -0.00 @   1.0k H  -52.8/ -51.7/ -50.6 | VCO H4M -100.4 CLK -100.4
+Zp c 5 PESR 20m           1V0 |Z|pk   36.8 mohm @  41.2k | 1V8   32.5 mohm @  19.7k
+Zb c 5 PESR 20m           vb2 30k |Z|   22.9m Ceff  161.9u ; vb2 100k |Z|  115.8m Ceff   -8.4u ; vb2 300k |Z|   29.0m Ceff   17.9u ; vb2 1000k |Z|    4.6m Ceff   17.0u ; vb3 30k |Z|   42.0m Ceff   72.0u ; vb3 100k |Z|   93.2m Ceff   -1.7u ; vb3 300k |Z|   32.7m Ceff   15.9u ; vb3 1000k |Z|    5.1m Ceff   19.1u
+H  c 6 PESR 80m           1V0 pk +2.19 dB @  53.1k  H3.6/4/4.4M  -55.6/ -54.6/ -53.7 | 1V8 pk -0.01 @   1.0k H  -52.0/ -50.9/ -49.9 | VCO H4M  -99.6 CLK  -99.6
+Zp c 6 PESR 80m           1V0 |Z|pk   50.8 mohm @  65.3k | 1V8   44.7 mohm @  85.1k
+Zb c 6 PESR 80m           vb2 30k |Z|   40.4m Ceff   93.7u ; vb2 100k |Z|   76.4m Ceff  -13.1u ; vb2 300k |Z|   29.1m Ceff   17.9u ; vb2 1000k |Z|    4.6m Ceff   17.0u ; vb3 30k |Z|   65.5m Ceff   50.9u ; vb3 100k |Z|   64.5m Ceff    1.4u ; vb3 300k |Z|   32.9m Ceff   15.8u ; vb3 1000k |Z|    5.1m Ceff   19.1u
+H  c 7 no C33/C52         1V0 pk +9.45 dB @  64.6k  H3.6/4/4.4M  -55.2/ -54.2/ -53.2 | 1V8 pk +4.25 @  74.1k H  -51.5/ -50.2/ -49.0 | VCO H4M  -98.9 CLK  -98.9
+Zp c 7 no C33/C52         1V0 |Z|pk  127.6 mohm @  66.1k | 1V8   94.8 mohm @  80.4k
+Zb c 7 no C33/C52         vb2 30k |Z|   58.0m Ceff   90.8u ; vb2 100k |Z|   63.2m Ceff  -20.9u ; vb2 300k |Z|   29.1m Ceff   17.9u ; vb2 1000k |Z|    4.6m Ceff   17.0u ; vb3 30k |Z|   90.5m Ceff   57.8u ; vb3 100k |Z|   42.0m Ceff   -5.5u ; vb3 300k |Z|   33.0m Ceff   15.7u ; vb3 1000k |Z|    5.1m Ceff   19.1u
+H  c 8 C.8 L1.3 P80       1V0 pk +2.06 dB @  47.9k  H3.6/4/4.4M  -58.8/ -57.9/ -57.0 | 1V8 pk -0.01 @   1.0k H  -55.5/ -54.4/ -53.3 | VCO H4M -103.3 CLK -103.3
+Zp c 8 C.8 L1.3 P80       1V0 |Z|pk   59.9 mohm @  62.4k | 1V8   53.1 mohm @  84.1k
+Zb c 8 C.8 L1.3 P80       vb2 30k |Z|   44.8m Ceff   74.7u ; vb2 100k |Z|  112.6m Ceff   -9.3u ; vb2 300k |Z|   36.6m Ceff   14.3u ; vb2 1000k |Z|    5.9m Ceff   19.6u ; vb3 30k |Z|   71.4m Ceff   41.0u ; vb3 100k |Z|   89.9m Ceff   -1.3u ; vb3 300k |Z|   41.5m Ceff   12.6u ; vb3 1000k |Z|    6.8m Ceff   18.8u
+H  c 9 C.8 L.7 ESRx2 P80  1V0 pk +1.78 dB @  72.4k  H3.6/4/4.4M  -52.8/ -52.4/ -52.1 | 1V8 pk -0.01 @   1.0k H  -49.6/ -49.1/ -48.7 | VCO H4M  -92.4 CLK  -92.4
+Zp c 9 C.8 L.7 ESRx2 P80  1V0 |Z|pk   46.5 mohm @  89.1k | 1V8   41.6 mohm @ 113.5k
+Zb c 9 C.8 L.7 ESRx2 P80  vb2 30k |Z|   49.6m Ceff   80.2u ; vb2 100k |Z|   31.7m Ceff  -19.3u ; vb2 300k |Z|   42.7m Ceff   11.8u ; vb2 1000k |Z|    8.3m Ceff    9.8u ; vb3 30k |Z|   73.9m Ceff   46.3u ; vb3 100k |Z|   48.9m Ceff    9.0u ; vb3 300k |Z|   47.4m Ceff   10.4u ; vb3 1000k |Z|    8.9m Ceff   10.6u
+H  c10 noC33 C.8 L.7      1V0 pk +8.89 dB @  85.1k  H3.6/4/4.4M  -53.2/ -52.1/ -51.2 | 1V8 pk +3.75 @  96.6k H  -49.7/ -48.4/ -47.2 | VCO H4M  -92.0 CLK  -92.0
+Zp c10 noC33 C.8 L.7      1V0 |Z|pk  112.3 mohm @  88.1k | 1V8   84.6 mohm @ 105.9k
+Zb c10 noC33 C.8 L.7      vb2 30k |Z|   78.4m Ceff   67.4u ; vb2 100k |Z|   16.1m Ceff  -53.9u ; vb2 300k |Z|   42.5m Ceff   12.2u ; vb2 1000k |Z|    5.9m Ceff   19.5u ; vb3 30k |Z|  117.0m Ceff   45.0u ; vb3 100k |Z|   28.4m Ceff   29.8u ; vb3 300k |Z|   48.1m Ceff   10.7u ; vb3 1000k |Z|    6.8m Ceff   18.7u
+Buck-node impedance local peak (20k-2MHz), PDN-3:
+  c 0 nom                V(vb2_1v0)  190.4 mohm @  125.9 kHz | V(vb3_1v8)  111.4 mohm @  134.9 kHz
+  c 1 C x0.8             V(vb2_1v0)  223.8 mohm @  141.3 kHz | V(vb3_1v8)  132.7 mohm @  149.6 kHz
+  c 2 L x1.3             V(vb2_1v0)  237.5 mohm @  110.9 kHz | V(vb3_1v8)  139.3 mohm @  117.5 kHz
+  c 3 L x0.7             V(vb2_1v0)  140.9 mohm @  153.1 kHz | V(vb3_1v8)   82.9 mohm @  162.2 kHz
+  c 4 ESR x2             V(vb2_1v0)  166.4 mohm @  125.9 kHz | V(vb3_1v8)  105.0 mohm @  134.9 kHz
+  c 5 PESR 20m           V(vb2_1v0)  208.1 mohm @  121.6 kHz | V(vb3_1v8)  124.8 mohm @  128.8 kHz
+  c 6 PESR 80m           V(vb2_1v0)  196.8 mohm @  130.3 kHz | V(vb3_1v8)  107.6 mohm @  142.9 kHz
+  c 7 no C33/C52         V(vb2_1v0)  243.9 mohm @  130.3 kHz | V(vb3_1v8)  139.9 mohm @   20.2 kHz
+  c 8 C.8 L1.3 P80       V(vb2_1v0)  284.3 mohm @  125.9 kHz | V(vb3_1v8)  156.4 mohm @  139.6 kHz
+  c 9 C.8 L.7 ESRx2 P80  V(vb2_1v0)  149.1 mohm @  173.8 kHz | V(vb3_1v8)   89.6 mohm @  190.5 kHz
+  c10 noC33 C.8 L.7      V(vb2_1v0)  213.0 mohm @  173.8 kHz | V(vb3_1v8)  177.5 mohm @   20.2 kHz

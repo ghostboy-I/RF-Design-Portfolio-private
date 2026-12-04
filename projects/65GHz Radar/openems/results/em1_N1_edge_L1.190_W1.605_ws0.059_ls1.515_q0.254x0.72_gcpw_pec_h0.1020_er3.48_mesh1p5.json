@@ -1,0 +1,127 @@
+{
+ "test": "EM-1",
+ "name": "em1_N1_edge_L1.190_W1.605_ws0.059_ls1.515_q0.254x0.72_gcpw_pec_h0.1020_er3.48_mesh1p5",
+ "args": {
+  "N": 1,
+  "L": 1.19,
+  "W": 1.605,
+  "ws": 0.059,
+  "ls": 1.515,
+  "wq": 0.254,
+  "lq": 0.72,
+  "mode": "edge",
+  "feed": "gcpw",
+  "lfeed": 3.0,
+  "metal": "pec",
+  "h": 0.102,
+  "er": 3.48,
+  "fine": 0.0133,
+  "edge": 0.033,
+  "board_res": 0.055,
+  "air": 0.133,
+  "board": "10x10",
+  "nf2ff": 0,
+  "end": -50.0,
+  "nz": 6,
+  "tag": "_mesh1p5",
+  "keep": 1,
+  "post": 0,
+  "port": "msl"
+ },
+ "openems": "0.37.0.post1.dev87+gccb44721f",
+ "cells": 7060770,
+ "grid": [
+  270,
+  379,
+  69
+ ],
+ "mesh": {
+  "x": {
+   "n": 270,
+   "min": 0.013125490196078421,
+   "max": 0.1298685982851957,
+   "max_ratio": 1.3472666687446924
+  },
+  "y": {
+   "n": 379,
+   "min": 0.014366666666666639,
+   "max": 0.06492129709206473,
+   "max_ratio": 1.3739652168085537
+  },
+  "z": {
+   "n": 69,
+   "min": 0.016999999999999994,
+   "max": 0.13079894467348296,
+   "max_ratio": 1.3416182580501568
+  }
+ },
+ "runtime_s": 910.1211657524109,
+ "end_criteria_dB": -50.0,
+ "boundaries": "PML_8 all six sides; board/feed run into -y PML (semi-infinite feed side)",
+ "patches_y": [
+  [
+   5.5,
+   6.6899999999999995
+  ]
+ ],
+ "board": [
+  [
+   -5.0,
+   5.0
+  ],
+  [
+   0.0,
+   11.094999999999999
+  ]
+ ],
+ "domain": [
+  -9.064,
+  9.064,
+  0.0,
+  15.158999999999999,
+  -3.064,
+  4.166
+ ],
+ "timesteps_recorded": 341,
+ "t_end_ns": 0.624348987756,
+ "f_res_maxReZ_GHz": 62.575,
+ "R_edge_max": 252.09263695285028,
+ "Ze_62p4": [
+  238.53349663149206,
+  68.13793163342349
+ ],
+ "f_min_S11_GHz": 64.1,
+ "S11_min_dB": -3.87036650744896,
+ "BW10_lo_GHz": null,
+ "BW10_hi_GHz": null,
+ "bands": {
+  "B_F": {
+   "pass": false,
+   "worst_dB": -2.8596434146720067
+  },
+  "B_F_ADC": {
+   "pass": false,
+   "worst_dB": -3.1253156483185496
+  },
+  "B_N": {
+   "pass": false,
+   "worst_dB": -2.158526666895154
+  },
+  "B_N_ADC": {
+   "pass": false,
+   "worst_dB": -2.9040403166481807
+  },
+  "B_REQ": {
+   "pass": false,
+   "worst_dB": -2.047026209011763
+  },
+  "B_F_TI": {
+   "pass": false,
+   "worst_dB": -2.4067056517270804
+  },
+  "B_N_TI": {
+   "pass": false,
+   "worst_dB": -2.4067056517270804
+  }
+ }
+}

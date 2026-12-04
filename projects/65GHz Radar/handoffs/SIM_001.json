@@ -1,0 +1,24 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_001",
+  "revision": "0.3",
+  "status": "completed",
+  "label": "rev 0.3 pre-G3 exploratory (run to G4 standard; not a G4 approval)",
+  "simulator": "LTspice 26.1.1 for Windows (Wine/muvm); no ngspice cross-check",
+  "artifacts": ["ltspice/simulation_plan.md", "ltspice/simulation_results.md", "ltspice/failure_analysis.md", "ltspice/pdn/", "ltspice/waveforms/"],
+  "findings": [
+    {"id": "F-1", "severity": "critical", "description": "PDN-2: VDD_1V0_RF leaves 0.95-1.05 V under chirp load steps: nominal min 0.9522 V (2.2 mV margin); factorial worst 0.9164 V (32/64) and 1.0543 V (6/64); Monte Carlo 64/100 below 0.95 V; Buck2 VSET trim to 1.015 V still gives 0.9316 V"},
+    {"id": "F-2", "severity": "major", "description": "Removing C33/C52 (PDN-3 fallback) gives +9.45 dB filter peaking and a 0.926 V minimum"},
+    {"id": "F-3", "severity": "major", "description": "VCO/CLK sub-filter resonance +16.9 dB at 251 kHz"},
+    {"id": "F-4", "severity": "major", "description": "Conditional on a slow loop (CD_002 KS 1): VDD_1V2 min 1.1112 V (32/64) and VDD_1V8_VCO 1.7077 V (4/64) also fail"},
+    {"id": "F-5", "severity": "major", "description": "VDD_1V8_RF ripple at fsw has 1.6-3.9 dB margin (target 6 dB) and fails by 0.5 dB (13.73 vs 13 uVrms) at the worst corner"},
+    {"id": "O-1", "severity": "minor", "description": "Input current up to 1.2 A at Table 7-3 maxima; the CD-Q4 1 A adapter decision should be revisited; efficiency model has conduction losses only"}
+  ],
+  "requirements_verified": ["REQ-013"],
+  "requirements_failed": ["REQ-014"],
+  "requirements_not_verified": ["REQ-015", "REQ-016"],
+  "pdn3_conclusion": "Open: the passive network behaves with 190 uF per phase, but loop stability with that capacitance cannot be concluded from the behavioural buck model; needs TI confirmation",
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": false
+}

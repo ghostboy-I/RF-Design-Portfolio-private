@@ -1,0 +1,240 @@
+* S7_load_wc_v525_KS1a_rev0.3: S7 worst-case factorial (IDX 0 15 1): VSM 0.98/1.02, caps x0.8/1, bead L x0.7/1.3, DCR x1/1.3, ESR x1/2, polymer ESR 40/80 mohm; VUSB 5.25 V; edges 100 ns; loop KS=1
+* pdn_template - SIM_001 parameterized copy of circuit_design/pdn.cir (rev 0.3). Topology and nominal values unchanged;
+* added: tolerance params, zero-volt ammeters at buck outputs, edge-rate/chirp/ESL params. Generated netlists (gen.py) fill the PARAMS and ANALYSIS markers.
+* original header follows:
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.3, task CD_002, circuit-designer
+* LTspice-compatible netlist (written to also parse in ngspice). NOT a verification result.
+*
+* Model classification
+*   LP87524J buck  : BEHAVIORAL (no LTspice/PSpice model exists; TI offers SIMPLIS only).
+*                    fsw 4 MHz, 0.47 uH, start delays, 3.8 mV/us slew, PGOOD window + 11 ms
+*                    debounce are from SNVSAW2B [V]. Loop gains (KP, KI, RI) are [E] - NOT TI's
+*                    compensation, so load-step results are indicative only.
+*   Capacitors     : GENERIC R-L-C (effective C after DC bias [E]); replace with Murata/KEMET
+*                    vendor models (SimSurfing / KEMET K-SIM) for the results of record.
+*   Ferrite beads  : GENERIC low-frequency R-L + parallel R (FB1/FB2 100 nH [U]); replace with
+*                    Murata BLM31SN500SZ1L / BLM18PG221SN1D SPICE models.
+*   IWR6843 load   : BEHAVIORAL current sources; chirp profile is [E] (datasheet gives only
+*                    Table 7-3 maxima and Table 7-4 averages).
+*
+* Scenario select (set SCEN):
+*   SCEN=1 startup/sequencing, averaged bucks (SW=0), 0..30 ms
+*   SCEN=2 steady-state ripple, switching bucks (SW=1), rails pre-charged, 0..1.2 ms
+*   SCEN=3 load steps on all rails, switching bucks, 0..1.5 ms
+* Per scenario edit: SW, D0..D3, TL, the .ic line and the .tran line (values given in comments).
+* (Plain numeric params so the file runs unchanged in LTspice and ngspice.)
+* SCEN=1: SW=0  SS=1  D0=5m D1=5m D2=2m D3=0 (J-variant defaults [V])  TL=20m  .ic commented out
+* SCEN=2: SW=1  SS=0  D0..D3=0  TL=0.3m  .ic active
+* SCEN=3: SW=1  SS=0  D0..D3=0  TL=0.3m  .ic active
+
+* ---- SIM_001 scenario parameters: S7 worst-case factorial (IDX 0 15 1): VSM 0.98/1.02, caps x0.8/1, bead L x0.7/1.3, DCR x1/1.3, ESR x1/2, polymer ESR 40/80 mohm; VUSB 5.25 V; edges 100 ns; loop KS=1
+* KS scales the behavioural loop: KS=10 is the datasheet-calibrated loop (CAL_LOOP: +/-42 mV vs +/-40 mV [V]); KS=1 is the CD_002 loop
+* ESLB 0.9n is the ripple-calibrated ESL (CAL_RIPPLE: 4.03 mVpp vs 4 mVpp [V])
+.param SW=0
+.param SS=0
+.param FSW=4meg
+.param VIN_NOM=5.25
+.param VSTART=5.25
+.param TVR=1u
+.param D0=0
+.param D1=0
+.param D2=0
+.param D3=0
+.param TL=0.3m
+.param CH=1
+.param TE=100n
+.param ST12=1
+.param KS=1
+.param RIB=0.05
+.param ESLB=0.9n
+.param CS={0.8+0.2*b1}
+.param ESRM={1+b4}
+.param PESR={40m+40m*b5}
+.param EN33=1
+.param EN52=1
+.param LBM={0.7+0.6*b2}
+.param DCRM={1+0.3*b3}
+.param VSM={0.98+0.04*b0}
+.param VO2=1.0
+.param KPB={2*KS} KIB={2e4*KS}
+
+* ---------------- behavioural buck ----------------
+* pins: vin sw_out fb gnd ; VO setpoint, TDEL start delay, SLEW V/s
+.subckt BUCK vin lx fb gnd params: VO=1 TDEL=0 SLEW=3.8k RON=25m KP={KPB} KI={KIB} RI={RIB}
+* reference: 200 us soft start (to 0.35 V) then SLEW to VO
+* SS=1: soft start (SCEN 1); SS=0: reference at VO from t=0 (SCEN 2/3, rails pre-charged)
+Bref ref gnd V={SS}*min({VO}, u(time-{TDEL})*max(0.35*(time-{TDEL})/200u, 0.35+{SLEW}*(time-{TDEL}-200u))) + (1-{SS})*{VO}
+* SIM_001: integrator and duty gated off while the buck is disabled (ref < 1 mV); no effect once enabled (SS=0 runs: always enabled)
+Bint gnd int I={KI}*(V(ref)-V(fb))*u(V(ref)-1m)
+Cint int gnd 1
+Rint int gnd 1G
+Vsen lxi lx 0
+Bduty duty gnd V=u(V(ref)-1m)*min(0.95, max(0, (V(ref)+V(int)+{KP}*(V(ref)-V(fb))-{RI}*I(Vsen))/max(V(vin),0.5)))
+* SIM_001: ramp delayed by 1 s when SW=0 (averaged) so it adds no 4 MHz breakpoints; unused in averaged mode
+Vramp ramp gnd PULSE(0 1 {1-SW} {1/FSW-1n} 0.5n 0.5n {1/FSW})
+* switching (SW=1): tanh comparator, ~1 ns edges; averaged (SW=0): duty*Vin
+Bsw swn gnd V={SW}*V(vin)*(0.5+0.5*tanh(500*(V(duty)-V(ramp)))) + (1-{SW})*V(vin)*V(duty)
+Rsw swn swr {RON}
+* SIM_001 model fix: Bsw is a ground-referenced source and drew no input current in CD_002's model. Bin draws the
+* power delivered by Bsw from vin (energy conserving, I_in = V(swn)*I_L/V(vin)), so VIN_5V, D1/F1 drops, input ripple and P_in are modelled.
+* soft floor below VIN 2 V (below the 2.8 V PMIC minimum) for start-up convergence; exact power balance for VIN >= 2 V
+* switching branch (SW=1): input current = switch state x I_L (identical to V(swn)*I_L/V(vin), without the 1/V(vin) term that stalled the solver)
+* averaged branch (SW=0): V(swn)*I_L/V(vin) with the soft floor below 2 V, unchanged
+Bin vin gnd I={SW}*I(Vsen)*(0.5+0.5*tanh(500*(V(duty)-V(ramp))))*min(1,max(V(vin),0)/2) + (1-{SW})*V(swn)*I(Vsen)/max(V(vin),2)*min(1,max(V(vin),0)/2)
+Lb swr lxa 0.47u
+RLb lxa lxi 21m
+.ends BUCK
+
+* ---------------- capacitor with ESR/ESL ----------------
+.subckt CAPR a b params: C=1u ESR=5m ESL=0.5n
+C1 a n1 {C}
+R1 n1 n2 {ESR}
+L1 n2 b {ESL}
+.ends CAPR
+
+* ---------------- ferrite bead (low-frequency approximation) ----------------
+.subckt BEAD a b params: L=100n RDC=6m RP=50
+Lf a n1 {L}
+Rdc n1 b {RDC}
+Rp a b {RP}
+.ends BEAD
+
+* ---------------- input: USB 5 V -> D1 -> F1 -> VIN_5V ----------------
+* SCEN=1: PWL(0 0 200u {VIN_NOM}); SCEN 2/3: DC
+VUSB VBUS_USB 0 PWL(0 {VSTART} {TVR} {VIN_NOM})
+* D1 Schottky approximated as 0.35 V + 0.15 ohm [E]; F1 PTC 0.12 ohm [E]
+VD1 VBUS_USB nd1 0.35
+RD1 nd1 VIN_OR 0.15
+RF1 VIN_OR VIN_5V 0.12
+XC1 VIN_OR 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL=1n
+XC2 VIN_5V 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL=1n
+XC3 VIN_5V 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL=1n
+XC10 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+XC11 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+XC12 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+XC13 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+
+* ---------------- PMIC (U2) ----------------
+XB0 VIN_5V LX0 VDD_3V3 0 BUCK params: VO={3.3*VSM} TDEL={D0}
+VAM0 LX0 VDD_3V3 0
+XB1 VIN_5V LX1 VDD_1V2 0 BUCK params: VO={1.2*VSM} TDEL={D1}
+VAM1 LX1 VDD_1V2 0
+XB2 VIN_5V LX2 VB2_1V0 0 BUCK params: VO={VO2*VSM} TDEL={D2}
+VAM2 LX2 VB2_1V0 0
+XB3 VIN_5V LX3 VB3_1V8 0 BUCK params: VO={1.8*VSM} TDEL={D3}
+VAM3 LX3 VB3_1V8 0
+* local COUT 22 uF 1206 X7R (effective at bias [E])
+XC20 VDD_3V3 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC21 VDD_1V2 0 CAPR params: C={19u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC22 VB2_1V0 0 CAPR params: C={20u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC23 VB3_1V8 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL={ESLB}
+
+* ---------------- 1.0 V RF rail filter (FB1 + C30-C41) ----------------
+XFB1 VB2_1V0 n10a BEAD params: L={100n*LBM} RDC={6m*DCRM} RP=50
+RPCB10 n10a VDD_1V0_RF 3m
+XC30 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
+XC31 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
+XC32 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
+XC33 VDD_1V0_RF 0 CAPR params: C={100u*EN33+1f} ESR={PESR} ESL=1.5n
+XC34 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC35 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC36 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC37 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC38 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC39 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC40 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC41 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+
+* ---------------- 1.8 V filters (FB2, FB3 VCO, FB4 CLK) ----------------
+XFB2 VB3_1V8 n18a BEAD params: L={100n*LBM} RDC={25m*DCRM} RP=50
+RPCB18 n18a VDD_1V8_RF 3m
+XC50 VDD_1V8_RF 0 CAPR params: C={16u*CS} ESR={3m*ESRM} ESL=0.5n
+XC51 VDD_1V8_RF 0 CAPR params: C={16u*CS} ESR={3m*ESRM} ESL=0.5n
+XC52 VDD_1V8_RF 0 CAPR params: C={100u*EN52+1f} ESR={PESR} ESL=1.5n
+XC53 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC54 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC55 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC56 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC59 VDD_1V8_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC60 VDD_1V8_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XFB3 VDD_1V8_RF VDD_1V8_VCO BEAD params: L={0.5u*LBM} RDC={0.1*DCRM} RP=220
+XC61 VDD_1V8_VCO 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC62 VDD_1V8_VCO 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XFB4 VDD_1V8_RF VDD_1V8_CLK BEAD params: L={0.5u*LBM} RDC={0.1*DCRM} RP=220
+XC63 VDD_1V8_CLK 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC64 VDD_1V8_CLK 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+
+* ---------------- 1.2 V / 3.3 V decoupling at U1 ----------------
+XC68a VDD_1V2 0 CAPR params: C={3.5u*CS} ESR={5m*ESRM} ESL=0.4n
+XC68b VDD_1V2 0 CAPR params: C={3.5u*CS} ESR={5m*ESRM} ESL=0.4n
+XC73 VDD_3V3 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.3n
+
+* ---------------- PGOOD -> NRESET ----------------
+* window on buck (FB) nodes: UV -40 mV, OV +50 mV typ [V]
+Bok OK 0 V=u(V(VDD_3V3)-3.26)*u(3.35-V(VDD_3V3))*u(V(VDD_1V2)-1.16)*u(1.25-V(VDD_1V2))*u(V(VB2_1V0)-0.96)*u(1.05-V(VB2_1V0))*u(V(VB3_1V8)-1.76)*u(1.85-V(VB3_1V8))
+* 11 ms debounce (PGOOD_SET_DELAY=1 [V]): DB integrates 1 V/s while OK, reset fast otherwise
+Bdb 0 DB I=V(OK)-(1-V(OK))*1e3*V(DB)
+Cdb DB 0 1
+Rdb DB 0 1G
+* PGOOD open-drain pulls NRESET low until DB > 11 ms
+R20 VDD_3V3 NRESET 10k
+C70 NRESET 0 100n
+Bpg NRESET 0 I=V(NRESET)/10*(1-u(V(DB)-11m))
+
+* ---------------- IWR6843 loads [E] ----------------
+.param TC=89.1u TR=59.1u
+* 1.0 V RF: 0.6 A static + 1.4 A during each ramp (2.0 A max, Table 7-3 [V])
+I10s VDD_1V0_RF 0 PWL(0 0 {TL} 0 {TL+10u} 0.6)
+I10c VDD_1V0_RF 0 PULSE(0 {1.4*CH} {TL+0.2m} {TE} {TE} {TR-2*TE} {TC})
+* 1.8 V: 0.30 A static + 0.45 A during ramps; VCO 0.05 A; CLK 0.03 A (sum <= 0.85 A [V])
+I18s VDD_1V8_RF 0 PWL(0 0 {TL} 0 {TL+10u} 0.30)
+I18c VDD_1V8_RF 0 PULSE(0 {0.45*CH} {TL+0.2m} {TE} {TE} {TR-2*TE} {TC})
+I18v VDD_1V8_VCO 0 PWL(0 0 {TL} 0 {TL+10u} 0.05)
+I18k VDD_1V8_CLK 0 PWL(0 0 {TL} 0 {TL+10u} 0.03)
+* 1.2 V: 0.3 A -> 1.0 A step (SCEN 3) at TL+0.6 ms, back to 0.3 A at TL+1.0 ms (10 %->100 %->10 % per standard ~)
+I12 VDD_1V2 0 PWL(0 0 {TL} 0 {TL+10u} 0.3 {TL+0.6m} 0.3 {TL+0.6m+TE} {0.3+0.7*ST12} {TL+1.0m} {0.3+0.7*ST12} {TL+1.0m+TE} {0.3-0.2*ST12})
+* 3.3 V: 75 mA
+I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
+
+.ic V(VDD_3V3)=3.3 V(VDD_1V2)=1.2 V(VB2_1V0)=1.0 V(VDD_1V0_RF)=1.0 V(VB3_1V8)=1.8 V(VDD_1V8_RF)=1.8 V(VDD_1V8_VCO)=1.8 V(VDD_1V8_CLK)=1.8 V(VIN_5V)=4.5 V(VIN_OR)=4.6 V(VBUS_USB)=5
+.tran 0 1.5m 0 20n uic
+.options cshunt=1e-12 method=gear
+.step param IDX 0 15 1
+.param b0={IDX-2*floor(IDX/2)} b1={floor(IDX/2)-2*floor(IDX/4)} b2={floor(IDX/4)-2*floor(IDX/8)}
+.param b3={floor(IDX/8)-2*floor(IDX/16)} b4={floor(IDX/16)-2*floor(IDX/32)} b5={floor(IDX/32)-2*floor(IDX/64)}
+.save V(VBUS_USB) V(VB2_1V0) V(VDD_1V0_RF) V(VB3_1V8) V(VDD_1V8_RF) V(VDD_1V8_VCO) V(VDD_1V8_CLK) V(VDD_1V2) V(VDD_3V3) V(VIN_5V) I(VAM0) I(VAM1) I(VAM2) I(VAM3) I(VUSB) I(RF1) I(I10s) I(I10c) I(I18s) I(I18c) I(I18v) I(I18k) I(I12) I(I33)
+.options reltol=1e-4
+.meas tran V10_MIN MIN V(VDD_1V0_RF) FROM=0.45m TO=1.5m
+.meas tran V10_MAX MAX V(VDD_1V0_RF) FROM=0.45m TO=1.5m
+.meas tran V10_PRE AVG V(VDD_1V0_RF) FROM=0.45m TO=0.5m
+.meas tran V10_CH MIN V(VDD_1V0_RF) FROM=0.5m TO=0.56m
+.meas tran V10_CHEND AVG V(VDD_1V0_RF) FROM=0.550m TO=0.557m
+.meas tran T10_REC WHEN V(VDD_1V0_RF)=V10_CHEND-5m TD=0.5m RISE=1
+.meas tran T10_SETTLE PARAM T10_REC-0.5m
+.meas tran V10_DROOP_DYN PARAM V10_CHEND-V10_CH
+.meas tran V12_PRE AVG V(VDD_1V2) FROM=0.85m TO=0.9m
+.meas tran V12_STEPMIN MIN V(VDD_1V2) FROM=0.9m TO=0.95m
+.meas tran V12_END AVG V(VDD_1V2) FROM=1.25m TO=1.3m
+.meas tran T12_REC WHEN V(VDD_1V2)=V12_END-5m TD=0.9m RISE=1
+.meas tran T12_SETTLE PARAM T12_REC-0.9m
+.meas tran VB2_MIN MIN V(VB2_1V0) FROM=0.45m TO=1.5m
+.meas tran V18_MIN MIN V(VDD_1V8_RF) FROM=0.45m TO=1.5m
+.meas tran V18_MAX MAX V(VDD_1V8_RF) FROM=0.45m TO=1.5m
+.meas tran VCO_MIN MIN V(VDD_1V8_VCO) FROM=0.45m TO=1.5m
+.meas tran VCO_MAX MAX V(VDD_1V8_VCO) FROM=0.45m TO=1.5m
+.meas tran CLK_MIN MIN V(VDD_1V8_CLK) FROM=0.45m TO=1.5m
+.meas tran V12_MIN MIN V(VDD_1V2) FROM=0.45m TO=1.5m
+.meas tran V12_MAX MAX V(VDD_1V2) FROM=0.45m TO=1.5m
+.meas tran V33_MIN MIN V(VDD_3V3) FROM=0.45m TO=1.5m
+.meas tran V33_MAX MAX V(VDD_3V3) FROM=0.45m TO=1.5m
+.meas tran VIN5_MIN MIN V(VIN_5V) FROM=0.45m TO=1.5m
+.meas tran IL2_PK MAX I(VAM2) FROM=0.45m TO=1.5m
+.meas tran HDRM33 PARAM VIN5_MIN-V33_MAX
+.meas tran P_USB AVG -V(VBUS_USB)*I(VUSB) FROM=0.5m TO=1.391m
+.meas tran P_VIN5 AVG V(VIN_5V)*(I(RF1)) FROM=0.5m TO=1.391m
+.meas tran P_BUCKS AVG V(VDD_3V3)*I(VAM0)+V(VDD_1V2)*I(VAM1)+V(VB2_1V0)*I(VAM2)+V(VB3_1V8)*I(VAM3) FROM=0.5m TO=1.391m
+.meas tran P_LOAD AVG V(VDD_1V0_RF)*(I(I10s)+I(I10c))+V(VDD_1V8_RF)*(I(I18s)+I(I18c))+V(VDD_1V8_VCO)*I(I18v)+V(VDD_1V8_CLK)*I(I18k)+V(VDD_1V2)*I(I12)+V(VDD_3V3)*I(I33) FROM=0.5m TO=1.391m
+.meas tran EFF_PMIC PARAM P_BUCKS/P_VIN5
+.meas tran EFF_TOTAL PARAM P_LOAD/P_USB
+
+.end

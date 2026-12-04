@@ -1,0 +1,42 @@
+* CAL_LOOP: bare-buck load step 0.1 -> 2 A, 1 us edges, Vin 3.7 V, Vout 1 V, 2 x 22 uF (averaged buck)
+* SIM_001, rev 0.3 pre-G3 exploratory. Buck subckt copied verbatim from pdn_template.cir (behavioural model of LP87524J-Q1).
+* Datasheet reference [V SNVSAW2B, via component_calculations C-3/C-4]: +/-40 mV for 0.1 -> 2 A, 1 us edges (bare buck; Cout assumed 2 x 22 uF [E])
+
+.param SW=0 SS=0 FSW=4meg KS=1 KPB={2*KS} KIB={2e4*KS}
+.subckt BUCK vin lx fb gnd params: VO=1 TDEL=0 SLEW=3.8k RON=25m KP={KPB} KI={KIB} RI={RIB}
+* reference: 200 us soft start (to 0.35 V) then SLEW to VO
+* SS=1: soft start (SCEN 1); SS=0: reference at VO from t=0 (SCEN 2/3, rails pre-charged)
+Bref ref gnd V={SS}*min({VO}, u(time-{TDEL})*max(0.35*(time-{TDEL})/200u, 0.35+{SLEW}*(time-{TDEL}-200u))) + (1-{SS})*{VO}
+Bint gnd int I={KI}*(V(ref)-V(fb))
+Cint int gnd 1
+Rint int gnd 1G
+Vsen lxi lx 0
+Bduty duty gnd V=min(0.95, max(0, (V(ref)+V(int)+{KP}*(V(ref)-V(fb))-{RI}*I(Vsen))/max(V(vin),0.5)))
+Vramp ramp gnd PULSE(0 1 0 {1/FSW-1n} 0.5n 0.5n {1/FSW})
+* switching (SW=1): tanh comparator, ~1 ns edges; averaged (SW=0): duty*Vin
+Bsw swn gnd V={SW}*V(vin)*(0.5+0.5*tanh(500*(V(duty)-V(ramp)))) + (1-{SW})*V(vin)*V(duty)
+Rsw swn swr {RON}
+Lb swr lxa 0.47u
+RLb lxa lxi 21m
+.ends BUCK
+
+* ---------------- capacitor with ESR/ESL ----------------
+.subckt CAPR a b params: C=1u ESR=5m ESL=0.5n
+C1 a n1 {C}
+R1 n1 n2 {ESR}
+L1 n2 b {ESL}
+.ends CAPR
+VIN vin 0 3.7
+XB vin lx out 0 BUCK params: VO=1.0
+VAM lx out 0
+XCa out 0 CAPR params: C=20u ESR=1m ESL=0.3n
+XCb out 0 CAPR params: C=20u ESR=1m ESL=0.3n
+IL out 0 PWL(0 0.1 100u 0.1 101u 2 300u 2 301u 0.1)
+.ic V(out)=1
+.step param KS list 0.1 0.2 0.3 0.5 1 2
+.tran 0 500u 0 10n uic
+.meas tran VMIN MIN V(out) FROM=90u TO=300u
+.meas tran VMAX MAX V(out) FROM=300u TO=500u
+.meas tran VPRE AVG V(out) FROM=80u TO=100u
+.options reltol=1e-4
+.end

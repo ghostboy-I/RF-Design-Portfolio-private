@@ -1,0 +1,3 @@
+17:27:39 S7_load_wc_KS10a_rev0.3 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn/S7_load_wc_KS10a_rev0.3.log
+17:39:40 S7_load_wc_KS10b_rev0.3 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn/S7_load_wc_KS10b_rev0.3.log
+17:54:40 S7_load_wc_KS1a_rev0.3 subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\projects\\65GHz Radar\\ltspice\\pdn\\S7_load_wc_KS1a_rev0.3.cir'"]' timed out after 900 seconds

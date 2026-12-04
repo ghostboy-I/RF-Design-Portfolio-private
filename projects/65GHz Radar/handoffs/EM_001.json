@@ -1,0 +1,30 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "EM_001",
+  "revision": "0.3",
+  "status": "completed",
+  "label": "rev 0.3 pre-G3 exploratory (not G4 evidence)",
+  "simulator": "openEMS 0.37.0.post1.dev87+gccb44721f (Python, FDTD), aarch64",
+  "artifacts": [
+    "openems/em_results.md",
+    "openems/emlib.py", "openems/em0_lines.py", "openems/em12_antenna.py", "openems/deembed_col.py", "openems/summarize.py", "openems/emq.sh",
+    "openems/results/", "openems/plots/"
+  ],
+  "findings": [
+    {"severity": "major", "description": "ANT-1 confirmed: single patch -10 dB BW 1.38-1.43 GHz, tuned RX6/TX4 columns 1.10 GHz on 4 mil RO4835IND. B_N (3.23 GHz ramp, 1.78 GHz ADC-valid) cannot be covered: RX6 worst S11 -5.5 dB over the B_N ADC band."},
+    {"severity": "major", "description": "B_F (must) is marginal or failing for the tuned columns: RX6 (L 1.214) worst -9.2 dB at 61.55 GHz, TX4 worst -9.1 dB at 62.61 GHz. Centring (RX L about 1.217, TX about 1.211) leaves only about +/-20 MHz margin, so the EM-6 tolerance corners (about +/-0.8 GHz) will fail."},
+    {"severity": "major", "description": "C-11 closed-form dimensions are off: patch L 1.252 resonates at 59.5 GHz (not 62.4). The lambda_g/2 (1.507 mm) interconnect is electrically too long (+5 deg squint, column matched at 65 GHz). Tuned in the nominal mesh: L 1.214, ls 1.357 (100 ohm), W 1.605, QWTs unchanged."},
+    {"severity": "major", "description": "REQ-018 input: G_TX,max (TX4, 60-64 GHz) = 11.9 dBi (up to about 12.2 with closed-box efficiency, PEC) > 10.5 dBi assumed for the 14 dB back-off. Raise the back-off by >= 1.4-1.7 dB."},
+    {"severity": "major", "description": "EM-2c mesh convergence FAIL: patch resonance +0.55 GHz (+0.89 %) with a 1.5x finer mesh (limit 0.5 %). Absolute frequencies carry about +0.5 to +0.8 GHz uncertainty, and tuned L is probably 0.015-0.02 mm too short. Column runs at 1.5x take an estimated 1.5-2.5 h each and were not run."},
+    {"severity": "minor", "description": "Far-field method: MSL-port runs use an NF2FF box with the -y face open (feed crossing), so efficiency is approximate (0.66-0.77). The closed-box lumped-port single patch gives 0.83. All antenna runs use PEC (gain optimistic by about 0.3-0.6 dB)."},
+    {"severity": "info", "description": "EM-0 PASS: GCPW 0.218/0.100 Z0 50.2-50.3 ohm, loss 2.16 dB/in at 60 GHz with rough Cu (Rq 0.5 um assumed [U]) vs 2.13 dB/in. tan d 0.0037 needs no change."},
+    {"severity": "info", "description": "ANT-FAB-1 resolved in simulation: 75 um series line = 89 ohm; RX6 with 75 um (ls 1.347) has the same 1.10 GHz band and 13.5 dBi gain."},
+    {"severity": "info", "description": "REQ-001b: G_RX (RX6) = 13.5 dBi at 62.4 GHz vs >= 9.5 dBi target (PASS). Gain variation over the B_N ADC band 1.4 dB (PASS). Elevation squint +6 deg at 63.4 GHz (marginal FAIL vs +/-5 deg)."}
+  ],
+  "requirements_verified": ["REQ-001b (G_RX >= 9.5 dBi, simulation only, pre-G3)"],
+  "requirements_failed": ["REQ-001a (S11 <= -10 dB over chirp band: B_N FAIL, B_F marginal FAIL)", "REQ-018 (input: G_TX,max exceeds the 10.5 dBi back-off assumption)"],
+  "not_run": ["EM-3 coupling", "EM-4 full board", "EM-5 transition", "EM-6 tolerance", "EM-2c on the columns", "rough-Cu antenna runs"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

@@ -1,0 +1,3 @@
+18:25:28 S5_load_sw_rev0.3 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn/S5_load_sw_rev0.3.log
+18:26:38 S5_load_sw_te100n_rev0.3 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn/S5_load_sw_te100n_rev0.3.log
+QUEUE DONE S5_load_sw_rev0.3 S5_load_sw_te100n_rev0.3

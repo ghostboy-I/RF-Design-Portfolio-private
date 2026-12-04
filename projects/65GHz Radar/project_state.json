@@ -14,7 +14,8 @@
       "last_task": "CD_002"
     },
     "simulation-engineer": {
-      "status": "not_started"
+      "status": "completed",
+      "last_task": "SIM_001, EM_001"
     },
     "pcb-engineer": {
       "status": "not_started"
@@ -54,7 +55,7 @@
     {
       "id": "ANT-1",
       "severity": "major",
-      "description": "Single patch BW ~2.1% vs 5.2% Mode N ramp; REQ-001a S11 predicted to fail",
+      "description": "EM_001: single-layer 4 mil patch cannot cover Mode N (column BW ~1.1 GHz vs 3.23 GHz); Mode F marginal fail (-9.2 dB edge). Needs antenna change or narrower Near sweep",
       "owner": "user"
     },
     {
@@ -70,12 +71,6 @@
       "owner": "user"
     },
     {
-      "id": "PDN-2",
-      "severity": "major",
-      "description": "1.0 V RF rail DC margin 12 mV; chirp droop risk (sim S5)",
-      "owner": "simulation-engineer"
-    },
-    {
       "id": "PDN-3",
       "severity": "major",
       "description": "~190 uF/phase output C vs 100 uF LP87524J max",
@@ -83,8 +78,50 @@
     },
     {
       "id": "ANT-FAB-1",
+      "severity": "minor",
+      "description": "EM_001: 75 um series line works (89 ohm, same BW/gain); adopt in C-11",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "EIRP-1",
       "severity": "major",
-      "description": "59 um series line below 75 um assumed fab minimum",
+      "description": "EM_001: TX column gain 11.9-12.2 dBi > 10.5 assumed; raise TX back-off >=1.7 dB (REQ-018)",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "EM-CONV",
+      "severity": "major",
+      "description": "EM_001 mesh convergence fail: +0.55 GHz shift at 1.5x mesh; columns need 1.5-2.5 h refined runs; tolerance sweeps not run",
+      "owner": "simulation-engineer"
+    },
+    {
+      "id": "PDN-2",
+      "severity": "critical",
+      "description": "SIM_001 F-1: 1.0 V RF rail fails 0.95-1.05 V window (worst 0.916 V, 32/64 corners); FB1 L/DCR with 1.4 A chirp step + 2% setpoint",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "PDN-F5",
+      "severity": "major",
+      "description": "SIM_001 F-5: 1.8 V RF rail ripple margin 1.6-3.9 dB (<6 dB target), worst corner fails by 0.5 dB",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "PDN-F2F3",
+      "severity": "major",
+      "description": "SIM_001 F-2/F-3: filter peaking +9.45 dB without C33/C52; VCO/CLK sub-filter +16.9 dB resonance at 251 kHz",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "PDN-F4",
+      "severity": "major",
+      "description": "SIM_001 F-4: if real PMIC loop is slow, 1.2 V and VCO rails also fail; need TI loop data",
+      "owner": "research-engineer"
+    },
+    {
+      "id": "PWR-1",
+      "severity": "minor",
+      "description": "Input current up to 1.2 A; revisit >=1 A adapter (REQ-015)",
       "owner": "circuit-designer"
     }
   ],

@@ -10,3 +10,4 @@
 - 0.3 — 2026-12-03: Architecture change to IWR6843 + PCB patch arrays. G2 reset to pending; CD_001 stopped before completion (no circuit artifacts approved). RES_001 PDN/rail findings likely still valid (same die), to be confirmed.
 - 0.3 — 2026-12-03: RES_002 complete; antenna Architecture A, RO4835 4 mil, test coupons. G2 approved.
 - 2026-12-03: Deleted partial CD_001 (AOP-based, unreviewed) circuit_design files at user request.
+- 2026-12-03: User requested simulations before G3 approval to settle ANT-1/PDN-2. SIM_001 (LTspice PDN) and EM_001 (openEMS line/patch/column) run as pre-G3 exploratory evidence; G3 still pending.

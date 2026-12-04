@@ -1,0 +1,122 @@
+{
+ "test": "EM-1",
+ "name": "em1_N1_edge_L1.252_W1.605_ws0.059_ls1.515_q0.254x0.72_gcpw_pec_h0.1020_er3.48",
+ "args": {
+  "N": 1,
+  "L": 1.252,
+  "W": 1.605,
+  "ws": 0.059,
+  "ls": 1.515,
+  "wq": 0.254,
+  "lq": 0.72,
+  "mode": "edge",
+  "feed": "gcpw",
+  "lfeed": 3.0,
+  "metal": "pec",
+  "h": 0.102,
+  "er": 3.48,
+  "fine": 0.02,
+  "edge": 0.05,
+  "board_res": 0.083,
+  "air": 0.2,
+  "board": "10x10",
+  "nf2ff": 0,
+  "end": -40,
+  "tag": ""
+ },
+ "openems": "0.37.0.post1.dev87+gccb44721f",
+ "cells": 2649672,
+ "grid": [
+  188,
+  261,
+  54
+ ],
+ "mesh": {
+  "x": {
+   "n": 188,
+   "min": 0.019878787878787857,
+   "max": 0.19746839170294095,
+   "max_ratio": 1.3460273621407286
+  },
+  "y": {
+   "n": 261,
+   "min": 0.02166666666666739,
+   "max": 0.098726678393664,
+   "max_ratio": 1.3733313267719234
+  },
+  "z": {
+   "n": 54,
+   "min": 0.025499999999999995,
+   "max": 0.19638868473760773,
+   "max_ratio": 1.3420980931518678
+  }
+ },
+ "runtime_s": 135.00723552703857,
+ "end_criteria_dB": -40,
+ "boundaries": "PML_8 all six sides; board/feed run into -y PML (semi-infinite feed side)",
+ "patches_y": [
+  [
+   5.5,
+   6.752
+  ]
+ ],
+ "board": [
+  [
+   -5.0,
+   5.0
+  ],
+  [
+   0.0,
+   11.126
+  ]
+ ],
+ "domain": [
+  -9.6,
+  9.6,
+  0.0,
+  15.725999999999999,
+  -3.6,
+  4.702
+ ],
+ "ts_err": "[Errno 2] No such file or directory: '/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/openems/sim_em1_N1_edge_L1.252_W1.605_ws0.059_ls1.515_q0.254x0.72_gcpw_pec_h0.1020_er3.48/port_ut_1'",
+ "f_res_maxReZ_GHz": 59.5,
+ "R_edge_max": 270.90270391095186,
+ "Ze_62p4": [
+  18.48089737629503,
+  -51.37445339563501
+ ],
+ "f_min_S11_GHz": 60.775,
+ "S11_min_dB": -3.5562276394144625,
+ "BW10_lo_GHz": null,
+ "BW10_hi_GHz": null,
+ "bands": {
+  "B_F": {
+   "pass": false,
+   "worst_dB": -2.971700745953793
+  },
+  "B_F_ADC": {
+   "pass": false,
+   "worst_dB": -2.984462896895792
+  },
+  "B_N": {
+   "pass": false,
+   "worst_dB": -2.5307637203606603
+  },
+  "B_N_ADC": {
+   "pass": false,
+   "worst_dB": -2.566465176337122
+  },
+  "B_REQ": {
+   "pass": false,
+   "worst_dB": -2.302839889445432
+  },
+  "B_F_TI": {
+   "pass": false,
+   "worst_dB": -3.342325364625236
+  },
+  "B_N_TI": {
+   "pass": false,
+   "worst_dB": -2.312707698903048
+  }
+ }
+}

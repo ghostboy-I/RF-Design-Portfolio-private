@@ -1,0 +1,122 @@
+{
+ "test": "EM-1",
+ "name": "em1_N1_edge_L1.252_W1.605_ws0.059_ls1.515_q0.254x0.72_gcpw_pec_h0.1020_er3.48_e60",
+ "args": {
+  "N": 1,
+  "L": 1.252,
+  "W": 1.605,
+  "ws": 0.059,
+  "ls": 1.515,
+  "wq": 0.254,
+  "lq": 0.72,
+  "mode": "edge",
+  "feed": "gcpw",
+  "lfeed": 3.0,
+  "metal": "pec",
+  "h": 0.102,
+  "er": 3.48,
+  "fine": 0.02,
+  "edge": 0.05,
+  "board_res": 0.083,
+  "air": 0.2,
+  "board": "10x10",
+  "nf2ff": 0,
+  "end": -60.0,
+  "tag": "_e60"
+ },
+ "openems": "0.37.0.post1.dev87+gccb44721f",
+ "cells": 2649672,
+ "grid": [
+  188,
+  261,
+  54
+ ],
+ "mesh": {
+  "x": {
+   "n": 188,
+   "min": 0.019878787878787857,
+   "max": 0.19746839170294095,
+   "max_ratio": 1.3460273621407286
+  },
+  "y": {
+   "n": 261,
+   "min": 0.02166666666666739,
+   "max": 0.098726678393664,
+   "max_ratio": 1.3733313267719234
+  },
+  "z": {
+   "n": 54,
+   "min": 0.025499999999999995,
+   "max": 0.19638868473760773,
+   "max_ratio": 1.3420980931518678
+  }
+ },
+ "runtime_s": 128.77212381362915,
+ "end_criteria_dB": -60.0,
+ "boundaries": "PML_8 all six sides; board/feed run into -y PML (semi-infinite feed side)",
+ "patches_y": [
+  [
+   5.5,
+   6.752
+  ]
+ ],
+ "board": [
+  [
+   -5.0,
+   5.0
+  ],
+  [
+   0.0,
+   11.126
+  ]
+ ],
+ "domain": [
+  -9.6,
+  9.6,
+  0.0,
+  15.725999999999999,
+  -3.6,
+  4.702
+ ],
+ "ts_err": "[Errno 2] No such file or directory: '/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/openems/sim_em1_N1_edge_L1.252_W1.605_ws0.059_ls1.515_q0.254x0.72_gcpw_pec_h0.1020_er3.48_e60/port_ut_1'",
+ "f_res_maxReZ_GHz": 59.525,
+ "R_edge_max": 265.3030007071211,
+ "Ze_62p4": [
+  18.433122515139413,
+  -51.375702618810905
+ ],
+ "f_min_S11_GHz": 60.675,
+ "S11_min_dB": -3.520961675033207,
+ "BW10_lo_GHz": null,
+ "BW10_hi_GHz": null,
+ "bands": {
+  "B_F": {
+   "pass": false,
+   "worst_dB": -2.9749774392760897
+  },
+  "B_F_ADC": {
+   "pass": false,
+   "worst_dB": -2.9862065980296033
+  },
+  "B_N": {
+   "pass": false,
+   "worst_dB": -2.576705894174663
+  },
+  "B_N_ADC": {
+   "pass": false,
+   "worst_dB": -2.610365992298021
+  },
+  "B_REQ": {
+   "pass": false,
+   "worst_dB": -2.3485240197092687
+  },
+  "B_F_TI": {
+   "pass": false,
+   "worst_dB": -3.3034681764101492
+  },
+  "B_N_TI": {
+   "pass": false,
+   "worst_dB": -2.359050917055451
+  }
+ }
+}
