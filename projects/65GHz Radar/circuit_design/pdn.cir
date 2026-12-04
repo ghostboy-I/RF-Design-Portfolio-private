@@ -1,7 +1,16 @@
-* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.4 candidate, task CD_004 (was CD_003), circuit-designer
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.4 candidate, task CD_005 (was CD_004, CD_003), circuit-designer
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
 *
 * ===================== CHANGE LOG =====================
+* rev 0.4 (CD_005, 2026-12-04) - PDN-4/5/6 (SIM_002 findings), RES_004 parts
+*  L5 = Coilcraft XGL4020-400MEC: 40 nH +/-20 %, DCR 0.78 mohm max (was generic 33 nH / 1.0 mohm). SIM_002 V40 variant.
+*  L6 = Bourns SRP4021HMT-R15M: 150 nH, DCR 3.5 mohm max (was 5 mohm limit).
+*  NEW Buck-node R-C dampers (PDN-4, behavioural PM 21.9/14.9 deg -> about 60 deg, component_calculations C-4.11):
+*    C28 100 uF polymer (T520V107M006ATE015, ESR <= 15 mohm) + R93 15 mohm in series, VB2_1V0 to GND.
+*    C29 100 uF polymer (same part) + R94 15 mohm in series, VB3_1V8 to GND.
+*    Buck2 total 436.4 uF nominal, Buck3 303.8 uF nominal (PDN-3 deviation grows; TI E2E C-4.10.1 updated).
+*  PDN-5: C28 also lifts the KS 1 low-side minimum (nominal 0.9470 -> 0.9505 V, designer replica, not of record).
+*  C27 comment corrected (C27 is FITTED since 2026-12-03, not an option).
 * rev 0.4 (CD_004, 2026-12-03) - no-firmware rail limits (user rejected the FW-2 boot-time I2C VSET write)
 *  VO2 = 1.000 V and VO3 = 1.800 V (LP87524J OTP defaults [V SNVSAW2B]); no I2C write, R45/R46 deleted.
 *  1.0 V: L5 DCR max 3 -> 1.0 mohm; PCB budget RPCB10 2 -> 1.0 mohm (LC-1 tightened). Series R 5 -> 2 mohm.
@@ -9,7 +18,7 @@
 *         (model 30 mohm nominal) as the 1.8 V filter damper (PDN-3: Buck3 becomes 203.8 uF nominal, deviation).
 *  Input: USB VBUS no longer powers the board. Source = 5 V barrel J2 -> D1 (single Schottky, 0.30 V + 0.06 ohm [E])
 *         -> F1 (hold >= 2 A PTC, 0.05 ohm [E]) -> VIN_5V. VUSB/VBUS_USB renamed VBAR/VIN_BARREL. D2 deleted.
-*  Option (not fitted): C27 second 100 uF polymer on VDD_1V0_RF (commented line below), +5.4 mV low-side margin.
+*  C27 second 100 uF polymer on VDD_1V0_RF: was DNP in CD_004, FITTED by the user 2026-12-03 (see CD_005 note above).
 * rev 0.4 (CD_003, 2026-12-03) - PDN only; antennas/chirp untouched (pending ANT-1)
 *  F-1  1.0 V: FB1 bead (100 nH / 6 mohm) -> L5 33 nH (+/-20 %) power inductor, DCR <= 3 mohm max (model 3 mohm);
 *       PCB VB2->pins resistance budget 3 -> 2 mohm (layout constraint LC-1);
@@ -102,12 +111,18 @@ XC21 VDD_1V2 0 CAPR params: C=19u ESR=3m ESL={ESLB}
 XC22 VB2_1V0 0 CAPR params: C=20u ESR=3m ESL={ESLB}
 XC24 VB2_1V0 0 CAPR params: C=20u ESR=3m ESL={ESLB}
 XC26 VB2_1V0 0 CAPR params: C=20u ESR=3m ESL={ESLB}
+* C28 + R93 buck-node R-C damper (CD_005, PDN-4): 100 uF polymer ESR 15 mohm (corner 10/25) + 15 mohm 1 % resistor
+XC28 VB2_1V0 nd28 CAPR params: C=100u ESR=15m ESL=1.5n
+R93 nd28 0 15m
 XC23 VB3_1V8 0 CAPR params: C=18u ESR=3m ESL={ESLB}
 XC25 VB3_1V8 0 CAPR params: C=18u ESR=3m ESL={ESLB}
+* C29 + R94 buck-node R-C damper (CD_005, PDN-4): as C28/R93
+XC29 VB3_1V8 nd29 CAPR params: C=100u ESR=15m ESL=1.5n
+R94 nd29 0 15m
 
 * ---------------- 1.0 V RF rail filter (L5 + C30-C41) ----------------
-* L5 33 nH, DCR <= 1.0 mohm max (CD_004); PCB VB2_1V0 -> pins <= 1.0 mohm (LC-1)
-XL5 VB2_1V0 n10a BEAD params: L=33n RDC=1m RP=50
+* L5 Coilcraft XGL4020-400MEC 40 nH +/-20 %, DCR 0.78 mohm max (CD_005); PCB VB2_1V0 -> pins <= 1.0 mohm (LC-1 limit; 0.7 mohm layout target)
+XL5 VB2_1V0 n10a BEAD params: L=40n RDC=0.78m RP=50
 RPCB10 n10a VDD_1V0_RF 1m
 XC30 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
 XC31 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
@@ -122,12 +137,12 @@ XC38 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 XC39 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 XC40 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 XC41 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
-* C27 FITTED (user decision 2026-12-03, Buck2 336 uF nominal):
+* C27 FITTED (user decision 2026-12-03). Buck2 total with C27 and C28 (CD_005): 436.4 uF nominal. Not an option any more.
 XC27 VDD_1V0_RF 0 CAPR params: C=100u ESR=15m ESL=1.5n
 
 * ---------------- 1.8 V filters (L6, FB3 VCO, FB4 CLK) ----------------
-* L6 0.15 uH, DCR <= 5 mohm max (CD_004; R92 deleted)
-XL6 VB3_1V8 n18a BEAD params: L=150n RDC=5m RP=50
+* L6 Bourns SRP4021HMT-R15M 0.15 uH +/-20 %, DCR 3.5 mohm max (CD_005; R92 deleted in CD_004)
+XL6 VB3_1V8 n18a BEAD params: L=150n RDC=3.5m RP=50
 RPCB18 n18a VDD_1V8_RF 3m
 XC50 VDD_1V8_RF 0 CAPR params: C=16u ESR=3m ESL=0.5n
 XC51 VDD_1V8_RF 0 CAPR params: C=16u ESR=3m ESL=0.5n

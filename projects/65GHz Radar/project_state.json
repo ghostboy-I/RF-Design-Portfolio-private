@@ -149,12 +149,6 @@
       "owner": "circuit-designer"
     },
     {
-      "id": "REG-1",
-      "severity": "major",
-      "description": "EM_003: G_TX,max 12.29 dBi > 12.2 dBi; redo C-12 TX back-off (REQ-018).",
-      "owner": "circuit-designer"
-    },
-    {
       "id": "EM-6",
       "severity": "major",
       "description": "EM_003: substrate h 0.0847 mm corner fails RX/TX bands; fallback chirp band also fails in fine mesh (-3.88 dB) and TX h-low (-3.34 dB).",
@@ -173,10 +167,10 @@
       "owner": "circuit-designer"
     },
     {
-      "id": "PDN-6",
-      "severity": "minor",
-      "description": "SIM_002: Buck2 inrush 1.383 A (needs LP87524J ILIM); Zout criterion ill-posed (set absolute target); chirp 134.7 kHz line on VCO/CLK 68-203 uVrms vs 83 uVrms table; stale C27 comment in pdn.cir.",
-      "owner": "circuit-designer"
+      "id": "CD5-DEC",
+      "severity": "major",
+      "description": "CD_005 needs user decisions: (1) Buck2 436 uF/Buck3 304 uF dampers vs J30 fallback, (2) PDN-5 disposition (KS1 min 0.9485 V), (3) TX squint target change. Then SIM_003 + EM_004.",
+      "owner": "user"
     }
   ],
   "approved_artifacts": [

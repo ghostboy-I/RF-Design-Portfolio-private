@@ -1,6 +1,6 @@
 # Simulation Handoff - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_004** (updates CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-03
+Revision **0.4 candidate** | Task **CD_005** (updates CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-04
 Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x refs), `component_selection.csv`, `pdn.cir` (all rev 0.4).
 **Nothing here is simulation verified.** The designer ran LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001-calibrated buck (component_calculations.md C-4.9). Those runs are design-space exploration, not results of record. All SIM_001 (rev 0.3) PDN results are void for rev 0.4 and must be re-run.
 
@@ -8,9 +8,57 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
+| 0.4 (CD_005) | New **SIM_003** (PDN) and **EM_004** (antenna) test lists below; they supersede the scenario tables of parts (a)/(b) where they differ. pdn.cir: L5 40 nH / 0.78 mohm, L6 3.5 mohm, **C28+R93 / C29+R94 buck-node dampers**, C27 comment fixed. S13-2 uses absolute Zout targets. Chirp-synchronous lines are judged by S12 ratios, not Table 7-2. Antenna: RX QWT, TX 2-section, all L +22 um, Mode N fallback chirp |
 | 0.4 (CD_004) | **No firmware VSET write**: VO2 = 1.000 V, VO3 = 1.800 V in every scenario (old S10 deleted). L5 DCR 1 mohm + PCB 1 mohm; L6 DCR 5 mohm, R92 deleted, C52 100 uF polymer (ESR 25-40 mohm) restored; C27 DNP option (new S10). Input: barrel source VBAR/VIN_BARREL, D1 0.30 V + 0.06 ohm, F1 0.05 ohm; USB not in the power path. New **PDN-S13 loop-stability check** (Buck2 236 uF, Buck3 204 uF). Part (b): new **EM_003** request (graded columns + 2-section feeds) |
 | 0.4 (CD_003) | Part (a) rewritten for the rev 0.4 PDN: L5/L6 replace FB1/FB2; C24/C26 (Buck2) and C25 (Buck3) added; C52 removed (C32 kept); C33 low-ESR (corner 10/25 mohm); C90/R90, C91/R91 VCO/CLK dampers; Buck2 VO2 = 1.010 V and Buck3 VO3 = 1.820 V (plus the 1.000 / 1.800 V no-write case); R92 15 mohm in series with L6; SIM_001 calibrations (KS 10, ESLB 0.9 nH, Bin) are now in pdn.cir; new scenarios PDN-S10 (VSET-write failure), PDN-S11 (remote-sense DNP option, informative), PDN-S12 (F-3 check); corners updated. Part (b): back-off now 16 dB; antenna geometry pending ANT-1 (no new EM work requested from this task) |
 | 0.3 (CD_002) | initial |
+
+---
+
+## CD_005 test lists (current; supersede the tables below where they differ)
+
+Nothing here is simulation verified. The designer used a Python linear replica of the averaged buck paths (it reproduces SIM_002 to 0.1-0.4 mV) and two LTspice 26.1.1 nominal runs of the CD_005 pdn.cir (component_calculations.md C-4.11). Those are design checks, not results of record.
+
+### SIM_003 - LTspice PDN, rev 0.4 CD_005 (REQ-013, REQ-014; PDN-3/4/5/6)
+
+Netlist: `circuit_design/pdn.cir` (CD_005). Model classes unchanged (a.1). New parts: C28/C29 polymer CAPR 100 uF, ESR 15 mohm (corner 10/25 mohm), 1.5 nH, each in series with R93/R94 15 mohm ideal (corner +/-1 %); L5 BEAD 40 nH / 0.78 mohm; L6 BEAD 150 nH / 3.5 mohm. New probe nets: nd28, nd29 (= N_D28, N_D29).
+
+| ID | Scenario | Method | Expected (designer) | Pass limit | REQ / issue |
+|---|---|---|---|---|---|
+| S0 | Operating point | as SIM_002 | VDD_1V0_RF 0.9989 / 0.9964 V (0.6 / 2.0 A; R_s 1.78 mohm) | report | REQ-014 |
+| S1 | Start-up, KS 10 and KS 1, VIN 4.75/5.0/5.25 | as SIM_002; **record peak inductor current of Buck2/Buck3 during soft start** | margin about 11.6 ms; inrush Buck2 about 1.8 A, Buck3 about 1.1 A | rails in window before NRESET, margin >= 10 ms; inrush reported against ILIM (open until TI answers, C-4.10.1) | REQ-014, PDN-6 |
+| S2/S3/S6/S7 ripple | as SIM_002 (fsw 3.6/4.0/4.4 MHz, VIN corners, AC-worst and source-worst corners) | switching | 1.0 V >= +7.9 dB, 1.8 V >= +9 dB (dampers do not change the 4 MHz source) | >= 6 dB margin to Table 7-2 at every pin | REQ-014 |
+| S4 | AC transfer, 256 corners | as SIM_002 | 1.0 V peaking <= 5.1 dB; H(4 MHz) <= -47 dB | H(4 MHz) <= -41.3 / -43.1 dB; peaking <= 6 dB; VCO/RF, CLK/RF <= 6 dB | REQ-014 |
+| S5 | Chirp load, nominal, KS 10 / **KS 1.5** / KS 1 | averaged, TE 1 us and 100 ns. **Two stimuli:** (i) SIM_002 stimulus (0.6 A static load 0.2 ms before the first chirp); (ii) **pre-loaded** (static load on >= 2 ms before the first chirp) | KS 10: 0.9783-1.0125 V; KS 1 (i): 0.9485 V (designer LTspice); KS 1 (ii): about 0.953 V; KS 1.5 (i): about 0.958 V | 1.0 V 0.95-1.05; 1.8 V 1.71-1.90; 1.2 V 1.14-1.32; 3.3 V 3.135-3.465 | REQ-014, **PDN-5** |
+| S7 | Factorial 256 corners (SIM_002 set; add b8: C28/C29 ESR 10/25 mohm, i.e. 512 or a 256 subset) + MC 100, KS 10 | as SIM_002 | 1.0 V worst about 0.957 V | as S5 | REQ-014 |
+| S7-KS1 | **New:** 64-corner subset (VSM, C, L5, ESR, polymer ESR, C28 ESR) with KS 1, stimulus (ii) | averaged | about 0.93 V at VSM 0.98 (expected FAIL, report) | report only (PDN-5 disposition) | PDN-5 |
+| S8 | Damper sensitivity | R93/R94 = 0 / 10 / 15 / 33 / 47 mohm and C28/C29 ESR 10/25 mohm: S13-1 PM and S5 1.0 V min | PM maximum near R_total 20-30 mohm | report | PDN-4 |
+| S10 | **Capacitance-neutral fallback J30** | C28 removed; C27 moved from VDD_1V0_RF to VB2_1V0 in series with R93 (15 mohm); S5/S7/S13-1 | KS 10 worst about 0.953 V; PM 66-75 deg | report (fallback if TI sets a hard Cout ceiling) | PDN-3/4 |
+| S11 | Remote sense (R48), informative | as SIM_002 with the dampers | | report | - |
+| S12 | Chirp-synchronous lines | switching, DFT at the chirp-rate harmonics 11.2 / 134.7 / 269.4 kHz on VDD_1V0_RF, VDD_1V8_RF, VCO, CLK; **repeat with the Mode N fallback chirp (period 77.0 us, ramp 47 us: harmonics of 12.99 kHz)** | VCO/RF ratio about +1.3 dB at 134.7 kHz, -2.8 dB at 269.4 kHz; 1.0 V line about 1.6 mVrms | **VCO/RF and CLK/RF <= 0 dB at the harmonic nearest 275 kHz and <= +3 dB at the harmonic nearest 137.5 kHz**; absolute line levels report only (Table 7-2 does not apply to chirp-synchronous lines, C-4.11.4 c) | REQ-014 |
+| S13-1 | Loop gain (BUCKLIN, Middlebrook), 256 corners x 2 loads, KS 10 and KS 1 | as SIM_002 | Buck2 PM 61-77 deg, Buck3 57-65 deg (replica, 16/8 corners) | PM >= 45 deg; GM >= 10 dB where a -180 deg crossing exists (behavioural model only; PDN-3 still needs TI) | PDN-4 |
+| S13-2 | Closed-loop Zout, nominal, KS 10 and KS 1 | 1 A AC probe, 1 kHz-10 MHz | VDD_1V0_RF about 23-25 mohm peak (KS 10); VDD_1V8_RF about 60 mohm | **absolute: VDD_1V0_RF <= 16.7 mohm and VDD_1V8_RF <= 90 mohm over 1 kHz-1 MHz; where exceeded, PASS only if S5/S7 at the same KS passes with >= 3 mV margin** (C-4.11.4 b). VB2/VB3 report only | PDN-6 |
+| S13-3 | Step 0.1 -> 2.0 A, 100 ns | as SIM_002 | droop about 25 mV KS 10, no ringing | settle <= 3 cycles, overshoot < 50 % of droop | PDN-4 |
+| S9 | Power | as SIM_002 | about 3.9 W in | report | REQ-015 |
+Notes: KS 1.5 is new: it shows how steep the KS 1 cliff is (C-4.11.3). Report every S5/S7 result for both stimuli. Use the CD_005 pdn.cir unchanged except for the scenario parameters, KS and the S8/S10 edits.
+
+### EM_004 - openEMS, rev 0.4 CD_005 (REQ-001a, REQ-001b, REQ-001c, REQ-018; EM-4/5/6, REG-1)
+
+Base: `openems/em003_feed.py` with `--scale 1.5` (EM_003-f mesh: 6 substrate cells, 12.15 M cells for RX6). **Every EM_004 run uses the x1.5 mesh** except -f. Same port, PML_8, NF2FF, end criterion -50 dB. Report openEMS version, cells, min/max cell, end criterion reached.
+Dimensions (C-11.2): RX6 L 1.269/1.257/1.244/1.232/1.219/1.207, QWT 0.254 x 0.720 mm; TX4 L 1.252/1.239/1.227/1.214, S1 0.292 x 1.154 + S2 0.085 x 1.376 mm; W 1.605, ws 0.059, ls 1.357 mm, h 0.102 mm, er 3.48.
+Bands: **N_ramp = 60.75-63.32 GHz** (adopted fallback chirp), **N_ADC = 61.46-63.24**, F_ramp = 61.55-62.61, **F_ADC = 62.00-62.59** GHz. Also report the old 60.25-63.48 band for comparison.
+
+| ID | Structure | Outputs | Pass limit | Order / runtime |
+|---|---|---|---|---|
+| EM_004-a | RX6, corrected L, QWT, h 0.102 | S11 58-66 GHz; G, Gbs, el peak, SLL at 60.0/60.75/61.46/62.0/62.4/63.0/63.24/63.5/64.0 GHz | S11 <= -4 dB over N_ramp (REQ-001a needs N_ADC); <= -10 dB over F_ADC (target also F_ramp); squint <= +/-5 deg over N_ADC; G(62.0) >= 13.0 dBi | 1st, about 55 min |
+| EM_004-b | TX4, corrected L, 2-section, h 0.102 | as -a plus **G_TX,max over 60-64 GHz at <= 0.2 GHz steps (21 points)** | as -a for S11; **TX squint <= +/-5 deg over F_ADC and Gbs >= G_peak - 1.5 dB over N_ADC** (design-target change, C-11.2); **G_TX,max <= 12.8 dBi** (else C-12 is redone: 17 dB) | 1st (parallel with -a if resources allow) |
+| EM_004-c | Feed retune, **only if -a or -b miss** | RX: QWT W 0.234/0.254/0.274 x l 0.700/0.720/0.745 mm. TX: S1 l 1.054/1.154/1.254 x S2 W 0.075/0.085/0.095 mm. 3 x 3 each | S11 | best point by max(worst N_ramp, worst F_ramp + 6 dB) | 2nd |
+| EM_004-d | TX4 squint trim, **only if -b fails the squint target** | ls 1.317 / 1.277 mm (-40/-80 um) at the -b or -c feed | squint, S11 | as -b | 2nd |
+| EM_004-e | Tolerance at the final dimensions | h 0.0847 / 0.1193 mm, and h 0.0893 / 0.1147 mm (+/-0.5 mil option); RX and TX | S11 min frequency, -4/-10 dB bands, G_max | REQ-001a over N_ADC / F_ADC **after allowing a chirp start shift** (Mode N start 60.75-61.38 GHz; Mode F start 60.0-62.94 GHz): report the start-frequency window that passes at each corner; report full-ramp results too | 3rd |
+| EM_004-f | Convergence | final RX6 at mesh x2.0 (if memory allows; otherwise x1.75) | S11 min shift vs x1.5 | < 0.5 % shift, S11 min within 2 dB | 3rd |
+| EM_004-g | TX4 QWT control (0.182 x 0.73 mm) at the corrected L | S11, squint, G_max | - | report (TX fallback decision) | optional, with -b |
+Expected [E]: after the +22 um correction the x1.5-mesh results should be close to the EM_003 nominal-mesh results: RX QWT N_ramp about -4.9 dB, F_ramp about -10.5 dB, squint +0..+4 deg; TX N_ramp about -5.9 dB, F_ramp about -11.6 dB, squint +1..+6 deg (+5..+6 at the top of N_ADC), G_TX,max about 12.4 dBi.
+Not covered (state as limits): BGA transition, rough copper, solder mask, radome, coupling between columns (EM-3/EM-4 of b.2 are still to be run once the columns pass).
 
 ---
 

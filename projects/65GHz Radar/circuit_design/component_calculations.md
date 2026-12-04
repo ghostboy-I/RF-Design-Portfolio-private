@@ -1,11 +1,14 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_004** (previous: CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-03. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.4 candidate** | Task **CD_005** (previous: CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-04. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
 | Rev | Section | Change |
 |---|---|---|
+| 0.4 (CD_005) | C-4.11 (new), C-4.10.1 | PDN-4: KS 10 calibration judged **not valid** at 336-436 uF; buck-node R-C dampers **C28+R93** (Buck2) and **C29+R94** (Buck3) added (behavioural PM 19-34 / 14-16 deg -> 61-77 / 57-65 deg). PDN-5: C28 lifts the KS 1 minimum by 2.1 mV (LTspice 0.9464 -> 0.9485 V); KS 1 still fails by 1.5 mV and passive capacitance cannot close it (about 1.5 mV per extra 100 uF). PDN-6: L5 = XGL4020-400MEC, L6 = SRP4021HMT-R15M; absolute Zout targets; chirp-synchronous line excluded from Table 7-2 (reason given); inrush re-estimated; E2E draft asks for max Cout and ILIM |
+| 0.4 (CD_005) | C-11.2 (new), C-13 | EM-5: RX back to the single-section QWT (user approved); TX keeps the 2-section feed. EM-4: all patch L +22 um; feed retune ranges for the fine mesh. EM-6: disposition against the REQ-001a sampled bands plus CAL-1 re-centring; **Mode N fallback chirp adopted** (60.75 GHz, ADC start 13 us, ramp 47 us) |
+| 0.4 (CD_005) | C-12 | REG-1: back-off re-done with G_TX,max 12.3 dBi: 16 dB kept (worst EIRP 8.5 dBm); the 16 dB setting holds up to G_TX,max 12.8 dBi |
 | 0.4 (CD_004) | C-4.0 (new) | User rejected FW-2 (boot-time I2C VSET write). Buck2/Buck3 run at the OTP defaults 1.000 / 1.800 V. 1.0 V: L5 DCR <= 1.0 mohm, PCB <= 1.0 mohm (series R 5 -> 2 mohm). 1.8 V: R92 deleted, L6 DCR <= 5 mohm, C52 100 uF polymer (ESR 25-40 mohm) restored as damper. R45/R46 deleted. C27 (2nd 1.0 V polymer) = DNP option. Supersedes the VSET parts of C-4.2, C-4.5, C-4.9 |
 | 0.4 (CD_004) | C-4.7, C-4.10 | PDN-3: Buck2 236.4 uF accepted by the user pending TI; Buck3 rises to 203.8 uF (new deviation, needs approval). TI E2E question text drafted (C-4.10.1); loop-stability check added to the simulation handoff (PDN-S13) |
 | 0.4 (CD_004) | C-2.2, C-7 | PWR-1: supply is a 5 V >= 2 A barrel jack only; USB = data/UART (CP2105 bus-powered). D2 deleted; D1 = single >= 5 A Schottky (Tj 85 C worst); F1 hold >= 2 A; J2 >= 2.5 A |
@@ -302,24 +305,104 @@ Full-netlist nominal sanity run (pdn.cir rev 0.4 as delivered, SCEN 3 averaged, 
 7. Efficiency curves at VIN 5 V for 1.0/1.8/1.2/3.3 V (REQ-015; C-2 uses 0.80-0.85 [E]).
 8. (CD_004) Default VOUT of the LP87524B-Q1 / LP87524P-Q1 OTP variants and any orderable with Buck2 default above 1.000 V (RQ-2).
 
-#### C-4.10.1 Draft TI E2E post (Power management forum; user decision 2) - to be posted by a human
+#### C-4.10.1 Draft TI E2E post (Power management forum; user decision 2) - to be posted by a human. **Updated CD_005** (adds the buck-node dampers, max Cout and current-limit questions; supersedes the CD_004 text)
 
-> **Title:** LP87524J-Q1: output capacitance above 100 uF per phase on Buck2/Buck3 behind an LC post-filter (IWR6843 1.0 V RF rail, LDO bypass)
+> **Title:** LP87524J-Q1: maximum output capacitance, current limit and stability for Buck2/Buck3 with an LC post-filter (IWR6843 1.0 V RF rail, LDO bypass)
 >
-> We power an IWR6843 (1.0 V RF rail in LDO-bypass mode, 0.95-1.05 V window) from an LP87524J-Q1 at the OTP defaults (Buck2 1.000 V FPWM, Buck3 1.800 V FPWM, fsw 4 MHz, L = 0.47 uH IHLP1616AB-1A, VIN 4.3-4.8 V). Local sense at the Buck output (FB_B2 at the local capacitors).
-> Buck2 output: 3 x 22 uF X7R 1206 local (about 60 uF effective), then a 33 nH power inductor (DCR 1 mohm), then at the radar: 3 x 22 uF X7R 0805, 100 uF polymer (ESR 10-25 mohm), 4 x 1 uF, 4 x 100 nF. Total 236 uF nominal (about 218 uF effective). Load: 0.6 A static plus a 1.4 A chirp step (estimate), 100 ns-1 us edges, 59 us on / 89 us period.
-> Buck3 output: 2 x 22 uF local, 150 nH (5 mohm), then 2 x 22 uF, 100 uF polymer (ESR 25-40 mohm), 4 x 1 uF, 2 x 100 nF, two 0.5 uH ferrite sub-filters with 1 uF + 100 nF + (4.7 uF + 0.68 ohm). Total about 204 uF nominal. Load 0.30 A + 0.45 A step.
+> We power an IWR6843 (1.0 V RF rail in LDO-bypass mode, window 0.95-1.05 V) from an LP87524J-Q1 at the OTP defaults (Buck2 1.000 V, Buck3 1.800 V, forced PWM, fsw 4 MHz, L = 0.47 uH IHLP1616AB-1A, VIN 4.3-4.8 V). FB_B2 senses at the local capacitors. No I2C writes: all settings are OTP defaults.
+> **Buck2 output:** 3 x 22 uF X7R 1206 local (about 60 uF effective) plus an R-C damper (100 uF polymer, ESR <= 15 mohm, in series with 15 mohm), then a 40 nH power inductor (Coilcraft XGL4020-400MEC, DCR 0.78 mohm), then at the radar 3 x 22 uF X7R 0805, 2 x 100 uF polymer (ESR 10-25 mohm), 4 x 1 uF, 4 x 100 nF. **Total 436 uF nominal** (about 418 uF effective). Load: 0.6 A static plus a 1.4 A chirp step (estimate), 100 ns-1 us edges, 59 us on / 89 us period.
+> **Buck3 output:** 2 x 22 uF local plus the same R-C damper (100 uF + 15 mohm), 150 nH (Bourns SRP4021HMT-R15M, 3.5 mohm), then 2 x 22 uF, 100 uF polymer (ESR 25-40 mohm), 4 x 1 uF, 2 x 100 nF, two 0.5 uH ferrite sub-filters each with 1 uF + 100 nF + (4.7 uF + 0.68 ohm). **Total about 304 uF nominal.** Load 0.30 A + 0.45 A step.
 > SNVSAW2B section 6.5 lists 100 uF maximum total output capacitance per phase.
-> 1. Is the 100 uF limit nominal or effective capacitance, and does capacitance behind a 33-150 nH series inductor count fully?
-> 2. Is Buck2/Buck3 stable (phase margin, crossover) with the networks above? Can TI run them in the LP87524 SIMPLIS model or share loop data so we can check it ourselves?
-> 3. Is soft-start or current-limit behaviour at start-up affected (inrush into about 220 uF at 3.8 mV/us is about 0.84 A)?
-> 4. What 0.6 -> 2.0 A load-step response should we expect with this output network?
+> 1. **What is the maximum output capacitance per phase** that keeps Buck2/Buck3 stable and lets soft start complete, as nominal or as effective capacitance? Does capacitance behind a 40-150 nH series inductor, or in series with a 15 mohm damping resistor, count fully?
+> 2. **What is the current limit (ILIM) of each buck in the LP87524J OTP configuration**, and what happens if the soft-start charging current reaches it? Our estimate of the soft-start inrush at 3.8 mV/us (3.23-4.4 mV/us) is 1.8-2.1 A on Buck2 (436 uF) and 1.1-1.3 A on Buck3 (304 uF).
+> 3. Is the control loop current-mode with fixed internal compensation? What are the crossover frequency and phase margin at 44 uF (the datasheet condition), and how do they scale with output capacitance? Can TI run our networks in the LP87524 SIMPLIS model, or share the model, so we can check it ourselves?
+> 4. What 0.6 -> 2.0 A load-step response (droop, recovery time) should we expect with this output network?
 > 5. How does the +/-2 % output accuracy split into unit-to-unit, temperature and load/line?
-> 6. Do any LP87524x OTP variants have a Buck2 default above 1.000 V?
+> 6. Do any LP87524x OTP variants have a Buck2 default above 1.000 V? (We found none in SNVU663A Table 3-1.)
 > Thank you.
 
-Inrush check for item 3: I = C dV/dt = 220 uF x 3.8 mV/us = 0.84 A (Buck2) and 0.77 A (Buck3, 203 uF), below the 4 A / 2.5 A rated currents [E].
+Inrush check for item 2 (CD_005): I = C dV/dt. Buck2: 436.4 uF x 3.8 mV/us = 1.66 A; scaled from the SIM_002 measurement (1.383 A at 336.4 uF): **1.79 A**; at the 4.4 mV/us slew maximum about **2.07 A**. Buck3: 303.8 uF -> 1.15 A; scaled from SIM_002 (0.755 A at 203.8 uF): **1.13 A**, 1.31 A at 4.4 mV/us. Ratings 4 A (Buck2) / 2.5 A (Buck3) [V via CD_002]; **OTP ILIM not verified [U]**. Pass rule: inrush <= 80 % of the OTP ILIM, i.e. Buck2 ILIM >= 2.6 A and Buck3 ILIM >= 1.7 A. If ILIM is lower, the bucks may current-limit during soft start (slower ramp, PGOOD later; NRESET margin is 11.65 ms, so a 2x slower Buck2 ramp is still covered) [E].
 
+### C-4.11 Rev 0.4 CD_005: PDN-4, PDN-5, PDN-6 (SIM_002 findings)
+
+**Method.** Linear replica of the pdn.cir averaged Buck2 and Buck3 paths in Python/numpy (MNA, backward Euler 20 ns; AC loop gain T = -V(out)/V(fb) with the fb input broken; scratch tool, not delivered). It is exact for the averaged SW=0 model, because the averaged buck cancels VIN and is linear without the clamps. Check against SIM_002 (LTspice 26.1.1):
+
+| Quantity | SIM_002 | Replica | 
+|---|---|---|
+| VDD_1V0_RF min/max, nominal, KS 10 (33 nH) | 0.9791 / 1.0138 V | 0.9791 / 1.0137 V |
+| VDD_1V0_RF min, nominal, KS 1 (33 nH / 40 nH) | 0.9466 / 0.9464 V | 0.9468 / 0.9470 V |
+| VDD_1V0_RF min, 32-corner set incl. VSM 0.98, KS 10, 40 nH | 0.9559 V (256 corners) | 0.9560 V |
+| Buck2 PM KS 10 | 21.9-51.2 deg | 27.3 deg nominal, 19.1-34.3 deg over 16 C/L/ESR corners |
+| Buck3 PM KS 10 | 14.9-22.9 deg | 13.6-16.3 deg |
+| VDD_1V8_RF / VCO min, KS 10 | 1.7821 / 1.7763 V | 1.7822 / 1.7764 V |
+The final candidate was then run in the full pdn.cir in **LTspice 26.1.1** (designer runs, SCEN 3, nominal parts, TE 1 us; **not of record**; netlists in the scratchpad, not delivered).
+
+#### C-4.11.1 PDN-4: is the KS 10 calibration valid at 204-436 uF? **No.**
+KS 10 (KP 20, KI 2e5) was fitted to one datasheet load step (+/-40 mV for 0.1 -> 2 A with 2 x 22 uF). It is a fixed-gain voltage-mode PI, so its crossover stays at about 170-210 kHz whatever the output capacitance. A buck with fixed internal compensation, as the LP87524J has (control type [U]: current mode assumed, asked in C-4.10.1 item 3), has a crossover that scales roughly as 1/C_out: 44 uF -> about 420 uF effective lowers it about 9.5 times [E]. Consequences:
+- The **S13 phase margin FAIL** is mostly an artefact: KS 10 puts the crossover where the 0.47 uH / local-C network has already turned the phase to about -165 deg. A real loop with a lower crossover would see more phase. Not proven: TI data needed.
+- The **KS 10 droop PASS is optimistic** for the same reason: the real loop is probably slower than KS 10 at 436 uF. So **PDN-5 (the KS 1 bracket) is the more important case**, and the design must not rely on KS 10.
+- What does not depend on TI: (i) a buck-node network that is well damped by itself, so the loop does not need to supply damping (PDN-4 mitigation below); (ii) as much low-side margin as is practical under a slow loop (PDN-5).
+
+#### C-4.11.2 PDN-4 mitigation: buck-node R-C dampers (independent of the TI answer)
+Options evaluated (replica, KS 10 PM over 16 corners: L5 x0.8/1.2, ceramic C x0.8/1, ceramic ESR x1/2; 1.0 V min under KS 10 / KS 1 with the SIM_002 stimulus, nominal; L5 40 nH):
+
+| Option | Buck2 total | PM KS 10 | V10 min KS 10 / KS 1 | 1.0 V filter peaking (ideal source) | Verdict |
+|---|---|---|---|---|---|
+| B: CD_004 + L5 40 nH | 336 uF | 19.1-34.3 deg | 0.9782 / 0.9470 | 6.74 dB (replica; SIM_002 5.06 dB) | baseline |
+| D: B without C26 (less C at the buck) | 314 | 21 deg nominal | 0.9786 / 0.9461 | | **rejected**: PM not better, KS 1 worse, 4 MHz ripple source x1.5 |
+| C: B + third polymer at the pins | 436 | 18.5-32.6 | 0.9810 / 0.9500 | 6.70 | PM unchanged |
+| F: B with polymer ESR 25 mohm | 336 | 26 deg nominal | 0.9789 / 0.9480 | | small effect |
+| J30: C27 moved to VB2_1V0 with 15 mohm series R | 336 | 65.9-75.0 | 0.9753 / 0.9479 | 7.22 (+0.5 dB) | capacitance-neutral alternative; costs 2.9 mV KS 10 low-side margin |
+| damper 22 uF ceramic + 15-47 mohm at VB2 | 358 | 29-51 | 0.9786 / 0.9477 | | too small |
+| damper 47 uF ceramic + 22-33 mohm at VB2 | 383 | 48-70 | 0.9790 / 0.9485 | | works; no PDN-5 benefit |
+| **L30: B + C28 100 uF polymer + R93 15 mohm at VB2 (total R 25-30 mohm) - CHOSEN** | **436** | **63.7-76.4** | **0.9793 / 0.9505** | 6.74 (unchanged) | best PM and best KS 1 result |
+
+Damper design: the R-C branch must look resistive at the model crossover (170 kHz: X_C(100 uF) = 9.4 mohm < R) and R must be close to the characteristic impedance of the buck-node network. R_total sweep for 100 uF: 22 mohm 69-75 deg, 30 mohm 61-77, 47 mohm 52-70, 68 mohm 41-60, 100 mohm 35-55 deg. Chosen: polymer ESR <= 15 mohm (actual about 8-15 [E]) + **R93 = 15 mohm 1 %** -> R_total 23-30 mohm, PM >= 60 deg across the ESR spread. A discrete R fixes the damping independently of the polymer ESR.
+**Buck3 (C29 + R94, same parts):** PM 13.6-16.3 deg -> **57.3-64.8 deg** (R_total 30 mohm; 59.7-68.0 at 25 mohm) over 8 corners (C x0.8/1, L6 x0.8/1.2, C52 ESR 25/40). VDD_1V8_RF min 1.7831 V, VCO min 1.7773 V (KS 10), 1.7765 / 1.7714 V (KS 1): unchanged or better. Moving C52 to VB3 instead (capacitance-neutral) gives the same PM but costs 15 mV of VCO low-side margin (1.7622 V): rejected. Removing C25 (PM 48-53 deg) raises the 1.8 V ripple source x2 (about -6 dB of the +9.0 dB worst margin): rejected.
+Damper stress: R93 rms current 54 mA (chirp, replica) + about 19 mA at 4 MHz (share of 0.127 A rms inductor ripple [E]) -> P < 0.1 mW in a 0.1 W 0603 part (< 0.1 %). C28/C29 at 1.0/1.8 V on 6.3 V = 16 / 29 % (<= 80 %). Ripple current is in the mA range, far below the polymer rating [E].
+4 MHz ripple: the R-C branch adds impedance about 48 mohm at 4 MHz in parallel with the local ceramics (about 8 mohm), so the ripple source does not change (replica H(4 MHz) -47.9 dB, unchanged).
+**Cost: PDN-3 grows** (Buck2 336 -> 436 uF, Buck3 204 -> 304 uF nominal). Under a current-mode loop with fixed compensation, more damped capacitance lowers the crossover but does not reduce the phase margin [E]. TI must still confirm the maximum (C-4.10.1 item 1). If TI sets a hard ceiling, the capacitance-neutral fallback is J30 (C27 moved to VB2 as the damper; Buck2 stays at 336 uF; KS 10 worst-corner minimum about 0.953 V instead of 0.957 V).
+
+**Full-netlist LTspice 26.1.1 check (pdn.cir CD_005, SCEN 3, nominal, TE 1 us; designer run, not of record):**
+| Rail | KS 10 | KS 1 | SIM_002 L5 40 nH variant (KS 10 / KS 1) |
+|---|---|---|---|
+| VDD_1V0_RF min / max | **0.9783 / 1.0125 V** | **0.9485** / 1.0277 V | 0.9780-1.0149 / 0.9464 |
+| VB2_1V0 min | 0.9902 | 0.9545 | |
+| VDD_1V8_RF min / max | 1.7826 / 1.8076 | 1.7757 / 1.8082 | 1.7821 / 1.7721 (baseline) |
+| VCO / CLK min | 1.7767 / 1.7788 | 1.7706 / 1.7726 | |
+| VDD_1V2 min / max | 1.1816 / 1.2236 | 1.1419 / 1.2730 | unchanged (not touched) |
+| I_in avg / peak | 0.841 / 1.201 A | 0.838 / 1.146 A | |
+
+#### C-4.11.3 PDN-5: VDD_1V0_RF >= 0.95 V with the slow KS 1 loop
+Result: **improved but not closed.** C28 raises the KS 1 nominal minimum from 0.9464 to **0.9485 V** (LTspice, full netlist; the replica gives 0.9505 V and is 2 mV optimistic here). KS 1 still misses 0.95 V by 1.5 mV.
+Additional passive options, LTspice full netlist, KS 1, nominal:
+| Change on top of CD_005 | VDD_1V0_RF min | Gain |
+|---|---|---|
+| + 100 uF polymer at the pins (536 uF) | 0.9503 V | +1.8 mV |
+| + 200 uF polymer at the pins (636 uF) | 0.9517 V | +3.2 mV |
+| PCB VB2 -> pins 1.0 -> 0.5 mohm | 0.9494 V | +0.9 mV |
+About 1.5-1.8 mV per extra 100 uF; a 3 mV margin under KS 1 would need about 300 uF more (Buck2 > 700 uF). **Not adopted**: it multiplies PDN-3 for a model bracket that is not physical.
+Why KS 1 is a cliff (replica, CD_005, SIM_002 stimulus, nominal): KS 1 0.9505 V, KS 1.5 0.9603, KS 2 0.9657, KS 3 0.9713, KS 10 0.9793 V. Any loop at least 1.5 x faster than KS 1 passes with >= 10 mV margin.
+Stimulus note: in the SIM_002 stimulus the 0.6 A static RF load starts 0.2 ms before the first chirp. With the static load already settled (pre-loaded), the replica gives 0.9549 V under KS 1 (+4.4 mV). The true IWR6843 RF-enable-to-first-chirp timing is [U] (C-4.10 item 6). SIM_003 runs both cases.
+Setpoint corners: with -2 % setpoint (0.980 V) no passive network meets 0.95 V under KS 1 (replica 32-corner minimum 0.929 V). Under KS 1 the window rests on the PMIC loop speed and accuracy, which only TI data can settle.
+**Disposition proposed (needs orchestrator/user decision; PDN-5 stays open, MAJOR):**
+1. Keep C28/R93 (adopted for PDN-4; +2.1 mV on PDN-5).
+2. LC-1 layout target 0.7 mohm (limit stays 1.0 mohm): +0.4-0.6 mV, at no cost on a 2 oz plane.
+3. Replace "KS 1 at nominal" with a datasheet-anchored acceptance once TI answers C-4.10.1 items 3-4 (crossover/load-step data at 436 uF). If TI shows a crossover >= 1.5 x the KS 1 crossover (KS 1 fc 9.4-10.4 kHz, so >= 15 kHz), PDN-5 closes with >= 10 mV.
+4. First-board acceptance test (independent of TI): scope VDD_1V0_RF at the U1 balls at frame start in Mode N and Mode F, 20 MHz bandwidth: min >= 0.955 V (5 mV guard). If it fails: fit the 200 uF pin option (footprints C27B/C27C may be reserved by the PCB engineer, DNP) and re-test.
+Hardware alternatives that remove the loop dependence (IWR6843 internal 1.0 V RF LDO fed at 1.3 V, or a dedicated 1.0 V POL) are architecture changes (G2). The LDO route adds about 0.3 V x 2 A = 0.6 W on the die (Tj +13 C, TH-1 worse). Listed, not recommended.
+
+#### C-4.11.4 PDN-6
+**(a) L5 = Coilcraft XGL4020-400MEC adopted** (40 nH +/-20 %, DCR 0.66 typ / 0.78 mohm max, Isat 16.7 A at 10 % drop, Irms 35 A [V via RES_004 search excerpt; human PDF check pending]). SIM_002 section 3: all windows and ripple pass (1.0 V 0.9559-1.0371 V over 256 corners; worst ripple margin +7.9 dB; peaking 5.06 dB <= 6). Isat margin: Buck2 peak 2.22 A = 13 % of Isat; at a 6 A current limit, 36 %. Loss 2.0^2 x 0.78 mohm = 3.1 mW. **L6 = Bourns SRP4021HMT-R15M** (150 nH, 3.5 mohm max, Isat 22 A [V Digi-Key via RES_004]): drop at 0.85 A 3.0 mV (was 4.3 mV at 5 mohm), loss 2.5 mW.
+**(b) Absolute Zout targets (replace the S13-2 ratio criterion).** Target impedance = allowed dynamic excursion / load step:
+- VDD_1V0_RF: low-side budget 50 mV - setpoint 20 mV (2 %) - IR 2.0 A x 1.78 mohm = 3.6 mV - 3 mV guard = 23.4 mV; step 1.4 A -> **Z_t = 16.7 mohm**, 1 kHz-1 MHz.
+- VDD_1V8_RF (sets the VCO/CLK pins): 1.764 V (1.800 - 2 %) - 0.85 A x 6.5 mohm = 5.5 mV - FB3 drop 5 mV - 3 mV guard - 1.710 V = 40.5 mV; step 0.45 A -> **Z_t = 90 mohm**.
+- VB2_1V0 / VB3_1V8: no window at these nodes; report only.
+Pass rule: |Z(f)| <= Z_t at nominal parts for KS 10 and KS 1. Where |Z| exceeds Z_t, the target-impedance method is sufficient but not necessary (it assumes the worst spectral alignment), so S13-2 passes only if the time-domain S5/S7 window at the same loop setting passes with >= 3 mV margin. Expected: VDD_1V0_RF about 23-25 mohm peak at about 35-40 kHz with KS 10 (above Z_t, so the time-domain rule governs); VDD_1V8_RF about 60 mohm (pass).
+**(c) Chirp-synchronous line (S2-O1: 134.7 kHz on VCO/CLK 68-203 uVrms vs Table 7-2 83 uVrms) - decision: Table 7-2 is not applied to chirp-synchronous load lines.** Reason: Table 7-2 gives the ripple that produces a -105 dBc spur (research_report 3.2), i.e. asynchronous ripple on the LO supply. The chirp-rate lines are the Fourier series of the chirp load current itself. On the 1.0 V rail the same line is about **1.6 mVrms at 134.7 kHz and 269.4 kHz** (replica, KS 10 and KS 1, 100 ns and 1 us edges), 47 dB above the 7 uVrms 1.0 V entry. No IWR6843 design with a 1.4 A chirp step can meet that, TI's EVM included, so the table cannot be meant for these lines [E]. A chirp-synchronous disturbance repeats identically in every chirp: it is a fixed in-chirp phase/frequency error, not a Doppler-spreading spur [E].
+Limits that do apply to these lines: (1) the DC/transient windows (S5/S7); (2) VCO/RF and CLK/RF line ratio <= 0 dB at 269.4 kHz (S12, passes at -2.82 dB) and <= +3 dB at 134.7 kHz (passes at +1.33 dB), so the sub-filters do not amplify them; (3) Table 7-2 still applies to all asynchronous content (buck fsw band, harmonics, coupled noise) at the listed frequencies. **Residual risk (minor, open):** first-board check of the IF spectrum on a corner reflector and with no target for range-bin spurs at the chirp-rate harmonics. Changing the chirp period (Mode N fallback 77.0 us) moves the lines to 12.99 kHz multiples.
+**(d) Stale C27 comment in pdn.cir fixed** (C27 fitted since 2026-12-03).
+**(e) RES_004 parts in the CSV**: L5, L6, C33/C27/C28/C29 (T520V107M006ATE015, alternate T520B107M006ATE015 for lead time), C52 (T520B107M006ATE040), D1 (Nexperia PMEG3050EP,115), F1 (Bourns MF-MSMF300/6X-2), J2 (CUI PJ-202AH). Human PDF checks still open (PARTS-1): F1 hold current at 50 C (est. 2.2-2.4 A, need >= 2.0 A); F1 Vmax 6 V vs VIN 5.25 V = 87.5 % (a PTC is rated by interrupt voltage, so the 80 % semiconductor rule does not apply directly; accept if the datasheet allows 6 V continuous [U]); D1 Rth(j-a): needs <= 60 C/W, i.e. about 6 cm2 cathode copper [E] (Tj = 50 + 0.58 W x 60 = 85 C; with 120 C/W 120 C vs 125 C derated); J2 centre pin 2.0 vs 2.1 mm.
 
 ## C-4 (rev 0.3, superseded, kept for traceability) RF rail filters (PDN-1) and the 1.0 V DC budget
 
@@ -497,6 +580,60 @@ Keep slope 54.71 MHz/us, 96 samples at 2.95 Msps (32.54 us, B_ADC 1.780 GHz, 8.4
 S11 over 60.75-63.32 GHz (circuit model): with the existing QWT RX -4.85 / TX -4.37 dB (EM_002 lin_tx -4 dB band 60.65-63.775 GHz: +0.10 GHz low, +0.45 GHz high margin); with the 2-section networks RX -8.0 / TX -6.8 dB.
 Profile line: `profileCfg 0 60.75 30.00 13.00 47.00 1052688 0 54.71 1 96 2950.00 2 1 36`. ADC start 13 us must be confirmed against TI's synthesizer settling guidance (mmWave Sensing Estimator / SDK) [U]; chirp period 89.1 -> 77.0 us shortens the active frame (96 loops x 3 TX: 25.7 -> 22.2 ms), so velocity resolution coarsens by 89.1/77.0 = 1.16 x and v_max rises by the same factor (lambda/(4 x 3 x Tc), TDM 3 TX: 4.5 -> 5.2 m/s at 62.3 GHz) [E]; REQ velocity limits must be re-checked by the orchestrator.
 
+## C-11.2 Rev 0.4 CD_005: feeds, mesh correction and substrate tolerance (EM-4, EM-5, EM-6)
+
+Inputs: EM_003 (openems/em003_results.md, results/em003_summary.txt; openEMS v0.37.0-87-gccb4472, nominal mesh 4 substrate cells and mesh x1.5, -50 dB end criterion reached).
+
+### EM-5: feed choice
+| Column | Feed | Mode N / Mode F / fallback-band worst S11 (nominal mesh) | Squint 61.62-63.40 | Decision |
+|---|---|---|---|---|
+| RX6 | 2-section (EM_003-a) | -4.66 / -12.80 / -6.40 dB | **+4..+12 deg FAIL** | rejected |
+| RX6 | **QWT 0.254 x 0.72 mm (EM_003 ctl = EM_002 lin2c)** | -3.93 / -10.47 / **-4.89 dB** | **+0..+4 deg PASS** | **adopted (user-approved)** |
+| TX4 | **2-section S1 0.292 x 1.154 + S2 0.085 x 1.376 mm** | -4.43 / -11.64 / **-5.89 dB** | +1..+6 deg (1 deg over) | **kept** |
+| TX4 | QWT 0.182 x 0.73 mm (EM_002 lin_tx) | -3.1 / -10.1 / about -4.4 dB (circuit model; -4 dB band 60.65-63.775 GHz) | not simulated with the graded column | fallback |
+Why TX keeps the 2-section feed: (1) **match margin is the scarce resource** under EM-6. Over the adopted Mode N ramp (60.75-63.32 GHz) the 2-section TX has 1.9 dB margin against -4 dB, the QWT about 0.4 dB (and 0.1 GHz at the low edge), and the h corners move the band by +/-0.4 GHz. (2) TX squint does not bias the angle estimate, because elevation and azimuth come from phase differences between virtual channels. It only lowers the broadside gain at the top of the Mode N band: TX Gbs at 63.40 GHz is 10.26 vs peak 11.25 dBi (-1.0 dB). That costs Mode N SNR (8 m, large margin) and is harmless for REQ-018 (EIRP uses the peak gain). Over the Mode F ADC band (62.00-62.59 GHz) TX squint is only +2..+3 deg. (3) Over the adopted Mode N ADC band (61.46-63.24 GHz, below) TX squint interpolates to about +5.6 deg.
+**Design-target change (needs orchestrator acceptance; not a REQ change):** TX squint criterion = <= +/-5 deg over the Mode F ADC band **and** broadside gain within 1.5 dB of the peak over the Mode N ADC band. The RX keeps <= +/-5 deg over both bands. If EM_004 shows TX worse than this, first trim the TX series-line length (ls -40/-80 um moves the in-phase frequency up, EM_004-d), then fall back to the TX QWT.
+
+### EM-4: fine-mesh correction (+22 um)
+EM_003-f: mesh x1.5 shifts the RX S11 minimum +0.875 GHz (+1.4 %). With df/dL = -40 GHz/mm (EM_003), dL = 0.875 / 40 = **+21.9 um -> +22 um on every patch** (the grading steps are kept).
+| Column | CD_004 (nominal-mesh tuned) | **CD_005 (fine-mesh corrected)** |
+|---|---|---|
+| RX6 patch L, feed end first | 1.247 / 1.235 / 1.222 / 1.210 / 1.197 / 1.185 mm | **1.269 / 1.257 / 1.244 / 1.232 / 1.219 / 1.207 mm** |
+| TX4 patch L | 1.230 / 1.217 / 1.205 / 1.192 mm | **1.252 / 1.239 / 1.227 / 1.214 mm** |
+| W, series line | W 1.605; ws 0.059 / ls 1.357 mm | unchanged (59 um line as simulated; FAB-2 must confirm 59 um, otherwise the 75 um variant is re-tuned in EM_004) |
+| RX feed | 2-section | **QWT W 0.254 mm, l 0.720 mm** (start point); fine-mesh retune range W 0.234 / 0.254 / 0.274 mm x l 0.700 / 0.720 / 0.745 mm |
+| TX feed | S1 0.292 x 1.154, S2 0.085 x 1.376 mm | **same start point**; retune range S1 l 1.054 / 1.154 / 1.254 mm x S2 W 0.075 / 0.085 / 0.095 mm (0.075 mm = fab minimum) |
+| GCPW / MSL | 0.218 / 0.100 mm, 0.15 mm MSL | unchanged |
+The feeds are re-tuned only in the x1.5 mesh (EM_004-b/-c), never in the nominal mesh, because the column impedance also moves with the mesh. Expected after correction [E]: the x1.5-mesh response returns to roughly the nominal-mesh EM_003 curves (RX QWT -3.9 / -10.5 dB, TX -4.4 / -11.6 dB). A x2.0 mesh check (EM_004-f) confirms that x1.5 is converged (< 0.5 %).
+Layout: RX columns return to the QWT y-positions (the +0.98 mm feed extension of CD_004 is removed); TX keep +1.80 mm. Each element pitch (L + ls) rises by the 22 um patch change; column length +0.13 mm (RX, 6 x 22 um) / +0.09 mm (TX, 4 x 22 um). The array x-pitch (2.402 mm) is unchanged.
+
+### EM-6: substrate thickness corner (h 0.102 +/-0.0178 mm)
+TX4 data (nominal mesh, EM_003-e): S11 minimum 62.075 GHz (h 0.102), 62.425 (h 0.0847), 61.650 GHz (h 0.1193) -> **-22.4 GHz/mm**, +/-0.39 GHz for +/-0.7 mil; the -10 dB width scales with h (1.075 / 1.325 / 1.75 GHz).
+**Assessment against REQ-001a as written** (Mode N <= -4 dB and Mode F <= -10 dB over the **sampled** bands): EM_003-e gives TX h-low B_N_ADC -6.52 dB, RX h-low -7.54 dB (pass). For the Mode F ADC band (0.59 GHz) every corner's -10 dB band is wider than 0.59 GHz (TX h-low 61.90-62.975, TX h-high 60.725-62.475 GHz); h-high needs the Mode F start moved down >= 0.12 GHz, h-low passes as is. The EM_003 failures at the h corners are against the **full-ramp design targets** (B_N 60.25-63.48, B_F 61.55-62.61 GHz), which are stricter than REQ-001a.
+Options:
+| Option | Effect | Decision |
+|---|---|---|
+| (a) Tighter core tolerance (+/-0.5 mil = +/-12.7 um) | spread +/-0.28 GHz instead of +/-0.39 GHz | **request** in the fab RFQ (FAB-2), but do not depend on it: availability [U] |
+| (b) Different / thicker core (e.g. 5 mil RO4835IND LoPro, or RO3003) | wider bandwidth (h 0.1193 RX passes everything with 2-6 dB margin) | not adopted: material/stack-up change at G2 level, availability of the thickness [U]. Research item if EM_004-e fails |
+| (c) **Tuning margin: per-board chirp re-centring (CAL-1) + Mode N fallback chirp** | Mode F: start moved to the measured antenna centre (any start 60.0-62.94 GHz keeps it in 60-64 GHz). Mode N: with the shorter fallback ramp (2.57 GHz) the start can move from 60.75 up to **61.38 GHz** (keeps ramp end <= 63.95 GHz). TX h-low (-4 dB band 61.03-66 GHz) then passes the full ramp with a start >= 61.03 GHz | **adopted** |
+**Does the fallback chirp still add anything? Yes, three things:** (1) with the RX QWT it is what makes the full Mode N ramp meet -4 dB (ctl: -4.89 dB over 60.75-63.32 vs -3.93 dB over 60.25-63.48); (2) its 2.57 GHz ramp leaves 0.63 GHz of re-centring room under 64 GHz for CAL-1 (the 3.23 GHz centred ramp leaves 0.52 GHz from 60.25, but its low edge is already below the RX band); (3) its ADC band ends at 63.24 GHz instead of 63.40, which lowers the squint at the top edge. It also restores the TI default start frequency (60.75 GHz), so Mode N no longer needs the CHIRP-1 start shift. Cost (pre-approved by the user 2026-12-03): chirp period 89.1 -> 77.0 us, velocity resolution 1.16 x coarser, v_max 4.5 -> 5.2 m/s.
+**Mode N fallback chirp adopted** (EM_003 failed the fine mesh, which is the user's pre-approval condition). The EM_003 statement that the "fallback band also fails in fine mesh (-3.88 dB)" was at the uncorrected lengths (response 0.85 GHz high). It must be re-checked at the +22 um lengths in EM_004.
+Residual (EM-6 stays open until EM_004-e): the fine-mesh corner runs at the corrected lengths, and the RX QWT at the h corners (not yet simulated).
+
+## C-12 (rev 0.4, CD_005) EIRP and TX back-off with G_TX,max = 12.3 dBi (REG-1, REQ-018) - supersedes the CD_003 section below
+
+EM_003: TX4 2-section G_max 12.29 dBi (nominal h, sampled at 11 frequencies); h 0.0847: 12.21; h 0.1193: 12.34; 75 um line: 12.33 dBi. Fine mesh: +0.1 dB (EM_003-f). PEC metal (rough copper lowers it 0.3-0.5 dB [E], which is ignored here, so the estimate is conservative).
+BO >= P_TX,max + G_TX,max - L_feed,min - (EIRP_limit - margin) = 13 + 12.3 - 0.8 - (10 - 1) = **15.5 dB -> 16 dB per TX (unchanged)**, code 0x101010 = **1052688** (1 dB/LSB [E/U] unchanged).
+| Case | P_TX | G_TX | L_feed | Peak EIRP | vs 9 dBm (internal) / 10 dBm (REQ-018) |
+|---|---|---|---|---|---|
+| **Worst case, design value** | 13 dBm | **12.3 dBi** | 0.8 dB | 13 - 16 - 0.8 + 12.3 = **8.5 dBm** | 0.5 / 1.5 dB margin: PASS |
+| Worst sampled corner (h 0.1193) + fine-mesh +0.1 dB | 13 | 12.44 | 0.8 | 8.64 dBm | PASS |
+| Nominal | 12 | 12.29 | 1.3 | 7.0 dBm | |
+| Limit of the 16 dB setting | 13 | **12.8 dBi** | 0.8 | 9.0 dBm | G_TX,max above 12.8 dBi in EM_004 forces 17 dB |
+Peak EIRP uses the beam-peak gain (G_max), not broadside, so the TX squint does not reduce the compliance margin.
+Link (Far mode, 20 m, C-12 method): EIRP 7.0 dBm nominal, G_RX 13.5 dBi (RX QWT ctl 13.58 max): EINF = 12 + 1.3 - 13.5 = -0.2 dB; SNR = 7.0 - 3 - 131.4 + 109.3 + 0.2 + 41.4 = **23.5 dB** (need 12-15 dB). Recompute after EM_004 (fine-mesh G_RX, G_TX).
+The measurement rule is unchanged: reduce BO in 1 dB steps only after a measured peak EIRP shows margin.
+
 ## C-12 (rev 0.4) EIRP and TX back-off with the EM_001 gain (REQ-018)
 
 EM_001: G_TX,max (TX4, 60-64 GHz) = 11.9 dBi open-box, **up to 12.2 dBi** with the closed-box efficiency (PEC; rough Cu would lower it by 0.3-0.5 dB [E]). The rev 0.3 back-off assumed 10.5 dBi.
@@ -537,7 +674,7 @@ Shared timing from the TI reference (RES_001 s.4.1 [S]): idle 30 us, ADC start 2
 | Rmax = fs c/(2 S) | 8.1 m | 8.1 m | 24.6 m | 24.6 m |
 | TX back-off field (rev 0.4) | 1052688 (16 dB; was 921102 = 14 dB) | 1052688 | 1052688 | 1052688 |
 Proposed profile lines (fields per RES_001 [S]):
-- Mode N: `profileCfg 0 60.25 30.00 25.00 59.10 1052688 0 54.71 1 96 2950.00 2 1 36` (rev 0.4: back-off field only)
+- Mode N: `profileCfg 0 60.25 30.00 25.00 59.10 1052688 0 54.71 1 96 2950.00 2 1 36` (rev 0.4: back-off field only) - **superseded by CD_005: Mode N uses the fallback profile `profileCfg 0 60.75 30.00 13.00 47.00 1052688 0 54.71 1 96 2950.00 2 1 36` (C-11.2 EM-6; start may be raised to <= 61.38 GHz by CAL-1). ADC start 13 us must still be confirmed against TI synthesizer settling guidance [U]**
 - Mode F: `profileCfg 0 61.55 30.00 25.00 59.10 1052688 0 18.00 1 96 2950.00 2 1 36` (rev 0.4: back-off field only; start frequencies and slopes pending ANT-1)
 The start-frequency shifts are needed because the antenna is narrowband (C-11); the original Mode F (60.75 GHz start) sits 1.2 GHz below the antenna centre and would fail S11. Both stay inside 60-64 GHz (REQ-003) and the FCC 57-64 GHz band. **Change to the TI default start frequency: needs orchestrator/user acceptance** (open item CHIRP-1). CFAR/tracker parameters for Mode F must be re-tuned (RES_001).
 
