@@ -162,15 +162,9 @@
     },
     {
       "id": "PDN-5",
-      "severity": "major",
-      "description": "SIM_002: with slow loop KS1, VDD_1V0_RF min 0.9466 V < 0.95 at nominal; REQ-014 passes only with KS10.",
+      "severity": "minor",
+      "description": "SIM_002: with slow loop KS1, VDD_1V0_RF min 0.9466 V < 0.95 at nominal; REQ-014 passes only with KS10. USER 2026-12-04: accepted; close by TI loop data or first-board scope test (min >=0.955 V at U1 balls).",
       "owner": "circuit-designer"
-    },
-    {
-      "id": "CD5-DEC",
-      "severity": "major",
-      "description": "CD_005 needs user decisions: (1) Buck2 436 uF/Buck3 304 uF dampers vs J30 fallback, (2) PDN-5 disposition (KS1 min 0.9485 V), (3) TX squint target change. Then SIM_003 + EM_004.",
-      "owner": "user"
     }
   ],
   "approved_artifacts": [
