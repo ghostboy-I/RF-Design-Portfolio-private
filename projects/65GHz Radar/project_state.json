@@ -54,9 +54,9 @@
     },
     {
       "id": "ANT-1",
-      "severity": "minor",
-      "description": "Antenna bandwidth: decided A+D (Mode N S11<=-4 dB, per-board fc calibration); EM_002 stagger-tune pending",
-      "owner": "user"
+      "severity": "major",
+      "description": "EM_002: graded patches (RX 1.247..1.185 mm, TX 1.230..1.192 mm) pass Mode F nominally with 0-25 MHz margin; Mode N fails -4 dB at 60.25 GHz (RX -3.9, TX -3.1 dB). Needs a broadband feed transformer or a trimmed low end of the Mode N band.",
+      "owner": "circuit-designer"
     },
     {
       "id": "CHIRP-1",

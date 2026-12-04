@@ -1,0 +1,19 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "EM_002",
+  "revision": "0.3",
+  "status": "completed",
+  "artifacts": ["openems/em002_stagger.py", "openems/em002_summary.py", "openems/em002_queue.txt", "openems/em002_queue2.txt", "openems/em002_results.md", "openems/results/em002_*", "openems/plots/em002_*", "openems/logs/e2_*.log"],
+  "findings": [
+    {"severity": "info", "description": "RX6 linear stagger +/-2% (1.247..1.185 mm) widens -10 dB BW 1.075->1.30 GHz (high side only); B_F worst -10.5 dB (pass, 25 MHz low-edge margin, nominal mesh/tolerance)"},
+    {"severity": "major", "description": "Mode N S11<=-4 dB over 60.25-63.48 GHz not met by any stagger variant: RX -3.9 dB, TX4 -3.1 dB at 60.25 GHz; low shoulder set by QWT/feed, not patch resonance (baseline RX -4.2 pass, TX -3.5 fail)"},
+    {"severity": "info", "description": "Stagger RX: broadside G at 63.5 GHz 10.1->12.2 dBi, squint over B_N_ADC +6->+4 deg (now pass); cost: -0.6 dB at 60.5 GHz, SLL at 60 GHz -13.2->-11.5 dB"},
+    {"severity": "info", "description": "TX4 stagger 1.230/1.217/1.205/1.192 mm: B_F worst -10.2 dB (pass, ~0 margin); G_TX,max unchanged 11.9 dBi"},
+    {"severity": "major", "description": "B_F margins (0-25 MHz) far smaller than mesh (EM-2c) and h/er tolerance shifts; EM-6 not run"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": ["REQ-001a"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": false
+}
