@@ -1,0 +1,170 @@
+
+## em003_N4_qwt_L1230-1217-1205-1192_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_gcpw_pec_h0.0847_er3.48 | cells 4489344 | steps 594 | t 678.6276986598969
+ S11 60.25/61.55/62.0/62.61/63.48: -2.5 / -6.6 / -11.9 / -18.2 / -6.2
+ worst: B_N -2.54, B_F -6.58, B_N_ADC -6.52, B_fb -3.34, B_REQ -2.32 | Mode N(-4) FAIL | Mode F(-10) FAIL | fb(-4) FAIL
+ fmin 62.425 S11min -27.3  bands -10/-6/-4: [(np.float64(61.9), np.float64(62.975)), (np.float64(61.475), np.float64(63.5)), (np.float64(61.025), np.float64(66.0))]
+  60.00 GHz: G 10.45 dBi, Gbs 10.42, eff 0.57, el pk -1 deg, el SLL -13.8, el HPBW 24, az HPBW 72
+  60.25 GHz: G 10.80 dBi, Gbs 10.80, eff 0.60, el pk -1 deg, el SLL -13.7, el HPBW 25, az HPBW 72
+  60.50 GHz: G 11.11 dBi, Gbs 11.11, eff 0.63, el pk +0 deg, el SLL -13.7, el HPBW 24, az HPBW 72
+  61.00 GHz: G 11.60 dBi, Gbs 11.60, eff 0.69, el pk +0 deg, el SLL -13.8, el HPBW 24, az HPBW 72
+  61.62 GHz: G 12.06 dBi, Gbs 12.03, eff 0.74, el pk +1 deg, el SLL -13.9, el HPBW 24, az HPBW 72
+  62.00 GHz: G 12.21 dBi, Gbs 12.13, eff 0.76, el pk +2 deg, el SLL -14.0, el HPBW 23, az HPBW 72
+  62.40 GHz: G 12.21 dBi, Gbs 12.07, eff 0.76, el pk +2 deg, el SLL -14.1, el HPBW 23, az HPBW 72
+  63.00 GHz: G 11.95 dBi, Gbs 11.58, eff 0.73, el pk +4 deg, el SLL -13.9, el HPBW 23, az HPBW 72
+  63.40 GHz: G 11.55 dBi, Gbs 10.79, eff 0.70, el pk +6 deg, el SLL -12.6, el HPBW 24, az HPBW 72
+  63.50 GHz: G 11.42 dBi, Gbs 10.51, eff 0.69, el pk +6 deg, el SLL -14.6, el HPBW 23, az HPBW 72
+  64.00 GHz: G 10.83 dBi, Gbs 8.45, eff 0.66, el pk +9 deg, el SLL -14.0, el HPBW 23, az HPBW 74
+  Gmax(60-64, sampled) 12.21 dBi; squint 61.62-63.40: +1..+6 deg
+
+## em003_N4_qwt_L1230-1217-1205-1192_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_gcpw_pec_h0.1020_er3.48 | cells 4489344 | steps 558 | t 551.5858383178711
+ S11 60.25/61.55/62.0/62.61/63.48: -4.4 / -11.9 / -21.7 / -11.5 / -5.6
+ worst: B_N -4.43, B_F -11.64, B_N_ADC -5.81, B_fb -5.89, B_REQ -3.96 | Mode N(-4) PASS | Mode F(-10) PASS | fb(-4) PASS
+ fmin 62.075 S11min -22.6  bands -10/-6/-4: [(np.float64(61.4), np.float64(62.725)), (np.float64(60.8), np.float64(63.325)), (np.float64(60.05), np.float64(66.0))]
+  60.00 GHz: G 11.08 dBi, Gbs 11.05, eff 0.65, el pk -1 deg, el SLL -14.1, el HPBW 24, az HPBW 72
+  60.25 GHz: G 11.36 dBi, Gbs 11.34, eff 0.67, el pk -1 deg, el SLL -14.1, el HPBW 24, az HPBW 72
+  60.50 GHz: G 11.60 dBi, Gbs 11.60, eff 0.70, el pk +0 deg, el SLL -14.1, el HPBW 24, az HPBW 72
+  61.00 GHz: G 12.01 dBi, Gbs 12.01, eff 0.74, el pk +0 deg, el SLL -14.2, el HPBW 23, az HPBW 72
+  61.62 GHz: G 12.28 dBi, Gbs 12.24, eff 0.77, el pk +1 deg, el SLL -14.3, el HPBW 23, az HPBW 72
+  62.00 GHz: G 12.29 dBi, Gbs 12.20, eff 0.77, el pk +2 deg, el SLL -14.3, el HPBW 23, az HPBW 72
+  62.40 GHz: G 12.18 dBi, Gbs 12.00, eff 0.75, el pk +3 deg, el SLL -14.3, el HPBW 23, az HPBW 72
+  63.00 GHz: G 11.73 dBi, Gbs 11.24, eff 0.71, el pk +5 deg, el SLL -13.7, el HPBW 23, az HPBW 72
+  63.40 GHz: G 11.25 dBi, Gbs 10.26, eff 0.67, el pk +6 deg, el SLL -14.8, el HPBW 24, az HPBW 72
+  63.50 GHz: G 11.13 dBi, Gbs 9.94, eff 0.66, el pk +7 deg, el SLL -14.9, el HPBW 23, az HPBW 72
+  64.00 GHz: G 10.67 dBi, Gbs 7.79, eff 0.65, el pk +10 deg, el SLL -6.1, el HPBW 22, az HPBW 75
+  Gmax(60-64, sampled) 12.29 dBi; squint 61.62-63.40: +1..+6 deg
+
+## em003_N4_qwt_L1230-1217-1205-1192_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_gcpw_pec_h0.1193_er3.48 | cells 4323072 | steps 526 | t 655.6383180618286
+ S11 60.25/61.55/62.0/62.61/63.48: -7.6 / -17.1 / -14.7 / -9.1 / -5.5
+ worst: B_N -5.52, B_F -9.16, B_N_ADC -5.69, B_fb -5.95, B_REQ -4.93 | Mode N(-4) PASS | Mode F(-10) FAIL | fb(-4) PASS
+ fmin 61.650 S11min -17.4  bands -10/-6/-4: [(np.float64(60.725), np.float64(62.475)), (np.float64(59.775), np.float64(63.275)), (np.float64(58.6), np.float64(66.0))]
+  60.00 GHz: G 11.51 dBi, Gbs 11.48, eff 0.70, el pk -1 deg, el SLL -14.5, el HPBW 24, az HPBW 72
+  60.25 GHz: G 11.75 dBi, Gbs 11.73, eff 0.72, el pk -1 deg, el SLL -14.5, el HPBW 24, az HPBW 72
+  60.50 GHz: G 11.95 dBi, Gbs 11.95, eff 0.74, el pk +0 deg, el SLL -14.5, el HPBW 23, az HPBW 72
+  61.00 GHz: G 12.23 dBi, Gbs 12.23, eff 0.77, el pk +0 deg, el SLL -14.5, el HPBW 23, az HPBW 72
+  61.62 GHz: G 12.34 dBi, Gbs 12.30, eff 0.78, el pk +1 deg, el SLL -14.6, el HPBW 23, az HPBW 72
+  62.00 GHz: G 12.26 dBi, Gbs 12.16, eff 0.76, el pk +2 deg, el SLL -14.6, el HPBW 23, az HPBW 72
+  62.40 GHz: G 12.04 dBi, Gbs 11.83, eff 0.73, el pk +3 deg, el SLL -14.6, el HPBW 23, az HPBW 72
+  63.00 GHz: G 11.44 dBi, Gbs 10.88, eff 0.67, el pk +5 deg, el SLL -14.7, el HPBW 23, az HPBW 72
+  63.40 GHz: G 10.94 dBi, Gbs 9.82, eff 0.64, el pk +7 deg, el SLL -15.0, el HPBW 23, az HPBW 72
+  63.50 GHz: G 10.82 dBi, Gbs 9.50, eff 0.63, el pk +7 deg, el SLL -15.1, el HPBW 22, az HPBW 74
+  64.00 GHz: G 10.45 dBi, Gbs 7.35, eff 0.62, el pk +10 deg, el SLL -5.6, el HPBW 21, az HPBW 76
+  Gmax(60-64, sampled) 12.34 dBi; squint 61.62-63.40: +1..+7 deg
+
+## em003_N4_qwt_L1230-1217-1205-1192_W1.605_ws0.075_ls1.347_q0.292x1.154-0.085x1.376_gcpw_pec_h0.1020_er3.48 | cells 3951558 | steps 499 | t 531.7622470855713
+ S11 60.25/61.55/62.0/62.61/63.48: -4.4 / -9.8 / -13.2 / -12.9 / -7.4
+ worst: B_N -4.41, B_F -9.79, B_N_ADC -7.74, B_fb -5.75, B_REQ -3.94 | Mode N(-4) PASS | Mode F(-10) FAIL | fb(-4) PASS
+ fmin 62.275 S11min -14.3  bands -10/-6/-4: [(np.float64(61.6), np.float64(63.0)), (np.float64(60.825), np.float64(63.875)), (np.float64(60.05), np.float64(66.0))]
+  60.00 GHz: G 10.31 dBi, Gbs 10.09, eff 0.62, el pk -3 deg, el SLL -13.5, el HPBW 27, az HPBW 72
+  60.25 GHz: G 10.69 dBi, Gbs 10.56, eff 0.64, el pk -3 deg, el SLL -13.6, el HPBW 26, az HPBW 72
+  60.50 GHz: G 11.03 dBi, Gbs 10.96, eff 0.67, el pk -2 deg, el SLL -13.6, el HPBW 25, az HPBW 72
+  61.00 GHz: G 11.60 dBi, Gbs 11.58, eff 0.71, el pk -1 deg, el SLL -13.8, el HPBW 24, az HPBW 72
+  61.62 GHz: G 12.08 dBi, Gbs 12.08, eff 0.76, el pk +0 deg, el SLL -13.9, el HPBW 24, az HPBW 72
+  62.00 GHz: G 12.24 dBi, Gbs 12.24, eff 0.77, el pk +1 deg, el SLL -14.0, el HPBW 23, az HPBW 72
+  62.40 GHz: G 12.33 dBi, Gbs 12.30, eff 0.77, el pk +1 deg, el SLL -14.1, el HPBW 23, az HPBW 72
+  63.00 GHz: G 12.24 dBi, Gbs 12.15, eff 0.75, el pk +2 deg, el SLL -14.1, el HPBW 23, az HPBW 72
+  63.40 GHz: G 12.01 dBi, Gbs 11.83, eff 0.72, el pk +3 deg, el SLL -14.0, el HPBW 23, az HPBW 72
+  63.50 GHz: G 11.93 dBi, Gbs 11.71, eff 0.71, el pk +3 deg, el SLL -13.9, el HPBW 23, az HPBW 72
+  64.00 GHz: G 11.39 dBi, Gbs 10.90, eff 0.67, el pk +4 deg, el SLL -12.4, el HPBW 22, az HPBW 72
+  Gmax(60-64, sampled) 12.33 dBi; squint 61.62-63.40: +0..+3 deg
+
+## em003_N6_qwt_L1247-1235-1222-1210-1197-1185_W1.605_ws0.059_ls1.357_q0.086x1.379-0.304x0.319_gcpw_pec_h0.0847_er3.48 | cells 5569560 | steps 739 | t 1624.3541748523712
+ S11 60.25/61.55/62.0/62.61/63.48: -3.6 / -7.1 / -10.9 / -15.2 / -10.7
+ worst: B_N -3.55, B_F -7.09, B_N_ADC -7.54, B_fb -4.41, B_REQ -3.24 | Mode N(-4) FAIL | Mode F(-10) FAIL | fb(-4) PASS
+ fmin 64.575 S11min -20.4  bands -10/-6/-4: [(np.float64(61.925), np.float64(65.275)), (np.float64(61.325), np.float64(66.0)), (np.float64(60.55), np.float64(66.0))]
+  60.00 GHz: G 11.63 dBi, Gbs 11.57, eff 0.67, el pk +1 deg, el SLL n/a, el HPBW 20, az HPBW 72
+  60.25 GHz: G 11.81 dBi, Gbs 11.75, eff 0.68, el pk +1 deg, el SLL -9.2, el HPBW 19, az HPBW 72
+  60.50 GHz: G 12.04 dBi, Gbs 11.95, eff 0.69, el pk +2 deg, el SLL -9.6, el HPBW 19, az HPBW 72
+  61.00 GHz: G 12.52 dBi, Gbs 12.34, eff 0.71, el pk +2 deg, el SLL -10.6, el HPBW 18, az HPBW 72
+  61.62 GHz: G 13.15 dBi, Gbs 12.72, eff 0.74, el pk +3 deg, el SLL -12.4, el HPBW 18, az HPBW 72
+  62.00 GHz: G 13.42 dBi, Gbs 12.56, eff 0.75, el pk +5 deg, el SLL -13.2, el HPBW 17, az HPBW 72
+  62.40 GHz: G 13.47 dBi, Gbs 11.44, eff 0.75, el pk +7 deg, el SLL -12.1, el HPBW 17, az HPBW 72
+  63.00 GHz: G 13.32 dBi, Gbs 6.80, eff 0.74, el pk +10 deg, el SLL -7.6, el HPBW 16, az HPBW 74
+  63.40 GHz: G 13.18 dBi, Gbs 2.00, eff 0.73, el pk +12 deg, el SLL -6.1, el HPBW 16, az HPBW 73
+  63.50 GHz: G 13.16 dBi, Gbs 0.85, eff 0.73, el pk +12 deg, el SLL -6.0, el HPBW 15, az HPBW 72
+  64.00 GHz: G 13.07 dBi, Gbs -3.14, eff 0.73, el pk +14 deg, el SLL -6.4, el HPBW 16, az HPBW 66
+  Gmax(60-64, sampled) 13.47 dBi; squint 61.62-63.40: +3..+12 deg
+
+## em003_N6_qwt_L1247-1235-1222-1210-1197-1185_W1.605_ws0.059_ls1.357_q0.086x1.379-0.304x0.319_gcpw_pec_h0.1020_er3.48 | cells 5569560 | steps 683 | t 1230.6412856578827
+ S11 60.25/61.55/62.0/62.61/63.48: -4.7 / -12.8 / -21.0 / -15.7 / -11.3
+ worst: B_N -4.66, B_F -12.80, B_N_ADC -11.50, B_fb -6.40, B_REQ -4.04 | Mode N(-4) PASS | Mode F(-10) PASS | fb(-4) PASS
+ fmin 62.100 S11min -21.8  bands -10/-6/-4: [(np.float64(61.325), np.float64(65.5)), (np.float64(60.675), np.float64(66.0)), (np.float64(60.0), np.float64(66.0))]
+  60.00 GHz: G 12.42 dBi, Gbs 12.35, eff 0.71, el pk +1 deg, el SLL -10.2, el HPBW 19, az HPBW 72
+  60.25 GHz: G 12.59 dBi, Gbs 12.49, eff 0.72, el pk +2 deg, el SLL -10.4, el HPBW 19, az HPBW 72
+  60.50 GHz: G 12.76 dBi, Gbs 12.62, eff 0.73, el pk +2 deg, el SLL -10.7, el HPBW 18, az HPBW 72
+  61.00 GHz: G 13.12 dBi, Gbs 12.85, eff 0.74, el pk +3 deg, el SLL -11.5, el HPBW 17, az HPBW 72
+  61.62 GHz: G 13.50 dBi, Gbs 12.75, eff 0.76, el pk +4 deg, el SLL -12.3, el HPBW 17, az HPBW 72
+  62.00 GHz: G 13.53 dBi, Gbs 11.95, eff 0.76, el pk +6 deg, el SLL -11.6, el HPBW 17, az HPBW 72
+  62.40 GHz: G 13.43 dBi, Gbs 9.99, eff 0.75, el pk +8 deg, el SLL -9.2, el HPBW 16, az HPBW 74
+  63.00 GHz: G 13.21 dBi, Gbs 4.61, eff 0.74, el pk +11 deg, el SLL -6.1, el HPBW 16, az HPBW 74
+  63.40 GHz: G 13.09 dBi, Gbs 1.08, eff 0.74, el pk +12 deg, el SLL -5.4, el HPBW 15, az HPBW 71
+  63.50 GHz: G 13.06 dBi, Gbs 0.50, eff 0.74, el pk +12 deg, el SLL -5.4, el HPBW 15, az HPBW 70
+  64.00 GHz: G 13.01 dBi, Gbs -0.91, eff 0.74, el pk +14 deg, el SLL -6.1, el HPBW 16, az HPBW 66
+  Gmax(60-64, sampled) 13.53 dBi; squint 61.62-63.40: +4..+12 deg
+
+## em003_N6_qwt_L1247-1235-1222-1210-1197-1185_W1.605_ws0.059_ls1.357_q0.086x1.379-0.304x0.319_gcpw_pec_h0.1193_er3.48 | cells 5363280 | steps 643 | t 918.7930550575256
+ S11 60.25/61.55/62.0/62.61/63.48: -6.3 / -24.6 / -18.8 / -16.5 / -11.5
+ worst: B_N -6.29, B_F -16.49, B_N_ADC -12.03, B_fb -9.44, B_REQ -5.31 | Mode N(-4) PASS | Mode F(-10) PASS | fb(-4) PASS
+ fmin 61.625 S11min -25.3  bands -10/-6/-4: [(np.float64(60.825), np.float64(63.8)), (np.float64(60.2), np.float64(66.0)), (np.float64(59.525), np.float64(66.0))]
+  60.00 GHz: G 12.98 dBi, Gbs 12.90, eff 0.74, el pk +2 deg, el SLL -11.0, el HPBW 17, az HPBW 72
+  60.25 GHz: G 13.10 dBi, Gbs 12.98, eff 0.75, el pk +2 deg, el SLL -11.2, el HPBW 18, az HPBW 72
+  60.50 GHz: G 13.22 dBi, Gbs 13.04, eff 0.75, el pk +2 deg, el SLL -11.3, el HPBW 18, az HPBW 72
+  61.00 GHz: G 13.45 dBi, Gbs 13.08, eff 0.76, el pk +3 deg, el SLL -11.8, el HPBW 18, az HPBW 72
+  61.62 GHz: G 13.53 dBi, Gbs 12.40, eff 0.76, el pk +5 deg, el SLL -11.4, el HPBW 17, az HPBW 72
+  62.00 GHz: G 13.43 dBi, Gbs 11.08, eff 0.76, el pk +7 deg, el SLL -9.7, el HPBW 16, az HPBW 74
+  62.40 GHz: G 13.29 dBi, Gbs 8.59, eff 0.75, el pk +9 deg, el SLL -7.4, el HPBW 16, az HPBW 74
+  63.00 GHz: G 13.05 dBi, Gbs 3.43, eff 0.73, el pk +11 deg, el SLL -5.3, el HPBW 15, az HPBW 74
+  63.40 GHz: G 12.94 dBi, Gbs 1.24, eff 0.73, el pk +12 deg, el SLL -4.9, el HPBW 15, az HPBW 70
+  63.50 GHz: G 12.91 dBi, Gbs 1.01, eff 0.73, el pk +12 deg, el SLL -4.9, el HPBW 15, az HPBW 69
+  64.00 GHz: G 12.90 dBi, Gbs 0.62, eff 0.74, el pk +14 deg, el SLL -5.6, el HPBW 16, az HPBW 66
+  Gmax(60-64, sampled) 13.53 dBi; squint 61.62-63.40: +5..+12 deg
+
+## em003_N6_qwt_L1247-1235-1222-1210-1197-1185_W1.605_ws0.059_ls1.357_q0.086x1.379-0.304x0.319_m1.50_gcpw_pec_h0.1020_er3.48 | cells 12150969 | steps 659 | t 3150.6494059562683
+ S11 60.25/61.55/62.0/62.61/63.48: -3.1 / -6.2 / -8.7 / -16.3 / -16.2
+ worst: B_N -3.08, B_F -6.22, B_N_ADC -6.55, B_fb -3.88, B_REQ -2.79 | Mode N(-4) FAIL | Mode F(-10) FAIL | fb(-4) FAIL
+ fmin 62.975 S11min -22.5  bands -10/-6/-4: [(np.float64(62.175), np.float64(66.0)), (np.float64(61.5), np.float64(66.0)), (np.float64(60.825), np.float64(66.0))]
+  60.00 GHz: G 12.02 dBi, Gbs 11.98, eff 0.67, el pk +1 deg, el SLL -10.0, el HPBW 18, az HPBW 72
+  60.25 GHz: G 12.16 dBi, Gbs 12.10, eff 0.68, el pk +1 deg, el SLL -9.9, el HPBW 18, az HPBW 72
+  60.50 GHz: G 12.30 dBi, Gbs 12.23, eff 0.70, el pk +1 deg, el SLL -10.0, el HPBW 18, az HPBW 72
+  61.00 GHz: G 12.62 dBi, Gbs 12.51, eff 0.72, el pk +2 deg, el SLL -10.3, el HPBW 18, az HPBW 72
+  61.62 GHz: G 13.06 dBi, Gbs 12.84, eff 0.74, el pk +2 deg, el SLL -11.1, el HPBW 18, az HPBW 72
+  62.00 GHz: G 13.36 dBi, Gbs 12.99, eff 0.75, el pk +3 deg, el SLL -11.8, el HPBW 17, az HPBW 72
+  62.40 GHz: G 13.59 dBi, Gbs 12.90, eff 0.76, el pk +4 deg, el SLL -12.4, el HPBW 17, az HPBW 72
+  63.00 GHz: G 13.61 dBi, Gbs 11.54, eff 0.76, el pk +6 deg, el SLL -11.1, el HPBW 17, az HPBW 72
+  63.40 GHz: G 13.48 dBi, Gbs 9.22, eff 0.75, el pk +9 deg, el SLL -8.5, el HPBW 15, az HPBW 72
+  63.50 GHz: G 13.46 dBi, Gbs 8.43, eff 0.75, el pk +9 deg, el SLL -7.9, el HPBW 16, az HPBW 72
+  64.00 GHz: G 13.27 dBi, Gbs 3.66, eff 0.74, el pk +11 deg, el SLL -5.8, el HPBW 15, az HPBW 72
+  Gmax(60-64, sampled) 13.61 dBi; squint 61.62-63.40: +2..+9 deg
+
+## em003_N6_qwt_L1247-1235-1222-1210-1197-1185_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_gcpw_pec_h0.1020_er3.48 | cells 4663008 | steps 641 | t 663.6018006801605
+ S11 60.25/61.55/62.0/62.61/63.48: -3.9 / -10.5 / -22.3 / -12.9 / -6.8
+ worst: B_N -3.93, B_F -10.47, B_N_ADC -6.96, B_fb -4.89, B_REQ -3.89 | Mode N(-4) FAIL | Mode F(-10) PASS | fb(-4) PASS
+ fmin 62.150 S11min -33.2  bands -10/-6/-4: [(np.float64(61.525), np.float64(62.825)), (np.float64(61.025), np.float64(66.0)), (np.float64(60.35), np.float64(66.0))]
+  60.00 GHz: G 10.70 dBi, Gbs 9.84, eff 0.62, el pk -5 deg, el SLL -11.5, el HPBW 21, az HPBW 80
+  60.25 GHz: G 11.37 dBi, Gbs 11.09, eff 0.63, el pk -3 deg, el SLL -12.9, el HPBW 20, az HPBW 78
+  60.50 GHz: G 12.00 dBi, Gbs 11.92, eff 0.65, el pk -2 deg, el SLL -12.1, el HPBW 18, az HPBW 76
+  61.00 GHz: G 12.86 dBi, Gbs 12.86, eff 0.70, el pk +0 deg, el SLL -12.4, el HPBW 17, az HPBW 74
+  61.62 GHz: G 13.35 dBi, Gbs 13.35, eff 0.75, el pk +0 deg, el SLL -12.3, el HPBW 17, az HPBW 72
+  62.00 GHz: G 13.51 dBi, Gbs 13.48, eff 0.76, el pk +1 deg, el SLL -12.4, el HPBW 17, az HPBW 72
+  62.40 GHz: G 13.58 dBi, Gbs 13.51, eff 0.77, el pk +1 deg, el SLL -12.7, el HPBW 17, az HPBW 72
+  63.00 GHz: G 13.38 dBi, Gbs 13.16, eff 0.75, el pk +2 deg, el SLL -13.1, el HPBW 18, az HPBW 72
+  63.40 GHz: G 12.96 dBi, Gbs 12.45, eff 0.72, el pk +4 deg, el SLL -13.0, el HPBW 18, az HPBW 74
+  63.50 GHz: G 12.83 dBi, Gbs 12.18, eff 0.71, el pk +4 deg, el SLL -12.6, el HPBW 18, az HPBW 74
+  64.00 GHz: G 12.30 dBi, Gbs 9.97, eff 0.69, el pk +8 deg, el SLL -7.8, el HPBW 18, az HPBW 80
+  Gmax(60-64, sampled) 13.58 dBi; squint 61.62-63.40: +0..+4 deg
+
+## em003_N6_qwt_L1247-1235-1222-1210-1197-1185_W1.605_ws0.075_ls1.347_q0.086x1.379-0.304x0.319_gcpw_pec_h0.1020_er3.48 | cells 4928040 | steps 653 | t 528.7092366218567
+ S11 60.25/61.55/62.0/62.61/63.48: -3.9 / -10.0 / -18.3 / -13.6 / -7.3
+ worst: B_N -3.94, B_F -10.00, B_N_ADC -7.45, B_fb -4.88, B_REQ -3.89 | Mode N(-4) FAIL | Mode F(-10) FAIL | fb(-4) PASS
+ fmin 62.200 S11min -22.2  bands -10/-6/-4: [(np.float64(61.575), np.float64(62.9)), (np.float64(61.05), np.float64(65.65)), (np.float64(60.325), np.float64(66.0))]
+  60.00 GHz: G 10.76 dBi, Gbs 10.20, eff 0.59, el pk -4 deg, el SLL -12.4, el HPBW 20, az HPBW 80
+  60.25 GHz: G 11.60 dBi, Gbs 11.40, eff 0.62, el pk -2 deg, el SLL -13.9, el HPBW 19, az HPBW 76
+  60.50 GHz: G 12.28 dBi, Gbs 12.20, eff 0.65, el pk -1 deg, el SLL -12.4, el HPBW 18, az HPBW 74
+  61.00 GHz: G 13.09 dBi, Gbs 13.09, eff 0.71, el pk +0 deg, el SLL -12.8, el HPBW 17, az HPBW 72
+  61.62 GHz: G 13.50 dBi, Gbs 13.50, eff 0.75, el pk +0 deg, el SLL -12.9, el HPBW 17, az HPBW 72
+  62.00 GHz: G 13.61 dBi, Gbs 13.59, eff 0.76, el pk +1 deg, el SLL -12.9, el HPBW 17, az HPBW 72
+  62.40 GHz: G 13.65 dBi, Gbs 13.59, eff 0.76, el pk +1 deg, el SLL -13.0, el HPBW 17, az HPBW 72
+  63.00 GHz: G 13.52 dBi, Gbs 13.28, eff 0.75, el pk +2 deg, el SLL -13.4, el HPBW 17, az HPBW 72
+  63.40 GHz: G 13.26 dBi, Gbs 12.68, eff 0.73, el pk +4 deg, el SLL -13.0, el HPBW 17, az HPBW 72
+  63.50 GHz: G 13.17 dBi, Gbs 12.45, eff 0.73, el pk +4 deg, el SLL -12.5, el HPBW 17, az HPBW 74
+  64.00 GHz: G 12.77 dBi, Gbs 10.40, eff 0.71, el pk +7 deg, el SLL -7.8, el HPBW 16, az HPBW 76
+  Gmax(60-64, sampled) 13.65 dBi; squint 61.62-63.40: +0..+4 deg

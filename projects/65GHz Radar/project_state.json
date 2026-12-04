@@ -131,15 +131,33 @@
       "owner": "circuit-designer"
     },
     {
-      "id": "EM-3",
-      "severity": "major",
-      "description": "2-section feeds circuit-model only; EM_003 openEMS verification; fallback chirp pre-approved",
-      "owner": "simulation-engineer"
-    },
-    {
       "id": "PARTS-1",
       "severity": "major",
       "description": "RES_004: no 33 nH/<=1 mohm inductor; XGL4020-400MEC 40 nH proposed (SIM_002 variant). Human must verify from PDFs: F1 MF-MSMF300 50C derating, D1 PMEG3050EP Rth (needs ~6 cm2 Cu), J2 PJ-202AH pin dia. LP87524J confirmed (no OTP variant helps).",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "EM-4",
+      "severity": "major",
+      "description": "EM_003: 1.5x mesh shifts RX S11 min +0.875 GHz (+1.4%); RX fails Mode N -3.08/Mode F -6.22 dB. Lengthen patches ~+22 um, retune S1/S2 in fine mesh.",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "EM-5",
+      "severity": "major",
+      "description": "EM_003: RX 2-section feed squint +4..+12 deg (QWT control +0..+4); TX +1..+6. Redesign feed or keep QWT.",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "REG-1",
+      "severity": "major",
+      "description": "EM_003: G_TX,max 12.29 dBi > 12.2 dBi; redo C-12 TX back-off (REQ-018).",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "EM-6",
+      "severity": "major",
+      "description": "EM_003: substrate h 0.0847 mm corner fails RX/TX bands; fallback chirp band also fails in fine mesh (-3.88 dB) and TX h-low (-3.34 dB).",
       "owner": "circuit-designer"
     }
   ],

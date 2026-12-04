@@ -1,0 +1,21 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "EM_003",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["openems/em003_feed.py", "openems/em003_summary.py", "openems/em003_queue.txt", "openems/em003_results.md", "openems/results/em003_summary.txt", "openems/results/em003_*", "openems/plots/em003_*", "openems/plots/em003_S11_overlay.png", "openems/logs/e3_*.log"],
+  "findings": [
+    {"severity": "major", "description": "EM-2c mesh x1.5 on RX6+2-section feed: S11 min shifts +0.875 GHz (+1.4%, limit 0.5%); in the finer mesh Mode N -3.08 dB FAIL, Mode F -6.22 dB FAIL, fallback band -3.88 dB FAIL. Nominal-mesh pass is not converged evidence; correction about +22 um on all patch L, then retune the feeds"},
+    {"severity": "major", "description": "RX 2-section feed degrades elevation squint to +4..+12 deg over 61.62-63.40 GHz (limit +/-5); a control run with the old QWT in the same script gives +0..+4. Broadside gain at 63.5 GHz 0.5 dBi"},
+    {"severity": "major", "description": "TX4 G_TX,max 12.29 dBi > 12.2 dBi limit (sampled); C-12 back-off must be redone"},
+    {"severity": "major", "description": "h 0.0847 mm corner: RX Mode N -3.55 / Mode F -7.09, TX -2.54 / -6.58 dB FAIL; TX h 0.1193 Mode F -9.16 FAIL"},
+    {"severity": "minor", "description": "75 um series line (ANT-FAB-1): RX Mode N -3.94 FAIL, Mode F -10.00 (0 margin); TX Mode F -9.79 FAIL; squint +0..+4 deg PASS"},
+    {"severity": "info", "description": "Nominal mesh: RX Mode N -4.66 / Mode F -12.80 PASS; TX Mode N -4.43 / Mode F -11.64 PASS; RX G(62 GHz) 13.53 dBi PASS vs 13.5"},
+    {"severity": "info", "description": "EM_003-d tuning not run (nominal passed; tuning should be done in the converged mesh)"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": ["REQ-001a", "REQ-018"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": false
+}
