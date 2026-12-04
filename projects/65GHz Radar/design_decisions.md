@@ -11,3 +11,5 @@
 | 2026-12-03 | 0.3 | Substrate: Rogers RO4835IND LoPro 4 mil on L1, hybrid with FR-4, ≥4 layers, immersion silver | Proven on TI ISK | antenna_research_report.md | User |
 | 2026-12-03 | 0.3 | PDN: LP87524J architecture from RES_001 carried over (same rails/ripple limits); AOPEVM layout not reused (different ball map) | RES_002 PDN check | antenna_research_report.md | Orchestrator |
 | 2026-12-03 | 0.3 | Add 60 GHz S11 test coupons/launches for possible lab measurement | User may have lab access | — | User |
+
+| 2026-12-03 | ANT-1 antenna bandwidth: user chose Option A + D (RES_003). Keep Mode N 8.4 cm; REQ-001a relaxed to S11 ≤ −4 dB for Mode N only (Mode F stays ≤ −10 dB); per-board chirp start-frequency calibration; run stagger-tune experiment (EM_002). VNA unknown: plan both coupon and corner-reflector calibration. | User |

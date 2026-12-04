@@ -1,0 +1,19 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_003",
+  "revision": "0.3",
+  "status": "completed",
+  "artifacts": ["research/antenna_bandwidth_options.md"],
+  "findings": [
+    {"severity": "major", "description": "Tolerance (+/-0.8 GHz) and mesh uncertainty (+0.5-0.8 GHz) exceed the 1.1 GHz antenna band: every option, including Far mode, needs per-board chirp start-frequency calibration"},
+    {"severity": "major", "description": "Narrowing Near sweep: dR 12.5/15.4/18.7 cm for 1.2/0.975/0.80 GHz sampled band; keeping 8.4 cm needs Mode N REQ-001a rewording (EM_001 columns are <= -4 dB over about 3 GHz; round-trip edge loss 4-5.5 dB, absorbed by ~16 dB extra Mode N link margin)"},
+    {"severity": "medium", "description": "Thicker laminate bandwidth estimates (RO3003 5 mil about 1.5 GHz, 10 mil about 2.8-3.3 GHz column) are closed-form scaling calibrated once to openEMS, not simulated"},
+    {"severity": "medium", "description": "All literature figures come from search summaries; PDFs could not be decoded, so substrate and measured-vs-simulated status are unconfirmed"},
+    {"severity": "minor", "description": "TI IWR6843ISK S11/bandwidth not found in any accessible TI document; TI explanation is inference only"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

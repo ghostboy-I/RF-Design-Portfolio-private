@@ -54,8 +54,8 @@
     },
     {
       "id": "ANT-1",
-      "severity": "major",
-      "description": "EM_001: single-layer 4 mil patch cannot cover Mode N (column BW ~1.1 GHz vs 3.23 GHz); Mode F marginal fail (-9.2 dB edge). Needs antenna change or narrower Near sweep",
+      "severity": "minor",
+      "description": "Antenna bandwidth: decided A+D (Mode N S11<=-4 dB, per-board fc calibration); EM_002 stagger-tune pending",
       "owner": "user"
     },
     {
@@ -122,6 +122,12 @@
       "id": "PWR-1",
       "severity": "minor",
       "description": "Input current up to 1.2 A; revisit >=1 A adapter (REQ-015)",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "CAL-1",
+      "severity": "major",
+      "description": "Per-board chirp start-frequency calibration procedure needed (coupon VNA + corner-reflector fallback)",
       "owner": "circuit-designer"
     }
   ],

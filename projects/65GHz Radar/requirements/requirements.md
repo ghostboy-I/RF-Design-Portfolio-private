@@ -6,7 +6,7 @@ Purpose: short-range FMCW radar for detecting and tracking people.
 | ID | Requirement | Value / Limit | Verification method | Source |
 |---|---|---|---|---|
 | REQ-001 | Radar sensor IC | TI IWR6843 (FCCSP, external antennas), single chip, 3TX/4RX | Review | User (rev 0.3) |
-| REQ-001a | Antennas | PCB microstrip patch arrays (series-fed/phased sub-arrays) on low-loss RF substrate, 60–64 GHz, S11 ≤ −10 dB over chirp band | EM simulation + VNA measurement | User (rev 0.3) |
+| REQ-001a | Antennas | PCB microstrip patch arrays (series-fed/phased sub-arrays) on low-loss RF substrate, 60–64 GHz, S11 ≤ −10 dB over the Mode F sampled band; Mode N: S11 ≤ −4 dB over its sampled band (round-trip edge loss absorbed by Mode N link margin, RES_003). Chirp start frequency calibrated per board (VNA on coupons, or corner-reflector scan if no VNA) | EM simulation + VNA measurement | User (rev 0.3) |
 | REQ-001b | Antenna goal: range margin | Higher RX element gain than AOP to improve Far-mode (20 m) link margin; TX EIRP still ≤ 10 dBm | Link budget + EM sim + field test | User (rev 0.3) |
 | REQ-001c | Antenna goal: angular resolution | Azimuth resolution finer than AOP ≤ 15° azimuth at broadside (14.3° expected; ~16.5° at ±30° accepted); elevation retained | Calculation + measurement | User (rev 0.3) |
 | REQ-002 | Waveform | FMCW chirps | Review | User |
@@ -44,4 +44,5 @@ Purpose: short-range FMCW radar for detecting and tracking people.
 - U-10: FCC 15.255 rule text must be verified verbatim; certification path open (prototype first).
 - U-11: Link margin for Mode F at 20 m with 10 dBm EIRP is thin (estimate ±5 dB); confirm by field test.
 - U-12: RESOLVED 2026-12-03 — openEMS installed (~/opt/openEMS, venv python); verified on tutorial patch. Was: openEMS not installed on this machine; LTspice cannot verify antennas. Tool choice needed before G4.
+- U-14: Per-board fc calibration required (RES_003); 60 GHz VNA availability unknown, so both coupon (VNA) and corner-reflector methods are planned.
 - U-13: 60 GHz test equipment maybe available (university/lab): include S11 test coupons and launches on PCB.
