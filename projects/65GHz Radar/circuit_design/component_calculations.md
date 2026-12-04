@@ -1,11 +1,15 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.4 candidate (PDN only)** | Task CD_003 (rev 0.3: CD_002) | circuit-designer | 2026-12-03. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.4 candidate** | Task **CD_004** (previous: CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-03. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
 | Rev | Section | Change |
 |---|---|---|
+| 0.4 (CD_004) | C-4.0 (new) | User rejected FW-2 (boot-time I2C VSET write). Buck2/Buck3 run at the OTP defaults 1.000 / 1.800 V. 1.0 V: L5 DCR <= 1.0 mohm, PCB <= 1.0 mohm (series R 5 -> 2 mohm). 1.8 V: R92 deleted, L6 DCR <= 5 mohm, C52 100 uF polymer (ESR 25-40 mohm) restored as damper. R45/R46 deleted. C27 (2nd 1.0 V polymer) = DNP option. Supersedes the VSET parts of C-4.2, C-4.5, C-4.9 |
+| 0.4 (CD_004) | C-4.7, C-4.10 | PDN-3: Buck2 236.4 uF accepted by the user pending TI; Buck3 rises to 203.8 uF (new deviation, needs approval). TI E2E question text drafted (C-4.10.1); loop-stability check added to the simulation handoff (PDN-S13) |
+| 0.4 (CD_004) | C-2.2, C-7 | PWR-1: supply is a 5 V >= 2 A barrel jack only; USB = data/UART (CP2105 bus-powered). D2 deleted; D1 = single >= 5 A Schottky (Tj 85 C worst); F1 hold >= 2 A; J2 >= 2.5 A |
+| 0.4 (CD_004) | C-11.1 (new), C-13 | ANT-1: graded patch lengths adopted (EM_002 lin2c / lin_tx); 2-section stepped-impedance feed transformers designed for RX6 and TX4 from the EM_002 column impedance; chirp fallback for the Mode N low edge |
 | 0.4 (CD_003) | C-2 | PWR-1: worst-case input current 1.59 A (Table 7-3 maxima, eta 0.80, 4.75 V); adapter >= 2 A; F1 hold >= 2.0 A at 50 C |
 | 0.4 | C-4 | Rewritten for F-1, F-2, F-3, F-5, PDN-3, F-4 (sections C-4.1 to C-4.10). Rev 0.3 C-4 text kept below it as "C-4 (rev 0.3)" |
 | 0.4 | C-5, C-6, C-7 | New parts C24, C25, C33 (new grade), C90/C91, R90/R91, L5/L6; D1/F1 at the new input current |
@@ -53,6 +57,19 @@ Input path: VUSB = 0.35 V + 0.27 ohm x I + P_in/I (D1 0.35 V + 0.15 ohm, F1 0.12
 | typical (Table 7-4 1.75 W + 0.35 W aux, eta 0.80) | 4.75 V | 2.6 W | 0.55 A | |
 
 Decision: **supply requirement 5 V, >= 2 A** (1.59 A x 1.25 margin = 2.0 A); USB-C 5 V/3 A adapter recommended. A 1 A adapter (CD-Q4) and a 500 mA USB port are not sufficient for the worst case. F1 must hold >= 2.0 A at 50 C (MF-MSMF110-2, 1.1 A hold at 23 C, is replaced; part TBD, RQ-1). J2 must be rated >= 2.5 A (PJ-002AH-SMT rating [U] 2 A: confirm or replace). USB-C receptacle J1 5 A [U] is sufficient. O-3 (USB inrush, ~63 uF on VBUS) is unchanged and remains an observation: with a >= 2 A USB-C adapter as the supported source, USB 2.0 port inrush limits are not applied (recorded assumption).
+### C-2.2 Rev 0.4 (CD_004) supply: 5 V barrel only (user decision 3)
+
+Source: 5 V +/-5 % adapter, rated >= 2 A, on J2. USB-C J1 carries data only; VBUS powers only U5 CP2105 (bus-powered, about 20 mA [U]) and is not connected to VIN_5V, so there is no back-feed path and no OR-ing diode D2.
+Input path model: D1 Schottky 0.30 V + 0.06 ohm [E, class requirement below], F1 0.05 ohm [E]. P_out = 4.98 W (Table 7-3 maxima) + 0.1 W margin = 5.08 W. Solve 0.11 I^2 - (V - 0.30) I + P_out/eta = 0.
+
+| eta | V_adapter | I_in | VIN_5V | P(D1) = 0.30 I + 0.06 I^2 | Tj(D1) = 50 C + P x 60 C/W | P(F1) |
+|---|---|---|---|---|---|---|
+| 0.80 | 4.75 V | **1.48 A** | 4.29 V | 0.58 W | **85 C** | 0.11 W |
+| 0.85 | 4.75 V | 1.39 A | 4.30 V | 0.53 W | 82 C | 0.10 W |
+| 0.80 | 5.25 V | 1.32 A | 4.81 V | 0.50 W | 80 C | 0.09 W |
+
+D1 requirement: IF(AV) >= 5 A (1.48 A = 30 %), VR >= 20 V (5.25 V = 26 %), VF <= 0.40 V at 2 A / 25 C, RthJA <= 60 C/W on the board copper, Tj max >= 150 C -> Tj 85 C vs 125 C derated limit: **pass, 40 C margin** (rev 0.4 CD_003 PMEG3030EP estimate 144-191 C: FAIL; closed). Part TBD (RQ-1). Alternative with lower loss: P-MOSFET reverse-polarity switch (P < 0.1 W), not adopted because no datasheet was opened.
+Adapter rating 2 A / 1.48 A = 1.35 x margin. F1 hold >= 2.0 A at 50 C (1.48 A = 74 % of hold). J2 rated >= 2.5 A (1.48 A = 59 %).
 PMIC loss at the worst case: P_in - P_out = 6.22 - 4.98 = 1.24 W (eta 0.80) -> Tj(U2) = 50 + 1.24 x 34.6 = **93 C** vs 125 C derated: pass (32 C margin). Typical (0.37-0.52 W): 68 C as before.
 
 ## C-3 Buck ripple and inductor stress (input to the behavioural model)
@@ -77,6 +94,70 @@ At current limit (fault), ILIM_FWD max Buck2 = 6.0 A [V] equals the IHLP typical
 Rev 0.4 replaces the rev 0.3 C-4 analysis. The rev 0.3 text is kept below as C-4 (rev 0.3) for traceability.
 Inputs: SIM_001 findings F-1 to F-5 (`ltspice/failure_analysis.md`), SIM_001 calibrated buck (CAL_RIPPLE: buck-capacitor ESL 0.9 nH; CAL_LOOP: KS = 10, i.e. KP 20, KI 2e5, gives -43/+42 mV against the datasheet +/-40 mV for 0.1 -> 2 A), SWRS219F 7.4 window 0.95-1.05 V and Table 7-2 [V via RES_001], SNVSAW2B accuracy +/-2 % for VOUT >= 1 V, VSET 5 mV steps [V via CD_002].
 Tools: Python/numpy closed-form AC and ripple model (checked against SIM_001: 1.0 V tone 4.75 uVrms vs 4.36 uVrms LTspice, i.e. 0.7 dB pessimistic; 1.8 V tone 12.5 vs 9.5 uVrms, 2.4 dB pessimistic); LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001 buck (C-4.9). The sub-network bench reproduced SIM_001 at nominal (VDD_1V0_RF min 0.9526 V vs 0.9523 V; max 1.0194 vs 1.0198 V).
+
+### C-4.0 Rev 0.4 CD_004: rail windows with NO firmware action (user decision 1)
+
+Requirement: every rail inside its SWRS219F window from power-up with Buck2/Buck3 at the LP87524J OTP defaults **1.000 V / 1.800 V** [V SNVSAW2B default table, research_report.md line 29]. FW-2, R45, R46 are deleted.
+
+Options evaluated:
+| Option | Result | Decision |
+|---|---|---|
+| (a) Other LP8752x OTP variant with higher Buck2/Buck3 defaults | SNVSAW2B covers LP87524B/J/P-Q1. The B and P default tables were **not opened** in CD_002-CD_004, and no orderable with a 1.010 V / 1.820 V default is documented in the project. Not adopted (would be an invented spec). Research item RQ-2 below | not adopted; RQ-2 |
+| (b) Lower-loss / lower-droop path at nominal 1.000 / 1.800 V | 1.0 V: positive margin in the designer sweep; 1.8 V: large margin with the polymer damper | **adopted** |
+| (c) FB offset (resistor in the FB path) | FB pin input current/impedance not documented [U]; result would be uncontrolled | rejected |
+| (d) Remote sense through L5 | unstable in the behavioural loop (C-4.6) | rejected (R48 DNP kept) |
+
+#### C-4.0.1 1.0 V (VDD_1V0_RF 0.95-1.05 V)
+Changes: L5 33 nH +/-20 %, **DCR <= 1.0 mohm max** (was 3.0), Isat >= 6 A; PCB VB2_1V0 -> U1 balls **<= 1.0 mohm** (was 2.0; LC-1). R_s = 2.0 mohm (was 5.0).
+DC terms: drop at 2.0 A = 4.0 mV (was 10.0); excursion share (2.0 - 0.6) x 2 mohm = 2.8 mV (was 7.0). L5 loss 2.0^2 x 1 mohm = 4 mW.
+PCB check: 1 oz Cu 0.5 mohm/sq; a 10 mm wide x 15 mm long plane = 1.5 sq = 0.75 mohm, plus >= 8 parallel vias at L5 and at the ball groups [E] -> <= 1.0 mohm is achievable on a plane; layout must report it (LC-1).
+Designer LTspice 26.1.1 sweep (1.0 V sub-network, Buck2 averaged KS 10, 32 corners: setpoint +/-2 %, ceramic C x0.8/1, L5 x0.8/1.2, ceramic ESR x1/2, C33 ESR 10/25 mohm, 1.4 A step, 100 ns edges; **not of record**):
+
+| Run | Network | V_set | Worst min | Worst max | Excursion max |
+|---|---|---|---|---|---|
+| I0 (= CD_003 H8) | R_s 5 mohm | 1.000 | 0.9479 (-2.1 mV) | 1.0346 | 46.7 mV |
+| **I1 (rev 0.4 CD_004)** | **L5 33 nH, R_s 2 mohm** | **1.000** | **0.9512 (+1.2 mV)** | **1.0391 (+10.9 mV)** | 47.8 mV |
+| I3 | R_s 1.5 mohm | 1.000 | 0.9518 (+1.8) | 1.0398 | 48.0 |
+| I4 | L5 27 nH, R_s 2 mohm | 1.000 | 0.9528 (+2.8) | 1.0375 | 44.7 |
+| I5 | L5 22 nH, R_s 2 mohm | 1.000 | 0.9541 (+4.1) | 1.0362 | 42.1 |
+| **I7 (C27 option)** | I1 + second 100 uF polymer (C27) | 1.000 | **0.9566 (+6.6 mV)** | 1.0337 (+16.3) | 37.1 |
+
+4 MHz ripple and peaking (closed form, SIM_001-calibrated source, worst of fsw 3.6/4.0/4.4 MHz, C x0.8, L x0.7, ESR x2):
+| Network | Worst margin vs 11 uVrms | Peaking (C33 ESR 10 / 25 mohm) |
+|---|---|---|
+| R_s 5 mohm, 33 nH (CD_003) | +4.5 to +4.7 dB | +2.6 / +1.2 dB |
+| **R_s 2 mohm, 33 nH (chosen)** | **+4.5 to +4.7 dB (unchanged; DCR does not set the 4 MHz loss)** | **+4.7 / +2.7 dB (<= 6 dB)** |
+| R_s 2 mohm, 27 nH | +2.7 to +3.0 dB | +4.0 / +2.3 dB |
+| R_s 2 mohm, 22 nH | +1.0 to +1.2 dB | +3.3 / +1.9 dB |
+(These corners include L x0.7; CD_003's +5.6 to +5.8 dB used L x0.8. LTspice was 0.7 dB less pessimistic in SIM_001.)
+
+Decision: **L5 33 nH, R_s 2 mohm, V_set 1.000 V (OTP)**: worst 0.9512-1.0391 V in the designer sweep. Lower L buys DC margin only by spending 4 MHz ripple margin (about 1.6 mV per 1.8 dB), so L is kept. **The +1.2 mV low-side margin is smaller than the behavioural-model uncertainty (F-4, KS 10 vs KS 1)**: finding CD4-1 (MAJOR). Ways to widen it, in order of preference: (1) TI chirp-current data (C-4.10 item 6): the 1.4 A / 100 ns step is [E]; (2) fit **C27** (second 100 uF polymer, footprint provided, DNP): +6.6 mV, but Buck2 becomes 336.4 uF nominal, beyond the 236 uF the user accepted, so it needs user approval and the TI answer; (3) RQ-2 OTP variant if TI documents one.
+
+#### C-4.0.2 1.8 V (VDD_1V8_RF / VCO / CLK 1.71-1.90 V)
+Changes: **R92 deleted**; L6 0.15 uH +/-20 %, **DCR <= 5 mohm max**, Isat >= 2.5 A; **C52 100 uF polymer, ESR 25-40 mohm** restored at VDD_1V8_RF as the damper (rev 0.3 used a 100 uF/40 mohm polymer in the same place). PCB 3 mohm unchanged. R_s = 8 mohm (was 28).
+Why: with only ~37 uF at the pins, Z0 = sqrt(150 nH / 37 uF) = 64 mohm, so ceramic R-C dampers and series R are weak or cost DC (series R costs 0.64 mV of VCO min per mohm, CD_003 E3/E4). A polymer with ESR near Z0 of the new network (Z0 = sqrt(150 nH / 137 uF) = 33 mohm) damps it with no DC drop.
+DC: drop at 0.85 A = 0.85 x 8 mohm = 6.8 mV (was 23.8). L6 loss 0.85^2 x 5 mohm = 3.6 mW. R92 loss (11 mW) removed.
+Closed form (same model and corners as CD_003 C-4.9 rows; this model gives the CD_003 network +7.8 dB worst ripple margin and +7.2 dB ideal-source peaking):
+| Network | 4 MHz worst margin vs 13 uVrms | Peaking (ideal source) |
+|---|---|---|
+| CD_003: L6 150 nH, 25 + 3 mohm, no polymer | +7.8 dB | +7.2 dB |
+| L6 150 nH, 8 mohm, no damper | +7.8 dB | +14.5 dB (rejected) |
+| L6 150 nH, 8 mohm, C51 as R-C damper (30-80 mohm) | +3.1 to +4.6 dB | +8.2 to +11.1 dB (rejected) |
+| **L6 150 nH, 8 mohm, C52 100 uF ESR 25 / 40 mohm (chosen)** | **+8.8 / +8.5 dB** | **+3.9 / +2.7 dB** |
+| L6 150 nH, 8 mohm, 47 uF ESR 40 mohm | +8.5 dB | +5.9 dB |
+
+Designer LTspice 26.1.1 sweep (1.8 V sub-network, as CD_003 E3: 32 corners, setpoint +/-2 %, C x0.8/1, L x0.7/1.3 on L6/FB3/FB4, DCR x1/1.3, ESR x1/2, 1 us edges, **V_set 1.800 V**; not of record):
+| Run | Network | VDD_1V8_RF min / max | VCO min | CLK min | Result |
+|---|---|---|---|---|---|
+| J0 (= CD_003 E3) | 25 + 3 mohm, no polymer | 1.7122 / 1.8482 | 1.7012 (-8.8 mV) | 1.7039 | fail |
+| **J5** | **5 + 3 mohm, C52 100 uF / 25 mohm** | **1.7433 / 1.8447** | **1.7359 (+25.9 mV)** | **1.7385 (+28.5)** | pass |
+| **J6** | **5 + 3 mohm, C52 100 uF / 40 mohm** | **1.7429 / 1.8449 (+55 mV to 1.90)** | **1.7345 (+24.5 mV)** | **1.7371 (+27.1)** | pass |
+| J7 | 5 + 3 mohm, 47 uF / 40 mohm | 1.7383 / 1.8492 | 1.7299 (+19.9) | 1.7325 | pass, peaking 5.9 dB |
+Decision: J5/J6 network. Cost: Buck3 total capacitance 103.8 -> **203.8 uF nominal** (PDN-3 deviation, finding CD4-2; same TI question as Buck2). J7 (47 uF, 150.8 uF) is the fallback if TI sets a lower ceiling.
+
+Full-netlist nominal sanity run (pdn.cir rev 0.4 CD_004, SCEN 3 averaged, 1 us edges, VO2 1.000 / VO3 1.800, LTspice 26.1.1; not of record): VDD_1V0_RF 0.9737-1.0166 V, VB2_1V0 min 0.9851 V, VDD_1V8_RF 1.7817-1.8067 V, VCO min 1.7759 V, CLK min 1.7779 V, VDD_1V2 1.1816-1.2236 V, VDD_3V3 min 3.2999 V, VIN_5V min 4.572 V, barrel input 0.840 A avg / 1.162 A peak (conduction-loss model).
+
+RQ-2 (research-engineer): open SNVSAW2B's device-comparison/default table for LP87524B-Q1 and LP87524P-Q1 (and any LP8752x orderable) and report Buck2/Buck3 default VOUT, current, FPWM and start-up delays. If a variant defaults to Buck2 1.005-1.015 V with otherwise identical rails, it would add 5-15 mV low-side margin with no firmware; adopting it is a component change that needs approval.
 
 ### C-4.1 Window budget (why rev 0.3 failed)
 
@@ -143,7 +224,7 @@ Conclusions:
 3. All networks inside the 100 uF/phase limit give 80-94 mV of excursion (A-series), i.e. F-1 cannot be closed inside the limit with the [E] 1.4 A step (C-4.7).
 4. Remote sense through the filter destabilised the behavioural loop at some corners (excursion up to 218 mV, C3/C4). Not adopted (C-4.6).
 
-### C-4.5 Set-point choice (V_set = 1.010 V)
+### C-4.5 Set-point choice (V_set = 1.010 V) - **superseded by C-4.0 (CD_004): V_set = 1.000 V OTP, no write**
 
 The excursion is not symmetric about V_set: the DC drop pulls both min and max down. With the rev 0.4 network (H6/H8 in C-4.4) the worst low corner at V_set = 1.000 V sits at 0.9479 V and the worst high corner at 1.0346 V: the band is centred about 9 mV low (the DC drop at 2 A and the asymmetric droop). Raising V_set by two 5 mV codes to 1.010 V moves both by about +10 mV:
 - worst min (setpoint -2 %) = **0.9577 V** (margin **+7.7 mV** to 0.95 V)
@@ -182,7 +263,7 @@ Rev 0.4: parallel R-C damper C90 (4.7 uF 0603, 3.5 uF effective at 1.8 V [E]) + 
 H(4 MHz) unchanged at -48.9 dB. R90 power: the damper carries only the ripple/noise current (< 1 mA rms [E]), P < 1 uW; 1 % tolerance changes the peak by < 0.1 dB. DC: no DC current in the damper, so VCO/CLK DC levels are unchanged (VCO 0.05 A x 0.1 ohm = 5 mV across FB3).
 C90 voltage stress 1.8 V on 6.3 V = 29 %.
 
-### C-4.9 1.8 V filter (F-5) and designer sanity runs
+### C-4.9 1.8 V filter (F-5) and designer sanity runs - **R92, VSET 1.820 V and C52 removal superseded by C-4.0.2 (CD_004)**
 
 Rev 0.4: C25 second local 22 uF; L6 0.15 uH with DCR <= 10 mohm in series with **R92 15 mohm** (total series R 25 mohm nominal, the same damping resistance as the rev 0.3 bead DCR); C50, C51 2 x 22 uF; C53-C56 4 x 1 uF; C59, C60 2 x 100 nF; C52 removed; VCO/CLK dampers (C-4.8); **Buck3 VSET 1.820 V** via the FW-2 I2C write.
 Why R92: with C52 removed the 1.8 V filter is damped by its series resistance. Closed-form peaking (worst corner) vs total series R: 15 mohm +7.6 dB, 20 mohm +6.4 dB, 25 mohm +5.4 dB, 32.5 mohm +4.1 dB. A discrete 1 % resistor fixes the damping independently of the inductor's DCR. R92 power = 0.85^2 x 0.015 = 11 mW; R92 value is to be re-trimmed so that DCR(L6) + R92 = 25 mohm +/-5 mohm once L6 is selected.
@@ -219,6 +300,25 @@ Full-netlist nominal sanity run (pdn.cir rev 0.4 as delivered, SCEN 3 averaged, 
 5. Breakdown of the +/-2 % output accuracy (unit-to-unit vs temperature vs load/line), and confirmation that BUCK2 VSET and PGOOD window registers reload from OTP at every power-up.
 6. From the IWR6843 side (TI mmWave): the 1-V bypass rail current profile per chirp (step size and di/dt in TDM with one TX), to replace the [E] 1.4 A step.
 7. Efficiency curves at VIN 5 V for 1.0/1.8/1.2/3.3 V (REQ-015; C-2 uses 0.80-0.85 [E]).
+8. (CD_004) Default VOUT of the LP87524B-Q1 / LP87524P-Q1 OTP variants and any orderable with Buck2 default above 1.000 V (RQ-2).
+
+#### C-4.10.1 Draft TI E2E post (Power management forum; user decision 2) - to be posted by a human
+
+> **Title:** LP87524J-Q1: output capacitance above 100 uF per phase on Buck2/Buck3 behind an LC post-filter (IWR6843 1.0 V RF rail, LDO bypass)
+>
+> We power an IWR6843 (1.0 V RF rail in LDO-bypass mode, 0.95-1.05 V window) from an LP87524J-Q1 at the OTP defaults (Buck2 1.000 V FPWM, Buck3 1.800 V FPWM, fsw 4 MHz, L = 0.47 uH IHLP1616AB-1A, VIN 4.3-4.8 V). Local sense at the Buck output (FB_B2 at the local capacitors).
+> Buck2 output: 3 x 22 uF X7R 1206 local (about 60 uF effective), then a 33 nH power inductor (DCR 1 mohm), then at the radar: 3 x 22 uF X7R 0805, 100 uF polymer (ESR 10-25 mohm), 4 x 1 uF, 4 x 100 nF. Total 236 uF nominal (about 218 uF effective). Load: 0.6 A static plus a 1.4 A chirp step (estimate), 100 ns-1 us edges, 59 us on / 89 us period.
+> Buck3 output: 2 x 22 uF local, 150 nH (5 mohm), then 2 x 22 uF, 100 uF polymer (ESR 25-40 mohm), 4 x 1 uF, 2 x 100 nF, two 0.5 uH ferrite sub-filters with 1 uF + 100 nF + (4.7 uF + 0.68 ohm). Total about 204 uF nominal. Load 0.30 A + 0.45 A step.
+> SNVSAW2B section 6.5 lists 100 uF maximum total output capacitance per phase.
+> 1. Is the 100 uF limit nominal or effective capacitance, and does capacitance behind a 33-150 nH series inductor count fully?
+> 2. Is Buck2/Buck3 stable (phase margin, crossover) with the networks above? Can TI run them in the LP87524 SIMPLIS model or share loop data so we can check it ourselves?
+> 3. Is soft-start or current-limit behaviour at start-up affected (inrush into about 220 uF at 3.8 mV/us is about 0.84 A)?
+> 4. What 0.6 -> 2.0 A load-step response should we expect with this output network?
+> 5. How does the +/-2 % output accuracy split into unit-to-unit, temperature and load/line?
+> 6. Do any LP87524x OTP variants have a Buck2 default above 1.000 V?
+> Thank you.
+
+Inrush check for item 3: I = C dV/dt = 220 uF x 3.8 mV/us = 0.84 A (Buck2) and 0.77 A (Buck3, 203 uF), below the 4 A / 2.5 A rated currents [E].
 
 
 ## C-4 (rev 0.3, superseded, kept for traceability) RF rail filters (PDN-1) and the 1.0 V DC budget
@@ -270,6 +370,7 @@ PDN-2 options: (a) Buck2 VSET 1.010-1.015 V via I2C (5 mV steps [V]); Vmax then 
 | T520B 100 uF 6.3 V polymer (C33, C52) | 1.84 V | 6.3 V | 29 % | OK (KEMET polymer derating 80-90 % <= 10 V [S]) |
 | **Rev 0.4:** C24/C25 22 uF 10 V X7R 1206 | 1.84 V | 10 V | 18 % | OK |
 | **Rev 0.4:** C33 100 uF 6.3 V polymer, ESR <= 25 mohm (1.0 V only) | 1.03 V | 6.3 V | 16 % | OK |
+| **Rev 0.4 CD_004:** C52 100 uF 6.3 V polymer, ESR 25-40 mohm (1.8 V); C27 option as C33 | 1.84 V / 1.04 V | 6.3 V | 29 % / 17 % | OK |
 | **Rev 0.4:** C90/C91 4.7 uF 6.3 V X5R 0603 | 1.84 V | 6.3 V | 29 % | OK (effective C ~3.5 uF at 1.8 V [E], used in C-4.8) |
 | 1 uF / 100 nF 0402 | 3.37 V | 6.3-16 V | <= 53 % | 3.3 V-rail 1 uF must be >= 10 V (C73, C76, C80-C83) |
 | C71/C72 12 pF C0G 50 V | 1.8 V | 50 V | < 4 % | OK |
@@ -289,15 +390,17 @@ PDN-2 options: (a) Buck2 VSET 1.010-1.015 V via I2C (5 mV steps [V]); Vmax then 
 | R6 1 k (CP2105 VBUS) | input current ~ uA [U] | ~0 | 63 mW | ~0 |
 | R3 1 M | ESD transient only | ~0 | 63 mW | ~0 |
 | **Rev 0.4:** R90/R91 0.68 ohm | damper current < 1 mA rms [E] | < 1 uW | 63 mW [U] | ~0 |
-| **Rev 0.4:** R45-R48 0 ohm | I2C / FB sense, < 1 mA | ~0 | | |
-| **Rev 0.4:** L5 (DCR 3 mohm) / L6 (DCR 25 mohm) | 2.0^2 x 0.003 / 0.85^2 x 0.025 | 12 / 18 mW | part TBD | |
+| **Rev 0.4:** R47-R48 0 ohm (R45/R46 deleted in CD_004) | FB sense, < 1 mA | ~0 | | |
+| **Rev 0.4 CD_004:** R92 | deleted | | | |
+| **Rev 0.4 CD_004:** L5 (DCR 1 mohm) / L6 (DCR 5 mohm) | 2.0^2 x 0.001 / 0.85^2 x 0.005 | 4 / 3.6 mW | part TBD | |
 
 ## C-7 Semiconductor stress (other than U1/U2)
 
 | Ref | Stress | Rating | Ratio |
 |---|---|---|---|
 | D1/D2 Schottky (PMEG3030EP [U ratings]) | I = 0.52 A, VR = 5.25 V; P = 0.52 x ~0.45 V = 0.23 W | 3 A / 30 V [U] | 17 % I, 18 % V |
-| **Rev 0.4** D1/D2 at the worst-case 1.59 A (C-2.1) | P = 0.35 x 1.59 + 0.15 x 1.59^2 = 0.94 W (idealised model) | 3 A [U] | 53 % I; **Tj = 50 + 0.94 x (100-150 C/W [U]) = 144-191 C: FAIL against 125 C if sustained.** At the chirp-average current (0.8-1.05 A [E]) P = 0.38-0.53 W, Tj 88-130 C. Open item PWR-2: confirm PMEG3030EP RthJA/Vf from the Nexperia datasheet, or use a larger Schottky / ideal-diode OR-ing |
+| **Rev 0.4 CD_004** D1 (single, barrel path; D2 deleted) | 1.48 A, VR 5.25 V; P 0.58 W | >= 5 A / >= 20 V [requirement] | 30 % I, 26 % V; Tj 85 C at RthJA 60 C/W (C-2.2): pass |
+| **Rev 0.4 CD_003 (superseded)** D1/D2 at the worst-case 1.59 A (C-2.1) | P = 0.35 x 1.59 + 0.15 x 1.59^2 = 0.94 W (idealised model) | 3 A [U] | 53 % I; **Tj = 50 + 0.94 x (100-150 C/W [U]) = 144-191 C: FAIL against 125 C if sustained.** At the chirp-average current (0.8-1.05 A [E]) P = 0.38-0.53 W, Tj 88-130 C. Open item PWR-2: confirm PMEG3030EP RthJA/Vf from the Nexperia datasheet, or use a larger Schottky / ideal-diode OR-ing |
 | **Rev 0.4** F1 | 1.59 A worst case | hold >= 2.0 A at 50 C (requirement) | <= 80 % |
 | D3 SMF5.0A | VWM 5.0 V vs VIN_5V max 5.25 V (no load, D1 drop near 0) | VBR min 6.4 V [S] | Stand-off is exceeded by 0.25 V at USB max with no load: leakage rises but no clamp. Minor (TVS-1); a 5.5-6.0 V stand-off TVS (SMF6.0A) is the alternative |
 | F1 MF-MSMF110-2 | 0.52 A vs hold 1.1 A at 23 C; hold derates at 50 C [U ~0.85 A] | | ~60 % at 50 C [E] |
@@ -371,6 +474,28 @@ Closed form gives about 1.3 GHz (2.1 %) single-patch bandwidth; series-fed reson
 - Mode N: **not achievable over the full ramp by the closed-form estimate**; marginal even over the sampled band.
 Mitigations (decision for the orchestrator/user): (1) interpret REQ-001a over the sampled (ADC-valid) band and centre both chirps on f0 (C-13); (2) inset/QWT matching plus a stagger-tuned column (patches at slightly different lengths) to broaden S11; (3) travelling-wave (matched-load) series column instead of resonant; (4) RO3003 5 mil (lower Dk -> about 2.7 % by the same formula [E]) - a G2 material change; (5) shorten RX columns to 4 patches (bandwidth gain is small, gain loss 1.8 dB).
 openEMS step 1-2 results decide this; no amount of firmware changes the antenna bandwidth.
+
+## C-11.1 Rev 0.4 CD_004: graded columns and 2-section feed transformers (ANT-1, user decision 4)
+
+**Adopted patch lengths (EM_002, nominal mesh, feed end first; add the EM-2c absolute correction of about +15-20 um to all after a converged-mesh run):**
+RX6: 1.247 / 1.235 / 1.222 / 1.210 / 1.197 / 1.185 mm. TX4: 1.230 / 1.217 / 1.205 / 1.192 mm. W 1.605 mm. Series line as simulated in EM_002 (ls 1.357 mm at ws 0.059 mm); the 75 um / 89 ohm line (ls 1.347 mm, EM_001) must be re-checked with the graded columns (EM_003-c).
+
+**Method.** Column input impedance Z_col(f) at the patch-1 edge was de-embedded from the EM_002 port-plane Zin (`results/em002_N6_qwt_L1247-..._S11.csv`, `em002_N4_qwt_L1230-..._S11.csv`) by removing 3.0 mm GCPW (50.2 ohm, eeff 2.65), 0.15 mm MSL (50.65 ohm, eeff 2.80) and the QWT (EM-0 line data), as in `openems/deembed_col.py`. Check: re-applying the QWT reproduces EM_002 (RX worst B_N -3.92 dB vs -3.9; TX -3.09 vs -3.1). Line model: Hammerstad-Jensen microstrip (h 0.102 mm, er 3.48; 0.254 mm -> 47.2 ohm vs EM-0 47.9; 0.182 mm -> 57.9 vs 58.3), eeff scaled x1.023 to the EM-0 value at 62.4 GHz. Two cascaded microstrip sections (widths 0.085-0.45 mm, lengths 0.2-1.6 mm) were optimised (Nelder-Mead, 36 starts) for min(max S11 over B_N 60.25-63.48 GHz, max S11 over B_F 61.55-62.61 GHz + 6 dB).
+
+Z_col (patch-1 edge, RX6 lin2c): 60.25 GHz 10.3+j9.6; 61.0 19.9+j25.5; 62.0 49.4+j5.5; 62.4 36.1-j6.5; 63.48 17.4+j9.2 ohm. TX4 lin_tx: 60.25 13.7+j25.7; 62.0 71.1+j9.1; 63.48 18.1-j6.1 ohm. The low edge is limited by the column's own reactance (Re Z_col falls to 10-14 ohm), which a single real-to-real QWT cannot follow; a near half-wave high-impedance section plus a short low-impedance section gives a double-tuned (two-pole) match.
+
+| Column | Section 1 (at the 50 ohm GCPW/MSL end) | Section 2 (at patch 1) | Total length (QWT was) | S11 60.25 / 61.55 / 62.0 / 62.61 / 63.48 GHz | Worst B_N / B_F (nominal) | Worst with W +/-10 um, l +/-10 um, Z_col shifted +/-0.4 GHz (EM-6 proxy) |
+|---|---|---|---|---|---|---|
+| **RX6** | **W 0.086 mm (85.2 ohm, eeff 2.62), l 1.379 mm (167 deg)** | **W 0.304 mm (41.9 ohm), l 0.319 mm (40 deg)** | 1.698 mm (0.72) | -6.1 / -12.1 / -13.6 / -12.1 / -9.5 dB | **-6.1 / -12.1 dB** (QWT: -3.9 / -10.4) | -5.1 / -9.4 dB (QWT: -3.9 / -6.7) |
+| **TX4** | **W 0.292 mm (43.0 ohm), l 1.154 mm (146 deg)** | **W 0.085 mm (85.6 ohm), l 1.376 mm (167 deg)** | 2.530 mm (0.73) | -5.1 / -11.1 / -13.1 / -11.1 / -6.8 dB | **-5.1 / -11.1 dB** (QWT: -3.1 / -10.1) | -3.9 / -7.6 dB (QWT: -2.5 / -6.3) |
+
+Mode N target S11 <= -4 dB over B_N: RX +2.1 dB, TX +1.1 dB nominal margin (circuit model, [E]); TX is marginal (-3.9 dB) at the +/-0.4 GHz corner. Mode F (<= -10 dB over B_F) gains 1.0-1.7 dB nominal, but still fails at the EM-6 corners (-9.4 RX, -7.6 TX): no change to finding EM-6.
+Limits of this design: ideal transmission lines; step discontinuities, the MSL-to-patch junction and radiation of the 0.29-0.30 mm sections are not modelled; Z_col comes from the unconverged EM_002 mesh. **openEMS must verify it (EM_003, simulation_handoff.md part b).** Narrowest line 85-86 um >= 75 um fab minimum (ANT-FAB-1). Layout impact: RX feeds +0.98 mm, TX feeds +1.80 mm longer between the GCPW end and patch 1; all RX (and all TX) use the same network, so RX-RX and TX-TX matching is unaffected; column positions in y move by these amounts.
+
+**Fallback if EM_003 misses -4 dB at 60.25 GHz: trim the Mode N low edge (chirp only, no hardware change).**
+Keep slope 54.71 MHz/us, 96 samples at 2.95 Msps (32.54 us, B_ADC 1.780 GHz, 8.4 cm), Rmax 8.1 m. Start 60.75 GHz (the TI default), ADC start 25 -> **13 us**, ramp 59.1 -> **47.0 us**: ramp 60.75-63.32 GHz, ADC-valid 61.46-63.24 GHz (ADC ends at 45.5 us < 47 us).
+S11 over 60.75-63.32 GHz (circuit model): with the existing QWT RX -4.85 / TX -4.37 dB (EM_002 lin_tx -4 dB band 60.65-63.775 GHz: +0.10 GHz low, +0.45 GHz high margin); with the 2-section networks RX -8.0 / TX -6.8 dB.
+Profile line: `profileCfg 0 60.75 30.00 13.00 47.00 1052688 0 54.71 1 96 2950.00 2 1 36`. ADC start 13 us must be confirmed against TI's synthesizer settling guidance (mmWave Sensing Estimator / SDK) [U]; chirp period 89.1 -> 77.0 us shortens the active frame (96 loops x 3 TX: 25.7 -> 22.2 ms), so velocity resolution coarsens by 89.1/77.0 = 1.16 x and v_max rises by the same factor (lambda/(4 x 3 x Tc), TDM 3 TX: 4.5 -> 5.2 m/s at 62.3 GHz) [E]; REQ velocity limits must be re-checked by the orchestrator.
 
 ## C-12 (rev 0.4) EIRP and TX back-off with the EM_001 gain (REQ-018)
 

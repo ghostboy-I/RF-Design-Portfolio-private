@@ -1,0 +1,43 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_004",
+  "revision": "0.4",
+  "status": "requires_review",
+  "label": "rev 0.4 candidate (CD_004): no-firmware PDN, barrel supply, ANT-1 feed design; NOT simulation verified",
+  "artifacts": [
+    "circuit_design/schematic_design.md",
+    "circuit_design/component_calculations.md",
+    "circuit_design/component_selection.csv",
+    "circuit_design/simulation_handoff.md",
+    "circuit_design/pdn.cir"
+  ],
+  "decisions": [
+    "FW-2 removed: Buck2/Buck3 at LP87524J OTP defaults 1.000/1.800 V; R45/R46 deleted. OTP-variant route not adopted (B/P default tables not opened; RQ-2)",
+    "1.0 V: L5 33 nH DCR <= 1.0 mohm (was 3.0), PCB <= 1.0 mohm (LC-1, was 2.0); C27 100 uF polymer footprint DNP (option)",
+    "1.8 V: R92 deleted, L6 DCR <= 5 mohm (was 10), C52 100 uF polymer ESR 25-40 mohm restored as damper",
+    "Supply: 5 V >= 2 A barrel J2 only; USB data/UART (U5 bus-powered from VBUS); D2 deleted; D1 single >= 5 A Schottky; F1 hold >= 2 A; J2 >= 2.5 A; TP13 added",
+    "ANT-1: graded patches RX 1.247..1.185 mm, TX 1.230..1.192 mm adopted; 2-section feeds RX S1 0.086x1.379 + S2 0.304x0.319 mm, TX S1 0.292x1.154 + S2 0.085x1.376 mm",
+    "Fallback Mode N chirp: start 60.75 GHz, ADC start 13 us, ramp 47 us, ADC band 61.46-63.24 GHz (8.4 cm kept)"
+  ],
+  "findings": [
+    {"severity": "major", "description": "CD4-1: 1.0 V without firmware, designer LTspice 26.1.1 sweep (32 corners, 100 ns, KS 10): VDD_1V0_RF 0.9512-1.0391 V, low-side margin only +1.2 mV, below behavioural-model uncertainty. C27 option gives 0.9566 V (+6.6 mV) but makes Buck2 336 uF (beyond the accepted 236 uF)."},
+    {"severity": "major", "description": "CD4-2: PDN-3 on Buck3 grows 103.8 -> 203.8 uF nominal (C52 restored). Needs user approval and the same TI E2E answer as Buck2. Fallback 47 uF (150.8 uF): VCO min +19.9 mV, peaking 5.9 dB."},
+    {"severity": "major", "description": "ANT-1 2-section feeds are circuit-model designs on de-embedded EM_002 Z_col (ideal lines): RX worst B_N -6.1 / B_F -12.1 dB, TX -5.1 / -11.1 dB nominal; TX -3.9 dB at +/-0.4 GHz corner. Mode F at EM-6 corners still fails (-9.4 RX, -7.6 TX). EM_003 required."},
+    {"severity": "minor", "description": "L5 (DCR <= 1 mohm), L6 (DCR <= 5 mohm), C52, D1, F1, J2 part numbers TBD (RQ-1); fallback chirp ADC start 13 us unverified against TI settling guidance; fallback coarsens velocity resolution 1.16x."},
+    {"severity": "info", "description": "1.8 V without firmware (sweep J5/J6, 32 corners): VDD_1V8_RF 1.7429-1.8449 V, VCO min 1.7345 V (+24.5 mV), CLK min 1.7371 V. Peaking +2.7 to +3.9 dB, 4 MHz worst margin +8.5 dB (closed form)."},
+    {"severity": "info", "description": "PWR-2 closed by design: D1 1.48 A worst, 0.58 W, Tj 85 C at RthJA 60 C/W (requirement on the TBD part). Full pdn.cir nominal sanity (LTspice 26.1.1): 1.0 V 0.9737-1.0166 V, VCO min 1.7759 V, barrel input 0.84 A avg / 1.16 A peak."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "requirements_affected": ["REQ-001a", "REQ-013", "REQ-014", "REQ-015"],
+  "open_questions": [
+    "Fit C27 (Buck2 336 uF) for +6.6 mV 1.0 V margin, or accept +1.2 mV pending TI chirp-current data and S5/S7?",
+    "Approve the Buck3 PDN-3 deviation (203.8 uF) under the same TI E2E question?",
+    "Post the TI E2E draft (component_calculations.md C-4.10.1) - human action",
+    "Accept the fallback Mode N chirp (ADC start 13 us, ramp 47 us) if EM_003 fails?"
+  ],
+  "invalidated": ["CD_003 designer sweeps at VO2 1.010 / VO3 1.820 V; any PDN simulation of the CD_003 netlist"],
+  "next_recommended_agent": "simulation-engineer (PDN-S0..S13 on pdn.cir CD_004; EM_003 openEMS) in parallel with research-engineer (RQ-1 parts, RQ-2 LP87524B/P OTP defaults)",
+  "human_approval_required": true
+}

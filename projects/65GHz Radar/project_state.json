@@ -73,7 +73,7 @@
     {
       "id": "PDN-3",
       "severity": "major",
-      "description": "Buck2 236 uF > TI ~100 uF/phase: ACCEPTED by user pending TI confirmation and LTspice loop-stability check",
+      "description": "Buck2 336 uF (C27 fitted) and Buck3 203.8 uF > TI ~100 uF/phase: user-approved pending TI E2E + PDN-S13",
       "owner": "user"
     },
     {
@@ -131,10 +131,10 @@
       "owner": "circuit-designer"
     },
     {
-      "id": "FW-2",
+      "id": "EM-3",
       "severity": "major",
-      "description": "Rails must meet limits at PMIC default VSET with no I2C write (user decision); CD_004",
-      "owner": "circuit-designer"
+      "description": "2-section feeds circuit-model only; EM_003 openEMS verification; fallback chirp pre-approved",
+      "owner": "simulation-engineer"
     }
   ],
   "approved_artifacts": [

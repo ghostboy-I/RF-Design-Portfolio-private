@@ -14,3 +14,4 @@
 
 - 2026-12-03 (rev 0.3): REQ-001a reworded for Mode N (user decision, RES_003); U-14 added.
 - 2026-12-03: CD_003 rev 0.4 candidate received (not verified). User rejected FW-2 VSET write; CD_004 opened.
+- 2026-12-03: CD_004 rev 0.4 candidate (no-firmware rails, barrel 5 V, 2-section feeds). C27 fitted by orchestrator per user decision.

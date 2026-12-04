@@ -1,11 +1,16 @@
 # Schematic Design (netlist level) - 65GHz Radar
 
-Project: `projects/65GHz Radar/` | Revision: **0.4 candidate (PDN only)** | Task: CD_003 (previous: CD_002, rev 0.3) | Agent: circuit-designer | Date: 2026-12-03
+Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_004** (previous: CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-03
 
 ## Change log
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.4 | CD_004 | **FW-2 removed** (user rejected the boot-time I2C VSET write): Buck2/Buck3 at OTP 1.000 / 1.800 V; **R45, R46 deleted** (U1 I2C not connected to the PMIC; J5 kept for bench access) | User decision 1 |
+| 0.4 | CD_004 | **L5 DCR <= 1.0 mohm** (was 3.0); LC-1 PCB budget VB2_1V0 -> U1 **<= 1.0 mohm** (was 2.0); **C27** 100 uF polymer footprint added, **DNP** (option, +5.4 mV) | 1.0 V window without firmware (C-4.0.1) |
+| 0.4 | CD_004 | **R92 deleted**; **L6 DCR <= 5 mohm** (was 10); **C52 100 uF polymer ESR 25-40 mohm restored** at VDD_1V8_RF; N18_L6 net merged into VDD_1V8_RF | 1.8 V / VCO / CLK window without firmware (C-4.0.2); Buck3 now 203.8 uF (PDN-3) |
+| 0.4 | CD_004 | **Power input: 5 V >= 2 A barrel J2 only.** USB-C J1 = data/UART; VBUS feeds only U5 (bus-powered). **D2 deleted**; **D1** = single Schottky J2 -> VIN_OR, >= 5 A class; F1 hold >= 2 A; J2 >= 2.5 A | User decision 3 (PWR-1, PWR-2) |
+| 0.4 | CD_004 | Antennas: **graded patch lengths** (EM_002) adopted; QWT replaced by **2-section feed transformers** (RX6, TX4); pending EM_003 | User decision 4 (ANT-1) |
 | 0.4 | CD_003 | FB1 bead -> **L5** 33 nH (+/-20 %) power inductor, DCR <= 3.0 mohm max; PCB VB2_1V0 -> pins resistance budget <= 2 mohm (layout constraint LC-1) | F-1 (1.0 V window) |
 | 0.4 | CD_003 | **C33** -> low-ESR polymer 100 uF, ESR <= 25 mohm max (was 40 mohm typ); C30-C32 kept; **C24, C26** second and third 22 uF local at Buck2 added | F-1, F-2 damping; 1.0 V ripple margin |
 | 0.4 | CD_003 | Buck2 VSET **1.010 V** written by U1 over I2C at boot (FW-2); PMIC_SDA/SCL linked to U1 I2C through **R45/R46**; FB_B2 sense selectable: **R47** fitted (local, C22), **R48 DNP** (remote at VDD_1V0_RF) | F-1 (setpoint centring); remote sense evaluated, not adopted |
@@ -37,19 +42,18 @@ Primary sources opened in this task:
 ## 1. Block diagram
 
 ```
-J1 USB-C (VBUS) --D1 Schottky--+
-                                +--> VIN_OR --F1 PTC--> VIN_5V --(D3 TVS)
-J2 5 V barrel ----D2 Schottky--+                          |
+J1 USB-C (data/UART only; VBUS -> U5 CP2105 REGIN/VBUS only, not to VIN_5V)
+J2 5 V >= 2 A barrel --D1 Schottky--> VIN_OR --F1 PTC--> VIN_5V --(D3 TVS)
+                                                          |
                                                           +--> U2 LP87524J-Q1 (VIN_B0..3, VANA)
-                                                          |      Buck3 1.8 V (t=0 ms)   -> VB3_1V8 -> L6 -> VDD_1V8_RF -> FB3 -> VDD_1V8_VCO (+C90/R90 damper)
+                                                          |      Buck3 1.8 V (t=0 ms)   -> VB3_1V8 -> L6 -> VDD_1V8_RF (+C52 polymer) -> FB3 -> VDD_1V8_VCO (+C90/R90 damper)
                                                           |                                                     \-> FB4 -> VDD_1V8_CLK (+C91/R91 damper)
-                                                          |      Buck2 1.0 V (t=2 ms; VSET 1.010 V after U1 I2C write) -> VB2_1V0 -> L5 -> VDD_1V0_RF (VIN_13RF1/2, VOUT_PA)
+                                                          |      Buck2 1.0 V (t=2 ms; OTP 1.000 V, no firmware write) -> VB2_1V0 -> L5 -> VDD_1V0_RF (VIN_13RF1/2, VOUT_PA)
                                                           |      Buck0 3.3 V (t=5 ms)   -> VDD_3V3 (VIOIN, flash, CP2105 VIO, pull-ups)
                                                           |      Buck1 1.2 V (t=5 ms)   -> VDD_1V2 (VDDIN, VIN_SRAM, VNWA)
                                                           |      PGOOD (open-drain, 11 ms debounce) -> NRESET
-                                                          +--> U5 CP2105 REGIN/VBUS
 J1 D+/D- -> D4 ESD -> U5 CP2105 -> UART_CLI (MSS_UARTA) / UART_DATA (MSS_UARTB TX) -> U1
-U1 IWR6843ABGABL <-> U3 MX25R1635F (QSPI), Y1 40 MHz, J3 SOP jumpers, SW1 reset, J4 debug/JTAG, J5 PMIC I2C; U1 I2C master -> R45/R46 -> PMIC I2C (rev 0.4)
+U1 IWR6843ABGABL <-> U3 MX25R1635F (QSPI), Y1 40 MHz, J3 SOP jumpers, SW1 reset, J4 debug/JTAG, J5 PMIC I2C (bench only; U1 not connected to the PMIC, CD_004)
 U1 TX1..3 / RX1..4 -> 50 ohm GCPW (L1, RO4835IND 4 mil) -> ANT_TX1..3 (4-patch), ANT_RX1..4 (6-patch)
 Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 ```
@@ -58,19 +62,18 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 
 | Net | Nominal | Source | Loads / members |
 |---|---|---|---|
-| VBUS_USB | 5.0 V | J1 VBUS (A4/A9/B4/B9) | D1 anode, D4 (VBUS not clamped by D4, see 3.1), U5 VBUS via R6, TP1 |
-| VIN_BARREL | 5.0 V | J2 pin 1 (centre +) | D2 anode |
-| VIN_OR | 4.5-4.9 V | D1/D2 cathodes | F1.1, C1 |
-| VIN_5V | 4.4-4.9 V | F1.2 | D3, C2, C3, U2 VIN_B0..B3 (pins 9, 13, 22, 26), U2 VANA (pin 18), R10 (EN1), R11 (NRST), TP2 |
+| VBUS_USB | 5.0 V (host) | J1 VBUS (A4/A9/B4/B9) | U5 REGIN (C82) and U5 VBUS via R6, TP1. **Not connected to VIN_5V (CD_004)** |
+| VIN_BARREL | 4.75-5.25 V | J2 pin 1 (centre +) | D1 anode, TP13 |
+| VIN_OR | 4.35-4.95 V | D1 cathode | F1.1, C1 |
+| VIN_5V | 4.29-4.95 V (C-2.2) | F1.2 | D3, C2, C3, U2 VIN_B0..B3 (pins 9, 13, 22, 26), U2 VANA (pin 18), R10 (EN1), R11 (NRST), TP2 |
 | GND | 0 V | J1 GND/shell (via R3/C4 for shell), J2 pin 2 | everything; one solid ground, no split (RF ground = L2 plane) |
 | SW_B0, SW_B1, SW_B2, SW_B3 | switch nodes | U2 pins 10, 12, 25, 23 | L1, L2, L3, L4 |
 | VDD_3V3 | 3.3 V | Buck0 (L1, FB_B0 pin 8 sensed at C20) | U1 VIOIN (R10, F15), U3 VCC, U5 VIO, pull-ups, D5 LED, J3/J4/J5 pin 1, TP3 |
 | VDD_1V2 | 1.2 V | Buck1 (L2, FB_B1 pin 14 sensed at C21) | U1 VDDIN (H15, N11, P15, R6), VIN_SRAM (G15), VNWA (P14), TP4 |
-| VB2_1V0 | 1.010 V (1.000 V OTP default until the U1 write) | Buck2 (L3, FB_B2 pin 1 via R47 sensed at C22) | C22, C24, C26, L5 input, TP5 |
-| VDD_1V0_RF | 1.0 V (0.95-1.05 V) | L5 | U1 VIN_13RF1 (G5, H5, J5), VIN_13RF2 (C2, D2), VOUT_PA (A2, B2); C30-C41; R48 (DNP); TP6 |
-| VB3_1V8 | 1.820 V (1.800 V OTP default until the U1 write) | Buck3 (L4, FB_B3 pin 21 sensed at C23) | C23, C25, L6 input, TP7 |
-| N18_L6 | 1.8 V | L6 output | R92 |
-| VDD_1V8_RF | 1.8 V (1.71-1.90 V) | L6 + R92 | U1 VIN_18BB (K5, F5), VIOIN_18 (R9), VIOIN_18DIFF (D15), FB3, FB4; C50-C60; TP8 |
+| VB2_1V0 | 1.000 V (OTP default; no firmware write, CD_004) | Buck2 (L3, FB_B2 pin 1 via R47 sensed at C22) | C22, C24, C26, L5 input, TP5 |
+| VDD_1V0_RF | 1.0 V (0.95-1.05 V) | L5 | U1 VIN_13RF1 (G5, H5, J5), VIN_13RF2 (C2, D2), VOUT_PA (A2, B2); C30-C41; C27 (DNP option); R48 (DNP); TP6 |
+| VB3_1V8 | 1.800 V (OTP default; no firmware write, CD_004) | Buck3 (L4, FB_B3 pin 21 sensed at C23) | C23, C25, L6 input, TP7 |
+| VDD_1V8_RF | 1.8 V (1.71-1.90 V) | L6 (R92 and net N18_L6 deleted, CD_004) | U1 VIN_18BB (K5, F5), VIOIN_18 (R9), VIOIN_18DIFF (D15), FB3, FB4; C50-C56, C59, C60 (C57/C58 DNP); **C52 100 uF polymer**; TP8 |
 | VDD_1V8_VCO | 1.8 V | FB3 | U1 VIN_18VCO (B12), C61, C62, C90 (via R90) |
 | VDD_1V8_CLK | 1.8 V | FB4 | U1 VIN_18CLK (B11), C63, C64, C91 (via R91) |
 | VOUT_14APLL | ~1.4 V internal LDO | U1 A10 | C65 only [U value] |
@@ -80,7 +83,7 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | PMIC_NRST | 5 V | R11 | U2 NRST (pin 20) |
 | NRESET | 3.3 V logic, active low | R20 pull-up | U1 NRESET (R3), U2 PGOOD (pin 16, open-drain), SW1, C70, J4.5, TP9 |
 | PMIC_NINT | open-drain | U2 nINT (pin 19) | R14 pull-up, TP10 |
-| PMIC_SDA, PMIC_SCL | 3.3 V I2C | U2 pins 6/5 | R12/R13 pull-ups, J5, U1 I2C_SDA/I2C_SCL via R45/R46 0 ohm (rev 0.4; U1 balls [U], see 3.4) |
+| PMIC_SDA, PMIC_SCL | 3.3 V I2C | U2 pins 6/5 | R12/R13 pull-ups, J5 only (bench). Not connected to U1 (R45/R46 deleted, CD_004) |
 | FB_B2_S | sense | R47 / R48 common node | U2 FB_B2 (pin 1); R47 (fitted) to C22 Kelvin; R48 (DNP) to VDD_1V0_RF at the U1 VIN_13RF1 group |
 | N_DVCO, N_DCLK | damper mid-nodes | | C90-R90, C91-R91 |
 | WARM_RESET | open-drain IO | U1 N9 | R21 pull-up, TP11 |
@@ -107,16 +110,16 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | Ref | Part | Connections | Notes |
 |---|---|---|---|
 | J1 | USB-C receptacle, USB 2.0, GCT USB4105-GF-A [U] | VBUS -> VBUS_USB; D+ (A6, B6) -> USB_DP; D- (A7, B7) -> USB_DM; CC1 (A5) -> USB_CC1; CC2 (B5) -> USB_CC2; GND -> GND; shell -> GND via R3 1 M // C4 4.7 nF | REQ-012/013. Sink-only. |
-| J2 | DC barrel jack 2.0/2.1 mm, centre positive, CUI PJ-002AH-SMT [U] | pin 1 -> VIN_BARREL, pin 2 -> GND | REQ-013 "USB/barrel". Rev 0.4: must be rated >= 2.5 A (confirm rating or replace, PWR-1). |
-| R1, R2 | 5.1 k 1 % 0402 | USB_CC1 -> GND, USB_CC2 -> GND | USB-C sink Rd. Gives default USB power only. **Rev 0.4 (PWR-1): input current is 0.55 A typical (Table 7-4 load) but up to 1.59 A worst case (all Table 7-3 maxima, PMIC efficiency 0.80 [E], VBUS 4.75 V; C-2). Supply requirement: 5 V adapter rated >= 2 A (USB-C 5 V/3 A recommended).** A 500 mA USB port is not supported. |
-| D1, D2 | Schottky 3 A 30 V, Nexperia PMEG3030EP [U] | D1: VBUS_USB (A) -> VIN_OR (K). D2: VIN_BARREL (A) -> VIN_OR (K) | OR-ing and reverse-polarity protection of J2; prevents back-feed into the USB host. |
-| F1 | PTC resettable fuse, hold >= 2.0 A at 50 C, >= 6 V; **part TBD** (rev 0.4; MF-MSMF110-2 with 1.1 A hold is below the 1.59 A worst case) | VIN_OR -> VIN_5V | Overcurrent. Hold derating vs temperature must be checked on the chosen part [U]. |
+| J2 | DC barrel jack 2.0/2.1 mm, centre positive, **rated >= 2.5 A, >= 6 V; part TBD** (PJ-002AH-SMT 2 A [U] does not meet it) | pin 1 -> VIN_BARREL, pin 2 (and switch pin, if any) -> GND | **Sole power input (CD_004).** Supply: 5 V +/-5 %, >= 2 A adapter. Worst-case input 1.48 A (C-2.2) = 59 % of 2.5 A |
+| R1, R2 | 5.1 k 1 % 0402 | USB_CC1 -> GND, USB_CC2 -> GND | USB-C sink Rd (needed so a USB-C host enables VBUS for U5). The board draws only U5's current (about 20 mA [U]) from USB (CD_004). |
+| D1 | **Schottky, IF(AV) >= 5 A, VR >= 20 V, VF <= 0.40 V at 2 A, RthJA <= 60 C/W, part TBD (RQ-1)** | VIN_BARREL (A) -> VIN_OR (K) | Reverse-polarity protection of J2. 0.58 W, Tj 85 C at 1.48 A (C-2.2). **D2 deleted (CD_004)**: no OR-ing, USB does not power the board. Give D1 a >= 50 mm^2 copper pad on both terminals |
+| F1 | PTC resettable fuse, hold >= 2.0 A at 50 C, >= 6 V, R <= 0.05 ohm [E target]; **part TBD** (MF-MSMF110-2 with 1.1 A hold is below the 1.48 A worst case) | VIN_OR -> VIN_5V | Overcurrent. Hold derating vs temperature must be checked on the chosen part [U]. |
 | D3 | TVS 5.0 V stand-off, Littelfuse SMF5.0A | VIN_5V (K) -> GND (A) | Surge/ESD on the input rail. |
 | D4 | 2-ch ESD, TI TPD2E2U06DRLR | USB_DP, USB_DM, GND | Connector-facing data ESD. |
 | C1 | 22 uF 10 V X7R 1206, Murata GCM31CR71A226KE02 | VIN_OR-GND | Bulk before the PTC. |
 | C2, C3 | 22 uF 10 V X7R 1206, GCM31CR71A226KE02 | VIN_5V-GND, near U2 | The "at least 22 uF common capacitance on the system power rail" required by SNVSAW2B 8.2.1.2 [V]. |
 | R3, C4 | 1 M 0402 / 4.7 nF 250 V 0603 | J1 shell -> GND | Shield bleed. |
-| TP1, TP2 | Test points | VBUS_USB, VIN_5V | |
+| TP1, TP2, TP13 | Test points | VBUS_USB, VIN_5V, VIN_BARREL | TP13 added (CD_004) |
 
 ### 3.2 PMIC U2 LP87524JRNFRQ1 (sheet 2), pin numbers [V SNVSAW2B Pin Functions]
 
@@ -126,8 +129,8 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | 2 | EN3 | GND (internal pull-down, unused) |
 | 3 | CLKIN | GND ("connect to ground if external clock is not used" [V]) |
 | 4, 17, EP | AGND | GND |
-| 5 | SCL | PMIC_SCL, R13 2.2 k to VDD_3V3, J5.3, R46 0 ohm to U1 I2C_SCL |
-| 6 | SDA | PMIC_SDA, R12 2.2 k to VDD_3V3, J5.4, R45 0 ohm to U1 I2C_SDA |
+| 5 | SCL | PMIC_SCL, R13 2.2 k to VDD_3V3, J5.3 |
+| 6 | SDA | PMIC_SDA, R12 2.2 k to VDD_3V3, J5.4 |
 | 7 | EN1 | PMIC_EN, R10 10 k to VIN_5V. All four bucks default to EN1 pin control (BUCKx_EN_PIN_SELECT = 0x0 [V]) |
 | 8 | FB_B0 | VDD_3V3, Kelvin at C20 |
 | 9 | VIN_B0 | VIN_5V; C10 10 uF + C14 100 nF at pin |
@@ -160,7 +163,7 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | C20, C21, C22, C23 | 22 uF 10 V X7R 1206, Murata GCM31CR71A226KE02 (TI Table 55) | VDD_3V3, VDD_1V2, VB2_1V0, VB3_1V8 to GND | One local COUT per phase [V requirement 22 uF] |
 | C24, C26, C25 | 22 uF 10 V X7R 1206, GCM31CR71A226KE02 (rev 0.4) | C24, C26: VB2_1V0-PGND (next to C22); C25: VB3_1V8-PGND (next to C23) | Extra local COUT on the RF bucks: cuts the buck-node ripple (SIM_001 CAL_RIPPLE reproduced the SNVSAW2B 4 mVpp figure with 2 x 22 uF) |
 | R47 / R48 | 0 ohm 0402 / 0 ohm 0402 DNP | FB_B2 sense select (see pin 1) | rev 0.4 |
-| R45, R46 | 0 ohm 0402 | PMIC_SDA / PMIC_SCL to U1 I2C | rev 0.4, FW-2 |
+| R45, R46 | **deleted (CD_004)** | | FW-2 rejected |
 | R10, R11 | 10 k 0402 | EN1 / NRST -> VIN_5V | |
 | R12, R13 | 2.2 k 0402 | SDA/SCL -> VDD_3V3 | |
 | R14 | 10 k 0402 | nINT -> VDD_3V3 | |
@@ -169,15 +172,16 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 
 | Ref | Value / MPN | Connection | Purpose |
 |---|---|---|---|
-| L5 (was FB1) | **33 nH (+/-20 %) shielded power inductor, DCR <= 3.0 mohm max, Isat >= 6 A; part TBD** (candidate families [U], research item RQ-1) | VB2_1V0 -> VDD_1V0_RF | 1.0 V filter. A power inductor holds its inductance at 2 A DC (a ferrite bead does not), so the 4 MHz attenuation is predictable. |
+| L5 (was FB1) | **33 nH (+/-20 %) shielded power inductor, DCR <= 1.0 mohm max (CD_004; was 3.0), Isat >= 6 A, Irms >= 3 A; part TBD** (candidate families [U], research item RQ-1) | VB2_1V0 -> VDD_1V0_RF | 1.0 V filter. A power inductor holds its inductance at 2 A DC (a ferrite bead does not), so the 4 MHz attenuation is predictable. |
 | C30, C31, C32 | 22 uF 6.3 V X7R 0805, Murata GRM21BR70J226ME [U MPN suffix] | VDD_1V0_RF-GND, at the VIN_13RF1/2 and VOUT_PA groups | Filter C (unchanged; removing C32 costs about 5 dB of 4 MHz attenuation, C-4.2) |
 | C33 | 100 uF 6.3 V polymer, **ESR <= 25 mohm max**; candidate KEMET T520V107M006ATE015 (15 mohm grade) [U: confirm MPN, ESR, case in the KEMET datasheet] | VDD_1V0_RF-GND, within 5 mm of the VIN_13RF1 group | Damping. The ESR spread was the largest passive contributor to F-1 (C-4.4) |
+| C27 | 100 uF 6.3 V polymer as C33, **DNP** (CD_004 option; fitting it makes Buck2 336 uF and needs approval) | VDD_1V0_RF-GND next to C33 | +5.4 mV low-side margin (C-4.0.1 I7) |
 | C34-C37 | 1 uF 6.3 V X7R 0402 | one each at G5/H5/J5 group, C2/D2 group, A2/B2 (VOUT_PA), spare | HF decoupling [E] |
 | C38-C41 | 100 nF 10 V X7R 0201/0402 | as C34-C37 | HF decoupling [E] |
-| L6 (was FB2) | **0.15 uH +/-20 % shielded power inductor, DCR <= 10 mohm max, Isat >= 2.5 A; part TBD** (RQ-1) | VB3_1V8 -> N18_L6 | 1.8 V filter |
-| R92 | 15 mohm 1 % 0603 current-sense type [U MPN] (re-trim so that DCR(L6) + R92 = 25 +/- 5 mohm) | N18_L6 -> VDD_1V8_RF | Series damping of the 1.8 V filter after C52 removal (C-4.9); 11 mW |
+| L6 (was FB2) | **0.15 uH +/-20 % shielded power inductor, DCR <= 5 mohm max (CD_004; was 10), Isat >= 2.5 A; part TBD** (RQ-1) | VB3_1V8 -> VDD_1V8_RF | 1.8 V filter |
+| R92 | **deleted (CD_004)**; damping by C52 | | |
 | C50, C51 | 22 uF 6.3 V X7R 0805 | VDD_1V8_RF-GND | Filter C |
-| C52 | **removed in rev 0.4** (PDN-3 on Buck3; damping now from C90/C91 and the 2 x 22 uF) | | |
+| C52 | **100 uF 6.3 V polymer, ESR 25-40 mohm (restored, CD_004)**; e.g. KEMET T520 family 100 uF code with ESR in range [U] | VDD_1V8_RF-GND, within 5 mm of the K5/F5 group | 1.8 V filter damper (Z0 33 mohm); peaking +2.7 to +3.9 dB, VCO min +24.5 mV at 1.800 V (C-4.0.2) |
 | C53-C56 | 1 uF 0402 X7R, one per 1.8 V ball group: K5, F5, R9, D15 | | [E] |
 | C57, C58 | 1 uF 0402 **DNP** (footprints only; fitting them changes the antiresonance near fsw and must be re-simulated) | | |
 | C59, C60 | 100 nF 0402 at K5 and F5 | | [E]. Rev 0.4: further 100 nF per ball are not fitted unless re-simulated |
@@ -191,7 +195,7 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | C68, C69 | 4.7 uF 0603 + 100 nF 0402 (x2 sets near H15/G15 and N11/P14/P15/R6) | VDD_1V2-GND | [E] |
 | C73, C74 | 1 uF + 100 nF 0402 at R10 and F15 | VDD_3V3-GND (VIOIN) | [E] |
 
-**Rev 0.4 PDN-3 status (C-4.7):** Buck2 phase 3 x 22 + 3 x 22 + 100 + 4.4 = **236.4 uF nominal (about 218 uF effective) - deviation remains and grows by 44 uF**; the sub-100 uF alternatives fail F-1 by 20 mV or more in the designer's sweeps, so F-1 and the 100 uF limit cannot both be met with the [E] 1.4 A chirp step. Buck3 phase 2 x 22 + 2 x 22 + 4.2 + 2 x 5.8 = **103.8 uF nominal, about 80 uF effective**: inside the limit if SNVSAW2B means effective capacitance [U], 4 % over if nominal. Closing PDN-3 needs TI data (C-4.10). Rev 0.3 text kept for reference: Total capacitance on the Buck2 phase (local + behind FB1): 22 + 66 + 100 + 4.4 = 192 uF nominal. **Deviation PDN-3:** SNVSAW2B 6.5 gives 100 uF maximum total output capacitance per phase (local and POL). The extra capacitance sits behind the ferrite (not on the regulated node), but at low frequency it is still visible to the buck loop and at start-up. Within the 100 uF limit the closed-form 4 MHz attenuation is about -40 dB, which is short of the conservative 41 dB need (see C-4). Simulation and an LP87524 SIMPLIS/TI check must confirm stability and soft-start before G5. The same applies to Buck3 (22 + 44 + 100 + 6.6 = 173 uF).
+**Rev 0.4 CD_004 PDN-3 status:** Buck2 236.4 uF nominal (accepted by the user pending TI E2E, C-4.10.1); C27 option would make it 336.4 uF. **Buck3 2 x 22 + 2 x 22 + 100 + 4.2 + 2 x 5.8 = 203.8 uF nominal (new deviation, needs approval)**. Text below is CD_003. **Rev 0.4 PDN-3 status (C-4.7):** Buck2 phase 3 x 22 + 3 x 22 + 100 + 4.4 = **236.4 uF nominal (about 218 uF effective) - deviation remains and grows by 44 uF**; the sub-100 uF alternatives fail F-1 by 20 mV or more in the designer's sweeps, so F-1 and the 100 uF limit cannot both be met with the [E] 1.4 A chirp step. Buck3 phase 2 x 22 + 2 x 22 + 4.2 + 2 x 5.8 = **103.8 uF nominal, about 80 uF effective**: inside the limit if SNVSAW2B means effective capacitance [U], 4 % over if nominal. Closing PDN-3 needs TI data (C-4.10). Rev 0.3 text kept for reference: Total capacitance on the Buck2 phase (local + behind FB1): 22 + 66 + 100 + 4.4 = 192 uF nominal. **Deviation PDN-3:** SNVSAW2B 6.5 gives 100 uF maximum total output capacitance per phase (local and POL). The extra capacitance sits behind the ferrite (not on the regulated node), but at low frequency it is still visible to the buck loop and at start-up. Within the 100 uF limit the closed-form 4 MHz attenuation is about -40 dB, which is short of the conservative 41 dB need (see C-4). Simulation and an LP87524 SIMPLIS/TI check must confirm stability and soft-start before G5. The same applies to Buck3 (22 + 44 + 100 + 6.6 = 173 uF).
 
 ### 3.4 Radar U1 IWR6843ABGABL (FCBGA ABL0161, 10.4 x 10.4 mm, 0.65 mm) (sheet 3), balls [V SWRS219F 6.2]
 
@@ -225,12 +229,24 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | RS232_TX / RS232_RX (MSS_UARTA) | N5 / N4 | UART_CLI_TX / UART_CLI_RX |
 | MSS_UARTB_TX | F14 [U, see net list] | UART_DATA_TX |
 | TCK / TMS / TDI / TDO | P10 / N10 / R11 / N13 | J4 (TDO shares SOP0) |
-| I2C_SCL / I2C_SDA (MSS I2C master) | **[U]: ball pair to be taken from the SWRS219F pin-mux table; not verified in CD_003** | PMIC_SCL / PMIC_SDA via R46 / R45 (rev 0.4, FW-2). Must not share balls with SOP, QSPI or UART functions used here |
+| I2C_SCL / I2C_SDA (MSS I2C master) | not used (CD_004) | NC |
 | LVDS, SPI, CAN, other GPIO | per SWRS219F | NC (default pull states per Table 6-1) |
 
 **RF launch:** each RF ball is fanned out on L1 as 50 ohm GCPW (W = 0.218 mm, gap 0.100 mm, h = 0.102 mm RO4835IND, L2 ground, via fence pitch <= 0.3 mm [E]) to its antenna. Copy the ISK BGA-to-GCPW transition geometry when available (RES_002 s.7, TI guidance [S]). Required routing: RX1-RX4 equal electrical length within +/-0.05 mm (about +/-6 deg at 62.4 GHz) [E]; TX1 and TX3 equal length; TX2 length matched to TX1 or the difference recorded for calibration.
 
-### 3.5 Antennas (sheet 4, PCB-defined "components", L1 copper on RO4835IND) - **PENDING ANT-1, not redesigned in rev 0.4**
+### 3.5 Antennas (sheet 4, PCB-defined "components", L1 copper on RO4835IND)
+
+**CD_004 (ANT-1, user decision 4) - supersedes the patch L and QWT rows below; pending EM_003 verification.** Dimensions are nominal-mesh values (C-11.1).
+| Item | RX6 column | TX4 column |
+|---|---|---|
+| Patch L, feed end first | 1.247 / 1.235 / 1.222 / 1.210 / 1.197 / 1.185 mm | 1.230 / 1.217 / 1.205 / 1.192 mm |
+| Patch W | 1.605 mm | 1.605 mm |
+| Series line | as EM_002 (ws 0.059, ls 1.357 mm); 75 um / ls 1.347 mm variant to be confirmed in EM_003-c | same |
+| Feed (replaces QWT): 50 ohm GCPW (0.218/0.100) -> 0.15 mm 50 ohm MSL -> section 1 -> section 2 -> patch 1 | S1 **0.086 x 1.379 mm** (85 ohm); S2 **0.304 x 0.319 mm** (42 ohm) | S1 **0.292 x 1.154 mm** (43 ohm); S2 **0.085 x 1.376 mm** (86 ohm) |
+| Expected S11 (circuit model) B_N worst / B_F worst | -6.1 / -12.1 dB | -5.1 / -11.1 dB |
+Column y-positions move by +0.98 mm (RX) and +1.80 mm (TX) for the longer feeds. Fallback if EM_003 fails: QWT kept, Mode N chirp trimmed (C-11.1).
+
+**CD_003 status (kept for traceability):**
 
 **Rev 0.4 status:** the antenna element, column length and chirp bandwidth are under review by another task (ANT-1). Rev 0.4 only records the EM_001-tuned dimensions and the 75 um series line. Do not lay out the antennas from this table until ANT-1 is closed.
 
@@ -270,7 +286,7 @@ CS# <- QSPI_CS_N (R36 10 k pull-up to VDD_3V3), SCLK <- QSPI_CLK, SIO0..SIO3 <->
 
 ### 3.8 USB-UART U5 Silicon Labs CP2105-F01-GMR (QFN-24 4 x 4) [U: pins from datasheet not opened]
 
-VBUS <- VBUS_USB via R6 1 k [U: per CP2105 bus-powered example], REGIN <- VIN_5V with C82 1 uF [U: confirm REGIN maximum 5.25 V vs VIN_5V], VDD = VREG_CP (C80 1 uF + C81 100 nF), VIO <- VDD_3V3 (C83 100 nF), D+/D- <-> USB_DP/USB_DM, RST# <- R44 10 k to VREG_CP, enhanced port (ECI) TXD -> UART_CLI_RX, RXD <- UART_CLI_TX, standard port (SCI) RXD <- UART_DATA_TX, GND/pad to GND. Unused GPIO NC. CLI = enhanced port, data = standard port, as on TI 6843 EVMs [S, not verified].
+VBUS <- VBUS_USB via R6 1 k [U: per CP2105 bus-powered example], REGIN <- **VBUS_USB** with C82 1 uF (CD_004: bus-powered, so the UART enumerates whenever USB is attached; REGIN limit vs 5.25 V VBUS [U]), VDD = VREG_CP (C80 1 uF + C81 100 nF), VIO <- VDD_3V3 (C83 100 nF), D+/D- <-> USB_DP/USB_DM, RST# <- R44 10 k to VREG_CP, enhanced port (ECI) TXD -> UART_CLI_RX, RXD <- UART_CLI_TX, standard port (SCI) RXD <- UART_DATA_TX, GND/pad to GND. Unused GPIO NC. CLI = enhanced port, data = standard port, as on TI 6843 EVMs [S, not verified].
 Note: VIO from VDD_3V3 leaves the CP2105 UART pins unpowered until Buck0 is up (5 ms), which avoids back-powering U1 through its IO. R40-R42 (0 ohm) allow disconnection for an external UART adapter at J4.
 
 ### 3.9 Clock, reset, boot, indicators, headers
@@ -301,7 +317,7 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 5. Boot: QSPI read starts 8 ms after NRESET release with the crystal [V Fig 7-3].
 6. SOP: static jumpers, so setup and hold are met by construction.
 7. Power-down: if any monitored rail leaves its window, PGOOD pulls NRESET low (deglitch 4-10 us [V]).
-7a. **Rev 0.4 (FW-2):** after boot and before the RF front end is powered (before the first mmWave power-on API call), U1 firmware writes Buck2 VSET = 1.010 V and Buck3 VSET = 1.820 V over I2C (2 codes above the 1.000 V / 1.800 V OTP defaults; 5 mV steps for Buck2 [V SNVSAW2B, via CD_002]; Buck3 step size at 1.8 V [U]: confirm 1.820 V is a valid code, otherwise use the nearest code >= 1.815 V). The output slews at 3.8 mV/us, so the step takes about 3 us. PGOOD's Buck2 window follows the VSET register [U: confirm in SNVSAW2B]. Until the write, the rail runs at 1.000 V with U1's RF section off, which is within its window. If the write fails, the 1.0 V low corners miss 0.95 V by up to 2 mV and the VCO/CLK low corners miss 1.71 V by up to 9 mV in the designer sweep (C-4.5, C-4.9): degraded mode, firmware must treat a failed write as a fault. Register values are volatile (reload from OTP at every power-up) [U: confirm].
+7a. **Deleted in CD_004 (FW-2 rejected by the user). Both rails stay at their OTP defaults 1.000 / 1.800 V; no firmware action sets any rail.** Former text, for traceability: **Rev 0.4 (FW-2):** after boot and before the RF front end is powered (before the first mmWave power-on API call), U1 firmware writes Buck2 VSET = 1.010 V and Buck3 VSET = 1.820 V over I2C (2 codes above the 1.000 V / 1.800 V OTP defaults; 5 mV steps for Buck2 [V SNVSAW2B, via CD_002]; Buck3 step size at 1.8 V [U]: confirm 1.820 V is a valid code, otherwise use the nearest code >= 1.815 V). The output slews at 3.8 mV/us, so the step takes about 3 us. PGOOD's Buck2 window follows the VSET register [U: confirm in SNVSAW2B]. Until the write, the rail runs at 1.000 V with U1's RF section off, which is within its window. If the write fails, the 1.0 V low corners miss 0.95 V by up to 2 mV and the VCO/CLK low corners miss 1.71 V by up to 9 mV in the designer sweep (C-4.5, C-4.9): degraded mode, firmware must treat a failed write as a fault. Register values are volatile (reload from OTP at every power-up) [U: confirm].
 8. VPP: left unconnected (never powered).
 
 ## 5. Stack-up (input for the PCB engineer, candidate) [E]
@@ -312,13 +328,14 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 
 - CD-Q1: Decoupling values at U1 are [E]; compare with the IWR6843ISK schematic.
 - ANT-PORT: RF port impedance and reference plane [U] (50 ohm assumed).
-- PDN-2 / F-1 (rev 0.4): L5 + low-ESR C33 + VSET 1.010 V (C-4.5). Designer sanity sweep only; formal re-simulation required (simulation_handoff.md).
+- PDN-2 / F-1 (rev 0.4 CD_004): L5 (DCR <= 1 mohm) + PCB <= 1 mohm + low-ESR C33 at OTP 1.000 V (C-4.0.1); low-side margin +1.2 mV in the designer sweep (CD4-1, MAJOR); C27 option. Designer sanity sweep only; formal re-simulation required (simulation_handoff.md).
 - PDN-3: Buck2 192 uF nominal remains a deviation; Buck3 103.8 uF nominal / ~80 uF effective (see 3.3, C-4.7). Needs TI data (C-4.10).
-- FW-2: U1 firmware I2C write of Buck2 VSET 1.010 V and Buck3 VSET 1.820 V at boot, before RF power-up; U1 I2C ball pair [U]; write failure = fault.
-- RQ-1: select L5, L6, F1 (and confirm C33, J2 ratings) from manufacturer datasheets - research-engineer.
-- LC-1 (layout): VB2_1V0 -> U1 VIN_13RF path resistance <= 2 mohm (plane, not trace); keep L3/L4 and their switch nodes >= 5 mm from L5/L6 and the filter capacitors; C24/C25 placed with the shortest PGND loop.
-- PWR-1: supply >= 2 A; F1 and J2 re-rated.
-- ANT-1 (open, other task): antenna geometry pending; TX back-off 16 dB (C-12) assumes G_TX,max 12.2 dBi.
+- FW-2: closed by removal (CD_004).
+- RQ-2: LP87524B/P OTP default table (C-4.0).
+- RQ-1: select L5 (33 nH, DCR <= 1 mohm), L6 (150 nH, DCR <= 5 mohm), C52 (ESR 25-40 mohm), D1, F1, J2 (>= 2.5 A) (and confirm C33) from manufacturer datasheets - research-engineer.
+- LC-1 (layout): VB2_1V0 -> U1 VIN_13RF path resistance <= 1.0 mohm (CD_004) (plane, not trace); keep L3/L4 and their switch nodes >= 5 mm from L5/L6 and the filter capacitors; C24/C25 placed with the shortest PGND loop.
+- PWR-1: 5 V >= 2 A barrel only; USB data only (CD_004). PWR-2 closed by design (D1 Tj 85 C), pending the D1 datasheet.
+- ANT-1: graded columns + 2-section feeds (3.5); EM_003 verification pending; chirp fallback in C-11.1; TX back-off 16 dB (C-12) assumes G_TX,max 12.2 dBi.
 - FW-1: Firmware must configure 1-V LDO bypass and PA-LDO disable (SWRS219F Table 7-3 note 2 points to the DFP Interface Control document [V]).
 - UART-1: MSS_UARTB_TX ball F14 and CP2105 port mapping [U].
 - CP-1: CP2105 pin-level data, REGIN limit, VBUS sense resistor [U].

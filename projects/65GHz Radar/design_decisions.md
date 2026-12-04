@@ -14,3 +14,4 @@
 
 | 2026-12-03 | ANT-1 antenna bandwidth: user chose Option A + D (RES_003). Keep Mode N 8.4 cm; REQ-001a relaxed to S11 ≤ −4 dB for Mode N only (Mode F stays ≤ −10 dB); per-board chirp start-frequency calibration; run stagger-tune experiment (EM_002). VNA unknown: plan both coupon and corner-reflector calibration. | User |
 | 2026-12-03 | CD_003 review (user): PDN-3 accept 236 uF on Buck2 pending TI E2E confirmation + stability check in sim; I2C VSET boot write REJECTED (no firmware dependency for rail limits) -> CD_004 redesign; supply 5 V >=2 A barrel jack, USB data/UART only. | User |
+| 2026-12-03 | CD_004 review (user): C27 fitted (Buck2 336 uF); Buck3 203.8 uF approved; both pending TI E2E + PDN-S13 stability. Fallback chirp (ADC start 13 us, ramp 47 us, 8.4 cm kept, 1.16x coarser velocity res) pre-approved if EM_003 fails. | User |
