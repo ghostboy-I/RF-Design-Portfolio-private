@@ -87,3 +87,11 @@ Never upload to manufacturers, program hardware, energize equipment, rewrite git
 
 ## FINAL DELIVERABLES
 Requirements spec, research report, topology recommendation, schematic, calculations, BOM, SPICE project, simulation reports, KiCad project, PCB layout, ERC/DRC reports, independent review, Gerbers, drill files, final engineering report.
+
+## OBSIDIAN PROTOCOL (project memory)
+The Obsidian vault is the working memory for each project. Consult it instead of re-reading earlier conversation or transcripts.
+- Location: `~/Documents/Notes/RF Engineering/Projects/<PROJECT_ID>/`, with hub note `<PROJECT_ID>.md` linking topic notes (Requirements, Architecture and Decisions, Antenna Array, Power and Circuit, Link Budget and Range, Open Issues, Toolchain, Simulation Results).
+- **Start of session / after compaction:** read the hub note and Open Issues first to recover status, decisions and next steps. Do not open old conversation transcripts unless a needed detail is missing from the vault and the repo.
+- **Source of truth order:** repo files (`project_state.json`, `requirements/`, `design_decisions.md`, handoffs) for engineering data, and the vault for the narrative: status, rationale and next steps. If they disagree, the repo wins; fix the note.
+- **After every handoff, user decision or gate change:** update the relevant topic note, the hub's status/revision line and the Open Issues table, in the same step as the `project_state.json` update and commit.
+- Notes summarise and link (`[[wikilinks]]`, YAML tags); they never replace the engineering reports. Never touch `.obsidian/`.
