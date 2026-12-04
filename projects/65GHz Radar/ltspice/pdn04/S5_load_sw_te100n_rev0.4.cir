@@ -67,7 +67,8 @@ L1 n2 b {ESL}
 
 * inductor / bead: L + DCR, parallel R (loss)
 .subckt BEAD a b params: L=100n RDC=6m RP=50
-Lf a n1 {L}
+* SIM_002: Rser=0 so that LTspice adds no default 1 mohm inductor resistance (DCR is explicit in Rdc)
+Lf a n1 {L} Rser=0
 Rdc n1 b {RDC}
 Rp a b {RP}
 .ends BEAD
@@ -111,7 +112,7 @@ XC25 VB3_1V8 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL={ESLB}
 
 * ---------------- 1.0 V RF rail filter (L5 + C30-C41) ----------------
 * L5 33 nH, DCR <= 1.0 mohm max (CD_004); PCB VB2_1V0 -> pins <= 1.0 mohm (LC-1)
-XL5 VB2_1V0 n10a BEAD params: L={33n*L5M} RDC={R5DCR*DCRM} RP=50
+XL5 VB2_1V0 n10a BEAD params: L={L5N*L5M} RDC={R5DCR*DCRM} RP=50
 RPCB10 n10a VDD_1V0_RF 1m
 XC30 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
 XC31 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
@@ -186,6 +187,8 @@ I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
 * SCEN=1: .tran 2u 30m 0 2u      SCEN=2: .tran 0 0.6m 0 1n uic (and .options method=gear only)
 
 * ---- SIM_002 rev 0.4 scenario: S5 chirp load steps SWITCHING, TE 100 ns, KS 10
+.param V40=0
+.param L5N={if(V40,40n,33n)}
 .param SW=1
 .param SS=0
 .param FSW=4meg

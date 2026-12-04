@@ -34,6 +34,7 @@ for ln in s.splitlines():
              f"VAM{i} LX{i} {o} 0\n"
              f"VINJ{i} {fbn} @@FBSRC{i}@@ 0 AC {{INJ{i}}}")
         if i in "01": t = t.replace(f"VINJ{i} {fbn} @@FBSRC{i}@@ 0 AC {{INJ{i}}}", f"VINJ{i} {fbn} {o} 0")
+    if t == "Lf a n1 {L}": t = "* SIM_002: Rser=0 so that LTspice adds no default 1 mohm inductor resistance (DCR is explicit in Rdc)\nLf a n1 {L} Rser=0"
     out.append(t)
 txt = "\n".join(out)
 txt = txt.replace("@@FBSRC2@@", "{FBN2}").replace("@@FBSRC3@@", "VB3_1V8")

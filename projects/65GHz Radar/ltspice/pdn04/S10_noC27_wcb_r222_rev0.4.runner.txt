@@ -1,0 +1,1 @@
+simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S10_noC27_wcb_r222_rev0.4.log

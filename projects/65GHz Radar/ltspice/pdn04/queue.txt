@@ -3,3 +3,109 @@ QUEUE DONE S0_op_rev0.4
 21:02:41 S0_op_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S0_op_rev0.4.log
 QUEUE DONE S0_op_rev0.4
 21:03:12 T_speed simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_speed.log
+21:05:06 T_speed20 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_speed20.log
+QUEUE DONE T_speed T_speed20
+21:05:43 T_speed simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_speed.log
+21:06:18 T_speed20 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_speed20.log
+QUEUE DONE T_speed T_speed20
+21:17:15 T_lg simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_lg.log
+QUEUE DONE T_lg
+21:17:36 T_lg simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_lg.log
+QUEUE DONE T_lg
+21:18:49 S13_lg_KS10_L33_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS10_L33_rev0.4.log
+21:19:27 S13_lg_KS1_L33_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS1_L33_rev0.4.log
+21:20:17 S13_lg_KS10_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS10_L40_rev0.4.log
+21:21:25 S13_lg_KS1_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS1_L40_rev0.4.log
+21:22:30 S11_lg_rsense_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S11_lg_rsense_rev0.4.log
+21:24:17 S4_ac_fac_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S4_ac_fac_rev0.4.log
+21:24:51 S0_op_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S0_op_rev0.4.log
+=== RESTART after Rser=0 fix 21:25:38
+21:26:52 S13_zout_KS10_L33_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_zout_KS10_L33_rev0.4.log
+21:27:58 S13_zout_KS10_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_zout_KS10_L40_rev0.4.log
+21:28:46 S13_zout_KS1_L33_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_zout_KS1_L33_rev0.4.log
+21:29:27 S13_zout_KS1_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_zout_KS1_L40_rev0.4.log
+21:30:36 S13_lg_KS10_L33_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS10_L33_rev0.4.log
+21:31:45 S13_lg_KS1_L33_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS1_L33_rev0.4.log
+21:32:55 S13_lg_KS10_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS10_L40_rev0.4.log
+21:34:00 S13_lg_KS1_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_lg_KS1_L40_rev0.4.log
+21:35:12 S11_lg_rsense_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S11_lg_rsense_rev0.4.log
+21:36:54 S4_ac_fac_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S4_ac_fac_rev0.4.log
+21:37:27 S0_op_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S0_op_rev0.4.log
+21:47:27 T_ks10 
+QUEUE DONE T_ks10
+21:47:38 T_r1u 
+QUEUE DONE T_r1u
+21:48:12 T_ks10 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/T_ks10.log
+QUEUE DONE T_ks10
+=== RESTART2 21:48:16
+21:51:04 S5_load_avg_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S5_load_avg_rev0.4.log
+21:54:58 S5v_L40_load_avg_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S5v_L40_load_avg_rev0.4.log
+21:56:50 S13_step_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S13_step_rev0.4.log
+21:58:12 S10_noC27_nom_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S10_noC27_nom_rev0.4.log
+22:00:19 S11_rsense_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S11_rsense_rev0.4.log
+=== RESTART3 22:08:05 (KS1 factorials dropped)
+22:10:08 S8_damp_P33_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S8_damp_P33_rev0.4.log
+22:12:01 S8_damp_P52_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S8_damp_P52_rev0.4.log
+22:15:02 S1_startup_KS10_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S1_startup_KS10_rev0.4.log
+22:17:51 S1_startup_KS1_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S1_startup_KS1_rev0.4.log
+22:19:00 S2_ripple_nom_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S2_ripple_nom_rev0.4.log
+22:20:05 S3_ripple_f3m6_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S3_ripple_f3m6_rev0.4.log
+22:21:17 S3_ripple_f4m4_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S3_ripple_f4m4_rev0.4.log
+22:22:27 S6_ripple_v475_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S6_ripple_v475_rev0.4.log
+22:25:45 S6_ripple_v525_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S6_ripple_v525_rev0.4.log
+22:26:52 S2v_L40_ripple_nom_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S2v_L40_ripple_nom_rev0.4.log
+22:27:57 S3v_L40_ripple_f3m6_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S3v_L40_ripple_f3m6_rev0.4.log
+22:29:06 S3v_L40_ripple_f4m4_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S3v_L40_ripple_f4m4_rev0.4.log
+22:30:13 S5_load_sw_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S5_load_sw_rev0.4.log
+22:31:22 S5_load_sw_te100n_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S5_load_sw_te100n_rev0.4.log
+22:46:22 S7_wc_L20_KS10a_rev0.4 subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\projects\\65GHz Radar\\ltspice\\pdn04\\S7_wc_L20_KS10a_rev0.4.cir'"]' timed out after 900 seconds
+23:01:22 S7_wc_L20_KS10b_rev0.4 subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\projects\\65GHz Radar\\ltspice\\pdn04\\S7_wc_L20_KS10b_rev0.4.cir'"]' timed out after 900 seconds
+23:16:22 S7_wc_L40v_L20_KS10a_rev0.4 subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\projects\\65GHz Radar\\ltspice\\pdn04\\S7_wc_L40v_L20_KS10a_rev0.4.cir'"]' timed out after 900 seconds
+23:31:23 S7_wc_L40v_L20_KS10b_rev0.4 subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\projects\\65GHz Radar\\ltspice\\pdn04\\S7_wc_L40v_L20_KS10b_rev0.4.cir'"]' timed out after 900 seconds
+23:46:23 S7_wc_L30_KS10a_rev0.4 subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\projects\\65GHz Radar\\ltspice\\pdn04\\S7_wc_L30_KS10a_rev0.4.cir'"]' timed out after 900 seconds
+00:00:30 S7_wc_L30_KS10b_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L30_KS10b_rev0.4.log
+00:07:02 S7_mc_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_mc_rev0.4.log
+00:15:29 S10_noC27_wca_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S10_noC27_wca_rev0.4.log
+00:30:29 S10_noC27_wcb_rev0.4 subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\projects\\65GHz Radar\\ltspice\\pdn04\\S10_noC27_wcb_rev0.4.cir'"]' timed out after 900 seconds
+QUEUE DONE S8_damp_P33_rev0.4 S8_damp_P52_rev0.4 S1_startup_KS10_rev0.4 S1_startup_KS1_rev0.4 S2_ripple_nom_rev0.4 S3_ripple_f3m6_rev0.4 S3_ripple_f4m4_rev0.4 S6_ripple_v475_rev0.4 S6_ripple_v525_rev0.4 S2v_L40_ripple_nom_rev0.4 S3v_L40_ripple_f3m6_rev0.4 S3v_L40_ripple_f4m4_rev0.4 S5_load_sw_rev0.4 S5_load_sw_te100n_rev0.4 S7_wc_L20_KS10a_rev0.4 S7_wc_L20_KS10b_rev0.4 S7_wc_L40v_L20_KS10a_rev0.4 S7_wc_L40v_L20_KS10b_rev0.4 S7_wc_L30_KS10a_rev0.4 S7_wc_L30_KS10b_rev0.4 S7_mc_rev0.4 S10_noC27_wca_rev0.4 S10_noC27_wcb_rev0.4
+=== RESTART4 06:16:49 chunked factorials
+06:16:59 S8_ac_damp_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S8_ac_damp_rev0.4.log
+=== RESTART5 06:23:50 fill missing factorial steps
+06:30:34 S7_ripple_wc_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_ripple_wc_rev0.4.log
+06:31:36 S7_ripple_wc_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_ripple_wc_L40_rev0.4.log
+06:34:11 S7_wc_L20_KS10a_r25_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10a_r25_rev0.4.log
+06:36:54 S7_wc_L20_KS10a_r65_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10a_r65_rev0.4.log
+06:38:26 S7_wc_L20_KS10a_r105_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10a_r105_rev0.4.log
+06:41:07 S7_wc_L20_KS10b_r181_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10b_r181_rev0.4.log
+06:43:23 S7_wc_L20_KS10b_r221_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10b_r221_rev0.4.log
+06:45:51 S7_wc_L40v_L20_KS10a_r90_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L40v_L20_KS10a_r90_rev0.4.log
+06:48:33 S7_wc_L40v_L20_KS10b_r182_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L40v_L20_KS10b_r182_rev0.4.log
+06:50:42 S7_wc_L40v_L20_KS10b_r222_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L40v_L20_KS10b_r222_rev0.4.log
+06:53:10 S7_wc_L30_KS10a_r91_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L30_KS10a_r91_rev0.4.log
+06:55:51 S10_noC27_wcb_r182_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S10_noC27_wcb_r182_rev0.4.log
+06:58:03 S10_noC27_wcb_r222_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S10_noC27_wcb_r222_rev0.4.log
+QUEUE DONE S7_ripple_wc_rev0.4 S7_ripple_wc_L40_rev0.4 S7_wc_L20_KS10a_r25_rev0.4 S7_wc_L20_KS10a_r65_rev0.4 S7_wc_L20_KS10a_r105_rev0.4 S7_wc_L20_KS10b_r181_rev0.4 S7_wc_L20_KS10b_r221_rev0.4 S7_wc_L40v_L20_KS10a_r90_rev0.4 S7_wc_L40v_L20_KS10b_r182_rev0.4 S7_wc_L40v_L20_KS10b_r222_rev0.4 S7_wc_L30_KS10a_r91_rev0.4 S10_noC27_wcb_r182_rev0.4 S10_noC27_wcb_r222_rev0.4
+06:58:20 S10_noC27_wcb_r181x_rev0.4 simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S10_noC27_wcb_r181x_rev0.4.log
+06:58:30 S7_wc_L20_KS10a_r24x_rev0.4 simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10a_r24x_rev0.4.log
+06:58:38 S7_wc_L20_KS10b_r180x_rev0.4 simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10b_r180x_rev0.4.log
+06:58:47 S7_wc_L30_KS10a_r90x_rev0.4 simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L30_KS10a_r90x_rev0.4.log
+06:58:56 S7_wc_L40v_L20_KS10a_r89x_rev0.4 simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L40v_L20_KS10a_r89x_rev0.4.log
+06:59:04 S7_wc_L40v_L20_KS10b_r181x_rev0.4 simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L40v_L20_KS10b_r181x_rev0.4.log
+QUEUE DONE S10_noC27_wcb_r181x_rev0.4 S7_wc_L20_KS10a_r24x_rev0.4 S7_wc_L20_KS10b_r180x_rev0.4 S7_wc_L30_KS10a_r90x_rev0.4 S7_wc_L40v_L20_KS10a_r89x_rev0.4 S7_wc_L40v_L20_KS10b_r181x_rev0.4
+06:59:27 S10_noC27_wcb_r181x_rev0.4 
+06:59:27 S7_wc_L20_KS10a_r24x_rev0.4 
+06:59:27 S7_wc_L20_KS10b_r180x_rev0.4 
+06:59:28 S7_wc_L30_KS10a_r90x_rev0.4 
+06:59:28 S7_wc_L40v_L20_KS10a_r89x_rev0.4 
+06:59:28 S7_wc_L40v_L20_KS10b_r181x_rev0.4 
+QUEUE DONE S10_noC27_wcb_r181x_rev0.4 S7_wc_L20_KS10a_r24x_rev0.4 S7_wc_L20_KS10b_r180x_rev0.4 S7_wc_L30_KS10a_r90x_rev0.4 S7_wc_L40v_L20_KS10a_r89x_rev0.4 S7_wc_L40v_L20_KS10b_r181x_rev0.4
+07:02:10 S7_ripple_ac210_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_ripple_ac210_rev0.4.log
+07:03:15 S7_ripple_ac82_L40_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_ripple_ac82_L40_rev0.4.log
+QUEUE DONE S7_ripple_ac210_rev0.4 S7_ripple_ac82_L40_rev0.4
+07:03:37 S10_noC27_wcb_r181x_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S10_noC27_wcb_r181x_rev0.4.log
+07:03:54 S7_wc_L20_KS10a_r24x_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10a_r24x_rev0.4.log
+07:04:12 S7_wc_L20_KS10b_r180x_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L20_KS10b_r180x_rev0.4.log
+07:04:29 S7_wc_L30_KS10a_r90x_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L30_KS10a_r90x_rev0.4.log
+07:04:47 S7_wc_L40v_L20_KS10a_r89x_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L40v_L20_KS10a_r89x_rev0.4.log
+07:05:04 S7_wc_L40v_L20_KS10b_r181x_rev0.4 simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn04/S7_wc_L40v_L20_KS10b_r181x_rev0.4.log
+QUEUE DONE S10_noC27_wcb_r181x_rev0.4 S7_wc_L20_KS10a_r24x_rev0.4 S7_wc_L20_KS10b_r180x_rev0.4 S7_wc_L30_KS10a_r90x_rev0.4 S7_wc_L40v_L20_KS10a_r89x_rev0.4 S7_wc_L40v_L20_KS10b_r181x_rev0.4

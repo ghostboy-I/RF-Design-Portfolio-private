@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 H = Path(__file__).parent
 T = (H / "pdn_template04.cir").read_text()
-DEF = dict(L5N="33n", SW=0, SS=0, FSW="4meg", VIN_NOM=5.0, VSTART=5.0, TVR="1u", D0=0, D1=0, D2=0, D3=0, TL="0.3m", CH=1, TE="1u",
+DEF = dict(V40=0, L5N="{if(V40,40n,33n)}", SW=0, SS=0, FSW="4meg", VIN_NOM=5.0, VSTART=5.0, TVR="1u", D0=0, D1=0, D2=0, D3=0, TL="0.3m", CH=1, TE="1u",
            KS=10, RIB=0.05, ESLB="0.9n", VO2=1.000, VO3=1.800, CS=1, ESRM=1, P33="15m", P52="30m", L5M=1, L6M=1, FBM=1,
            DCRM=1, R5DCR="1m", VSM=1, R9X=0.68, INJ2=0, INJ3=0)
 IC = (".ic V(VDD_3V3)=3.3 V(VDD_1V2)=1.2 V(VB2_1V0)=1.0 V(VDD_1V0_RF)=1.0 V(VB3_1V8)=1.8 V(VDD_1V8_RF)=1.8 "
@@ -47,9 +47,8 @@ PWR = """.meas tran IIN_AVG AVG -I(VBAR) FROM=0.5m TO=0.9455m
 .meas tran EFF_TOTAL PARAM P_LOAD/P_IN"""
 def loadstep(name, over, steps, note, sw=0, tend="1.5m", c27=True, fbn2="VB2_1V0", extra=""):
     o = dict(SW=sw); o.update(over)
-    tr = f".tran 0 {tend} 0 {'1n' if sw else '20n'} uic\n" + (".options method=gear reltol=1e-3" if sw else NUM)
+    tr = f".tran 0 {tend} 0 {'1n' if sw else ('200n' if 'IDX' in steps or 'RUN' in steps else '20n')} uic\n" + (".options method=gear reltol=1e-3" if sw else NUM)
     sv = ".save " + " ".join(f"V({n})" for n in ALLV) + " I(VAM0) I(VAM1) I(VAM2) I(VAM3) I(VBAR) I(RF1) I(I10s) I(I10c) I(I18s) I(I18c) I(I18v) I(I18k) I(I12) I(I33)"
-    if not sw and "step" in steps: sv = ".save V(VDD_1V0_RF) V(VDD_1V8_RF) V(VDD_1V8_VCO) V(VB2_1V0)"
     a = f"{tr}\n{steps}\n{sv}\n{LS.replace('{TEND}', tend)}\n{PWR.replace('{TEND}', tend)}\n{extra}"
     return write(name, o, a, note, c27=c27, fbn2=fbn2)
 
@@ -68,7 +67,7 @@ def ripple(name, over, note, fsw=4e6):
 BITS = "\n".join([".param b%d={floor(IDX/%d)-2*floor(IDX/%d)}" % (k, 2**k, 2**(k+1)) for k in range(8)])
 def fac(llo, lhi):
     return dict(VSM="{0.98+0.04*b0}", CS="{0.8+0.2*b1}", L5M=f"{{{llo}+{lhi-llo:g}*b2}}", L6M="{L5M}", FBM="{0.7+0.6*b3}",
-                DCRM="{1+0.3*b4}", ESRM="{1+b5}", P33="{10m+15m*b6}", P52="{25m+15m*b6}", R5DCR="{0.7m+0.3m*b7}")
+                DCRM="{1+0.3*b4}", ESRM="{1+b5}", P33="{10m+15m*b6}", P52="{25m+15m*b6}", R5DCR="{if(V40,0.78m,0.7m+0.3m*b7)}")
 
 if __name__ == "__main__":
     # S0
@@ -123,11 +122,15 @@ RQ33 VDD_3V3 0 330
     loadstep("S5_load_avg_rev0.4", {}, ".step param TE list 1u 100n\n.step param KS list 1 10", "S5 chirp load steps, averaged, TE 1u/100n, KS 1/10")
     loadstep("S5_load_sw_rev0.4", {}, "", "S5 chirp load steps SWITCHING, TE 1 us, KS 10 (also S9, S12)", sw=1, tend="1.0m")
     loadstep("S5_load_sw_te100n_rev0.4", dict(TE="100n"), "", "S5 chirp load steps SWITCHING, TE 100 ns, KS 10", sw=1, tend="1.0m")
+    loadstep("S5v_L40_load_avg_rev0.4", dict(V40=1), ".step param TE list 1u 100n\n.step param KS list 1 10", "S5 variant L5 = XGL4020-400MEC 40 nH / 0.78 mohm, averaged")
+    ripple("S2v_L40_ripple_nom_rev0.4", dict(V40=1), "S2 variant L5 40 nH, fsw 4.0 MHz")
+    ripple("S3v_L40_ripple_f3m6_rev0.4", dict(V40=1, FSW="3.6meg"), "S3 variant L5 40 nH, fsw 3.6 MHz", 3.6e6)
+    ripple("S3v_L40_ripple_f4m4_rev0.4", dict(V40=1, FSW="4.4meg"), "S3 variant L5 40 nH, fsw 4.4 MHz", 4.4e6)
     loadstep("S6_load_vin_rev0.4", dict(TE="100n"), ".step param VIN_NOM list 4.75 5.0 5.25\n.step param KS list 1 10", "S6 load steps vs VIN, TE 100n, KS 1/10")
     # S7 factorial (averaged, 1.0 ms, TE 100 ns, VIN 4.75)
-    for tag, llo, lhi, ks in (("L20_KS10", 0.8, 1.2, 10), ("L30_KS10", 0.7, 1.3, 10), ("L20_KS1", 0.8, 1.2, 1)):
+    for tag, llo, lhi, ks, v40 in (("L20_KS10", 0.8, 1.2, 10, 0), ("L30_KS10", 0.7, 1.3, 10, 0), ("L20_KS1", 0.8, 1.2, 1, 0), ("L40v_L20_KS10", 0.8, 1.2, 10, 1), ("L40v_L20_KS1", 0.8, 1.2, 1, 1)):
         for part, rng in (("a", "0 127 1"), ("b", "128 255 1")):
-            o = dict(TE="100n", VIN_NOM=4.75, VSTART=4.75, KS=ks); o.update(fac(llo, lhi))
+            o = dict(TE="100n", VIN_NOM=4.75, VSTART=4.75, KS=ks, V40=v40); o.update(fac(llo, lhi))
             loadstep(f"S7_wc_{tag}{part}_rev0.4", o, f".step param IDX {rng}\n{BITS}",
                      f"S7 256-corner factorial IDX {rng}, L5/L6 x{llo}/{lhi}, KS={ks}, VIN 4.75, TE 100n", tend="1.0m")
     o = dict(TE="1u", VSM="{mc(1,0.02)}", CS="{mc(0.9,0.111)}", L5M="{mc(1,0.2)}", L6M="{mc(1,0.2)}", FBM="{mc(1,0.3)}", DCRM="{mc(1.15,0.13)}",

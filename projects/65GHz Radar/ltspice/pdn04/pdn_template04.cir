@@ -66,7 +66,8 @@ L1 n2 b {ESL}
 
 * inductor / bead: L + DCR, parallel R (loss)
 .subckt BEAD a b params: L=100n RDC=6m RP=50
-Lf a n1 {L}
+* SIM_002: Rser=0 so that LTspice adds no default 1 mohm inductor resistance (DCR is explicit in Rdc)
+Lf a n1 {L} Rser=0
 Rdc n1 b {RDC}
 Rp a b {RP}
 .ends BEAD

@@ -67,7 +67,8 @@ L1 n2 b {ESL}
 
 * inductor / bead: L + DCR, parallel R (loss)
 .subckt BEAD a b params: L=100n RDC=6m RP=50
-Lf a n1 {L}
+* SIM_002: Rser=0 so that LTspice adds no default 1 mohm inductor resistance (DCR is explicit in Rdc)
+Lf a n1 {L} Rser=0
 Rdc n1 b {RDC}
 Rp a b {RP}
 .ends BEAD
@@ -111,7 +112,7 @@ XC25 VB3_1V8 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL={ESLB}
 
 * ---------------- 1.0 V RF rail filter (L5 + C30-C41) ----------------
 * L5 33 nH, DCR <= 1.0 mohm max (CD_004); PCB VB2_1V0 -> pins <= 1.0 mohm (LC-1)
-XL5 VB2_1V0 n10a BEAD params: L={33n*L5M} RDC={R5DCR*DCRM} RP=50
+XL5 VB2_1V0 n10a BEAD params: L={L5N*L5M} RDC={R5DCR*DCRM} RP=50
 RPCB10 n10a VDD_1V0_RF 1m
 XC30 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
 XC31 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
@@ -186,6 +187,8 @@ I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
 * SCEN=1: .tran 2u 30m 0 2u      SCEN=2: .tran 0 0.6m 0 1n uic (and .options method=gear only)
 
 * ---- SIM_002 rev 0.4 scenario: S7 Monte Carlo 100 runs (uniform), KS 10, TE 1u, VIN 5.0
+.param V40=0
+.param L5N={if(V40,40n,33n)}
 .param SW=0
 .param SS=0
 .param FSW=4meg
@@ -219,10 +222,10 @@ I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
 .param INJ3=0
 .param KPB={2*KS} KIB={2e4*KS}
 .ic V(VDD_3V3)=3.3 V(VDD_1V2)=1.2 V(VB2_1V0)=1.0 V(VDD_1V0_RF)=1.0 V(VB3_1V8)=1.8 V(VDD_1V8_RF)=1.8 V(VDD_1V8_VCO)=1.8 V(VDD_1V8_CLK)=1.8 V(VIN_5V)=4.6 V(VIN_OR)=4.65 V(VIN_BARREL)=5
-.tran 0 1.0m 0 20n uic
+.tran 0 1.0m 0 200n uic
 .options cshunt=1e-12 method=gear reltol=1e-4
 .step param RUN 1 100 1
-.save V(VDD_1V0_RF) V(VDD_1V8_RF) V(VDD_1V8_VCO) V(VB2_1V0)
+.save V(VIN_BARREL) V(VIN_OR) V(VIN_5V) V(VDD_3V3) V(VDD_1V2) V(VB2_1V0) V(VDD_1V0_RF) V(VB3_1V8) V(VDD_1V8_RF) V(VDD_1V8_VCO) V(VDD_1V8_CLK) I(VAM0) I(VAM1) I(VAM2) I(VAM3) I(VBAR) I(RF1) I(I10s) I(I10c) I(I18s) I(I18c) I(I18v) I(I18k) I(I12) I(I33)
 .meas tran V10_MIN MIN V(VDD_1V0_RF) FROM=0.45m TO=1.0m
 .meas tran V10_MAX MAX V(VDD_1V0_RF) FROM=0.45m TO=1.0m
 .meas tran VB2_MIN MIN V(VB2_1V0) FROM=0.45m TO=1.0m

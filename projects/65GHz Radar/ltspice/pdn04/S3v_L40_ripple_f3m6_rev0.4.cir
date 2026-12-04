@@ -1,4 +1,4 @@
-* S5_load_avg_rev0.4: S5 chirp load steps, averaged, TE 1u/100n, KS 1/10
+* S3v_L40_ripple_f3m6_rev0.4: S3 variant L5 40 nH, fsw 3.6 MHz
 * pdn_template04 (SIM_002, from circuit_design/pdn.cir rev 0.4 CD_004)
 * pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.4 candidate, task CD_004 (was CD_003), circuit-designer
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
@@ -67,7 +67,8 @@ L1 n2 b {ESL}
 
 * inductor / bead: L + DCR, parallel R (loss)
 .subckt BEAD a b params: L=100n RDC=6m RP=50
-Lf a n1 {L}
+* SIM_002: Rser=0 so that LTspice adds no default 1 mohm inductor resistance (DCR is explicit in Rdc)
+Lf a n1 {L} Rser=0
 Rdc n1 b {RDC}
 Rp a b {RP}
 .ends BEAD
@@ -111,7 +112,7 @@ XC25 VB3_1V8 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL={ESLB}
 
 * ---------------- 1.0 V RF rail filter (L5 + C30-C41) ----------------
 * L5 33 nH, DCR <= 1.0 mohm max (CD_004); PCB VB2_1V0 -> pins <= 1.0 mohm (LC-1)
-XL5 VB2_1V0 n10a BEAD params: L={33n*L5M} RDC={R5DCR*DCRM} RP=50
+XL5 VB2_1V0 n10a BEAD params: L={L5N*L5M} RDC={R5DCR*DCRM} RP=50
 RPCB10 n10a VDD_1V0_RF 1m
 XC30 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
 XC31 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
@@ -185,10 +186,12 @@ I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
 * ---------------- analysis (SCEN 3 default) ----------------
 * SCEN=1: .tran 2u 30m 0 2u      SCEN=2: .tran 0 0.6m 0 1n uic (and .options method=gear only)
 
-* ---- SIM_002 rev 0.4 scenario: S5 chirp load steps, averaged, TE 1u/100n, KS 1/10
-.param SW=0
+* ---- SIM_002 rev 0.4 scenario: S3 variant L5 40 nH, fsw 3.6 MHz
+.param V40=1
+.param L5N={if(V40,40n,33n)}
+.param SW=1
 .param SS=0
-.param FSW=4meg
+.param FSW=3.6meg
 .param VIN_NOM=5.0
 .param VSTART=5.0
 .param TVR=1u
@@ -196,8 +199,8 @@ I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
 .param D1=0
 .param D2=0
 .param D3=0
-.param TL=0.3m
-.param CH=1
+.param TL=0.05m
+.param CH=0
 .param TE=1u
 .param KS=10
 .param RIB=0.05
@@ -219,36 +222,26 @@ I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
 .param INJ3=0
 .param KPB={2*KS} KIB={2e4*KS}
 .ic V(VDD_3V3)=3.3 V(VDD_1V2)=1.2 V(VB2_1V0)=1.0 V(VDD_1V0_RF)=1.0 V(VB3_1V8)=1.8 V(VDD_1V8_RF)=1.8 V(VDD_1V8_VCO)=1.8 V(VDD_1V8_CLK)=1.8 V(VIN_5V)=4.6 V(VIN_OR)=4.65 V(VIN_BARREL)=5
-.tran 0 1.5m 0 200n uic
-.options cshunt=1e-12 method=gear reltol=1e-4
-.step param TE list 1u 100n
-.param dummy=1
-.save V(VDD_1V0_RF) V(VDD_1V8_RF) V(VDD_1V8_VCO) V(VB2_1V0)
-.meas tran V10_MIN MIN V(VDD_1V0_RF) FROM=0.45m TO=1.5m
-.meas tran V10_MAX MAX V(VDD_1V0_RF) FROM=0.45m TO=1.5m
-.meas tran VB2_MIN MIN V(VB2_1V0) FROM=0.45m TO=1.5m
-.meas tran VB2_MAX MAX V(VB2_1V0) FROM=0.45m TO=1.5m
-.meas tran V18_MIN MIN V(VDD_1V8_RF) FROM=0.45m TO=1.5m
-.meas tran V18_MAX MAX V(VDD_1V8_RF) FROM=0.45m TO=1.5m
-.meas tran VCO_MIN MIN V(VDD_1V8_VCO) FROM=0.45m TO=1.5m
-.meas tran VCO_MAX MAX V(VDD_1V8_VCO) FROM=0.45m TO=1.5m
-.meas tran CLK_MIN MIN V(VDD_1V8_CLK) FROM=0.45m TO=1.5m
-.meas tran CLK_MAX MAX V(VDD_1V8_CLK) FROM=0.45m TO=1.5m
-.meas tran V12_MIN MIN V(VDD_1V2) FROM=0.45m TO=1.5m
-.meas tran V12_MAX MAX V(VDD_1V2) FROM=0.45m TO=1.5m
-.meas tran V33_MIN MIN V(VDD_3V3) FROM=0.45m TO=1.5m
-.meas tran V33_MAX MAX V(VDD_3V3) FROM=0.45m TO=1.5m
-.meas tran VIN5_MIN MIN V(VIN_5V) FROM=0.45m TO=1.5m
-.meas tran IL2_PK MAX I(VAM2) FROM=0.45m TO=1.5m
-.meas tran IL3_PK MAX I(VAM3) FROM=0.45m TO=1.5m
-.meas tran V10_PRE AVG V(VDD_1V0_RF) FROM=0.45m TO=0.5m
-.meas tran IIN_AVG AVG -I(VBAR) FROM=0.5m TO=0.9455m
-.meas tran IIN_MAX MAX -I(VBAR) FROM=0.45m TO=1.5m
-.meas tran P_IN AVG -V(VIN_BARREL)*I(VBAR) FROM=0.5m TO=0.9455m
-.meas tran P_VIN5 AVG V(VIN_5V)*I(RF1) FROM=0.5m TO=0.9455m
-.meas tran P_BUCKS AVG V(VDD_3V3)*I(VAM0)+V(VDD_1V2)*I(VAM1)+V(VB2_1V0)*I(VAM2)+V(VB3_1V8)*I(VAM3) FROM=0.5m TO=0.9455m
-.meas tran P_LOAD AVG V(VDD_1V0_RF)*(I(I10s)+I(I10c))+V(VDD_1V8_RF)*(I(I18s)+I(I18c))+V(VDD_1V8_VCO)*I(I18v)+V(VDD_1V8_CLK)*I(I18k)+V(VDD_1V2)*I(I12)+V(VDD_3V3)*I(I33) FROM=0.5m TO=0.9455m
-.meas tran EFF_PMIC PARAM P_BUCKS/P_VIN5
-.meas tran EFF_TOTAL PARAM P_LOAD/P_IN
-
+.tran 0 0.6m 0 1n uic
+.options method=gear plotwinsize=0 numdgt=15 reltol=1e-4
+.save V(VB2_1V0) V(VDD_1V0_RF) V(VB3_1V8) V(VDD_1V8_RF) V(VDD_1V8_VCO) V(VDD_1V8_CLK) V(VDD_1V2) V(VDD_3V3) V(VIN_5V)
+.meas tran PP_VB2_1V0 PP V(VB2_1V0) FROM=0.35m TO=0.6m
+.meas tran AVG_VB2_1V0 AVG V(VB2_1V0) FROM=0.35m TO=0.6m
+.meas tran PP_VDD_1V0_RF PP V(VDD_1V0_RF) FROM=0.35m TO=0.6m
+.meas tran AVG_VDD_1V0_RF AVG V(VDD_1V0_RF) FROM=0.35m TO=0.6m
+.meas tran PP_VB3_1V8 PP V(VB3_1V8) FROM=0.35m TO=0.6m
+.meas tran AVG_VB3_1V8 AVG V(VB3_1V8) FROM=0.35m TO=0.6m
+.meas tran PP_VDD_1V8_RF PP V(VDD_1V8_RF) FROM=0.35m TO=0.6m
+.meas tran AVG_VDD_1V8_RF AVG V(VDD_1V8_RF) FROM=0.35m TO=0.6m
+.meas tran PP_VDD_1V8_VCO PP V(VDD_1V8_VCO) FROM=0.35m TO=0.6m
+.meas tran AVG_VDD_1V8_VCO AVG V(VDD_1V8_VCO) FROM=0.35m TO=0.6m
+.meas tran PP_VDD_1V8_CLK PP V(VDD_1V8_CLK) FROM=0.35m TO=0.6m
+.meas tran AVG_VDD_1V8_CLK AVG V(VDD_1V8_CLK) FROM=0.35m TO=0.6m
+.meas tran PP_VDD_1V2 PP V(VDD_1V2) FROM=0.35m TO=0.6m
+.meas tran AVG_VDD_1V2 AVG V(VDD_1V2) FROM=0.35m TO=0.6m
+.meas tran PP_VDD_3V3 PP V(VDD_3V3) FROM=0.35m TO=0.6m
+.meas tran AVG_VDD_3V3 AVG V(VDD_3V3) FROM=0.35m TO=0.6m
+.meas tran PP_VIN_5V PP V(VIN_5V) FROM=0.35m TO=0.6m
+.meas tran AVG_VIN_5V AVG V(VIN_5V) FROM=0.35m TO=0.6m
+.four 3.6e+06 5 200 V(VDD_1V0_RF) V(VDD_1V8_RF) V(VDD_1V8_VCO) V(VDD_1V8_CLK)
 .end

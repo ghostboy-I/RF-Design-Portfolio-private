@@ -1,0 +1,23 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_002",
+  "revision": "0.4",
+  "status": "completed",
+  "simulator": "LTspice 26.1.1 for Windows (batch, Wine/muvm)",
+  "artifacts": ["ltspice/simulation_results.md", "ltspice/failure_analysis.md", "ltspice/simulation_plan.md", "ltspice/pdn04/", "ltspice/waveforms/*_rev0.4*"],
+  "findings": [
+    {"severity": "major", "description": "S13 behavioural loop (KS 10) phase margin below 45 deg: Buck3 14.9-22.9 deg at all corners, Buck2 21.9-51.2 deg (L5 40 nH variant 20.1-41.3 deg); GM undefined (no -180 deg crossing). Model is not TI's loop; PDN-3 still needs TI E2E answer"},
+    {"severity": "major", "description": "Slow-loop sensitivity KS 1: VDD_1V0_RF min 0.9466 V at nominal parts (limit 0.95 V); REQ-014 passes only with the calibrated KS 10 loop"},
+    {"severity": "minor", "description": "S13-2 Zout ratio criterion (peak <= 2x |Z(1 kHz)|) fails for KS 10 (6.4-29x); criterion ill-posed for an integrating loop, absolute peaks 27.5-79 mohm reported"},
+    {"severity": "minor", "description": "Buck2 soft-start inrush 1.383 A vs designer estimate 0.84 A; LP87524J current limit not provided, cannot judge"},
+    {"severity": "info", "description": "KS 10: all 256 factorial corners, 100 MC runs pass rail windows; 1.0 V worst 0.9570-1.0360 V (33 nH) and 0.9559-1.0371 V (40 nH variant); ripple worst margin +6.2 dB (1.0 V, 33 nH) / +7.9 dB (40 nH); S12 VCO/RF -2.82 dB; filter peaking <= 4.42 dB (33 nH) / 5.06 dB (40 nH)"},
+    {"severity": "info", "description": "Remote sense (S11) loop unstable at corners (PM -60.6 deg): keep R48 DNP"},
+    {"severity": "info", "description": "Chirp-induced 134.7 kHz line on VCO/CLK 67.7-203 uVrms vs Table 7-2 83 uVrms at 137.5 kHz: no limit set in handoff, designer to decide"}
+  ],
+  "requirements_verified": ["REQ-013"],
+  "requirements_failed": [],
+  "requirements_conditional": {"REQ-014": "PASS with KS 10 loop, FAIL with KS 1; S13 stability FAIL in behavioural model (PDN-3 open)", "REQ-015": "not verified (needs TI efficiency data)"},
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

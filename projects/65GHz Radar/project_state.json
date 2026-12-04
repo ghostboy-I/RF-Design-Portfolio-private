@@ -159,6 +159,24 @@
       "severity": "major",
       "description": "EM_003: substrate h 0.0847 mm corner fails RX/TX bands; fallback chirp band also fails in fine mesh (-3.88 dB) and TX h-low (-3.34 dB).",
       "owner": "circuit-designer"
+    },
+    {
+      "id": "PDN-4",
+      "severity": "major",
+      "description": "SIM_002 S13: behavioural loop (KS10) PM Buck3 14.9-22.9 deg, Buck2 21.9-51.2 deg (<45). Not TI's loop; needs TI E2E answer or validated model.",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "PDN-5",
+      "severity": "major",
+      "description": "SIM_002: with slow loop KS1, VDD_1V0_RF min 0.9466 V < 0.95 at nominal; REQ-014 passes only with KS10.",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "PDN-6",
+      "severity": "minor",
+      "description": "SIM_002: Buck2 inrush 1.383 A (needs LP87524J ILIM); Zout criterion ill-posed (set absolute target); chirp 134.7 kHz line on VCO/CLK 68-203 uVrms vs 83 uVrms table; stale C27 comment in pdn.cir.",
+      "owner": "circuit-designer"
     }
   ],
   "approved_artifacts": [
