@@ -1,0 +1,618 @@
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m1.50_gcpw_pec_h0.0847_er3.48 | cells 9786546 | steps 570 | t_end ns 1.05315562246 | runtime s 1495.7904002666473
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0141, 0.1319)}
+ worst S11: N_ramp -4.08, N_ADC -7.28, F_ramp -8.10, F_ADC -14.60, N_old -3.07, REQ -2.75
+ fmin 62.300 S11min -21.6 bands -10/-6/-4: {-10: (61.75, 62.9), -6: (61.275, 63.475), -4: (60.725, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 10.50 Gbs 10.42 dG 0.08 eff 0.58 el -2 SLL -14.4 HPBWel 25 az 72
+  60.20 GHz: G 10.74 Gbs 10.70 dG 0.04 eff 0.61 el -2 SLL -14.3 HPBWel 24 az 72
+  60.40 GHz: G 10.97 Gbs 10.95 dG 0.03 eff 0.63 el -1 SLL -14.2 HPBWel 24 az 72
+  60.60 GHz: G 11.18 Gbs 11.17 dG 0.01 eff 0.65 el -1 SLL -14.1 HPBWel 25 az 72
+  60.75 GHz: G 11.33 Gbs 11.33 dG 0.00 eff 0.67 el +0 SLL -14.1 HPBWel 24 az 72
+  60.80 GHz: G 11.38 Gbs 11.38 dG 0.00 eff 0.67 el +0 SLL -14.1 HPBWel 24 az 72
+  61.00 GHz: G 11.57 Gbs 11.57 dG 0.00 eff 0.70 el +0 SLL -14.1 HPBWel 24 az 72
+  61.20 GHz: G 11.75 Gbs 11.75 dG 0.00 eff 0.72 el +0 SLL -14.1 HPBWel 24 az 72
+  61.40 GHz: G 11.89 Gbs 11.89 dG 0.00 eff 0.74 el +1 SLL -14.1 HPBWel 23 az 72
+  61.46 GHz: G 11.93 Gbs 11.93 dG 0.01 eff 0.74 el +1 SLL -14.2 HPBWel 24 az 72
+  61.60 GHz: G 12.01 Gbs 12.00 dG 0.01 eff 0.75 el +1 SLL -14.2 HPBWel 24 az 72
+  61.80 GHz: G 12.09 Gbs 12.06 dG 0.03 eff 0.76 el +1 SLL -14.2 HPBWel 24 az 72
+  62.00 GHz: G 12.13 Gbs 12.09 dG 0.04 eff 0.76 el +1 SLL -14.3 HPBWel 24 az 72
+  62.20 GHz: G 12.15 Gbs 12.08 dG 0.07 eff 0.76 el +2 SLL -14.3 HPBWel 23 az 72
+  62.40 GHz: G 12.13 Gbs 12.03 dG 0.10 eff 0.76 el +2 SLL -14.4 HPBWel 24 az 72
+  62.59 GHz: G 12.08 Gbs 11.94 dG 0.14 eff 0.76 el +3 SLL -14.4 HPBWel 24 az 72
+  62.60 GHz: G 12.08 Gbs 11.93 dG 0.14 eff 0.76 el +3 SLL -14.4 HPBWel 24 az 72
+  62.80 GHz: G 12.00 Gbs 11.79 dG 0.21 eff 0.75 el +3 SLL -14.4 HPBWel 24 az 72
+  63.00 GHz: G 11.87 Gbs 11.59 dG 0.29 eff 0.74 el +4 SLL -14.3 HPBWel 24 az 72
+  63.20 GHz: G 11.70 Gbs 11.29 dG 0.41 eff 0.72 el +4 SLL -13.9 HPBWel 24 az 72
+  63.24 GHz: G 11.66 Gbs 11.22 dG 0.44 eff 0.72 el +4 SLL -13.8 HPBWel 24 az 72
+  63.32 GHz: G 11.57 Gbs 11.07 dG 0.51 eff 0.71 el +5 SLL -13.5 HPBWel 24 az 72
+  63.40 GHz: G 11.48 Gbs 10.89 dG 0.59 eff 0.71 el +5 SLL -13.1 HPBWel 24 az 72
+  63.50 GHz: G 11.35 Gbs 10.64 dG 0.71 eff 0.70 el +6 SLL -14.9 HPBWel 24 az 72
+  63.60 GHz: G 11.22 Gbs 10.36 dG 0.86 eff 0.69 el +6 SLL -14.9 HPBWel 24 az 72
+  63.80 GHz: G 10.96 Gbs 9.69 dG 1.27 eff 0.67 el +7 SLL -14.9 HPBWel 24 az 74
+  64.00 GHz: G 10.73 Gbs 8.86 dG 1.86 eff 0.66 el +9 SLL -14.8 HPBWel 24 az 74
+  Gmax(60-64) 12.15 dBi @ 62.20; G(62.0) 12.13; squint N_ADC +1..+4, F_ADC +1..+3; max(G-Gbs) N_ADC 0.44 dB, F_ADC 0.14 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m1.50_gcpw_pec_h0.0893_er3.48 | cells 9786546 | steps 558 | t_end ns 1.0353167826099998 | runtime s 1466.3195235729218
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0149, 0.1316)}
+ worst S11: N_ramp -4.67, N_ADC -6.87, F_ramp -9.35, F_ADC -13.88, N_old -3.53, REQ -3.18
+ fmin 62.225 S11min -21.7 bands -10/-6/-4: {-10: (61.625, 62.825), -6: (61.1, 63.4), -4: (60.5, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 10.64 Gbs 10.55 dG 0.09 eff 0.60 el -2 SLL -14.4 HPBWel 25 az 72
+  60.20 GHz: G 10.88 Gbs 10.83 dG 0.05 eff 0.63 el -2 SLL -14.3 HPBWel 24 az 72
+  60.40 GHz: G 11.11 Gbs 11.08 dG 0.03 eff 0.65 el -1 SLL -14.3 HPBWel 24 az 72
+  60.60 GHz: G 11.32 Gbs 11.30 dG 0.01 eff 0.67 el -1 SLL -14.2 HPBWel 25 az 72
+  60.75 GHz: G 11.46 Gbs 11.46 dG 0.00 eff 0.69 el -1 SLL -14.2 HPBWel 25 az 72
+  60.80 GHz: G 11.51 Gbs 11.51 dG 0.00 eff 0.69 el +0 SLL -14.2 HPBWel 24 az 72
+  61.00 GHz: G 11.69 Gbs 11.69 dG 0.00 eff 0.71 el +0 SLL -14.2 HPBWel 24 az 72
+  61.20 GHz: G 11.85 Gbs 11.85 dG 0.00 eff 0.73 el +0 SLL -14.2 HPBWel 24 az 72
+  61.40 GHz: G 11.97 Gbs 11.97 dG 0.00 eff 0.75 el +1 SLL -14.2 HPBWel 24 az 72
+  61.46 GHz: G 12.01 Gbs 12.00 dG 0.00 eff 0.75 el +1 SLL -14.3 HPBWel 23 az 72
+  61.60 GHz: G 12.07 Gbs 12.06 dG 0.01 eff 0.76 el +1 SLL -14.3 HPBWel 24 az 72
+  61.80 GHz: G 12.14 Gbs 12.11 dG 0.03 eff 0.77 el +1 SLL -14.3 HPBWel 24 az 72
+  62.00 GHz: G 12.16 Gbs 12.12 dG 0.04 eff 0.77 el +1 SLL -14.4 HPBWel 24 az 72
+  62.20 GHz: G 12.17 Gbs 12.10 dG 0.07 eff 0.77 el +2 SLL -14.4 HPBWel 23 az 72
+  62.40 GHz: G 12.14 Gbs 12.03 dG 0.10 eff 0.76 el +2 SLL -14.4 HPBWel 24 az 72
+  62.59 GHz: G 12.08 Gbs 11.93 dG 0.14 eff 0.76 el +3 SLL -14.4 HPBWel 24 az 72
+  62.60 GHz: G 12.07 Gbs 11.93 dG 0.14 eff 0.76 el +3 SLL -14.4 HPBWel 24 az 72
+  62.80 GHz: G 11.98 Gbs 11.77 dG 0.21 eff 0.75 el +3 SLL -14.4 HPBWel 24 az 72
+  63.00 GHz: G 11.84 Gbs 11.55 dG 0.29 eff 0.73 el +4 SLL -14.3 HPBWel 24 az 72
+  63.20 GHz: G 11.66 Gbs 11.24 dG 0.42 eff 0.72 el +4 SLL -13.9 HPBWel 24 az 72
+  63.24 GHz: G 11.61 Gbs 11.17 dG 0.44 eff 0.71 el +4 SLL -13.8 HPBWel 24 az 72
+  63.32 GHz: G 11.53 Gbs 11.01 dG 0.52 eff 0.71 el +5 SLL -13.5 HPBWel 24 az 72
+  63.40 GHz: G 11.43 Gbs 10.83 dG 0.60 eff 0.70 el +5 SLL -13.1 HPBWel 24 az 72
+  63.50 GHz: G 11.30 Gbs 10.58 dG 0.72 eff 0.69 el +6 SLL -14.9 HPBWel 24 az 72
+  63.60 GHz: G 11.17 Gbs 10.30 dG 0.87 eff 0.68 el +6 SLL -15.0 HPBWel 24 az 72
+  63.80 GHz: G 10.91 Gbs 9.64 dG 1.27 eff 0.67 el +7 SLL -15.0 HPBWel 24 az 74
+  64.00 GHz: G 10.69 Gbs 8.84 dG 1.85 eff 0.65 el +9 SLL -14.8 HPBWel 24 az 74
+  Gmax(60-64) 12.17 dBi @ 62.20; G(62.0) 12.16; squint N_ADC +1..+4, F_ADC +1..+3; max(G-Gbs) N_ADC 0.44 dB, F_ADC 0.14 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m1.50_gcpw_pec_h0.1020_er3.48 | cells 9786546 | steps 533 | t_end ns 0.9863173857090001 | runtime s 1916.9679806232452
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.017, 0.1309)}
+ worst S11: N_ramp -5.82, N_ADC -6.12, F_ramp -10.61, F_ADC -10.90, N_old -5.18, REQ -4.36
+ fmin 61.975 S11min -20.2 bands -10/-6/-4: {-10: (61.25, 62.65), -6: (60.55, 63.25), -4: (59.525, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 11.01 Gbs 10.91 dG 0.10 eff 0.66 el -2 SLL -14.6 HPBWel 25 az 72
+  60.20 GHz: G 11.24 Gbs 11.17 dG 0.07 eff 0.68 el -2 SLL -14.5 HPBWel 25 az 72
+  60.40 GHz: G 11.44 Gbs 11.41 dG 0.04 eff 0.70 el -1 SLL -14.5 HPBWel 24 az 72
+  60.60 GHz: G 11.63 Gbs 11.62 dG 0.02 eff 0.72 el -1 SLL -14.5 HPBWel 24 az 72
+  60.75 GHz: G 11.76 Gbs 11.75 dG 0.01 eff 0.73 el -1 SLL -14.5 HPBWel 25 az 72
+  60.80 GHz: G 11.80 Gbs 11.79 dG 0.00 eff 0.74 el -1 SLL -14.5 HPBWel 25 az 72
+  61.00 GHz: G 11.94 Gbs 11.94 dG 0.00 eff 0.75 el +0 SLL -14.5 HPBWel 24 az 72
+  61.20 GHz: G 12.06 Gbs 12.06 dG 0.00 eff 0.76 el +0 SLL -14.5 HPBWel 24 az 72
+  61.40 GHz: G 12.14 Gbs 12.14 dG 0.00 eff 0.77 el +0 SLL -14.5 HPBWel 24 az 72
+  61.46 GHz: G 12.16 Gbs 12.16 dG 0.00 eff 0.78 el +1 SLL -14.5 HPBWel 23 az 72
+  61.60 GHz: G 12.20 Gbs 12.19 dG 0.01 eff 0.78 el +1 SLL -14.5 HPBWel 24 az 72
+  61.80 GHz: G 12.22 Gbs 12.20 dG 0.03 eff 0.78 el +1 SLL -14.6 HPBWel 24 az 72
+  62.00 GHz: G 12.22 Gbs 12.17 dG 0.04 eff 0.78 el +1 SLL -14.6 HPBWel 24 az 72
+  62.20 GHz: G 12.19 Gbs 12.12 dG 0.07 eff 0.77 el +2 SLL -14.6 HPBWel 23 az 72
+  62.40 GHz: G 12.13 Gbs 12.02 dG 0.10 eff 0.76 el +2 SLL -14.6 HPBWel 24 az 72
+  62.59 GHz: G 12.04 Gbs 11.89 dG 0.14 eff 0.75 el +3 SLL -14.6 HPBWel 24 az 72
+  62.60 GHz: G 12.03 Gbs 11.89 dG 0.15 eff 0.75 el +3 SLL -14.6 HPBWel 24 az 72
+  62.80 GHz: G 11.91 Gbs 11.69 dG 0.21 eff 0.74 el +3 SLL -14.6 HPBWel 23 az 72
+  63.00 GHz: G 11.74 Gbs 11.44 dG 0.30 eff 0.72 el +4 SLL -14.4 HPBWel 24 az 72
+  63.20 GHz: G 11.53 Gbs 11.10 dG 0.43 eff 0.70 el +4 SLL -14.0 HPBWel 24 az 72
+  63.24 GHz: G 11.48 Gbs 11.03 dG 0.46 eff 0.70 el +4 SLL -13.9 HPBWel 24 az 72
+  63.32 GHz: G 11.39 Gbs 10.86 dG 0.53 eff 0.69 el +5 SLL -13.5 HPBWel 24 az 72
+  63.40 GHz: G 11.29 Gbs 10.68 dG 0.61 eff 0.68 el +5 SLL -14.8 HPBWel 24 az 72
+  63.50 GHz: G 11.16 Gbs 10.43 dG 0.73 eff 0.67 el +6 SLL -14.9 HPBWel 24 az 72
+  63.60 GHz: G 11.04 Gbs 10.16 dG 0.88 eff 0.66 el +6 SLL -14.9 HPBWel 24 az 72
+  63.80 GHz: G 10.79 Gbs 9.52 dG 1.27 eff 0.65 el +7 SLL -15.1 HPBWel 24 az 74
+  64.00 GHz: G 10.57 Gbs 8.76 dG 1.82 eff 0.64 el +8 SLL -14.8 HPBWel 23 az 74
+  Gmax(60-64) 12.22 dBi @ 61.80; G(62.0) 12.22; squint N_ADC +1..+4, F_ADC +1..+3; max(G-Gbs) N_ADC 0.46 dB, F_ADC 0.14 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m1.50_gcpw_pec_h0.1147_er3.48 | cells 9502878 | steps 514 | t_end ns 0.954904122072 | runtime s 1264.458699464798
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0191, 0.1328)}
+ worst S11: N_ramp -5.53, N_ADC -5.78, F_ramp -9.00, F_ADC -9.19, N_old -5.05, REQ -4.22
+ fmin 61.675 S11min -17.4 bands -10/-6/-4: {-10: (60.75, 62.45), -6: (59.7, 63.15), -4: (58.0, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) FAIL | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 11.34 Gbs 11.22 dG 0.12 eff 0.70 el -2 SLL -14.8 HPBWel 24 az 72
+  60.20 GHz: G 11.54 Gbs 11.46 dG 0.08 eff 0.72 el -2 SLL -14.7 HPBWel 25 az 72
+  60.40 GHz: G 11.72 Gbs 11.68 dG 0.04 eff 0.73 el -1 SLL -14.7 HPBWel 24 az 72
+  60.60 GHz: G 11.88 Gbs 11.85 dG 0.02 eff 0.75 el -1 SLL -14.7 HPBWel 24 az 72
+  60.75 GHz: G 11.98 Gbs 11.97 dG 0.01 eff 0.76 el -1 SLL -14.7 HPBWel 24 az 72
+  60.80 GHz: G 12.01 Gbs 12.00 dG 0.01 eff 0.76 el -1 SLL -14.7 HPBWel 24 az 72
+  61.00 GHz: G 12.11 Gbs 12.11 dG 0.00 eff 0.77 el +0 SLL -14.7 HPBWel 24 az 72
+  61.20 GHz: G 12.19 Gbs 12.19 dG 0.00 eff 0.78 el +0 SLL -14.7 HPBWel 24 az 72
+  61.40 GHz: G 12.24 Gbs 12.24 dG 0.00 eff 0.78 el +0 SLL -14.7 HPBWel 24 az 72
+  61.46 GHz: G 12.25 Gbs 12.25 dG 0.00 eff 0.78 el +0 SLL -14.7 HPBWel 24 az 72
+  61.60 GHz: G 12.26 Gbs 12.25 dG 0.01 eff 0.78 el +1 SLL -14.8 HPBWel 23 az 72
+  61.80 GHz: G 12.26 Gbs 12.24 dG 0.02 eff 0.78 el +1 SLL -14.8 HPBWel 24 az 72
+  62.00 GHz: G 12.23 Gbs 12.19 dG 0.04 eff 0.77 el +1 SLL -14.8 HPBWel 24 az 72
+  62.20 GHz: G 12.17 Gbs 12.11 dG 0.06 eff 0.76 el +2 SLL -14.8 HPBWel 23 az 72
+  62.40 GHz: G 12.09 Gbs 11.99 dG 0.10 eff 0.75 el +2 SLL -14.8 HPBWel 23 az 72
+  62.59 GHz: G 11.97 Gbs 11.84 dG 0.14 eff 0.74 el +2 SLL -14.7 HPBWel 24 az 72
+  62.60 GHz: G 11.96 Gbs 11.83 dG 0.14 eff 0.74 el +2 SLL -14.7 HPBWel 24 az 72
+  62.80 GHz: G 11.82 Gbs 11.61 dG 0.21 eff 0.72 el +3 SLL -14.6 HPBWel 23 az 72
+  63.00 GHz: G 11.62 Gbs 11.33 dG 0.29 eff 0.70 el +4 SLL -14.5 HPBWel 24 az 72
+  63.20 GHz: G 11.40 Gbs 10.98 dG 0.42 eff 0.68 el +4 SLL -14.3 HPBWel 23 az 72
+  63.24 GHz: G 11.35 Gbs 10.91 dG 0.44 eff 0.67 el +4 SLL -14.2 HPBWel 24 az 72
+  63.32 GHz: G 11.25 Gbs 10.74 dG 0.51 eff 0.66 el +5 SLL -14.5 HPBWel 24 az 72
+  63.40 GHz: G 11.15 Gbs 10.56 dG 0.59 eff 0.66 el +5 SLL -14.5 HPBWel 23 az 72
+  63.50 GHz: G 11.02 Gbs 10.32 dG 0.70 eff 0.65 el +5 SLL -14.6 HPBWel 24 az 72
+  63.60 GHz: G 10.89 Gbs 10.06 dG 0.84 eff 0.64 el +6 SLL -14.6 HPBWel 23 az 72
+  63.80 GHz: G 10.65 Gbs 9.46 dG 1.18 eff 0.62 el +7 SLL -14.8 HPBWel 23 az 74
+  64.00 GHz: G 10.44 Gbs 8.76 dG 1.68 eff 0.61 el +8 SLL -14.7 HPBWel 23 az 74
+  Gmax(60-64) 12.26 dBi @ 61.80; G(62.0) 12.23; squint N_ADC +0..+4, F_ADC +1..+2; max(G-Gbs) N_ADC 0.44 dB, F_ADC 0.14 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m1.50_gcpw_pec_h0.1193_er3.48 | cells 9502878 | steps 512 | t_end ns 0.9533517997490001 | runtime s 1256.2155833244324
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0199, 0.1326)}
+ worst S11: N_ramp -5.50, N_ADC -5.73, F_ramp -8.63, F_ADC -8.79, N_old -5.05, REQ -4.22
+ fmin 61.550 S11min -16.6 bands -10/-6/-4: {-10: (60.525, 62.4), -6: (59.35, 63.125), -4: (58.0, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) FAIL | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 11.44 Gbs 11.32 dG 0.12 eff 0.71 el -2 SLL -14.8 HPBWel 24 az 72
+  60.20 GHz: G 11.64 Gbs 11.56 dG 0.08 eff 0.73 el -2 SLL -14.8 HPBWel 25 az 72
+  60.40 GHz: G 11.80 Gbs 11.76 dG 0.04 eff 0.75 el -2 SLL -14.8 HPBWel 24 az 72
+  60.60 GHz: G 11.95 Gbs 11.92 dG 0.03 eff 0.76 el -1 SLL -14.8 HPBWel 24 az 72
+  60.75 GHz: G 12.04 Gbs 12.02 dG 0.01 eff 0.77 el -1 SLL -14.8 HPBWel 24 az 72
+  60.80 GHz: G 12.07 Gbs 12.05 dG 0.01 eff 0.77 el -1 SLL -14.8 HPBWel 24 az 72
+  61.00 GHz: G 12.16 Gbs 12.16 dG 0.00 eff 0.78 el +0 SLL -14.8 HPBWel 24 az 72
+  61.20 GHz: G 12.22 Gbs 12.22 dG 0.00 eff 0.78 el +0 SLL -14.8 HPBWel 24 az 72
+  61.40 GHz: G 12.26 Gbs 12.26 dG 0.00 eff 0.79 el +0 SLL -14.8 HPBWel 24 az 72
+  61.46 GHz: G 12.27 Gbs 12.27 dG 0.00 eff 0.79 el +0 SLL -14.8 HPBWel 24 az 72
+  61.60 GHz: G 12.27 Gbs 12.27 dG 0.00 eff 0.78 el +1 SLL -14.8 HPBWel 23 az 72
+  61.80 GHz: G 12.27 Gbs 12.25 dG 0.02 eff 0.78 el +1 SLL -14.8 HPBWel 24 az 72
+  62.00 GHz: G 12.22 Gbs 12.19 dG 0.04 eff 0.77 el +1 SLL -14.8 HPBWel 24 az 72
+  62.20 GHz: G 12.16 Gbs 12.10 dG 0.06 eff 0.76 el +2 SLL -14.8 HPBWel 23 az 72
+  62.40 GHz: G 12.06 Gbs 11.97 dG 0.10 eff 0.75 el +2 SLL -14.7 HPBWel 23 az 72
+  62.59 GHz: G 11.94 Gbs 11.80 dG 0.13 eff 0.73 el +2 SLL -14.6 HPBWel 24 az 72
+  62.60 GHz: G 11.93 Gbs 11.79 dG 0.14 eff 0.73 el +2 SLL -14.6 HPBWel 24 az 72
+  62.80 GHz: G 11.77 Gbs 11.56 dG 0.20 eff 0.71 el +3 SLL -14.5 HPBWel 23 az 72
+  63.00 GHz: G 11.57 Gbs 11.28 dG 0.29 eff 0.69 el +3 SLL -14.5 HPBWel 24 az 72
+  63.20 GHz: G 11.34 Gbs 10.93 dG 0.42 eff 0.67 el +4 SLL -14.4 HPBWel 23 az 72
+  63.24 GHz: G 11.29 Gbs 10.85 dG 0.44 eff 0.66 el +4 SLL -14.4 HPBWel 24 az 72
+  63.32 GHz: G 11.19 Gbs 10.68 dG 0.51 eff 0.66 el +5 SLL -14.4 HPBWel 23 az 72
+  63.40 GHz: G 11.09 Gbs 10.50 dG 0.59 eff 0.65 el +5 SLL -14.4 HPBWel 23 az 72
+  63.50 GHz: G 10.96 Gbs 10.26 dG 0.70 eff 0.64 el +5 SLL -14.5 HPBWel 24 az 72
+  63.60 GHz: G 10.83 Gbs 10.00 dG 0.83 eff 0.63 el +6 SLL -14.5 HPBWel 23 az 72
+  63.80 GHz: G 10.58 Gbs 9.42 dG 1.17 eff 0.61 el +7 SLL -14.7 HPBWel 23 az 74
+  64.00 GHz: G 10.37 Gbs 8.73 dG 1.65 eff 0.60 el +8 SLL -14.5 HPBWel 22 az 74
+  Gmax(60-64) 12.27 dBi @ 61.60; G(62.0) 12.22; squint N_ADC +0..+4, F_ADC +1..+2; max(G-Gbs) N_ADC 0.44 dB, F_ADC 0.13 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m1.75_gcpw_pec_h0.1020_er3.48_nf | cells 14163816 | steps 489 | t_end ns 0.906533748178 | runtime s 2509.7028198242188
+ mesh min/max mm: {'x': (0.0081, 0.1141), 'y': (0.009, 0.0571), 'z': (0.0146, 0.1137)}
+ worst S11: N_ramp -5.62, N_ADC -5.91, F_ramp -9.47, F_ADC -9.67, N_old -5.02, REQ -3.69
+ fmin 61.700 S11min -18.6 bands -10/-6/-4: {-10: (60.675, 62.525), -6: (58.0, 63.2), -4: (58.0, 63.85)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) FAIL | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 10.21 Gbs 7.30 dG 2.91 eff 0.72 el -11 SLL -4.7 HPBWel 26 az 76
+  60.20 GHz: G 10.45 Gbs 8.39 dG 2.05 eff 0.72 el -9 SLL -5.7 HPBWel 25 az 74
+  60.40 GHz: G 10.74 Gbs 9.31 dG 1.42 eff 0.73 el -8 SLL -13.7 HPBWel 25 az 74
+  60.60 GHz: G 11.04 Gbs 10.07 dG 0.97 eff 0.74 el -7 SLL -14.0 HPBWel 25 az 74
+  60.75 GHz: G 11.27 Gbs 10.54 dG 0.73 eff 0.75 el -6 SLL -14.2 HPBWel 25 az 74
+  60.80 GHz: G 11.34 Gbs 10.68 dG 0.66 eff 0.75 el -5 SLL -14.3 HPBWel 25 az 74
+  61.00 GHz: G 11.61 Gbs 11.16 dG 0.45 eff 0.76 el -5 SLL -11.9 HPBWel 25 az 72
+  61.20 GHz: G 11.83 Gbs 11.52 dG 0.31 eff 0.77 el -4 SLL -13.0 HPBWel 24 az 72
+  61.40 GHz: G 12.01 Gbs 11.79 dG 0.21 eff 0.78 el -3 SLL -13.6 HPBWel 24 az 72
+  61.46 GHz: G 12.05 Gbs 11.86 dG 0.19 eff 0.78 el -3 SLL -13.7 HPBWel 24 az 72
+  61.60 GHz: G 12.13 Gbs 11.99 dG 0.14 eff 0.78 el -3 SLL -13.9 HPBWel 24 az 72
+  61.80 GHz: G 12.22 Gbs 12.12 dG 0.10 eff 0.78 el -2 SLL -13.9 HPBWel 24 az 72
+  62.00 GHz: G 12.26 Gbs 12.20 dG 0.06 eff 0.79 el -2 SLL -13.9 HPBWel 24 az 72
+  62.20 GHz: G 12.28 Gbs 12.25 dG 0.04 eff 0.78 el -1 SLL -13.7 HPBWel 23 az 72
+  62.40 GHz: G 12.27 Gbs 12.25 dG 0.02 eff 0.78 el -1 SLL -13.6 HPBWel 23 az 70
+  62.59 GHz: G 12.24 Gbs 12.23 dG 0.01 eff 0.77 el -1 SLL -13.4 HPBWel 24 az 70
+  62.60 GHz: G 12.24 Gbs 12.23 dG 0.01 eff 0.77 el -1 SLL -13.4 HPBWel 24 az 70
+  62.80 GHz: G 12.18 Gbs 12.18 dG 0.00 eff 0.76 el +0 SLL -13.2 HPBWel 23 az 70
+  63.00 GHz: G 12.10 Gbs 12.10 dG 0.00 eff 0.75 el +0 SLL -12.9 HPBWel 23 az 70
+  63.20 GHz: G 11.99 Gbs 11.99 dG 0.00 eff 0.73 el +0 SLL -12.7 HPBWel 23 az 70
+  63.24 GHz: G 11.97 Gbs 11.97 dG 0.00 eff 0.73 el +0 SLL -12.7 HPBWel 23 az 70
+  63.32 GHz: G 11.92 Gbs 11.92 dG 0.00 eff 0.72 el +0 SLL -12.6 HPBWel 23 az 70
+  63.40 GHz: G 11.86 Gbs 11.86 dG 0.00 eff 0.71 el +0 SLL -12.6 HPBWel 22 az 70
+  63.50 GHz: G 11.79 Gbs 11.79 dG 0.00 eff 0.70 el +1 SLL -12.5 HPBWel 22 az 70
+  63.60 GHz: G 11.72 Gbs 11.71 dG 0.01 eff 0.69 el +1 SLL -12.4 HPBWel 23 az 70
+  63.80 GHz: G 11.57 Gbs 11.55 dG 0.02 eff 0.67 el +1 SLL -12.2 HPBWel 23 az 70
+  64.00 GHz: G 11.40 Gbs 11.37 dG 0.03 eff 0.64 el +1 SLL -12.1 HPBWel 23 az 70
+  Gmax(60-64) 12.28 dBi @ 62.20; G(62.0) 12.26; squint N_ADC -3..+0, F_ADC -2..-1; max(G-Gbs) N_ADC 0.19 dB, F_ADC 0.06 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 19367635 | steps 473 | t_end ns 0.875426549767 | runtime s 2931.568259716034
+ mesh min/max mm: {'x': (0.0071, 0.0992), 'y': (0.0079, 0.0496), 'z': (0.0127, 0.0989)}
+ worst S11: N_ramp -6.34, N_ADC -6.70, F_ramp -11.14, F_ADC -11.39, N_old -5.59, REQ -4.00
+ fmin 61.925 S11min -17.7 bands -10/-6/-4: {-10: (60.95, 62.725), -6: (58.0, 63.35), -4: (58.0, 64.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 10.09 Gbs 7.09 dG 3.00 eff 0.71 el -11 SLL -4.4 HPBWel 26 az 74
+  60.20 GHz: G 10.31 Gbs 8.17 dG 2.13 eff 0.71 el -9 SLL -5.4 HPBWel 25 az 74
+  60.40 GHz: G 10.59 Gbs 9.10 dG 1.49 eff 0.72 el -8 SLL -13.8 HPBWel 25 az 74
+  60.60 GHz: G 10.89 Gbs 9.87 dG 1.02 eff 0.73 el -7 SLL -14.0 HPBWel 26 az 74
+  60.75 GHz: G 11.13 Gbs 10.36 dG 0.77 eff 0.74 el -6 SLL -14.3 HPBWel 25 az 74
+  60.80 GHz: G 11.20 Gbs 10.50 dG 0.70 eff 0.74 el -6 SLL -14.3 HPBWel 25 az 74
+  61.00 GHz: G 11.48 Gbs 11.01 dG 0.47 eff 0.75 el -5 SLL -14.6 HPBWel 25 az 72
+  61.20 GHz: G 11.72 Gbs 11.40 dG 0.32 eff 0.76 el -4 SLL -13.0 HPBWel 24 az 72
+  61.40 GHz: G 11.92 Gbs 11.70 dG 0.22 eff 0.77 el -3 SLL -13.7 HPBWel 24 az 72
+  61.46 GHz: G 11.97 Gbs 11.77 dG 0.19 eff 0.77 el -3 SLL -13.8 HPBWel 24 az 72
+  61.60 GHz: G 12.06 Gbs 11.92 dG 0.14 eff 0.78 el -3 SLL -14.0 HPBWel 24 az 72
+  61.80 GHz: G 12.17 Gbs 12.07 dG 0.10 eff 0.78 el -2 SLL -14.0 HPBWel 24 az 72
+  62.00 GHz: G 12.24 Gbs 12.18 dG 0.06 eff 0.78 el -2 SLL -14.0 HPBWel 24 az 72
+  62.20 GHz: G 12.27 Gbs 12.24 dG 0.04 eff 0.78 el -1 SLL -13.8 HPBWel 23 az 72
+  62.40 GHz: G 12.28 Gbs 12.26 dG 0.02 eff 0.78 el -1 SLL -13.7 HPBWel 23 az 70
+  62.59 GHz: G 12.26 Gbs 12.26 dG 0.01 eff 0.78 el -1 SLL -13.5 HPBWel 24 az 70
+  62.60 GHz: G 12.26 Gbs 12.25 dG 0.01 eff 0.78 el -1 SLL -13.5 HPBWel 24 az 70
+  62.80 GHz: G 12.22 Gbs 12.22 dG 0.00 eff 0.77 el +0 SLL -13.3 HPBWel 23 az 70
+  63.00 GHz: G 12.16 Gbs 12.16 dG 0.00 eff 0.76 el +0 SLL -13.1 HPBWel 23 az 70
+  63.20 GHz: G 12.08 Gbs 12.08 dG -0.00 eff 0.74 el +0 SLL -12.9 HPBWel 23 az 70
+  63.24 GHz: G 12.06 Gbs 12.06 dG 0.00 eff 0.74 el +0 SLL -12.8 HPBWel 23 az 70
+  63.32 GHz: G 12.01 Gbs 12.01 dG 0.00 eff 0.73 el +0 SLL -12.7 HPBWel 23 az 70
+  63.40 GHz: G 11.96 Gbs 11.96 dG 0.00 eff 0.73 el +0 SLL -12.7 HPBWel 22 az 70
+  63.50 GHz: G 11.90 Gbs 11.90 dG 0.00 eff 0.72 el +1 SLL -12.6 HPBWel 23 az 70
+  63.60 GHz: G 11.84 Gbs 11.83 dG 0.01 eff 0.71 el +1 SLL -12.5 HPBWel 23 az 70
+  63.80 GHz: G 11.69 Gbs 11.66 dG 0.02 eff 0.68 el +1 SLL -12.3 HPBWel 23 az 70
+  64.00 GHz: G 11.52 Gbs 11.48 dG 0.03 eff 0.66 el +1 SLL -12.1 HPBWel 23 az 70
+  Gmax(60-64) 12.28 dBi @ 62.40; G(62.0) 12.24; squint N_ADC -3..+0, F_ADC -2..-1; max(G-Gbs) N_ADC 0.19 dB, F_ADC 0.06 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.317_q0.292x1.154-0.085x1.376_m1.50_gcpw_pec_h0.1020_er3.48 | cells 9786546 | steps 557 | t_end ns 1.03081290687 | runtime s 2218.506105184555
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.017, 0.1309)}
+ worst S11: N_ramp -6.29, N_ADC -6.51, F_ramp -10.56, F_ADC -10.84, N_old -4.89, REQ -4.34
+ fmin 61.950 S11min -23.8 bands -10/-6/-4: {-10: (61.25, 62.65), -6: (60.625, 63.425), -4: (59.825, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 11.19 Gbs 11.17 dG 0.01 eff 0.66 el -1 SLL -13.6 HPBWel 25 az 72
+  60.20 GHz: G 11.38 Gbs 11.38 dG 0.00 eff 0.68 el +0 SLL -13.6 HPBWel 24 az 72
+  60.40 GHz: G 11.58 Gbs 11.58 dG 0.00 eff 0.70 el +0 SLL -13.6 HPBWel 24 az 72
+  60.60 GHz: G 11.76 Gbs 11.76 dG 0.00 eff 0.72 el +0 SLL -13.7 HPBWel 24 az 72
+  60.75 GHz: G 11.87 Gbs 11.87 dG 0.00 eff 0.73 el +0 SLL -13.8 HPBWel 23 az 72
+  60.80 GHz: G 11.91 Gbs 11.91 dG 0.00 eff 0.74 el +1 SLL -13.8 HPBWel 23 az 72
+  61.00 GHz: G 12.05 Gbs 12.03 dG 0.02 eff 0.75 el +1 SLL -13.9 HPBWel 24 az 72
+  61.20 GHz: G 12.15 Gbs 12.12 dG 0.03 eff 0.77 el +1 SLL -13.9 HPBWel 24 az 72
+  61.40 GHz: G 12.22 Gbs 12.17 dG 0.05 eff 0.77 el +2 SLL -14.0 HPBWel 23 az 72
+  61.46 GHz: G 12.23 Gbs 12.17 dG 0.06 eff 0.77 el +2 SLL -14.0 HPBWel 23 az 72
+  61.60 GHz: G 12.26 Gbs 12.17 dG 0.08 eff 0.78 el +2 SLL -14.1 HPBWel 23 az 72
+  61.80 GHz: G 12.26 Gbs 12.14 dG 0.12 eff 0.77 el +2 SLL -14.1 HPBWel 24 az 72
+  62.00 GHz: G 12.22 Gbs 12.05 dG 0.17 eff 0.77 el +3 SLL -14.1 HPBWel 23 az 72
+  62.20 GHz: G 12.15 Gbs 11.91 dG 0.24 eff 0.76 el +3 SLL -14.0 HPBWel 24 az 72
+  62.40 GHz: G 12.05 Gbs 11.70 dG 0.34 eff 0.75 el +4 SLL -13.7 HPBWel 23 az 72
+  62.59 GHz: G 11.90 Gbs 11.43 dG 0.47 eff 0.74 el +4 SLL -13.3 HPBWel 24 az 72
+  62.60 GHz: G 11.89 Gbs 11.41 dG 0.48 eff 0.74 el +5 SLL -13.2 HPBWel 23 az 72
+  62.80 GHz: G 11.70 Gbs 11.02 dG 0.69 eff 0.72 el +5 SLL -12.4 HPBWel 24 az 72
+  63.00 GHz: G 11.48 Gbs 10.50 dG 0.98 eff 0.71 el +6 SLL -11.1 HPBWel 24 az 72
+  63.20 GHz: G 11.25 Gbs 9.84 dG 1.41 eff 0.70 el +7 SLL -15.1 HPBWel 23 az 74
+  63.24 GHz: G 11.21 Gbs 9.69 dG 1.53 eff 0.69 el +8 SLL -15.1 HPBWel 23 az 74
+  63.32 GHz: G 11.13 Gbs 9.36 dG 1.77 eff 0.69 el +8 SLL -14.8 HPBWel 23 az 74
+  63.40 GHz: G 11.05 Gbs 9.01 dG 2.04 eff 0.69 el +9 SLL -14.4 HPBWel 22 az 74
+  63.50 GHz: G 10.96 Gbs 8.53 dG 2.44 eff 0.68 el +9 SLL -7.2 HPBWel 23 az 74
+  63.60 GHz: G 10.90 Gbs 8.00 dG 2.91 eff 0.68 el +10 SLL -6.6 HPBWel 23 az 74
+  63.80 GHz: G 10.82 Gbs 6.78 dG 4.03 eff 0.68 el +11 SLL -5.7 HPBWel 22 az 76
+  64.00 GHz: G 10.80 Gbs 5.35 dG 5.44 eff 0.68 el +13 SLL -4.9 HPBWel 22 az 78
+  Gmax(60-64) 12.26 dBi @ 61.80; G(62.0) 12.22; squint N_ADC +2..+8, F_ADC +3..+4; max(G-Gbs) N_ADC 1.53 dB, F_ADC 0.47 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_m1.50_gcpw_pec_h0.1020_er3.48 | cells 9834363 | steps 576 | t_end ns 1.0660385277900002 | runtime s 1868.0653004646301
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.017, 0.1309)}
+ worst S11: N_ramp -6.52, N_ADC -7.29, F_ramp -10.33, F_ADC -10.57, N_old -4.77, REQ -4.21
+ fmin 61.900 S11min -36.0 bands -10/-6/-4: {-10: (61.225, 62.625), -6: (60.65, 66.0), -4: (59.9, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 11.28 Gbs 11.28 dG 0.00 eff 0.66 el +0 SLL -12.7 HPBWel 24 az 70
+  60.20 GHz: G 11.47 Gbs 11.47 dG 0.00 eff 0.68 el +0 SLL -12.8 HPBWel 23 az 70
+  60.40 GHz: G 11.66 Gbs 11.65 dG 0.01 eff 0.70 el +1 SLL -12.9 HPBWel 24 az 70
+  60.60 GHz: G 11.84 Gbs 11.81 dG 0.03 eff 0.72 el +1 SLL -13.0 HPBWel 24 az 72
+  60.75 GHz: G 11.96 Gbs 11.92 dG 0.04 eff 0.74 el +1 SLL -13.1 HPBWel 23 az 72
+  60.80 GHz: G 11.99 Gbs 11.95 dG 0.04 eff 0.74 el +1 SLL -13.2 HPBWel 23 az 72
+  61.00 GHz: G 12.13 Gbs 12.06 dG 0.07 eff 0.76 el +2 SLL -13.3 HPBWel 23 az 72
+  61.20 GHz: G 12.23 Gbs 12.12 dG 0.11 eff 0.77 el +2 SLL -13.4 HPBWel 24 az 72
+  61.40 GHz: G 12.28 Gbs 12.13 dG 0.15 eff 0.77 el +3 SLL -13.5 HPBWel 23 az 72
+  61.46 GHz: G 12.30 Gbs 12.12 dG 0.17 eff 0.77 el +3 SLL -13.5 HPBWel 23 az 72
+  61.60 GHz: G 12.30 Gbs 12.08 dG 0.22 eff 0.77 el +3 SLL -13.5 HPBWel 23 az 72
+  61.80 GHz: G 12.27 Gbs 11.96 dG 0.31 eff 0.77 el +4 SLL -13.4 HPBWel 23 az 72
+  62.00 GHz: G 12.19 Gbs 11.75 dG 0.44 eff 0.76 el +4 SLL -13.1 HPBWel 22 az 72
+  62.20 GHz: G 12.07 Gbs 11.45 dG 0.62 eff 0.75 el +5 SLL -12.5 HPBWel 23 az 72
+  62.40 GHz: G 11.91 Gbs 11.04 dG 0.88 eff 0.74 el +6 SLL -11.7 HPBWel 23 az 72
+  62.59 GHz: G 11.73 Gbs 10.50 dG 1.23 eff 0.73 el +7 SLL -10.6 HPBWel 23 az 72
+  62.60 GHz: G 11.72 Gbs 10.47 dG 1.25 eff 0.73 el +7 SLL -10.5 HPBWel 22 az 72
+  62.80 GHz: G 11.52 Gbs 9.73 dG 1.79 eff 0.72 el +8 SLL -9.1 HPBWel 23 az 74
+  63.00 GHz: G 11.34 Gbs 8.78 dG 2.56 eff 0.71 el +9 SLL -7.7 HPBWel 22 az 74
+  63.20 GHz: G 11.20 Gbs 7.59 dG 3.61 eff 0.71 el +11 SLL -6.5 HPBWel 22 az 74
+  63.24 GHz: G 11.18 Gbs 7.33 dG 3.86 eff 0.71 el +11 SLL -6.3 HPBWel 22 az 74
+  63.32 GHz: G 11.14 Gbs 6.77 dG 4.38 eff 0.71 el +12 SLL -5.9 HPBWel 22 az 74
+  63.40 GHz: G 11.12 Gbs 6.17 dG 4.95 eff 0.71 el +12 SLL -5.6 HPBWel 22 az 76
+  63.50 GHz: G 11.10 Gbs 5.37 dG 5.73 eff 0.71 el +13 SLL -5.2 HPBWel 21 az 76
+  63.60 GHz: G 11.09 Gbs 4.52 dG 6.57 eff 0.71 el +13 SLL -4.9 HPBWel 22 az 76
+  63.80 GHz: G 11.09 Gbs 2.70 dG 8.39 eff 0.71 el +14 SLL -4.4 HPBWel 21 az 78
+  64.00 GHz: G 11.10 Gbs 0.80 dG 10.30 eff 0.72 el +15 SLL -4.0 HPBWel 21 az 80
+  Gmax(60-64) 12.30 dBi @ 61.60; G(62.0) 12.19; squint N_ADC +3..+11, F_ADC +4..+7; max(G-Gbs) N_ADC 3.86 dB, F_ADC 1.23 dB
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 19514545 | steps 509 | t_end ns 0.9421963713589999 | runtime s 3514.474796295166
+ mesh min/max mm: {'x': (0.0071, 0.0992), 'y': (0.0079, 0.0496), 'z': (0.0127, 0.0989)}
+ worst S11: N_ramp -6.24, N_ADC -6.60, F_ramp -11.37, F_ADC -11.64, N_old -5.35, REQ -4.11
+ fmin 62.050 S11min -16.3 bands -10/-6/-4: {-10: (61.325, 62.725), -6: (60.525, 63.35), -4: (58.0, 64.05)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 10.82 Gbs 10.55 dG 0.27 eff 0.67 el -4 SLL -14.6 HPBWel 26 az 72
+  60.20 GHz: G 11.11 Gbs 10.94 dG 0.17 eff 0.69 el -3 SLL -14.7 HPBWel 25 az 72
+  60.40 GHz: G 11.38 Gbs 11.27 dG 0.11 eff 0.70 el -2 SLL -14.8 HPBWel 24 az 72
+  60.60 GHz: G 11.62 Gbs 11.55 dG 0.06 eff 0.72 el -2 SLL -14.8 HPBWel 25 az 72
+  60.75 GHz: G 11.77 Gbs 11.73 dG 0.04 eff 0.73 el -1 SLL -14.8 HPBWel 24 az 72
+  60.80 GHz: G 11.82 Gbs 11.79 dG 0.03 eff 0.74 el -1 SLL -14.8 HPBWel 24 az 72
+  61.00 GHz: G 11.99 Gbs 11.97 dG 0.02 eff 0.75 el -1 SLL -14.8 HPBWel 24 az 72
+  61.20 GHz: G 12.12 Gbs 12.12 dG 0.00 eff 0.76 el -1 SLL -14.7 HPBWel 23 az 72
+  61.40 GHz: G 12.23 Gbs 12.23 dG 0.00 eff 0.77 el +0 SLL -14.6 HPBWel 23 az 72
+  61.46 GHz: G 12.26 Gbs 12.26 dG 0.00 eff 0.77 el +0 SLL -14.6 HPBWel 23 az 72
+  61.60 GHz: G 12.30 Gbs 12.30 dG 0.00 eff 0.78 el +0 SLL -14.6 HPBWel 23 az 72
+  61.80 GHz: G 12.35 Gbs 12.35 dG 0.00 eff 0.78 el +0 SLL -14.5 HPBWel 23 az 72
+  62.00 GHz: G 12.37 Gbs 12.36 dG 0.00 eff 0.78 el +1 SLL -14.3 HPBWel 23 az 72
+  62.20 GHz: G 12.37 Gbs 12.35 dG 0.02 eff 0.78 el +1 SLL -14.2 HPBWel 23 az 72
+  62.40 GHz: G 12.35 Gbs 12.32 dG 0.03 eff 0.77 el +1 SLL -14.1 HPBWel 23 az 72
+  62.59 GHz: G 12.30 Gbs 12.26 dG 0.04 eff 0.76 el +1 SLL -13.9 HPBWel 22 az 72
+  62.60 GHz: G 12.30 Gbs 12.25 dG 0.04 eff 0.76 el +1 SLL -13.9 HPBWel 22 az 72
+  62.80 GHz: G 12.23 Gbs 12.16 dG 0.07 eff 0.75 el +2 SLL -13.8 HPBWel 23 az 72
+  63.00 GHz: G 12.13 Gbs 12.02 dG 0.11 eff 0.74 el +2 SLL -13.7 HPBWel 23 az 72
+  63.20 GHz: G 11.99 Gbs 11.84 dG 0.14 eff 0.72 el +2 SLL -13.6 HPBWel 22 az 72
+  63.24 GHz: G 11.95 Gbs 11.80 dG 0.15 eff 0.71 el +2 SLL -13.6 HPBWel 22 az 72
+  63.32 GHz: G 11.89 Gbs 11.71 dG 0.18 eff 0.71 el +3 SLL -13.6 HPBWel 23 az 72
+  63.40 GHz: G 11.81 Gbs 11.61 dG 0.21 eff 0.70 el +3 SLL -13.5 HPBWel 23 az 72
+  63.50 GHz: G 11.71 Gbs 11.47 dG 0.24 eff 0.69 el +3 SLL -13.5 HPBWel 23 az 72
+  63.60 GHz: G 11.59 Gbs 11.31 dG 0.28 eff 0.68 el +3 SLL -13.5 HPBWel 22 az 72
+  63.80 GHz: G 11.34 Gbs 10.95 dG 0.40 eff 0.65 el +4 SLL -13.5 HPBWel 23 az 72
+  64.00 GHz: G 11.06 Gbs 10.52 dG 0.55 eff 0.63 el +5 SLL -13.5 HPBWel 23 az 72
+  Gmax(60-64) 12.37 dBi @ 62.20; G(62.0) 12.37; squint N_ADC +0..+2, F_ADC +1..+1; max(G-Gbs) N_ADC 0.15 dB, F_ADC 0.04 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.277_q0.254x0.720-0.000x0.000_m1.50_gcpw_pec_h0.1020_er3.48 | cells 11534730 | steps 646 | t_end ns 1.19397576389 | runtime s 1917.6919825077057
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.017, 0.1309)}
+ worst S11: N_ramp -7.06, N_ADC -7.06, F_ramp -8.11, F_ADC -8.24, N_old -4.77, REQ -4.06
+ fmin 61.625 S11min -43.9 bands -10/-6/-4: {-10: (61.0, 62.3), -6: (60.55, 65.425), -4: (59.975, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) FAIL | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 11.99 Gbs 11.94 dG 0.05 eff 0.65 el -1 SLL -12.3 HPBWel 19 az 76
+  60.20 GHz: G 12.36 Gbs 12.36 dG 0.01 eff 0.67 el -1 SLL -12.4 HPBWel 18 az 74
+  60.40 GHz: G 12.66 Gbs 12.66 dG 0.00 eff 0.69 el +0 SLL -12.4 HPBWel 17 az 74
+  60.60 GHz: G 12.89 Gbs 12.89 dG 0.00 eff 0.71 el +0 SLL -12.4 HPBWel 18 az 74
+  60.75 GHz: G 13.03 Gbs 13.03 dG 0.00 eff 0.73 el +0 SLL -12.4 HPBWel 18 az 74
+  60.80 GHz: G 13.06 Gbs 13.06 dG -0.00 eff 0.73 el +0 SLL -12.4 HPBWel 18 az 74
+  61.00 GHz: G 13.19 Gbs 13.19 dG 0.00 eff 0.75 el +1 SLL -12.4 HPBWel 17 az 72
+  61.20 GHz: G 13.30 Gbs 13.28 dG 0.02 eff 0.76 el +1 SLL -12.5 HPBWel 17 az 72
+  61.40 GHz: G 13.38 Gbs 13.34 dG 0.04 eff 0.77 el +1 SLL -12.5 HPBWel 18 az 72
+  61.46 GHz: G 13.40 Gbs 13.36 dG 0.04 eff 0.77 el +1 SLL -12.5 HPBWel 18 az 72
+  61.60 GHz: G 13.44 Gbs 13.39 dG 0.06 eff 0.77 el +1 SLL -12.6 HPBWel 18 az 72
+  61.80 GHz: G 13.47 Gbs 13.40 dG 0.07 eff 0.77 el +1 SLL -12.8 HPBWel 17 az 72
+  62.00 GHz: G 13.48 Gbs 13.37 dG 0.11 eff 0.77 el +2 SLL -12.9 HPBWel 17 az 72
+  62.20 GHz: G 13.45 Gbs 13.28 dG 0.17 eff 0.77 el +2 SLL -13.0 HPBWel 18 az 72
+  62.40 GHz: G 13.35 Gbs 13.12 dG 0.23 eff 0.76 el +2 SLL -13.1 HPBWel 18 az 72
+  62.59 GHz: G 13.22 Gbs 12.88 dG 0.34 eff 0.75 el +3 SLL -13.1 HPBWel 18 az 74
+  62.60 GHz: G 13.21 Gbs 12.86 dG 0.35 eff 0.75 el +3 SLL -13.1 HPBWel 18 az 74
+  62.80 GHz: G 13.01 Gbs 12.49 dG 0.52 eff 0.74 el +4 SLL -13.0 HPBWel 19 az 74
+  63.00 GHz: G 12.77 Gbs 11.95 dG 0.83 eff 0.72 el +5 SLL -12.0 HPBWel 19 az 76
+  63.20 GHz: G 12.55 Gbs 11.19 dG 1.35 eff 0.71 el +6 SLL -10.0 HPBWel 19 az 76
+  63.24 GHz: G 12.50 Gbs 11.01 dG 1.49 eff 0.71 el +6 SLL -9.6 HPBWel 18 az 76
+  63.32 GHz: G 12.44 Gbs 10.61 dG 1.83 eff 0.71 el +7 SLL -8.9 HPBWel 18 az 78
+  63.40 GHz: G 12.39 Gbs 10.17 dG 2.22 eff 0.71 el +8 SLL -8.2 HPBWel 18 az 78
+  63.50 GHz: G 12.36 Gbs 9.54 dG 2.81 eff 0.70 el +8 SLL -7.5 HPBWel 17 az 80
+  63.60 GHz: G 12.35 Gbs 8.85 dG 3.50 eff 0.70 el +9 SLL -6.8 HPBWel 17 az 82
+  63.80 GHz: G 12.39 Gbs 7.23 dG 5.16 eff 0.70 el +10 SLL -5.8 HPBWel 16 az 84
+  64.00 GHz: G 12.45 Gbs 5.32 dG 7.13 eff 0.70 el +11 SLL -5.1 HPBWel 15 az 90
+  Gmax(60-64) 13.48 dBi @ 62.00; G(62.0) 13.48; squint N_ADC +1..+6, F_ADC +2..+3; max(G-Gbs) N_ADC 1.49 dB, F_ADC 0.34 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m1.50_gcpw_pec_h0.0847_er3.48 | cells 11613735 | steps 684 | t_end ns 1.26223748797 | runtime s 2068.159305334091
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0141, 0.1319)}
+ worst S11: N_ramp -4.60, N_ADC -9.08, F_ramp -9.96, F_ADC -16.85, N_old -3.30, REQ -2.90
+ fmin 62.175 S11min -31.1 bands -10/-6/-4: {-10: (61.575, 64.25), -6: (61.075, 66.0), -4: (60.575, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 11.37 Gbs 11.27 dG 0.10 eff 0.63 el +2 SLL -9.6 HPBWel 19 az 76
+  60.20 GHz: G 11.62 Gbs 11.50 dG 0.12 eff 0.65 el +2 SLL -9.8 HPBWel 18 az 74
+  60.40 GHz: G 11.87 Gbs 11.73 dG 0.13 eff 0.66 el +2 SLL -10.1 HPBWel 18 az 74
+  60.60 GHz: G 12.11 Gbs 11.95 dG 0.15 eff 0.68 el +2 SLL -10.4 HPBWel 18 az 74
+  60.75 GHz: G 12.28 Gbs 12.11 dG 0.17 eff 0.69 el +2 SLL -10.6 HPBWel 18 az 74
+  60.80 GHz: G 12.34 Gbs 12.16 dG 0.18 eff 0.70 el +2 SLL -10.7 HPBWel 18 az 74
+  61.00 GHz: G 12.58 Gbs 12.37 dG 0.21 eff 0.71 el +2 SLL -11.1 HPBWel 18 az 72
+  61.20 GHz: G 12.81 Gbs 12.56 dG 0.25 eff 0.72 el +3 SLL -11.5 HPBWel 17 az 72
+  61.40 GHz: G 13.04 Gbs 12.72 dG 0.32 eff 0.74 el +3 SLL -11.9 HPBWel 18 az 72
+  61.46 GHz: G 13.11 Gbs 12.76 dG 0.35 eff 0.74 el +3 SLL -12.0 HPBWel 18 az 72
+  61.60 GHz: G 13.24 Gbs 12.82 dG 0.41 eff 0.75 el +3 SLL -12.3 HPBWel 18 az 72
+  61.80 GHz: G 13.37 Gbs 12.83 dG 0.54 eff 0.75 el +4 SLL -12.6 HPBWel 17 az 72
+  62.00 GHz: G 13.44 Gbs 12.68 dG 0.76 eff 0.75 el +4 SLL -12.8 HPBWel 17 az 72
+  62.20 GHz: G 13.43 Gbs 12.32 dG 1.11 eff 0.75 el +5 SLL -12.8 HPBWel 18 az 74
+  62.40 GHz: G 13.35 Gbs 11.68 dG 1.67 eff 0.75 el +6 SLL -12.4 HPBWel 18 az 74
+  62.59 GHz: G 13.25 Gbs 10.75 dG 2.50 eff 0.74 el +7 SLL -10.7 HPBWel 17 az 74
+  62.60 GHz: G 13.24 Gbs 10.69 dG 2.55 eff 0.74 el +8 SLL -10.6 HPBWel 17 az 74
+  62.80 GHz: G 13.18 Gbs 9.31 dG 3.87 eff 0.74 el +9 SLL -8.8 HPBWel 16 az 76
+  63.00 GHz: G 13.15 Gbs 7.52 dG 5.63 eff 0.74 el +10 SLL -7.4 HPBWel 16 az 76
+  63.20 GHz: G 13.14 Gbs 5.35 dG 7.79 eff 0.74 el +11 SLL -6.4 HPBWel 15 az 78
+  63.24 GHz: G 13.14 Gbs 4.88 dG 8.26 eff 0.74 el +11 SLL -6.3 HPBWel 16 az 78
+  63.32 GHz: G 13.14 Gbs 3.91 dG 9.23 eff 0.74 el +11 SLL -6.0 HPBWel 15 az 80
+  63.40 GHz: G 13.12 Gbs 2.92 dG 10.20 eff 0.74 el +11 SLL -5.8 HPBWel 15 az 80
+  63.50 GHz: G 13.12 Gbs 1.69 dG 11.43 eff 0.74 el +12 SLL -5.6 HPBWel 15 az 80
+  63.60 GHz: G 13.11 Gbs 0.51 dG 12.60 eff 0.74 el +12 SLL -5.4 HPBWel 15 az 80
+  63.80 GHz: G 13.05 Gbs -1.43 dG 14.48 eff 0.74 el +13 SLL -5.2 HPBWel 15 az 80
+  64.00 GHz: G 12.99 Gbs -2.56 dG 15.55 eff 0.74 el +13 SLL -5.3 HPBWel 15 az 76
+  Gmax(60-64) 13.44 dBi @ 62.00; G(62.0) 13.44; squint N_ADC +3..+11, F_ADC +4..+7; max(G-Gbs) N_ADC 8.26 dB, F_ADC 2.50 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m1.50_gcpw_pec_h0.0893_er3.48 | cells 11613735 | steps 666 | t_end ns 1.23417518131 | runtime s 2015.2637388706207
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0149, 0.1316)}
+ worst S11: N_ramp -5.36, N_ADC -10.94, F_ramp -12.06, F_ADC -16.78, N_old -3.77, REQ -3.25
+ fmin 62.075 S11min -37.2 bands -10/-6/-4: {-10: (61.425, 64.175), -6: (60.9, 66.0), -4: (60.35, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 11.64 Gbs 11.53 dG 0.11 eff 0.64 el +2 SLL -10.0 HPBWel 18 az 76
+  60.20 GHz: G 11.86 Gbs 11.74 dG 0.12 eff 0.66 el +2 SLL -10.2 HPBWel 18 az 74
+  60.40 GHz: G 12.09 Gbs 11.95 dG 0.14 eff 0.68 el +2 SLL -10.4 HPBWel 18 az 74
+  60.60 GHz: G 12.32 Gbs 12.15 dG 0.17 eff 0.69 el +2 SLL -10.7 HPBWel 18 az 74
+  60.75 GHz: G 12.49 Gbs 12.30 dG 0.19 eff 0.70 el +2 SLL -10.9 HPBWel 18 az 74
+  60.80 GHz: G 12.55 Gbs 12.35 dG 0.20 eff 0.71 el +2 SLL -11.0 HPBWel 18 az 72
+  61.00 GHz: G 12.77 Gbs 12.54 dG 0.23 eff 0.72 el +2 SLL -11.4 HPBWel 18 az 72
+  61.20 GHz: G 12.99 Gbs 12.71 dG 0.28 eff 0.74 el +3 SLL -11.7 HPBWel 17 az 72
+  61.40 GHz: G 13.19 Gbs 12.83 dG 0.36 eff 0.75 el +3 SLL -12.1 HPBWel 18 az 72
+  61.46 GHz: G 13.24 Gbs 12.85 dG 0.39 eff 0.75 el +3 SLL -12.2 HPBWel 18 az 72
+  61.60 GHz: G 13.34 Gbs 12.88 dG 0.46 eff 0.75 el +3 SLL -12.4 HPBWel 17 az 72
+  61.80 GHz: G 13.44 Gbs 12.81 dG 0.63 eff 0.76 el +4 SLL -12.7 HPBWel 17 az 72
+  62.00 GHz: G 13.46 Gbs 12.58 dG 0.87 eff 0.76 el +5 SLL -12.7 HPBWel 17 az 72
+  62.20 GHz: G 13.41 Gbs 12.13 dG 1.28 eff 0.75 el +5 SLL -12.6 HPBWel 17 az 74
+  62.40 GHz: G 13.32 Gbs 11.38 dG 1.94 eff 0.75 el +7 SLL -11.6 HPBWel 17 az 74
+  62.59 GHz: G 13.23 Gbs 10.34 dG 2.89 eff 0.74 el +8 SLL -10.0 HPBWel 17 az 74
+  62.60 GHz: G 13.23 Gbs 10.28 dG 2.95 eff 0.74 el +8 SLL -9.9 HPBWel 17 az 74
+  62.80 GHz: G 13.17 Gbs 8.79 dG 4.37 eff 0.74 el +9 SLL -8.3 HPBWel 16 az 76
+  63.00 GHz: G 13.15 Gbs 6.93 dG 6.22 eff 0.74 el +10 SLL -7.0 HPBWel 16 az 78
+  63.20 GHz: G 13.14 Gbs 4.74 dG 8.40 eff 0.74 el +11 SLL -6.2 HPBWel 16 az 80
+  63.24 GHz: G 13.14 Gbs 4.28 dG 8.86 eff 0.74 el +11 SLL -6.0 HPBWel 15 az 80
+  63.32 GHz: G 13.13 Gbs 3.33 dG 9.80 eff 0.74 el +11 SLL -5.8 HPBWel 15 az 80
+  63.40 GHz: G 13.12 Gbs 2.38 dG 10.74 eff 0.74 el +12 SLL -5.6 HPBWel 15 az 82
+  63.50 GHz: G 13.12 Gbs 1.24 dG 11.88 eff 0.74 el +12 SLL -5.4 HPBWel 15 az 82
+  63.60 GHz: G 13.11 Gbs 0.18 dG 12.92 eff 0.74 el +12 SLL -5.3 HPBWel 15 az 82
+  63.80 GHz: G 13.04 Gbs -1.40 dG 14.45 eff 0.74 el +13 SLL -5.2 HPBWel 15 az 78
+  64.00 GHz: G 12.98 Gbs -2.18 dG 15.16 eff 0.74 el +13 SLL -5.2 HPBWel 15 az 74
+  Gmax(60-64) 13.46 dBi @ 62.00; G(62.0) 13.46; squint N_ADC +3..+11, F_ADC +5..+8; max(G-Gbs) N_ADC 8.86 dB, F_ADC 2.89 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m1.50_gcpw_pec_h0.1020_er3.48 | cells 11613735 | steps 632 | t_end ns 1.16806001087 | runtime s 2334.5464725494385
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.017, 0.1309)}
+ worst S11: N_ramp -8.23, N_ADC -15.31, F_ramp -17.47, F_ADC -17.47, N_old -5.38, REQ -4.46
+ fmin 61.725 S11min -32.3 bands -10/-6/-4: {-10: (60.95, 63.825), -6: (60.4, 66.0), -4: (59.85, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 12.26 Gbs 12.14 dG 0.12 eff 0.68 el +2 SLL -10.7 HPBWel 18 az 74
+  60.20 GHz: G 12.44 Gbs 12.30 dG 0.14 eff 0.69 el +2 SLL -10.9 HPBWel 18 az 74
+  60.40 GHz: G 12.63 Gbs 12.47 dG 0.16 eff 0.71 el +2 SLL -11.1 HPBWel 18 az 74
+  60.60 GHz: G 12.82 Gbs 12.62 dG 0.20 eff 0.72 el +2 SLL -11.3 HPBWel 18 az 72
+  60.75 GHz: G 12.96 Gbs 12.74 dG 0.22 eff 0.73 el +2 SLL -11.5 HPBWel 17 az 72
+  60.80 GHz: G 13.00 Gbs 12.77 dG 0.23 eff 0.74 el +2 SLL -11.6 HPBWel 17 az 72
+  61.00 GHz: G 13.18 Gbs 12.89 dG 0.29 eff 0.75 el +3 SLL -11.9 HPBWel 17 az 72
+  61.20 GHz: G 13.33 Gbs 12.96 dG 0.37 eff 0.76 el +3 SLL -12.2 HPBWel 18 az 72
+  61.40 GHz: G 13.44 Gbs 12.96 dG 0.47 eff 0.76 el +3 SLL -12.4 HPBWel 17 az 72
+  61.46 GHz: G 13.45 Gbs 12.95 dG 0.51 eff 0.76 el +3 SLL -12.4 HPBWel 17 az 72
+  61.60 GHz: G 13.50 Gbs 12.86 dG 0.64 eff 0.77 el +4 SLL -12.6 HPBWel 17 az 72
+  61.80 GHz: G 13.49 Gbs 12.61 dG 0.87 eff 0.76 el +5 SLL -12.6 HPBWel 17 az 72
+  62.00 GHz: G 13.42 Gbs 12.16 dG 1.26 eff 0.76 el +5 SLL -12.4 HPBWel 17 az 74
+  62.20 GHz: G 13.31 Gbs 11.44 dG 1.88 eff 0.75 el +7 SLL -11.3 HPBWel 17 az 74
+  62.40 GHz: G 13.22 Gbs 10.42 dG 2.80 eff 0.75 el +8 SLL -9.8 HPBWel 17 az 76
+  62.59 GHz: G 13.16 Gbs 9.14 dG 4.02 eff 0.74 el +9 SLL -8.4 HPBWel 16 az 76
+  62.60 GHz: G 13.16 Gbs 9.07 dG 4.09 eff 0.74 el +9 SLL -8.3 HPBWel 16 az 76
+  62.80 GHz: G 13.13 Gbs 7.39 dG 5.74 eff 0.74 el +10 SLL -7.1 HPBWel 16 az 78
+  63.00 GHz: G 13.11 Gbs 5.43 dG 7.68 eff 0.74 el +11 SLL -6.3 HPBWel 15 az 80
+  63.20 GHz: G 13.11 Gbs 3.30 dG 9.82 eff 0.75 el +11 SLL -5.7 HPBWel 15 az 82
+  63.24 GHz: G 13.11 Gbs 2.87 dG 10.24 eff 0.75 el +11 SLL -5.6 HPBWel 15 az 84
+  63.32 GHz: G 13.10 Gbs 2.03 dG 11.06 eff 0.75 el +12 SLL -5.4 HPBWel 15 az 84
+  63.40 GHz: G 13.10 Gbs 1.25 dG 11.85 eff 0.75 el +12 SLL -5.3 HPBWel 15 az 84
+  63.50 GHz: G 13.09 Gbs 0.39 dG 12.70 eff 0.75 el +12 SLL -5.2 HPBWel 15 az 84
+  63.60 GHz: G 13.07 Gbs -0.29 dG 13.37 eff 0.75 el +12 SLL -5.1 HPBWel 15 az 82
+  63.80 GHz: G 13.02 Gbs -1.04 dG 14.06 eff 0.75 el +13 SLL -5.0 HPBWel 15 az 78
+  64.00 GHz: G 12.96 Gbs -1.18 dG 14.15 eff 0.74 el +13 SLL -5.1 HPBWel 15 az 74
+  Gmax(60-64) 13.50 dBi @ 61.60; G(62.0) 13.42; squint N_ADC +3..+11, F_ADC +5..+9; max(G-Gbs) N_ADC 10.24 dB, F_ADC 4.02 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m1.50_gcpw_pec_h0.1147_er3.48 | cells 11277105 | steps 614 | t_end ns 1.13924686983 | runtime s 1751.332285642624
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0191, 0.1328)}
+ worst S11: N_ramp -12.89, N_ADC -13.88, F_ramp -15.50, F_ADC -15.50, N_old -7.70, REQ -6.11
+ fmin 61.275 S11min -31.7 bands -10/-6/-4: {-10: (60.525, 63.6), -6: (60.0, 66.0), -4: (59.475, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 12.72 Gbs 12.60 dG 0.12 eff 0.71 el +2 SLL -11.3 HPBWel 17 az 74
+  60.20 GHz: G 12.88 Gbs 12.73 dG 0.15 eff 0.72 el +2 SLL -11.4 HPBWel 17 az 74
+  60.40 GHz: G 13.04 Gbs 12.86 dG 0.18 eff 0.74 el +2 SLL -11.6 HPBWel 18 az 72
+  60.60 GHz: G 13.18 Gbs 12.96 dG 0.22 eff 0.75 el +2 SLL -11.8 HPBWel 17 az 72
+  60.75 GHz: G 13.27 Gbs 13.02 dG 0.25 eff 0.76 el +2 SLL -11.9 HPBWel 17 az 72
+  60.80 GHz: G 13.30 Gbs 13.04 dG 0.26 eff 0.76 el +3 SLL -12.0 HPBWel 17 az 72
+  61.00 GHz: G 13.42 Gbs 13.07 dG 0.35 eff 0.77 el +3 SLL -12.2 HPBWel 17 az 72
+  61.20 GHz: G 13.49 Gbs 13.04 dG 0.44 eff 0.77 el +3 SLL -12.4 HPBWel 17 az 72
+  61.40 GHz: G 13.52 Gbs 12.93 dG 0.59 eff 0.77 el +4 SLL -12.5 HPBWel 17 az 72
+  61.46 GHz: G 13.52 Gbs 12.87 dG 0.65 eff 0.77 el +4 SLL -12.5 HPBWel 17 az 72
+  61.60 GHz: G 13.49 Gbs 12.68 dG 0.81 eff 0.77 el +4 SLL -12.5 HPBWel 17 az 72
+  61.80 GHz: G 13.42 Gbs 12.26 dG 1.16 eff 0.76 el +5 SLL -12.3 HPBWel 18 az 74
+  62.00 GHz: G 13.30 Gbs 11.61 dG 1.69 eff 0.76 el +6 SLL -11.4 HPBWel 18 az 74
+  62.20 GHz: G 13.18 Gbs 10.69 dG 2.49 eff 0.75 el +7 SLL -9.9 HPBWel 17 az 76
+  62.40 GHz: G 13.10 Gbs 9.48 dG 3.61 eff 0.74 el +8 SLL -8.5 HPBWel 16 az 76
+  62.59 GHz: G 13.06 Gbs 8.07 dG 4.99 eff 0.74 el +9 SLL -7.4 HPBWel 15 az 78
+  62.60 GHz: G 13.06 Gbs 7.99 dG 5.07 eff 0.74 el +9 SLL -7.3 HPBWel 15 az 78
+  62.80 GHz: G 13.06 Gbs 6.23 dG 6.83 eff 0.74 el +10 SLL -6.4 HPBWel 15 az 82
+  63.00 GHz: G 13.06 Gbs 4.28 dG 8.78 eff 0.74 el +11 SLL -5.8 HPBWel 15 az 84
+  63.20 GHz: G 13.06 Gbs 2.32 dG 10.74 eff 0.75 el +11 SLL -5.3 HPBWel 15 az 86
+  63.24 GHz: G 13.06 Gbs 1.95 dG 11.11 eff 0.75 el +11 SLL -5.3 HPBWel 15 az 88
+  63.32 GHz: G 13.06 Gbs 1.26 dG 11.80 eff 0.75 el +12 SLL -5.2 HPBWel 15 az 88
+  63.40 GHz: G 13.06 Gbs 0.66 dG 12.39 eff 0.75 el +12 SLL -5.1 HPBWel 14 az 88
+  63.50 GHz: G 13.05 Gbs 0.08 dG 12.97 eff 0.75 el +12 SLL -5.0 HPBWel 15 az 86
+  63.60 GHz: G 13.03 Gbs -0.30 dG 13.34 eff 0.75 el +12 SLL -4.9 HPBWel 15 az 84
+  63.80 GHz: G 12.98 Gbs -0.54 dG 13.52 eff 0.75 el +13 SLL -4.9 HPBWel 15 az 78
+  64.00 GHz: G 12.92 Gbs -0.40 dG 13.32 eff 0.75 el +13 SLL -5.0 HPBWel 15 az 72
+  Gmax(60-64) 13.52 dBi @ 61.46; G(62.0) 13.30; squint N_ADC +4..+11, F_ADC +6..+9; max(G-Gbs) N_ADC 11.11 dB, F_ADC 4.99 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m1.50_gcpw_pec_h0.1193_er3.48 | cells 11277105 | steps 608 | t_end ns 1.1306682343499999 | runtime s 1739.9196367263794
+ mesh min/max mm: {'x': (0.0097, 0.13), 'y': (0.0106, 0.065), 'z': (0.0199, 0.1326)}
+ worst S11: N_ramp -12.35, N_ADC -13.35, F_ramp -14.44, F_ADC -14.47, N_old -8.79, REQ -6.86
+ fmin 61.125 S11min -37.4 bands -10/-6/-4: {-10: (60.375, 63.525), -6: (59.875, 66.0), -4: (59.375, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) PASS | targets N_ramp(-4) PASS, F_ramp(-10) PASS
+  60.00 GHz: G 12.85 Gbs 12.73 dG 0.12 eff 0.72 el +2 SLL -11.4 HPBWel 17 az 74
+  60.20 GHz: G 13.00 Gbs 12.85 dG 0.15 eff 0.73 el +2 SLL -11.6 HPBWel 17 az 72
+  60.40 GHz: G 13.14 Gbs 12.96 dG 0.19 eff 0.75 el +2 SLL -11.7 HPBWel 18 az 72
+  60.60 GHz: G 13.27 Gbs 13.04 dG 0.23 eff 0.76 el +2 SLL -11.9 HPBWel 17 az 72
+  60.75 GHz: G 13.35 Gbs 13.08 dG 0.26 eff 0.76 el +3 SLL -12.0 HPBWel 17 az 72
+  60.80 GHz: G 13.37 Gbs 13.09 dG 0.28 eff 0.76 el +3 SLL -12.1 HPBWel 17 az 72
+  61.00 GHz: G 13.46 Gbs 13.10 dG 0.37 eff 0.77 el +3 SLL -12.2 HPBWel 17 az 72
+  61.20 GHz: G 13.51 Gbs 13.03 dG 0.47 eff 0.77 el +3 SLL -12.4 HPBWel 17 az 72
+  61.40 GHz: G 13.52 Gbs 12.88 dG 0.64 eff 0.77 el +4 SLL -12.5 HPBWel 17 az 72
+  61.46 GHz: G 13.51 Gbs 12.80 dG 0.71 eff 0.77 el +4 SLL -12.5 HPBWel 18 az 72
+  61.60 GHz: G 13.46 Gbs 12.58 dG 0.88 eff 0.77 el +5 SLL -12.4 HPBWel 17 az 74
+  61.80 GHz: G 13.36 Gbs 12.10 dG 1.27 eff 0.76 el +5 SLL -12.2 HPBWel 17 az 74
+  62.00 GHz: G 13.24 Gbs 11.38 dG 1.86 eff 0.76 el +7 SLL -10.9 HPBWel 17 az 74
+  62.20 GHz: G 13.14 Gbs 10.40 dG 2.74 eff 0.75 el +8 SLL -9.5 HPBWel 17 az 76
+  62.40 GHz: G 13.06 Gbs 9.13 dG 3.93 eff 0.74 el +9 SLL -8.2 HPBWel 16 az 78
+  62.59 GHz: G 13.03 Gbs 7.68 dG 5.35 eff 0.74 el +10 SLL -7.1 HPBWel 15 az 80
+  62.60 GHz: G 13.03 Gbs 7.60 dG 5.43 eff 0.74 el +10 SLL -7.1 HPBWel 15 az 80
+  62.80 GHz: G 13.03 Gbs 5.82 dG 7.20 eff 0.74 el +10 SLL -6.3 HPBWel 15 az 82
+  63.00 GHz: G 13.04 Gbs 3.89 dG 9.15 eff 0.74 el +11 SLL -5.7 HPBWel 15 az 86
+  63.20 GHz: G 13.04 Gbs 2.01 dG 11.03 eff 0.75 el +11 SLL -5.3 HPBWel 15 az 88
+  63.24 GHz: G 13.03 Gbs 1.66 dG 11.37 eff 0.75 el +12 SLL -5.2 HPBWel 15 az 88
+  63.32 GHz: G 13.04 Gbs 1.04 dG 12.00 eff 0.75 el +12 SLL -5.1 HPBWel 15 az 88
+  63.40 GHz: G 13.04 Gbs 0.51 dG 12.53 eff 0.75 el +12 SLL -5.0 HPBWel 14 az 88
+  63.50 GHz: G 13.03 Gbs 0.03 dG 13.00 eff 0.75 el +12 SLL -4.9 HPBWel 15 az 86
+  63.60 GHz: G 13.01 Gbs -0.26 dG 13.27 eff 0.75 el +12 SLL -4.9 HPBWel 15 az 84
+  63.80 GHz: G 12.96 Gbs -0.35 dG 13.32 eff 0.75 el +13 SLL -4.9 HPBWel 15 az 78
+  64.00 GHz: G 12.91 Gbs -0.15 dG 13.06 eff 0.75 el +13 SLL -5.0 HPBWel 15 az 72
+  Gmax(60-64) 13.52 dBi @ 61.40; G(62.0) 13.24; squint N_ADC +4..+12, F_ADC +7..+10; max(G-Gbs) N_ADC 11.37 dB, F_ADC 5.35 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m1.75_gcpw_pec_h0.1020_er3.48 | cells 16873824 | steps 663 | t_end ns 1.2252855409999999 | runtime s 3154.874034643173
+ mesh min/max mm: {'x': (0.008, 0.1141), 'y': (0.009, 0.0571), 'z': (0.0146, 0.1137)}
+ worst S11: N_ramp -4.53, N_ADC -4.61, F_ramp -6.47, F_ADC -6.60, N_old -4.45, REQ -4.45
+ fmin 61.575 S11min -27.2 bands -10/-6/-4: {-10: (61.0, 62.15), -6: (60.475, 62.675), -4: (58.0, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) FAIL | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m1.75_gcpw_pec_h0.1020_er3.48_nf | cells 16873824 | steps 663 | t_end ns 1.2252855409999999 | runtime s 3842.366210460663
+ mesh min/max mm: {'x': (0.008, 0.1141), 'y': (0.009, 0.0571), 'z': (0.0146, 0.1137)}
+ worst S11: N_ramp -4.53, N_ADC -4.61, F_ramp -6.47, F_ADC -6.60, N_old -4.45, REQ -4.45
+ fmin 61.575 S11min -27.2 bands -10/-6/-4: {-10: (61.0, 62.15), -6: (60.475, 62.675), -4: (58.0, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) FAIL | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 11.31 Gbs 9.26 dG 2.05 eff 0.67 el -7 SLL -5.1 HPBWel 19 az 76
+  60.20 GHz: G 11.65 Gbs 10.58 dG 1.06 eff 0.68 el -5 SLL -6.9 HPBWel 19 az 76
+  60.40 GHz: G 12.11 Gbs 11.58 dG 0.53 eff 0.69 el -4 SLL -12.5 HPBWel 19 az 74
+  60.60 GHz: G 12.55 Gbs 12.29 dG 0.26 eff 0.71 el -3 SLL -11.4 HPBWel 18 az 74
+  60.75 GHz: G 12.83 Gbs 12.67 dG 0.16 eff 0.72 el -2 SLL -12.1 HPBWel 18 az 72
+  60.80 GHz: G 12.91 Gbs 12.78 dG 0.13 eff 0.73 el -2 SLL -12.3 HPBWel 18 az 72
+  61.00 GHz: G 13.17 Gbs 13.11 dG 0.06 eff 0.74 el -1 SLL -12.5 HPBWel 17 az 72
+  61.20 GHz: G 13.35 Gbs 13.33 dG 0.03 eff 0.76 el -1 SLL -12.5 HPBWel 18 az 72
+  61.40 GHz: G 13.47 Gbs 13.47 dG 0.00 eff 0.77 el +0 SLL -12.5 HPBWel 17 az 72
+  61.46 GHz: G 13.49 Gbs 13.49 dG 0.00 eff 0.77 el +0 SLL -12.5 HPBWel 17 az 72
+  61.60 GHz: G 13.55 Gbs 13.55 dG -0.00 eff 0.77 el +0 SLL -12.5 HPBWel 17 az 72
+  61.80 GHz: G 13.58 Gbs 13.58 dG 0.00 eff 0.77 el +0 SLL -12.6 HPBWel 18 az 72
+  62.00 GHz: G 13.59 Gbs 13.59 dG 0.00 eff 0.77 el +0 SLL -12.6 HPBWel 17 az 72
+  62.20 GHz: G 13.58 Gbs 13.57 dG 0.01 eff 0.77 el +1 SLL -12.8 HPBWel 17 az 72
+  62.40 GHz: G 13.55 Gbs 13.52 dG 0.03 eff 0.76 el +1 SLL -12.9 HPBWel 17 az 72
+  62.59 GHz: G 13.49 Gbs 13.44 dG 0.05 eff 0.75 el +1 SLL -13.1 HPBWel 18 az 72
+  62.60 GHz: G 13.48 Gbs 13.43 dG 0.05 eff 0.75 el +1 SLL -13.1 HPBWel 18 az 72
+  62.80 GHz: G 13.35 Gbs 13.28 dG 0.07 eff 0.73 el +1 SLL -13.4 HPBWel 17 az 72
+  63.00 GHz: G 13.18 Gbs 13.05 dG 0.13 eff 0.72 el +2 SLL -13.6 HPBWel 17 az 74
+  63.20 GHz: G 12.94 Gbs 12.73 dG 0.21 eff 0.70 el +2 SLL -13.6 HPBWel 18 az 74
+  63.24 GHz: G 12.88 Gbs 12.66 dG 0.23 eff 0.69 el +2 SLL -13.5 HPBWel 18 az 74
+  63.32 GHz: G 12.78 Gbs 12.49 dG 0.29 eff 0.69 el +3 SLL -13.4 HPBWel 18 az 74
+  63.40 GHz: G 12.66 Gbs 12.31 dG 0.35 eff 0.68 el +3 SLL -13.2 HPBWel 18 az 76
+  63.50 GHz: G 12.50 Gbs 12.04 dG 0.46 eff 0.67 el +4 SLL -12.8 HPBWel 18 az 76
+  63.60 GHz: G 12.34 Gbs 11.73 dG 0.61 eff 0.67 el +4 SLL -12.9 HPBWel 19 az 76
+  63.80 GHz: G 12.04 Gbs 10.93 dG 1.12 eff 0.66 el +6 SLL -12.0 HPBWel 19 az 78
+  64.00 GHz: G 11.88 Gbs 9.85 dG 2.03 eff 0.65 el +7 SLL -11.2 HPBWel 17 az 80
+  Gmax(60-64) 13.59 dBi @ 62.00; G(62.0) 13.59; squint N_ADC +0..+2, F_ADC +0..+1; max(G-Gbs) N_ADC 0.23 dB, F_ADC 0.05 dB
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 23127369 | steps 645 | t_end ns 1.19284347407 | runtime s 5468.34628033638
+ mesh min/max mm: {'x': (0.007, 0.0992), 'y': (0.0079, 0.0496), 'z': (0.0127, 0.0989)}
+ worst S11: N_ramp -5.13, N_ADC -5.24, F_ramp -7.59, F_ADC -7.76, N_old -4.84, REQ -4.74
+ fmin 61.725 S11min -33.2 bands -10/-6/-4: {-10: (61.15, 62.325), -6: (60.65, 62.9), -4: (58.0, 66.0)}
+ REQ-001a N_ADC(-4) PASS, F_ADC(-10) FAIL | targets N_ramp(-4) PASS, F_ramp(-10) FAIL
+  60.00 GHz: G 11.15 Gbs 9.43 dG 1.72 eff 0.66 el -7 SLL -5.3 HPBWel 19 az 78
+  60.20 GHz: G 11.51 Gbs 10.68 dG 0.83 eff 0.66 el -5 SLL -11.8 HPBWel 20 az 76
+  60.40 GHz: G 12.00 Gbs 11.61 dG 0.39 eff 0.68 el -3 SLL -12.8 HPBWel 19 az 74
+  60.60 GHz: G 12.46 Gbs 12.28 dG 0.19 eff 0.70 el -2 SLL -11.8 HPBWel 19 az 74
+  60.75 GHz: G 12.74 Gbs 12.64 dG 0.10 eff 0.71 el -2 SLL -12.3 HPBWel 18 az 74
+  60.80 GHz: G 12.82 Gbs 12.74 dG 0.08 eff 0.72 el -1 SLL -12.4 HPBWel 18 az 74
+  61.00 GHz: G 13.11 Gbs 13.07 dG 0.04 eff 0.73 el -1 SLL -12.5 HPBWel 18 az 72
+  61.20 GHz: G 13.30 Gbs 13.29 dG 0.01 eff 0.75 el -1 SLL -12.5 HPBWel 17 az 72
+  61.40 GHz: G 13.44 Gbs 13.44 dG 0.00 eff 0.76 el +0 SLL -12.5 HPBWel 17 az 72
+  61.46 GHz: G 13.47 Gbs 13.47 dG -0.00 eff 0.76 el +0 SLL -12.5 HPBWel 17 az 72
+  61.60 GHz: G 13.53 Gbs 13.53 dG -0.00 eff 0.77 el +0 SLL -12.5 HPBWel 17 az 72
+  61.80 GHz: G 13.58 Gbs 13.58 dG 0.00 eff 0.77 el +0 SLL -12.6 HPBWel 17 az 72
+  62.00 GHz: G 13.60 Gbs 13.60 dG 0.00 eff 0.77 el +1 SLL -12.7 HPBWel 17 az 72
+  62.20 GHz: G 13.62 Gbs 13.60 dG 0.02 eff 0.77 el +1 SLL -12.8 HPBWel 17 az 72
+  62.40 GHz: G 13.60 Gbs 13.56 dG 0.04 eff 0.77 el +1 SLL -13.0 HPBWel 17 az 72
+  62.59 GHz: G 13.54 Gbs 13.48 dG 0.06 eff 0.76 el +1 SLL -13.1 HPBWel 18 az 72
+  62.60 GHz: G 13.53 Gbs 13.47 dG 0.06 eff 0.76 el +1 SLL -13.1 HPBWel 17 az 72
+  62.80 GHz: G 13.42 Gbs 13.33 dG 0.09 eff 0.74 el +2 SLL -13.4 HPBWel 17 az 72
+  63.00 GHz: G 13.27 Gbs 13.11 dG 0.16 eff 0.73 el +2 SLL -13.5 HPBWel 18 az 74
+  63.20 GHz: G 13.05 Gbs 12.81 dG 0.24 eff 0.71 el +3 SLL -13.6 HPBWel 18 az 74
+  63.24 GHz: G 13.00 Gbs 12.74 dG 0.27 eff 0.71 el +3 SLL -13.5 HPBWel 17 az 74
+  63.32 GHz: G 12.90 Gbs 12.58 dG 0.33 eff 0.70 el +3 SLL -13.4 HPBWel 18 az 74
+  63.40 GHz: G 12.79 Gbs 12.40 dG 0.39 eff 0.70 el +3 SLL -13.2 HPBWel 18 az 76
+  63.50 GHz: G 12.64 Gbs 12.13 dG 0.51 eff 0.69 el +4 SLL -12.7 HPBWel 18 az 76
+  63.60 GHz: G 12.49 Gbs 11.83 dG 0.66 eff 0.68 el +4 SLL -12.0 HPBWel 18 az 76
+  63.80 GHz: G 12.21 Gbs 11.04 dG 1.17 eff 0.67 el +6 SLL -12.1 HPBWel 18 az 78
+  64.00 GHz: G 12.04 Gbs 9.98 dG 2.06 eff 0.67 el +7 SLL -11.3 HPBWel 17 az 80
+  Gmax(60-64) 13.62 dBi @ 62.20; G(62.0) 13.60; squint N_ADC +0..+3, F_ADC +1..+1; max(G-Gbs) N_ADC 0.27 dB, F_ADC 0.06 dB

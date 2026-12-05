@@ -1,0 +1,42 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "EM_004",
+  "revision": "0.4",
+  "status": "completed",
+  "simulator": "openEMS 0.37.0.post1.dev87+gccb44721f (FDTD), PEC, lossless er 3.48, PML_8, end criterion -50 dB reached in all runs; meshes x1.5 (11.6 M cells RX6), x1.75 (16.9 M), x2.0 (23.1 M RX6 / 19.4-19.5 M TX4, min cell 7.0 um)",
+  "artifacts": [
+    "openems/em004_results.md",
+    "openems/em004_feed.py",
+    "openems/em004_summary.py",
+    "openems/em004_corners.py",
+    "openems/results/em004_summary.txt",
+    "openems/results/em004_*",
+    "openems/plots/em004_f_mesh_convergence.png",
+    "openems/plots/em004_e_h_corners_S11.png",
+    "openems/plots/em004_*",
+    "openems/logs/e4_*.log"
+  ],
+  "findings": [
+    {"severity": "major", "description": "EM_004-f: the x1.5 mesh is not converged for the judged quantities. x1.5 vs x2.0: RX squint differs by up to 8 deg, RX worst S11 over F_ADC by 9.7 dB (-17.5 vs -7.8 dB), TX squint by about 3 deg. The handoff's f_min/S11-min limits pass (0.0 %, 0.9 dB) but they miss this. x1.75 and x2.0 agree (squint within 1 deg, gain 0.05 dB, worst in-band S11 1.2-1.7 dB). x2.0 is the result of record; the EM_003-f conclusion that x1.5 is the better mesh is withdrawn"},
+    {"severity": "major", "description": "REQ-001a Mode F: RX6 (CD_005) S11 over F_ADC is -7.76 dB at x2.0 with the 61.55 GHz chirp start (FAIL). It passes for Mode F starts 60.68-61.30 GHz; the common RX+TX window at nominal h is 60.86-61.30 GHz. Needs a chirp-start decision or an RX QWT retune at x2.0 (EM_004-c not run because x1.5 cannot be used to tune this band)"},
+    {"severity": "minor", "description": "TX series-line trim (EM_004-d) is not needed: at x2.0 the untrimmed CD_005 TX (ls 1.357) passes squint (+1 deg over F_ADC) and Gbs (0.15 dB) and has G_TX,max 12.37 dBi. The x1.5 failure that triggered -d was a mesh artefact. Keep ls 1.357"},
+    {"severity": "minor", "description": "EM_004-e substrate h corners ran in x1.5 as specified. The trends are usable but the absolute windows are not of record. At the fixed chirp the TX F_ADC fails at h 0.1147/0.1193 (-9.2/-8.8 dB); every corner passes with a shifted start. Repeat -e at x2.0"},
+    {"severity": "info", "description": "The first EM_004-b run was killed when /home filled to 100 % (a concurrent LTspice job). Later runs used tmpfs, --keep 0 and frequency-domain NF2FF; no sim_em004_* directories remain"},
+    {"severity": "info", "description": "Not modelled: copper roughness, dielectric loss, solder mask, radome, BGA transition, column coupling, er tolerance. A simulation pass is not hardware proof"}
+  ],
+  "requirements_verified": ["REQ-018"],
+  "requirements_failed": ["REQ-001a"],
+  "criteria_results_x2.0": {
+    "RX_S11_N_ADC_le_-4": "PASS (-5.24 dB)",
+    "RX_S11_F_ADC_le_-10_at_61.55_start": "FAIL (-7.76 dB); pass for start 60.68-61.30 GHz",
+    "RX_squint_pm5": "PASS (+0..+3 deg N_ADC, +1 deg F_ADC)",
+    "RX_G62_ge_13.0": "PASS (13.60 dBi)",
+    "TX_S11_N_ADC_F_ADC": "PASS (-6.60 / -11.64 dB)",
+    "TX_squint_F_ADC_pm5": "PASS (+1 deg)",
+    "TX_Gbs_within_1.5dB_N_ADC": "PASS (0.15 dB)",
+    "REQ-018_G_TX_max_le_12.8": "PASS (12.37 dBi)"
+  },
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": false
+}
