@@ -165,6 +165,12 @@
       "severity": "minor",
       "description": "SIM_002: with slow loop KS1, VDD_1V0_RF min 0.9466 V < 0.95 at nominal; REQ-014 passes only with KS10. USER 2026-12-04: accepted; close by TI loop data or first-board scope test (min >=0.955 V at U1 balls).",
       "owner": "circuit-designer"
+    },
+    {
+      "id": "TOPO-1",
+      "severity": "minor",
+      "description": "CD_006 topology: schematic_design.md s3.1/RQ-1 stale vs CD_005 CSV parts (D1/F1/J2/C33, L5); duplicate refdes C68/C69 x2 and TP0a-c need renumbering before G5; R36/J4/J3 pin-side placements assumed; 43 pins UNVERIFIED.",
+      "owner": "circuit-designer"
     }
   ],
   "approved_artifacts": [
