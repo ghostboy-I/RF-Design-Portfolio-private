@@ -173,12 +173,6 @@
       "owner": "circuit-designer"
     },
     {
-      "id": "SIM3-1",
-      "severity": "major",
-      "description": "SIM_003: REQ-014 not verified for rev 0.4. Transient tolerance runs (S7/S10 factorial+MC, KS1 subset) produced no data (runner timeout + disk full); 140 fill netlists in ltspice/pdn05/queue_fill.txt. S5 switching spikes take VDD_1V0_RF to 0.9489 V (suspected timestep artifact, unproven).",
-      "owner": "simulation-engineer"
-    },
-    {
       "id": "PDN-7",
       "severity": "major",
       "description": "CD_007 fix (C42/C43 100uF + R95-R98 33 mOhm dampers, R94 10 mOhm, LC-1 0.7 mOhm): KS10 Zout 13.2 mOhm (corners 12.0-14.5) PASS in quick runs; KS1 Zout 34.5 mOhm loop-limited (relies on C-4.11.4b, 5.3 mV transient margin); KS1 min 0.95527 V. Inrush 3.8 A was model artifact (corrected 2.44/1.16 A, <=77% ILIM min). Awaiting SIM_004 tolerance verification. Buck2 C now 636.4 uF (user approved 436 uF) - needs user OK.",
@@ -189,6 +183,12 @@
       "severity": "major",
       "description": "EM_004 (x2.0 mesh of record; x1.5 not converged, EM_003 x1.5 conclusions withdrawn): RX Mode F S11 -7.76 dB over F_ADC at 61.55 GHz start FAIL; both arrays pass for Mode F chirp start 60.86-61.30 GHz. Decide: move start (user) or RX QWT retune at x2.0. Substrate-h corners need rerun at x2.0.",
       "owner": "user"
+    },
+    {
+      "id": "PDN-8",
+      "severity": "major",
+      "description": "SIM_004: KS10 passes all 512 factorial + 100 MC corners, loop PM >=50.8 deg, Zout 12.0-14.6 mOhm, inrush OK, S5 spikes proven numerical artifact. KS1 slow-loop failures: VDD_1V2 1.1352 V < 1.14 V at ceramic C x0.8; VDD_1V0_RF min 0.95469 V (0.31 mV under 0.955 aim; 4.7 mV over 0.95 limit); start-up overshoot 1.050-1.054 V > 1.05 V before NRESET. Not run: ripple S2/S3/S6, S4, S8, S12, S13-3, S9, REQ-015.",
+      "owner": "circuit-designer"
     }
   ],
   "approved_artifacts": [

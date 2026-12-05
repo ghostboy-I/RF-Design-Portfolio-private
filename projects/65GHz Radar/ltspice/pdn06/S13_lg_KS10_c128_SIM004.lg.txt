@@ -1,0 +1,2 @@
+B2: max 0dB crossings 3; n=18 PM min 58.2 max 77.6 deg | GM min inf dB | fc 142.4-157.9 kHz | worst PM step: ld=0 idx=134 -> {'fc': 142589.63193545313, 'PM': 58.215824010977485, 'GM': inf, 'f180': None, 'n_cross': 1, 'min_phase_deg': -153.5453310020737}
+B3: max 0dB crossings 1; n=18 PM min 54.1 max 60.1 deg | GM min inf dB | fc 150.0-166.9 kHz | worst PM step: ld=0 idx=134 -> {'fc': 150117.8002112228, 'PM': 54.12716961832086, 'GM': inf, 'f180': None, 'n_cross': 1, 'min_phase_deg': -149.5837246813659}

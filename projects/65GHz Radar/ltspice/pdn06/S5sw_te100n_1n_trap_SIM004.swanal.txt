@@ -1,0 +1,8 @@
+S5sw_te100n_1n_trap: points 1008511, min dt 0.0 ps
+  v(vdd_1v0_rf)    min -2.32664 @ 0.86425 ms  max 26.46391 @ 0.50500 ms  samples >5 mV off running median: 35
+  v(vb2_1v0)       min -2.24818 @ 0.86425 ms  max 22.09360 @ 0.50500 ms  samples >5 mV off running median: 35
+  v(vdd_1v8_rf)    min 0.37899 @ 0.77175 ms  max 9.99835 @ 0.50725 ms  samples >5 mV off running median: 34
+  v(vdd_1v8_vco)   min 1.36747 @ 0.77175 ms  max 4.35369 @ 0.50725 ms  samples >5 mV off running median: 28
+  v(vdd_1v8_clk)   min 1.33711 @ 0.77175 ms  max 4.23166 @ 0.90431 ms  samples >5 mV off running median: 30
+  v(vdd_1v2)       min 0.17030 @ 0.90306 ms  max 3.33637 @ 0.90306 ms  samples >5 mV off running median: 31
+  v(vdd_3v3)       min 1.37444 @ 0.77175 ms  max 4.38316 @ 0.90306 ms  samples >5 mV off running median: 31

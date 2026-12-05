@@ -1,0 +1,15 @@
+S5sw_te1u_1n_gear: points 1872050, min dt 0.0 ps
+  v(vdd_1v0_rf)    excl 0.895-0.915 ms: min 0.98375 max 1.01031
+  v(vdd_1v0_rf)    min 0.93393 @ 0.90381 ms  max 1.01784 @ 0.90381 ms  samples >5 mV off running median: 79
+  v(vb2_1v0)       excl 0.895-0.915 ms: min 0.98992 max 1.00917
+  v(vb2_1v0)       min 0.94620 @ 0.90381 ms  max 1.02860 @ 0.90456 ms  samples >5 mV off running median: 74
+  v(vdd_1v8_rf)    excl 0.895-0.915 ms: min 1.77712 max 1.80836
+  v(vdd_1v8_rf)    min 1.74741 @ 0.90381 ms  max 1.83581 @ 0.90381 ms  samples >5 mV off running median: 45
+  v(vdd_1v8_vco)   excl 0.895-0.915 ms: min 1.77718 max 1.80420
+  v(vdd_1v8_vco)   min 1.77522 @ 0.90381 ms  max 1.80420 @ 1.45450 ms  samples >5 mV off running median: 10
+  v(vdd_1v8_clk)   excl 0.895-0.915 ms: min 1.77918 max 1.80619
+  v(vdd_1v8_clk)   min 1.77611 @ 0.90381 ms  max 1.80619 @ 1.45450 ms  samples >5 mV off running median: 10
+  v(vdd_1v2)       excl 0.895-0.915 ms: min 1.18881 max 1.22498
+  v(vdd_1v2)       min 1.17945 @ 0.90381 ms  max 1.22498 @ 1.30179 ms  samples >5 mV off running median: 8
+  v(vdd_3v3)       excl 0.895-0.915 ms: min 3.29038 max 3.30612
+  v(vdd_3v3)       min 3.29026 @ 0.90456 ms  max 3.36577 @ 0.90381 ms  samples >5 mV off running median: 28

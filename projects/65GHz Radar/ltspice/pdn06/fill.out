@@ -1,0 +1,52 @@
+08:21:47 S7_fac_i_c048_s00_f048_SIM004 OK Total elapsed time: 16.461 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c048_s00_f048_SIM004.log
+08:22:12 S7_fac_i_c048_s00_f052_SIM004 OK Total elapsed time: 15.732 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c048_s00_f052_SIM004.log
+08:37:13 S7_fac_i_c112_s00_f112_SIM004 OK/no-meas Total elapsed time: 16.246 seconds. subprocess.TimeoutExpired: Command '['muvm', '--', 'FEXBash', '-c', "'/home/re3e/opt/wine/wine-11.23-amd64-wow64/bin/wine' 'C:\\Program Files\\ADI\\LTspice\\LTspice.exe' -b 'Z:\\home\\re3e\\RF-Design-Portfolio\\simscratch\\SIM_004\\S7_fac_i_c112_s00_f112_SIM004.cir'"]' timed out after 900 seconds
+08:37:38 S7_fac_i_c112_s00_f116_SIM004 OK Total elapsed time: 15.921 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c112_s00_f116_SIM004.log
+08:38:03 S7_fac_i_c144_s00_f144_SIM004 OK Total elapsed time: 16.047 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c144_s00_f144_SIM004.log
+08:38:29 S7_fac_i_c144_s00_f148_SIM004 OK Total elapsed time: 16.498 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c144_s00_f148_SIM004.log
+08:38:55 S7_fac_i_c160_s01_f168_SIM004 OK Total elapsed time: 16.952 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c160_s01_f168_SIM004.log
+08:39:22 S7_fac_i_c160_s01_f172_SIM004 OK Total elapsed time: 16.864 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c160_s01_f172_SIM004.log
+08:39:47 S7_fac_i_c288_s00_f288_SIM004 OK Total elapsed time: 17.080 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c288_s00_f288_SIM004.log
+08:40:13 S7_fac_i_c288_s00_f292_SIM004 OK Total elapsed time: 16.532 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c288_s00_f292_SIM004.log
+08:40:40 S7_fac_i_c320_s01_f328_SIM004 OK Total elapsed time: 16.893 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c320_s01_f328_SIM004.log
+08:41:06 S7_fac_i_c320_s01_f332_SIM004 OK Total elapsed time: 17.122 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c320_s01_f332_SIM004.log
+08:41:33 S7_fac_i_c352_s00_f352_SIM004 OK Total elapsed time: 17.332 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c352_s00_f352_SIM004.log
+08:41:59 S7_fac_i_c352_s00_f356_SIM004 OK Total elapsed time: 16.550 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c352_s00_f356_SIM004.log
+08:42:25 S7_fac_i_c400_s01_f408_SIM004 OK Total elapsed time: 16.035 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c400_s01_f408_SIM004.log
+08:42:50 S7_fac_i_c400_s01_f412_SIM004 OK Total elapsed time: 15.918 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c400_s01_f412_SIM004.log
+08:43:17 S7_fac_i_c416_s01_f424_SIM004 OK Total elapsed time: 17.543 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c416_s01_f424_SIM004.log
+08:43:43 S7_fac_i_c416_s01_f428_SIM004 OK Total elapsed time: 16.793 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_i_c416_s01_f428_SIM004.log
+08:44:22 S7_fac_ii_c096_s01_f104_SIM004 OK Total elapsed time: 29.256 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c096_s01_f104_SIM004.log
+08:45:01 S7_fac_ii_c096_s01_f108_SIM004 OK Total elapsed time: 29.283 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c096_s01_f108_SIM004.log
+08:45:40 S7_fac_ii_c128_s01_f136_SIM004 OK Total elapsed time: 29.862 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c128_s01_f136_SIM004.log
+08:46:19 S7_fac_ii_c128_s01_f140_SIM004 OK Total elapsed time: 29.014 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c128_s01_f140_SIM004.log
+08:46:56 S7_fac_ii_c208_s00_f208_SIM004 OK Total elapsed time: 27.790 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c208_s00_f208_SIM004.log
+08:47:34 S7_fac_ii_c208_s00_f212_SIM004 OK Total elapsed time: 27.828 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c208_s00_f212_SIM004.log
+08:48:11 S7_fac_ii_c208_s01_f216_SIM004 OK Total elapsed time: 27.599 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c208_s01_f216_SIM004.log
+08:48:49 S7_fac_ii_c208_s01_f220_SIM004 OK Total elapsed time: 28.251 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c208_s01_f220_SIM004.log
+08:49:27 S7_fac_ii_c368_s01_f376_SIM004 OK Total elapsed time: 28.148 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c368_s01_f376_SIM004.log
+08:50:05 S7_fac_ii_c368_s01_f380_SIM004 OK Total elapsed time: 28.229 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c368_s01_f380_SIM004.log
+08:50:44 S7_fac_ii_c384_s00_f384_SIM004 OK Total elapsed time: 29.677 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c384_s00_f384_SIM004.log
+08:51:22 S7_fac_ii_c384_s00_f388_SIM004 OK Total elapsed time: 27.909 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c384_s00_f388_SIM004.log
+08:52:01 S7_fac_ii_c496_s00_f496_SIM004 OK Total elapsed time: 28.835 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c496_s00_f496_SIM004.log
+08:52:40 S7_fac_ii_c496_s00_f500_SIM004 OK Total elapsed time: 29.626 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_fac_ii_c496_s00_f500_SIM004.log
+08:53:06 S7_mc_i_r061_s00_f061_SIM004 OK Total elapsed time: 16.417 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_mc_i_r061_s00_f061_SIM004.log
+08:53:31 S7_mc_i_r061_s00_f065_SIM004 OK Total elapsed time: 16.284 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_mc_i_r061_s00_f065_SIM004.log
+08:53:57 S7_mc_i_r061_s01_f069_SIM004 OK Total elapsed time: 16.033 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_mc_i_r061_s01_f069_SIM004.log
+08:54:18 S7_mc_i_r061_s01_f073_SIM004 OK Total elapsed time: 12.173 seconds. simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/S7_mc_i_r061_s01_f073_SIM004.log
+08:54:27 RR_S7_fac_i_idx62_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_i_idx62_ms200n_SIM004.log
+08:54:35 RR_S7_fac_i_idx62_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_i_idx62_ms100n_SIM004.log
+08:54:44 RR_S7_fac_i_idx489_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_i_idx489_ms200n_SIM004.log
+08:54:53 RR_S7_fac_i_idx489_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_i_idx489_ms100n_SIM004.log
+08:55:02 RR_S7_fac_i_idx490_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_i_idx490_ms200n_SIM004.log
+08:55:11 RR_S7_fac_i_idx490_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_i_idx490_ms100n_SIM004.log
+08:55:20 RR_S7_fac_ii_idx7_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_ii_idx7_ms200n_SIM004.log
+08:55:29 RR_S7_fac_ii_idx7_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_ii_idx7_ms100n_SIM004.log
+08:55:38 RR_S7_fac_ii_idx164_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_ii_idx164_ms200n_SIM004.log
+08:55:47 RR_S7_fac_ii_idx164_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_ii_idx164_ms100n_SIM004.log
+08:55:56 RR_S7_fac_ii_idx294_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_ii_idx294_ms200n_SIM004.log
+08:56:05 RR_S7_fac_ii_idx294_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_fac_ii_idx294_ms100n_SIM004.log
+08:56:14 RR_S7_mc_ii_run97_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_mc_ii_run97_ms200n_SIM004.log
+08:56:22 RR_S7_mc_ii_run97_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_mc_ii_run97_ms100n_SIM004.log
+08:56:31 RR_S7_mc_ii_run98_ms200n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_mc_ii_run98_ms200n_SIM004.log
+08:56:40 RR_S7_mc_ii_run98_ms100n_SIM004 FAIL-TO-RUN/no-meas  simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/simscratch/SIM_004/RR_S7_mc_ii_run98_ms100n_SIM004.log

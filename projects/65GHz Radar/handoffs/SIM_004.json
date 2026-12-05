@@ -1,0 +1,26 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_004",
+  "revision": "0.4",
+  "status": "completed",
+  "simulator": "LTspice 26.1.1 for Windows",
+  "artifacts": ["ltspice/simulation_results.md", "ltspice/pdn06/", "ltspice/pdn06/logs/", "ltspice/waveforms/S13_zout_SIM004.png", "ltspice/waveforms/S5sw_*_SIM004_zoom.png"],
+  "findings": [
+    {"severity": "major", "description": "KS 1: VDD_1V2 min 1.1352 V < 1.14 V at ceramic C x0.8, nominal set-point (S7-KS1 add-on, stimulus i); nominal 1.14155 V."},
+    {"severity": "major", "description": "PDN-7 aim not held over tolerance: KS 1 stimulus (i) VDD_1V0_RF worst 0.95469 V at VSM 1.00 (C x0.8, L5 x1.2), -0.31 mV vs 0.955; VSM 0.98 corners 0.9346 V (32/64 fail, expected, PDN-5). Window margin 4.7 mV meets C-4.11.4 b only at VSM 1.00."},
+    {"severity": "minor", "description": "KS 1 start-up: VDD_1V0_RF overshoot 1.050 V (SLEW 3.8k) / 1.054 V (4.4k) at soft-start end, before NRESET; KS 10 1.016 V."},
+    {"severity": "info", "description": "KS 10: S7 factorial 512 x 2 stimuli and MC 100 x 2 all PASS; 1.0 V worst 0.96024 V, max 1.0337 V; VCO min 1.737 V; 1.2 V min 1.154 V."},
+    {"severity": "info", "description": "S13-2 Zout VDD_1V0_RF KS 10 11.99-14.59 mohm over 8 corners (PASS); KS 1 34.2-34.8 mohm. S13-1 PM KS 10 Buck2 >= 54.9, Buck3 >= 50.8 deg over 256 corners x 2 loads."},
+    {"severity": "info", "description": "Inrush PASS: Buck2 2.895 A + 0.22 = 3.12 A <= 3.76 A; Buck3 1.352 + 0.32 = 1.67 A <= 3.36 A. Regulators start at VIN_5V 2.75-2.81 V."},
+    {"severity": "info", "description": "SIM_003 S5-sw spikes are numerical: size grows with smaller step, changes with gear/trap, reaches 47 V / negative rails, simultaneous on unloaded 3.3 V. Envelope outside the artifact window 0.9748-1.0149 V. Stepped-run outliers in factorial/MC re-run singly were normal."},
+    {"severity": "info", "description": "LTspice mc() repeats its sequence per netlist file; SIM_004 MC used a RUN-indexed hash uniform. SIM_003 MC split was affected."},
+    {"severity": "info", "description": "NOT RUN: S4, S2/S3/S6 ripple, S7-rip, S8, S12, S13-3, S9; S5 (ii) KS 10 nominal hung twice. REQ-015 not verified."}
+  ],
+  "requirements_verified": ["REQ-013"],
+  "requirements_failed": ["REQ-014"],
+  "requirements_not_verified": ["REQ-015"],
+  "requirements_notes": "REQ-014 passes at KS 10 (calibrated loop) over full tolerance; fails at the KS 1 slow-loop bound (1.2 V, start-up overshoot, 0.955 aim).",
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

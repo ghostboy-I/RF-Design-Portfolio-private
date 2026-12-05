@@ -1,0 +1,8 @@
+S5sw_te100n_0.5n_gear: points 3199918, min dt 0.0 ps
+  v(vdd_1v0_rf)    min 0.77199 @ 0.90208 ms  max 1.08313 @ 0.90208 ms  samples >5 mV off running median: 35
+  v(vb2_1v0)       min 0.76360 @ 0.90208 ms  max 1.04789 @ 0.90208 ms  samples >5 mV off running median: 29
+  v(vdd_1v8_rf)    min 1.69863 @ 0.90208 ms  max 1.83381 @ 0.90208 ms  samples >5 mV off running median: 26
+  v(vdd_1v8_vco)   min 1.76069 @ 0.90208 ms  max 1.80423 @ 1.27666 ms  samples >5 mV off running median: 12
+  v(vdd_1v8_clk)   min 1.76057 @ 0.90208 ms  max 1.80623 @ 1.27667 ms  samples >5 mV off running median: 12
+  v(vdd_1v2)       min 1.12616 @ 0.90208 ms  max 1.22644 @ 1.30129 ms  samples >5 mV off running median: 12
+  v(vdd_3v3)       min 3.19858 @ 0.90208 ms  max 3.34984 @ 0.90208 ms  samples >5 mV off running median: 15
