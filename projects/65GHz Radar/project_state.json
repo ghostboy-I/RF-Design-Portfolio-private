@@ -181,7 +181,7 @@
     {
       "id": "PDN-7",
       "severity": "major",
-      "description": "SIM_003: VDD_1V0_RF Zout peak 22.0 mOhm @38.9 kHz (KS10; 35.6 KS1) > 16.7 mOhm target. KS1 min 0.95026 V (0.3 mV margin). Buck3 inrush 3.75-3.86 A vs unknown ILIM. C27 fallback fails KS1.",
+      "description": "CD_007 fix (C42/C43 100uF + R95-R98 33 mOhm dampers, R94 10 mOhm, LC-1 0.7 mOhm): KS10 Zout 13.2 mOhm (corners 12.0-14.5) PASS in quick runs; KS1 Zout 34.5 mOhm loop-limited (relies on C-4.11.4b, 5.3 mV transient margin); KS1 min 0.95527 V. Inrush 3.8 A was model artifact (corrected 2.44/1.16 A, <=77% ILIM min). Awaiting SIM_004 tolerance verification. Buck2 C now 636.4 uF (user approved 436 uF) - needs user OK.",
       "owner": "circuit-designer"
     }
   ],

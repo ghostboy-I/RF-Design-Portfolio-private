@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_007",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["circuit_design/pdn.cir", "circuit_design/component_calculations.md", "circuit_design/component_selection.csv", "circuit_design/schematic_design.md", "circuit_design/simulation_handoff.md", "circuit_design/gen_topology.py", "circuit_design/system_topology.net", "circuit_design/system_topology*.svg|png"],
+  "findings": [
+    {"severity": "major", "description": "PDN-7 Zout fix: C42/C43 (2 x 100 uF KEMET T520V107M006ATE015) added on VDD_1V0_RF; R95-R98 33 mohm (Vishay WSL1206R0330FEA) in series with C42/C43/C27/C33. Designer LTspice KS 10 Zout 22.0 -> 13.2 mohm nominal, 12.0-14.5 mohm over polymer ESR 10/25 x L5 +/-20 %. KS 1 Zout 34.5 mohm is loop-limited and capacitance-insensitive (C-4.11.4 b rule applies)."},
+    {"severity": "major", "description": "KS 1 VDD_1V0_RF min (S5 stimulus i, TE 100 ns) 0.95026 -> 0.95527 V; stimulus ii 0.95948 V; requires LC-1 PCB limit tightened 1.0 -> 0.7 mohm. Margin to the 0.955 aim is only 0.27 mV at nominal; tolerance runs (SIM_004 S7/S7-KS1) are gating."},
+    {"severity": "minor", "description": "SIM_003 Buck3 inrush 3.75-3.86 A was a model artifact (Buck3 enabled at t=0 while VIN was 0.6 V; real part cannot enable below VANA_UVLO 2.75 V max [V SNVSAW2B 7.3.3]). BUCK model now times soft start from VIN > 2.75 V. Replica: IL2 2.44 A, IL3 1.16 A. Hand worst at 4.4 mV/us + ripple + full load: Buck2 3.62 A = 77 % of ILIM_FWD min 4.7 A, Buck3 2.03 A = 48 % of 4.2 A [V SNVSAW2B 6.5]."},
+    {"severity": "minor", "description": "R94 15 -> 10 mohm (WSL1206R0100FEA); R93 MPN WSL1206R0150FEA. 64-corner designer loop gain: Buck2 PM 58.2-108 deg, Buck3 >= 55.3 deg (KS 10). WSL1206 0.25 W rating is [S], needs PDF check."},
+    {"severity": "major", "description": "PDN-3 grows: Buck2 total output capacitance 636.4 uF nominal vs SNVSAW2B 100 uF/phase; TI E2E still open."},
+    {"severity": "info", "description": "1.2 V KS 1 min 1.1415 V (1.5 mV margin) unchanged, outside this task."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "simulation-engineer",
+  "human_approval_required": false
+}

@@ -1,11 +1,12 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_005** (previous: CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-04. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.4 candidate** | Task **CD_007** (previous: CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-04. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
 | Rev | Section | Change |
 |---|---|---|
+| 0.4 (CD_007) | C-4.12 (new), C-6 | PDN-7 (SIM_003 F-3/F-4/F-5/F-6): C42/C43 added; R95-R98 33 mohm series dampers on all four VDD_1V0_RF polymers; LC-1 0.7 mohm limit; R94 15 -> 10 mohm; R93/R94 MPNs; inrush shown to be a model artifact and checked against ILIM_FWD [V SNVSAW2B]; Zout KS 10 22.0 -> 13.2 mohm, KS 1 min 0.95026 -> 0.95527 V (designer LTspice) |
 | 0.4 (CD_005) | C-4.11 (new), C-4.10.1 | PDN-4: KS 10 calibration judged **not valid** at 336-436 uF; buck-node R-C dampers **C28+R93** (Buck2) and **C29+R94** (Buck3) added (behavioural PM 19-34 / 14-16 deg -> 61-77 / 57-65 deg). PDN-5: C28 lifts the KS 1 minimum by 2.1 mV (LTspice 0.9464 -> 0.9485 V); KS 1 still fails by 1.5 mV and passive capacitance cannot close it (about 1.5 mV per extra 100 uF). PDN-6: L5 = XGL4020-400MEC, L6 = SRP4021HMT-R15M; absolute Zout targets; chirp-synchronous line excluded from Table 7-2 (reason given); inrush re-estimated; E2E draft asks for max Cout and ILIM |
 | 0.4 (CD_005) | C-11.2 (new), C-13 | EM-5: RX back to the single-section QWT (user approved); TX keeps the 2-section feed. EM-4: all patch L +22 um; feed retune ranges for the fine mesh. EM-6: disposition against the REQ-001a sampled bands plus CAL-1 re-centring; **Mode N fallback chirp adopted** (60.75 GHz, ADC start 13 us, ramp 47 us) |
 | 0.4 (CD_005) | C-12 | REG-1: back-off re-done with G_TX,max 12.3 dBi: 16 dB kept (worst EIRP 8.5 dBm); the 16 dB setting holds up to G_TX,max 12.8 dBi |
@@ -404,6 +405,94 @@ Limits that do apply to these lines: (1) the DC/transient windows (S5/S7); (2) V
 **(d) Stale C27 comment in pdn.cir fixed** (C27 fitted since 2026-12-03).
 **(e) RES_004 parts in the CSV**: L5, L6, C33/C27/C28/C29 (T520V107M006ATE015, alternate T520B107M006ATE015 for lead time), C52 (T520B107M006ATE040), D1 (Nexperia PMEG3050EP,115), F1 (Bourns MF-MSMF300/6X-2), J2 (CUI PJ-202AH). Human PDF checks still open (PARTS-1): F1 hold current at 50 C (est. 2.2-2.4 A, need >= 2.0 A); F1 Vmax 6 V vs VIN 5.25 V = 87.5 % (a PTC is rated by interrupt voltage, so the 80 % semiconductor rule does not apply directly; accept if the datasheet allows 6 V continuous [U]); D1 Rth(j-a): needs <= 60 C/W, i.e. about 6 cm2 cathode copper [E] (Tj = 50 + 0.58 W x 60 = 85 C; with 120 C/W 120 C vs 125 C derated); J2 centre pin 2.0 vs 2.1 mm.
 
+### C-4.12 Rev 0.4 CD_007: PDN-7 (SIM_003 F-3, F-4, F-5, F-6) - user-approved fix
+
+Inputs: SIM_003 (`ltspice/simulation_results.md`, `handoffs/SIM_003.json`, netlists `ltspice/pdn05/`), SNVSAW2B (LP87524B/J/P-Q1, Apr 2017, rev. Dec 2018) [V, opened in this task: local text copy of https://www.ti.com/lit/ds/symlink/lp87524j-q1.pdf].
+Evidence class: **designer LTspice sanity runs** (LTspice 26.1.1 for Windows, SIM_003 netlists edited with the CD_007 changes; scratch only, not of record). Not simulation verified; SIM_004 must repeat everything below.
+
+#### C-4.12.1 What was wrong
+
+| SIM_003 item | Root cause found in CD_007 |
+|---|---|
+| F-4 Zout VDD_1V0_RF 22.0 mohm @ 38.9 kHz (KS 10) | Parallel resonance of L5 (40 nH) with the post-L5 capacitance, poorly damped: the two polymers (C27, C33) have 15 mohm ESR each (7.5 mohm in parallel) while the tank impedance is about 12 mohm. R93 (buck-node damper) has no effect on it (R93 15 vs 33 mohm: 24.1 vs 24.6 mohm, polymer ESR 10 mohm corner). |
+| F-4 KS 1: 35.6 mohm @ 4.5 kHz | Loop-limited (slow PI plus the model's RI current term); **insensitive to capacitance** (+0/+100/+200 uF: 35.5-35.6 mohm). Cannot be met passively; handled by the C-4.11.4 b rule (transient margin >= 3 mV at the same KS). |
+| F-3 KS 1 min 0.95026 V | Slow integrator recovery after the 0.6 A static step (stimulus i, 0.2 ms before the chirp) plus the chirp droop. Sensitivity: about +1.7 mV per extra 100 uF; damping also helps (below). |
+| F-5 Buck3 inrush 3.75-3.86 A | **Model artifact.** In the S1 bench VIN ramps 0 -> VIN in 200 us and Buck3 (start-up delay 0) started at t = 0: the peak occurs at 31 us with VIN_5V at about 0.6 V (designer replica: I(L3) crosses 3.0 A at 30.9 us; VIN_5V reaches 4.0 V only at 187 us), i.e. integrator wind-up while VIN was too low. The LP87524J cannot enable a regulator before VANA exceeds VANA_UVLO (2.51/2.63/2.75 V rising) and NRST POR/OTP read [V SNVSAW2B 7.3.3 Power-Up, electrical table]. After that phase, I(L3) = 1.068 A, matching C dV/dt. |
+| F-6 Buck3 PM 38.4 deg at R94 47 mohm + ESR 25 mohm | S8 sweep shows Buck3 PM falls with R94 + C29 ESR: 25 mohm total 61.5 deg, 40 mohm 52.0 deg, 58 mohm 42.9 deg. A 15 mohm 1 % part plus 25 mohm ESR plus layout resistance approaches the 45 deg limit. |
+
+#### C-4.12.2 Changes
+
+1. **C42, C43** added: 2 x 100 uF polymer, KEMET T520V107M006ATE015 (same part as C27/C33/C28/C29), on VDD_1V0_RF.
+2. **Series damping resistors on all four VDD_1V0_RF polymers**: R97 (C33), R98 (C27), R95 (C42), R96 (C43), 33 mohm 1 %, Vishay WSL1206R0330FEA. Branch R = 33 + ESR 10-25 = 43-58 mohm.
+3. **LC-1 limit 1.0 -> 0.7 mohm** (VB2_1V0 -> U1 VIN_13RF pins); 0.7 mohm was already the CD_005 layout target.
+4. **R94 15 -> 10 mohm** (Vishay WSL1206R0100FEA). **R93** stays 15 mohm, MPN Vishay WSL1206R0150FEA (was TBD).
+5. Model only: BUCK soft-start timer starts when V(vin) > VUV = 2.75 V (VANA_UVLO rising max) instead of at t = 0 (`Btmr/Ctmr` in `pdn.cir`). No hardware change.
+
+Rejected alternatives: one extra polymer only (KS 10 Zout 18.4 mohm nominal, FAIL); series R on C27/C33 without extra C (21.0 mohm at L5 +20 %, FAIL); smaller L5 (costs 4 MHz attenuation, the S3 1.0 V margin is +10.9 dB); FB_B2 divider or split sense (SNVSAW2B gives no FB_Bx input impedance or bias current; remote sense unstable, SIM_003 S11); higher Buck2 VSET (needs I2C, rejected by the user in CD_004).
+
+Damping check (closed form): post-L5 capacitance about 458 uF (58 uF ceramic + 4 x 100 uF), f0 = 1/(2 pi sqrt(40 nH x 458 uF)) = 37.2 kHz, Z0 = sqrt(L/C) = 9.3 mohm. Four branches of 43-58 mohm in parallel = 11-15 mohm, i.e. about Z0 (critical-damping region), versus 2.5-6 mohm (under-damped) without the resistors.
+
+#### C-4.12.3 Inrush against the LP87524J current limit (SIM_003 F-5, C-4.10.1 item 2)
+
+ILIM_FWD, peak per switching cycle, LP87524B/J, VVIN_Bx >= 3 V [V SNVSAW2B 6.5 electrical characteristics]: **Buck2 4.7 min / 5.4 typ / 6.0 max A; Buck3 4.2 / 4.8 / 5.4 A** (2.8-3 V: Buck2 4.0 min, Buck3 3.6 min). Behaviour at the limit [V SNVSAW2B 7.3.7.2]: the regulator keeps regulating at the peak limit (cycle by cycle) and sets BUCKx_ILIM_INT after 20 us; it is disabled only if FB stays below 0.35 V for 1 ms (7.3.7.3.1). Soft start: 200 us typ from ENx to 0.35 V, then 3.8 mV/us (3.23-4.4 mV/us) slew; note (4) says output capacitance and current limits may limit the slew rate.
+
+Formula: I_L,pk = C_total x dV/dt + I_load + dI_L/2. dI_L/2 from C-3 at VIN 5.25 V: Buck2 0.216 A, Buck3 0.315 A.
+
+| Buck | C_total nominal | 0 -> 0.35 V phase (1.75 mV/us) | slew 3.8 / 4.4 mV/us | + dI_L/2 (no load) | + full static load | ILIM_FWD min | Ratio (no load / with load) | <= 80 %? |
+|---|---|---|---|---|---|---|---|---|
+| Buck2 | 636.4 uF | 1.11 A | 2.42 / 2.80 A | 3.02 A | 3.62 A (0.6 A) | 4.7 A | 64 % / 77 % | yes |
+| Buck3 | 303.8 uF | 0.53 A | 1.15 / 1.34 A | 1.65 A | 2.03 A (0.38 A) | 4.2 A | 39 % / 48 % | yes |
+
+U1 is held in reset (NRESET low until PGOOD + 11 ms debounce), so the full static load during the ramp is pessimistic [E]. Even at the limit, the time to reach 0.35 V is 0.35 V x 636.4 uF / 4.7 A = 47 us << 1 ms, so the short-circuit timer cannot trip [E].
+Designer LTspice (S1 bench with the CD_007 model, KS 10, VIN 4.75/5.0/5.25 V, no load during start-up, 3.8 mV/us): **IL2 peak 2.438 A, IL3 peak 1.158 A** (averaged model, no ripple), I_in peak 1.35-1.49 A, NRESET margin 11.64 ms, VDD_1V0_RF max 1.0138 V. Was 3.75-3.86 A (artifact) in SIM_003.
+Margin to ILIM_FWD min: Buck2 2.44 A + 0.22 = 2.66 A (57 %), Buck3 1.16 + 0.32 = 1.47 A (35 %). L5/L6/L3/L4 saturation: unchanged C-3/C-4 margins (Isat >= 6 A typ for L3/L4).
+
+#### C-4.12.4 Results (designer LTspice, nominal unless stated; not of record)
+
+| Check | SIM_003 (CD_005) | CD_007 | Limit |
+|---|---|---|---|
+| Zout VDD_1V0_RF peak 1 kHz-1 MHz, KS 10 | 22.0 mohm | **13.2 mohm** | <= 16.7 mohm |
+| same, polymer ESR 10/25 mohm x L5 x0.8/1.0/1.2 (6 corners) | - | **12.0-14.5 mohm** | <= 16.7 |
+| Zout VDD_1V0_RF, KS 1 | 35.6 mohm | 34.5 mohm (loop-limited) | rule C-4.11.4 b: S5 margin >= 3 mV at KS 1 |
+| Zout VDD_1V8_RF KS 10 / KS 1 | 52.8 / 42.9 | 52.7 / 43.0 mohm | <= 90 |
+| S5 KS 1, TE 100 ns, stimulus (i) 1.0 V min | 0.95026 V | **0.95527 V** (+5.3 mV) | >= 0.950 (aim >= 0.955) |
+| S5 KS 1, TE 100 ns, stimulus (ii) | 0.95475 V | **0.95948 V** | same |
+| S5 KS 10, TE 100 ns, (i) / (ii) min, max | 0.97936 / - , 1.0289 (KS 1) | 0.98378 / 0.98418 V; max 1.0227 V (KS 1), 1.0104 V (KS 10) | 0.95-1.05 |
+| S5 1.8 V RF / VCO / CLK min, KS 1 (i) | 1.7764 / 1.7713 / 1.7733 | 1.7763 / 1.7713 / 1.7733 V | >= 1.71 |
+| S5 1.2 V min, KS 1 (i) | 1.1415 | 1.1415 V (unchanged; not part of this fix) | >= 1.14 |
+
+KS 1 sensitivity used to choose the values (stimulus i, TE 100 ns): extra 100 uF polymers (no series R) 0/1/2/3: 0.95026/0.95204/0.95378/0.95531 V; with C42/C43 and series R 0/22/33 mohm: 0.95343/0.95435/0.95475 V; 33 vs 47 mohm with PCB 1.0/0.7 mohm: 0.95475/0.95527 (33 m) and 0.95522/0.95574 V (47 m). 47 mohm was not chosen: Zout at polymer ESR 25 mohm rises to 14.1-15.8 mohm (over-damped).
+
+Loop gain (Middlebrook injection, S8 bench + CD_007 network, 64 corners: load 0.6/2.0 A (Buck3 0.22/0.67 A), R94 10 / 15.15 mohm, C28/C29 ESR 10/25 mohm, VDD_1V0_RF polymer ESR 10/25 mohm, L5 x0.8/1.2, KS 1/10):
+
+| | KS 10 | KS 1 |
+|---|---|---|
+| Buck2 PM | 58.2-108.3 deg | 98.7-100.6 deg |
+| Buck3 PM, R94 = 10 mohm | **>= 55.3 deg** (worst at C29 ESR 25 mohm) | >= 102.7 deg |
+| Buck3 PM, R94 = 15.15 mohm | >= 51.9 deg | >= 103.4 deg |
+| GM | no -180 deg crossing | no -180 deg crossing |
+
+R94 choice: with 10 mohm the worst plausible branch (10.1 + 25 mohm ESR + <= 5 mohm layout = 40 mohm) sits where S8 gave 52.0 deg, against 45 mohm (about 49 deg by interpolation) for 15 mohm. Lower R94 is still well inside the damped region (R94 = 0 + ESR 10 mohm gave 53.1 deg in S8). The ceramic-capacitance and setpoint corners of S13 (1024 steps) were not in this 64-corner run: SIM_004 must cover them.
+
+#### C-4.12.5 Ratings of the new and changed parts
+
+| Part | Stress | Rating | Derating |
+|---|---|---|---|
+| C42, C43 (T520V107M006ATE015) | 1.0 V DC + < 30 mV | 6.3 V | 16 % (<= 80 %) |
+| R95-R98 33 mohm (WSL1206) | chirp AC current 1.4 A x sqrt(0.664 x 0.336) = 0.661 A rms total; bound: all of it in one branch: 0.661^2 x 0.033 = 14.4 mW; shared by 4: 0.9 mW | 0.25 W [S Vishay WSL doc 30100, human PDF check] | <= 5.8 % (<= 50 %) |
+| R93 15 mohm | bound: all chirp AC current through C28: 0.661^2 x 0.015 = 6.6 mW; 4 MHz ripple 0.124 A rms bound: 0.23 mW | 0.25 W [S] | <= 2.7 % |
+| R94 10 mohm | Buck3 chirp AC 0.45 x 0.473 = 0.21 A rms bound: 0.45 mW; ripple 0.18 A rms bound: 0.33 mW | 0.25 W [S] | < 1 % |
+
+WSL1206 rating and the availability of the 10/15/33 mohm values are from the Vishay WSL series data [S]; a human or research-engineer PDF check is required (PARTS-1 list). The 1206 size is chosen for Kelvin-free 2-terminal mounting with low pad resistance; layout resistance in each damper loop <= 5 mohm (LC-1 note).
+
+#### C-4.12.6 Impact and open items
+
+- PDN-3: Buck2 total 636.4 uF nominal (was 436.4), 6.4 x the SNVSAW2B 100 uF/phase figure. The TI E2E question (C-4.10.1) must quote 636 uF and the R-C damped structure. Behavioural loop PM stays >= 58 deg (KS 10), but TI's current-mode loop is not modelled.
+- Board area: two extra 7343 cases and four 1206 resistors at U1 (about 2 x 7.3 x 4.3 + 4 x 3.2 x 1.6 mm2 plus vias).
+- BOM: no new capacitor line item (same KEMET part); three resistor line items (10, 15, 33 mohm).
+- KS 1 Zout (34.5 mohm) remains above 16.7 mohm: accepted only via the C-4.11.4 b transient rule; tolerance transient runs (SIM_003 F-1) are still missing and are the gating evidence (SIM_004).
+- 1.2 V KS 1 minimum 1.1415 V (1.5 mV) is unchanged and outside this task; flagged for SIM_004 reporting.
+
 ## C-4 (rev 0.3, superseded, kept for traceability) RF rail filters (PDN-1) and the 1.0 V DC budget
 
 Limits [V SWRS219F Table 7-2]: 1.0 V bypass: 7/5/3/2/11/13/22 uVrms at 137.5 k/275 k/550 k/1.1 M/2.2 M/4.4 M/6.6 MHz. 1.8 V: 83/21/11/6/13/19/29.
@@ -476,6 +565,7 @@ PDN-2 options: (a) Buck2 VSET 1.010-1.015 V via I2C (5 mV steps [V]); Vmax then 
 | **Rev 0.4:** R47-R48 0 ohm (R45/R46 deleted in CD_004) | FB sense, < 1 mA | ~0 | | |
 | **Rev 0.4 CD_004:** R92 | deleted | | | |
 | **Rev 0.4 CD_004:** L5 (DCR 1 mohm) / L6 (DCR 5 mohm) | 2.0^2 x 0.001 / 0.85^2 x 0.005 | 4 / 3.6 mW | part TBD | |
+| **Rev 0.4 CD_007:** R95-R98 33 mohm / R93 15 mohm / R94 10 mohm (WSL1206) | C-4.12.5 bounds | <= 14.4 / 6.6 / 0.8 mW | 0.25 W [S] | <= 6 % |
 
 ## C-7 Semiconductor stress (other than U1/U2)
 

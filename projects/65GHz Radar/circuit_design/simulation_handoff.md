@@ -1,6 +1,6 @@
 # Simulation Handoff - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_005** (updates CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-04
+Revision **0.4 candidate** | Task **CD_007** (updates CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-04
 Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x refs), `component_selection.csv`, `pdn.cir` (all rev 0.4).
 **Nothing here is simulation verified.** The designer ran LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001-calibrated buck (component_calculations.md C-4.9). Those runs are design-space exploration, not results of record. All SIM_001 (rev 0.3) PDN results are void for rev 0.4 and must be re-run.
 
@@ -8,6 +8,7 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
+| 0.4 (CD_007) | New **SIM_004** PDN test list (PDN-7): pdn.cir CD_007 (C42/C43, R95-R98 33 mohm, RPCB10 0.7 mohm, R94 10 mohm, UVLO-timed soft start). Adds the full transient tolerance set SIM_003 did not run, Zout corners, inrush vs ILIM_FWD [V SNVSAW2B], S5 switching at 1 ns / 0.5 ns max step. EM_004 list unchanged |
 | 0.4 (CD_005) | New **SIM_003** (PDN) and **EM_004** (antenna) test lists below; they supersede the scenario tables of parts (a)/(b) where they differ. pdn.cir: L5 40 nH / 0.78 mohm, L6 3.5 mohm, **C28+R93 / C29+R94 buck-node dampers**, C27 comment fixed. S13-2 uses absolute Zout targets. Chirp-synchronous lines are judged by S12 ratios, not Table 7-2. Antenna: RX QWT, TX 2-section, all L +22 um, Mode N fallback chirp |
 | 0.4 (CD_004) | **No firmware VSET write**: VO2 = 1.000 V, VO3 = 1.800 V in every scenario (old S10 deleted). L5 DCR 1 mohm + PCB 1 mohm; L6 DCR 5 mohm, R92 deleted, C52 100 uF polymer (ESR 25-40 mohm) restored; C27 DNP option (new S10). Input: barrel source VBAR/VIN_BARREL, D1 0.30 V + 0.06 ohm, F1 0.05 ohm; USB not in the power path. New **PDN-S13 loop-stability check** (Buck2 236 uF, Buck3 204 uF). Part (b): new **EM_003** request (graded columns + 2-section feeds) |
 | 0.4 (CD_003) | Part (a) rewritten for the rev 0.4 PDN: L5/L6 replace FB1/FB2; C24/C26 (Buck2) and C25 (Buck3) added; C52 removed (C32 kept); C33 low-ESR (corner 10/25 mohm); C90/R90, C91/R91 VCO/CLK dampers; Buck2 VO2 = 1.010 V and Buck3 VO3 = 1.820 V (plus the 1.000 / 1.800 V no-write case); R92 15 mohm in series with L6; SIM_001 calibrations (KS 10, ESLB 0.9 nH, Bin) are now in pdn.cir; new scenarios PDN-S10 (VSET-write failure), PDN-S11 (remote-sense DNP option, informative), PDN-S12 (F-3 check); corners updated. Part (b): back-off now 16 dB; antenna geometry pending ANT-1 (no new EM work requested from this task) |
@@ -15,7 +16,42 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 ---
 
-## CD_005 test lists (current; supersede the tables below where they differ)
+## CD_007 test list: SIM_004 (current; supersedes the SIM_003 list below where they differ)
+
+### SIM_004 - LTspice PDN, rev 0.4 CD_007 (REQ-013, REQ-014, REQ-015; PDN-3/4/5/6/7)
+
+Base netlist: `circuit_design/pdn.cir` **CD_007** (C42/C43 + R95-R98 33 mohm on VDD_1V0_RF, C27/C33 now via R98/R97, RPCB10 0.7 mohm, R94 10 mohm, R93 15 mohm, BUCK soft-start timer from VIN > 2.75 V). Rebuild the SIM_003 template from it; do not patch SIM_003 netlists by hand. SIM_003 results are void for CD_007 except as a comparison column.
+Simulator: LTspice 26.x (state version from the .log). Model status unchanged: behavioural LP87524J (KS 10 calibrated, KS 1 slow bound); not TI's loop.
+
+**Run logistics (SIM_003 F-1 lesson):** split factorial/MC sets into files of <= 16 steps; check free disk before each file (stop below 10 GB); `.save` only the measured nodes and delete each .raw after `.meas` extraction; a run with a step header but no `.meas` lines is a FAIL-TO-RUN, re-queue it, never count it as a pass. Report coverage (files planned / completed) at the top of the results.
+
+**New tolerance parameters for every corner set (in addition to the SIM_003 set):** R95-R98 33 mohm +/-1 % (and +5 mohm layout, i.e. 33-38.3 mohm); VDD_1V0_RF polymer ESR (C27, C33, C42, C43) 10/25 mohm, one shared corner bit; C28/C29 ESR 10/25 mohm; R93 15 +/-1 %, R94 10 +/-1 % (+0/+5 mohm layout); RPCB10 0.7 mohm (LC-1 limit; also report 1.0 mohm once at nominal for comparison).
+
+| ID | What | Configuration | Designer expectation (CD_007 scratch LTspice, not of record) | Pass limit | REQ / issue |
+|---|---|---|---|---|---|
+| S0 | .op, static and chirp-max | nominal | 1.0 V about 0.999 / 0.996 V | report | - |
+| S1 | Start-up | KS 10 and KS 1; VIN 4.75/5.0/5.25 V with the 200 us ramp; **plus SLEW = 4.4k (max slew) and a 10 ms VIN ramp** (checks the UVLO-timed soft start) | IL2 2.44 A, IL3 1.16 A (no load, 3.8 mV/us); about 2.8 / 1.34 A at 4.4 mV/us; NRESET margin 11.64 ms | rails in window before NRESET, margin >= 10 ms; **inrush: I_L,pk + 0.22 A (Buck2) / + 0.32 A (Buck3) <= 80 % of ILIM_FWD min = 3.76 A (Buck2) / 3.36 A (Buck3)** [V SNVSAW2B; C-4.12.3]; also report VIN_5V at regulator start (must be >= 2.75 V by construction) | REQ-014, PDN-7 (F-5) |
+| S2/S3/S6 | Ripple, switching | fsw 3.6/4.0/4.4 MHz; VIN 4.75/5.25 | close to SIM_003 (1.0 V >= +10.9 dB); the series dampers do not act at 4 MHz | >= 6 dB to Table 7-2 at every pin | REQ-014 |
+| S7-rip | Ripple at worst corners | source-worst (VIN 5.25, 4.4 MHz) and the two AC-worst corners re-picked from the new S4 | >= +7.9 dB | >= 6 dB | REQ-014 |
+| S4 | AC transfer, 512 corners (+ new bits) | as SIM_003 | 1.0 V peaking lower than SIM_003 (more damping) | H(4 MHz) <= -41.3 / -43.1 dB; peaking <= 6 dB; VCO/RF, CLK/RF <= 6 dB | REQ-014 |
+| S5 | Chirp load, averaged, nominal | TE 1 us and 100 ns; KS 1 / 1.5 / 10; stimuli (i) and (ii) | KS 1 TE 100 n: (i) **0.95527 V**, (ii) **0.95948 V**; KS 10: 0.9838 / 0.9842 V; max 1.0227 V (KS 1) | 1.0 V 0.95-1.05; 1.8 V 1.71-1.90; 1.2 V 1.14-1.32; 3.3 V 3.135-3.465. **Target KS 1 (i) >= 0.955 V** (PDN-7) | REQ-014, F-3 |
+| S5-sw | Chirp load, **switching**, small time step (SIM_003 F-2) | TE 1 us and 100 ns, KS 10; **max step 1 ns and 0.5 ns**; method gear and trap (cross-check); also `.options plotwinsize=0`; zoom at the SIM_003 spike times 0.905 and 1.31 ms | no single-instant spikes; envelope about 0.98-1.013 V | windows as S5. A spike that changes with step size/method is a numerical artifact: show both runs. A spike that persists is a FAIL | REQ-014, F-2 |
+| S6-load | S5 at VIN 4.75/5.25 | KS 1 and 10 | as S5 | as S5 | REQ-013 |
+| **S7** | **Full transient tolerance set (not run in SIM_003)**: factorial 512 corners (SIM_003 set + new bits above, or a 512 subset that keeps every new bit) x stimuli (i) and (ii), KS 10; **Monte Carlo 100 x 2 stimuli**, KS 10 | averaged, TE 100 ns | 1.0 V worst about 0.96 V (KS 10) | windows as S5 at every corner; report min/max and distribution | REQ-014, F-1 |
+| **S7-KS1** | 64-corner subset (VSM, ceramic C, L5, polymer ESR, C28 ESR, R95-R98) with KS 1, stimuli (i) and (ii) | averaged | VSM 0.98 corners fail (setpoint -20 mV) - report | report (PDN-5 disposition) | PDN-5 |
+| S8 | Damper sensitivity | R95-R98 22/33/47 mohm; R94 5/10/15/47 mohm; C28/C29 ESR 10/25; polymer ESR 10/25: S13-1 PM, S13-2 Zout, S5 KS 1 min | Buck3 PM >= 55 deg at R94 10 mohm; Zout 12.0-15.8 mohm | report; **Buck3 PM >= 45 deg for R94 <= 15 mohm + ESR 25 + 5 mohm layout** | F-6 |
+| S9 | Power | as SIM_003 | about 3.9 W in | report | REQ-015 |
+| S10 | C27 fallback (J30) | **deferred**: only if TI sets a hard Cout ceiling (PDN-3); not part of SIM_004 | - | - | PDN-3 |
+| S11 | Remote sense | not repeated (SIM_003: unstable; local sense kept) | - | - | - |
+| S12 | Chirp-synchronous lines, switching, normal and Mode N chirp | as SIM_003 | as SIM_003 | as SIM_003 | REQ-014 |
+| S13-1 | Loop gain, 1024 steps (512 corners x 2 loads), KS 10 and KS 1 | as SIM_003 + new bits | Buck2 PM 58-108, Buck3 >= 55 deg (64-corner designer run) | PM >= 45 deg, GM >= 10 dB where a -180 deg crossing exists | PDN-4, F-6 |
+| **S13-2** | Closed-loop Zout | nominal **and** 8 corners: polymer ESR 10/25 x L5 x0.8/1.2 x ceramic C x0.8/1.0, KS 10 and KS 1 | VDD_1V0_RF **13.2 mohm** nominal KS 10 (12.0-14.5 over ESR x L5); KS 1 34.5 mohm (loop-limited); VDD_1V8_RF 52.7 / 43.0 mohm | VDD_1V0_RF <= 16.7 mohm, VDD_1V8_RF <= 90 mohm (1 kHz-1 MHz); where KS 1 exceeds, PASS only if S5/S7 at KS 1 keeps >= 3 mV margin (C-4.11.4 b) | PDN-6, F-4 |
+| S13-3 | Step 0.1 -> 2.0 A, 100 ns | IDX nominal + 4 corners, KS 1/10 | droop slightly lower than SIM_003 | settle <= 3 cycles, overshoot < 50 % of droop | PDN-4 |
+
+Order: S0, S1, S13-2, S13-1, S5, S5-sw, S4, S2/S3/S6, S7 (longest; queue in <= 16-step files), S7-KS1, S8, S12, S13-3, S9.
+Return to circuit-designer: any window violation, Zout > 16.7 mohm at KS 10, PM < 45 deg, inrush > 80 % of ILIM_FWD min, S5-sw spikes that do not depend on the time step.
+
+## CD_005 test lists (SIM_003/EM_004; superseded for the PDN by SIM_004 above; EM_004 still current; supersede the tables below where they differ)
 
 Nothing here is simulation verified. The designer used a Python linear replica of the averaged buck paths (it reproduces SIM_002 to 0.1-0.4 mV) and two LTspice 26.1.1 nominal runs of the CD_005 pdn.cir (component_calculations.md C-4.11). Those are design checks, not results of record.
 

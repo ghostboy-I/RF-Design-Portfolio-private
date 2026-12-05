@@ -1,11 +1,15 @@
 # Schematic Design (netlist level) - 65GHz Radar
 
-Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_005** (previous: CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-04
+Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_007** (previous: CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-04
 
 ## Change log
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.4 | CD_007 | **NEW C42, C43** (100 uF polymer, KEMET T520V107M006ATE015) on VDD_1V0_RF; **NEW R95-R98** 33 mohm 1 % (Vishay WSL1206R0330FEA) in series with C42, C43, C33, C27 respectively (new nets N_D42, N_D43, N_D33, N_D27). C27/C33 no longer go directly to GND. Buck2 total 636.4 uF nominal | PDN-7 / SIM_003 F-4 (Zout 22.0 mohm > 16.7) and F-3 (KS 1 margin 0.3 mV) |
+| 0.4 | CD_007 | **R93** MPN fixed: Vishay WSL1206R0150FEA (15 mohm, 1206; was TBD 0603). **R94 15 -> 10 mohm**, Vishay WSL1206R0100FEA | SIM_003 F-6 (Buck3 PM vs R94 + ESR) |
+| 0.4 | CD_007 | **LC-1 limit 1.0 -> 0.7 mohm** (VB2_1V0 -> U1 VIN_13RF pins; was the layout target) | F-3 (KS 1 margin, +0.5 mV) |
+| 0.4 | CD_007 | pdn.cir BUCK model: soft start timed from VIN > 2.75 V (VANA UVLO) instead of t = 0. No hardware change | SIM_003 F-5 (inrush 3.86 A was a model artifact, C-4.12.3) |
 | 0.4 | CD_005 | **C28 + R93** (100 uF polymer + 15 mohm) R-C damper on VB2_1V0 and **C29 + R94** on VB3_1V8 added; Buck2 436.4 uF, Buck3 303.8 uF nominal | PDN-4 (behavioural PM), PDN-5 (+2.1 mV under KS 1) |
 | 0.4 | CD_005 | **L5 = Coilcraft XGL4020-400MEC** (40 nH, 0.78 mohm max); **L6 = Bourns SRP4021HMT-R15M** (150 nH, 3.5 mohm max); C33/C27/C52, D1, F1, J2 MPNs from RES_004 | PDN-6, PARTS-1 |
 | 0.4 | CD_005 | C27 shown as **fitted** (user 2026-12-03); LC-1 layout target 0.7 mohm (limit 1.0 mohm) | consistency; PDN-5 |
@@ -75,7 +79,7 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | VDD_3V3 | 3.3 V | Buck0 (L1, FB_B0 pin 8 sensed at C20) | U1 VIOIN (R10, F15), U3 VCC, U5 VIO, pull-ups, D5 LED, J3/J4/J5 pin 1, TP3 |
 | VDD_1V2 | 1.2 V | Buck1 (L2, FB_B1 pin 14 sensed at C21) | U1 VDDIN (H15, N11, P15, R6), VIN_SRAM (G15), VNWA (P14), TP4 |
 | VB2_1V0 | 1.000 V (OTP default; no firmware write, CD_004) | Buck2 (L3, FB_B2 pin 1 via R47 sensed at C22) | C22, C24, C26, C28 (+ via N_D28/R93 to GND, CD_005), L5 input, TP5 |
-| VDD_1V0_RF | 1.0 V (0.95-1.05 V) | L5 | U1 VIN_13RF1 (G5, H5, J5), VIN_13RF2 (C2, D2), VOUT_PA (A2, B2); C30-C41; C27 (fitted); R48 (DNP); TP6 |
+| VDD_1V0_RF | 1.0 V (0.95-1.05 V) | L5 | U1 VIN_13RF1 (G5, H5, J5), VIN_13RF2 (C2, D2), VOUT_PA (A2, B2); C30-C32, C34-C41; C33/C27/C42/C43 (+ pins, each to GND via its 33 mohm damper, CD_007); R48 (DNP); TP6 |
 | VB3_1V8 | 1.800 V (OTP default; no firmware write, CD_004) | Buck3 (L4, FB_B3 pin 21 sensed at C23) | C23, C25, C29 (+ via N_D29/R94 to GND, CD_005), L6 input, TP7 |
 | VDD_1V8_RF | 1.8 V (1.71-1.90 V) | L6 (R92 and net N18_L6 deleted, CD_004) | U1 VIN_18BB (K5, F5), VIOIN_18 (R9), VIOIN_18DIFF (D15), FB3, FB4; C50-C56, C59, C60 (C57/C58 DNP); **C52 100 uF polymer**; TP8 |
 | VDD_1V8_VCO | 1.8 V | FB3 | U1 VIN_18VCO (B12), C61, C62, C90 (via R90) |
@@ -91,6 +95,7 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | FB_B2_S | sense | R47 / R48 common node | U2 FB_B2 (pin 1); R47 (fitted) to C22 Kelvin; R48 (DNP) to VDD_1V0_RF at the U1 VIN_13RF1 group |
 | N_DVCO, N_DCLK | damper mid-nodes | | C90-R90, C91-R91 |
 | N_D28, N_D29 (CD_005) | buck-node damper mid-nodes | | C28-R93, C29-R94 |
+| N_D33, N_D27, N_D42, N_D43 (CD_007) | VDD_1V0_RF bulk-damper mid-nodes | | C33-R97, C27-R98, C42-R95, C43-R96 |
 | WARM_RESET | open-drain IO | U1 N9 | R21 pull-up, TP11 |
 | NERROR_OUT | open-drain | U1 N6 | R22 pull-up, D6 LED via R23 |
 | NERROR_IN | input | U1 N7 | R24 pull-up (no external fault source) |
@@ -180,11 +185,13 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | L5 (was FB1) | **CD_005: Coilcraft XGL4020-400MEC, 40 nH +/-20 %, DCR 0.78 mohm max, Isat 16.7 A (10 %), Irms 35 A** [V via RES_004 excerpt; PDF check pending] (CD_004 spec was 33 nH, DCR <= 1.0 mohm; no 33 nH part exists, SIM_002 section 3 passes with 40 nH) | VB2_1V0 -> VDD_1V0_RF | 1.0 V filter. A power inductor holds its inductance at 2 A DC (a ferrite bead does not), so the 4 MHz attenuation is predictable. |
 | C30, C31, C32 | 22 uF 6.3 V X7R 0805, Murata GRM21BR70J226ME [U MPN suffix] | VDD_1V0_RF-GND, at the VIN_13RF1/2 and VOUT_PA groups | Filter C (unchanged; removing C32 costs about 5 dB of 4 MHz attenuation, C-4.2) |
 | C33 | 100 uF 6.3 V polymer, **ESR <= 25 mohm max**; candidate KEMET T520V107M006ATE015 (15 mohm grade) [U: confirm MPN, ESR, case in the KEMET datasheet] | VDD_1V0_RF-GND, within 5 mm of the VIN_13RF1 group | Damping. The ESR spread was the largest passive contributor to F-1 (C-4.4) |
-| C27 | 100 uF 6.3 V polymer as C33, **FITTED** (user decision 2026-12-03) | VDD_1V0_RF-GND next to C33 | +5.4 mV low-side margin (SIM_002 S10) |
+| C27 | 100 uF 6.3 V polymer as C33, **FITTED** (user decision 2026-12-03) | VDD_1V0_RF -> N_D27 (CD_007; was to GND) next to C33 | +5.4 mV low-side margin (SIM_002 S10) |
+| C42, C43 (CD_007) | 100 uF 6.3 V polymer, KEMET T520V107M006ATE015 (alt. T520B107M006ATE015) | VDD_1V0_RF -> N_D42 / N_D43, next to C27/C33 | Zout and KS 1 margin (C-4.12) |
+| R97, R98, R95, R96 (CD_007) | 33 mohm 1 % 1206, Vishay WSL1206R0330FEA | N_D33, N_D27, N_D42, N_D43 -> GND (U1 RF ground plane, one via pair each) | Series damper of C33, C27, C42, C43; P < 5 mW each |
 | C28 (CD_005) | 100 uF 6.3 V polymer, ESR <= 15 mohm, KEMET T520V107M006ATE015 (alt. T520B107M006ATE015) | VB2_1V0 -> N_D28, within 5 mm of C22, return to the Buck2 PGND | Buck-node R-C damper (C-4.11.2) |
-| R93 (CD_005) | 15 mohm 1 % 0603 >= 0.1 W current-sense resistor [U MPN] | N_D28 -> GND | Damper R (total with ESR 23-30 mohm); P < 0.1 mW |
+| R93 (CD_005) | 15 mohm 1 % 1206, **Vishay WSL1206R0150FEA** (CD_007; was TBD 0603) | N_D28 -> GND | Damper R; P < 1 mW |
 | C29 (CD_005) | as C28 | VB3_1V8 -> N_D29, within 5 mm of C23 | Buck3 R-C damper |
-| R94 (CD_005) | as R93 | N_D29 -> GND | |
+| R94 (CD_005) | **10 mohm** 1 % 1206, **Vishay WSL1206R0100FEA** (CD_007; was 15 mohm) | N_D29 -> GND | Buck3 PM margin (C-4.12.4) |
 | C34-C37 | 1 uF 6.3 V X7R 0402 | one each at G5/H5/J5 group, C2/D2 group, A2/B2 (VOUT_PA), spare | HF decoupling [E] |
 | C38-C41 | 100 nF 10 V X7R 0201/0402 | as C34-C37 | HF decoupling [E] |
 | L6 (was FB2) | **CD_005: Bourns SRP4021HMT-R15M, 150 nH +/-20 %, DCR 3.5 mohm max, Isat 22 A** [V Digi-Key via RES_004] | VB3_1V8 -> VDD_1V8_RF | 1.8 V filter |
@@ -203,6 +210,8 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | C67 | 1 uF 0402 X7R [U: confirm a capacitor is used on VBGAP in the TI reference] | VBGAP (B10)-GND | |
 | C68, C69 | 4.7 uF 0603 + 100 nF 0402 (x2 sets near H15/G15 and N11/P14/P15/R6) | VDD_1V2-GND | [E] |
 | C73, C74 | 1 uF + 100 nF 0402 at R10 and F15 | VDD_3V3-GND (VIOIN) | [E] |
+
+**Rev 0.4 CD_007 PDN-3 status:** Buck2 = CD_005 436.4 uF + C42 + C43 (2 x 100) = **636.4 uF nominal**; Buck3 unchanged 303.8 uF. Still a deviation from the SNVSAW2B 100 uF/phase figure; TI E2E (C-4.10.1) must now quote 636 uF.
 
 **Rev 0.4 CD_005 PDN-3 status:** Buck2 3 x 22 + C28 100 + 3 x 22 + 2 x 100 + 4.4 = **436.4 uF nominal**; Buck3 2 x 22 + C29 100 + 2 x 22 + 100 + 4.2 + 2 x 5.8 = **303.8 uF nominal**. Both are deviations from the 100 uF/phase figure; TI E2E (C-4.10.1, now asking for the maximum and ILIM) still required. Capacitance-neutral fallback: C-4.11.2 J30. **Rev 0.4 CD_004 PDN-3 status:** Buck2 236.4 uF nominal (accepted by the user pending TI E2E, C-4.10.1); C27 option would make it 336.4 uF. **Buck3 2 x 22 + 2 x 22 + 100 + 4.2 + 2 x 5.8 = 203.8 uF nominal (new deviation, needs approval)**. Text below is CD_003. **Rev 0.4 PDN-3 status (C-4.7):** Buck2 phase 3 x 22 + 3 x 22 + 100 + 4.4 = **236.4 uF nominal (about 218 uF effective) - deviation remains and grows by 44 uF**; the sub-100 uF alternatives fail F-1 by 20 mV or more in the designer's sweeps, so F-1 and the 100 uF limit cannot both be met with the [E] 1.4 A chirp step. Buck3 phase 2 x 22 + 2 x 22 + 4.2 + 2 x 5.8 = **103.8 uF nominal, about 80 uF effective**: inside the limit if SNVSAW2B means effective capacitance [U], 4 % over if nominal. Closing PDN-3 needs TI data (C-4.10). Rev 0.3 text kept for reference: Total capacitance on the Buck2 phase (local + behind FB1): 22 + 66 + 100 + 4.4 = 192 uF nominal. **Deviation PDN-3:** SNVSAW2B 6.5 gives 100 uF maximum total output capacitance per phase (local and POL). The extra capacitance sits behind the ferrite (not on the regulated node), but at low frequency it is still visible to the buck loop and at start-up. Within the 100 uF limit the closed-form 4 MHz attenuation is about -40 dB, which is short of the conservative 41 dB need (see C-4). Simulation and an LP87524 SIMPLIS/TI check must confirm stability and soft-start before G5. The same applies to Buck3 (22 + 44 + 100 + 6.6 = 173 uF).
 
@@ -359,6 +368,7 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 - ANT-1: graded columns + 2-section feeds (3.5); EM_003 verification pending; chirp fallback in C-11.1; TX back-off 16 dB (C-12) assumes G_TX,max 12.2 dBi.
 - **CD_005 open items:** PDN-5 (KS 1 still 1.5 mV short, disposition in C-4.11.3, needs a decision); PDN-3 (Buck2 436 / Buck3 304 uF, TI E2E); ILIM vs inrush 1.8-2.1 A (C-4.10.1); EM-4/EM-6 pending EM_004; TX squint design-target change (C-11.2) needs orchestrator acceptance; chirp-synchronous line check on the first board (C-4.11.4 c); PARTS-1 human PDF checks; R93/R94 MPN [U].
 - LC-1 (CD_005): VB2_1V0 -> U1 VIN_13RF path target **0.7 mohm** (limit 1.0 mohm); C28/R93 and C29/R94 next to C22/C23 with a short PGND return.
+- **LC-1 (CD_007): limit tightened to 0.7 mohm** (VB2_1V0 -> U1 VIN_13RF, plane). Damper loops (C28-R93, C29-R94, C27/C33/C42/C43-R95..R98) add <= 5 mohm of copper/via resistance each (C-4.12.4). **PDN-7 (CD_007):** Buck2 636.4 uF nominal (PDN-3 grows; TI E2E still open); inrush 2.44 A model / 3.0 A hand worst vs ILIM_FWD min 4.7 A (C-4.12.3).
 - FW-1: Firmware must configure 1-V LDO bypass and PA-LDO disable (SWRS219F Table 7-3 note 2 points to the DFP Interface Control document [V]).
 - UART-1: MSS_UARTB_TX ball F14 and CP2105 port mapping [U].
 - CP-1: CP2105 pin-level data, REGIN limit, VBUS sense resistor [U].

@@ -1,7 +1,20 @@
-* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.4 candidate, task CD_005 (was CD_004, CD_003), circuit-designer
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.4 candidate, task CD_007 (was CD_005, CD_004, CD_003), circuit-designer
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
 *
 * ===================== CHANGE LOG =====================
+* rev 0.4 (CD_007, 2026-12-04) - PDN-7 (SIM_003 F-3, F-4, F-5, F-6), user-approved fix
+*  NEW C42, C43: 2 x 100 uF polymer (KEMET T520V107M006ATE015, as C27/C33) on VDD_1V0_RF (Zout, F-4).
+*  NEW series damping resistors on all four VDD_1V0_RF polymers: R97 (C33), R98 (C27), R95 (C42), R96 (C43),
+*      33 mohm 1 % (Vishay WSL1206R0330FEA). C27/C33 are no longer tied directly to GND (own nodes n33/n27).
+*      Designer LTspice: Zout VDD_1V0_RF peak (KS 10) 22.0 -> 13.2 mohm nominal, 12.0-14.5 mohm over polymer ESR 10/25 mohm x L5 +/-20 %.
+*  RPCB10 (LC-1) PCB budget VB2_1V0 -> VDD_1V0_RF pins 1.0 -> 0.7 mohm (was the layout target; now the limit).
+*      Designer LTspice KS 1 stimulus (i), TE 100 n: 1.0 V min 0.95026 -> 0.95527 V.
+*  R94 15 -> 10 mohm (Vishay WSL1206R0100FEA) for Buck3 PM margin against R94 + C29 ESR + layout resistance (F-6).
+*  R93 = Vishay WSL1206R0150FEA 15 mohm (MPN was TBD).
+*  MODEL: BUCK soft-start timer now starts at VIN > VUV (2.75 V, VANA UVLO rising max [V SNVSAW2B]) instead of t = 0.
+*      SIM_003's 3.75-3.86 A Buck3 inrush was a model artifact: Buck3 (delay 0) started at t = 0 while VIN_5V was
+*      still ramping (peak at 31 us, VIN about 0.6 V); the real device cannot enable below VANA UVLO (SNVSAW2B 7.3.3).
+*  Buck2 total output capacitance 436.4 -> 636.4 uF nominal (PDN-3 deviation grows; inrush check C-4.12).
 * rev 0.4 (CD_005, 2026-12-04) - PDN-4/5/6 (SIM_002 findings), RES_004 parts
 *  L5 = Coilcraft XGL4020-400MEC: 40 nH +/-20 %, DCR 0.78 mohm max (was generic 33 nH / 1.0 mohm). SIM_002 V40 variant.
 *  L6 = Bourns SRP4021HMT-R15M: 150 nH, DCR 3.5 mohm max (was 5 mohm limit).
@@ -56,8 +69,12 @@
 .param TE=1u CH=1 TL=0.3m
 
 * ---------------- behavioural buck (SIM_001 calibrated) ----------------
-.subckt BUCK vin lx fb gnd params: VO=1 TDEL=0 SLEW=3.8k RON=25m KP=20 KI=2e5 RI=0.05
-Bref ref gnd V={SS}*min({VO}, u(time-{TDEL})*max(0.35*(time-{TDEL})/200u, 0.35+{SLEW}*(time-{TDEL}-200u))) + (1-{SS})*{VO}
+.subckt BUCK vin lx fb gnd params: VO=1 TDEL=0 SLEW=3.8k RON=25m KP=20 KI=2e5 RI=0.05 VUV=2.75
+* CD_007: soft-start timer tmr = time since VIN > VUV (VANA UVLO rising, 2.75 V max [V SNVSAW2B]); 0 in the DC operating point
+Btmr gnd tmr I=u(V(vin)-{VUV})*u(time)
+Ctmr tmr gnd 1
+Rtmr tmr gnd 1G
+Bref ref gnd V={SS}*min({VO}, u(V(tmr)-{TDEL})*max(0.35*(V(tmr)-{TDEL})/200u, 0.35+{SLEW}*(V(tmr)-{TDEL}-200u))) + (1-{SS})*{VO}
 Bint gnd int I={KI}*(V(ref)-V(fb))*u(V(ref)-1m)
 Cint int gnd 1
 Rint int gnd 1G
@@ -111,24 +128,25 @@ XC21 VDD_1V2 0 CAPR params: C=19u ESR=3m ESL={ESLB}
 XC22 VB2_1V0 0 CAPR params: C=20u ESR=3m ESL={ESLB}
 XC24 VB2_1V0 0 CAPR params: C=20u ESR=3m ESL={ESLB}
 XC26 VB2_1V0 0 CAPR params: C=20u ESR=3m ESL={ESLB}
-* C28 + R93 buck-node R-C damper (CD_005, PDN-4): 100 uF polymer ESR 15 mohm (corner 10/25) + 15 mohm 1 % resistor
+* C28 + R93 buck-node R-C damper (CD_005, PDN-4): 100 uF polymer ESR 15 mohm (corner 10/25) + 15 mohm 1 % resistor (Vishay WSL1206R0150FEA, CD_007)
 XC28 VB2_1V0 nd28 CAPR params: C=100u ESR=15m ESL=1.5n
 R93 nd28 0 15m
 XC23 VB3_1V8 0 CAPR params: C=18u ESR=3m ESL={ESLB}
 XC25 VB3_1V8 0 CAPR params: C=18u ESR=3m ESL={ESLB}
-* C29 + R94 buck-node R-C damper (CD_005, PDN-4): as C28/R93
+* C29 + R94 buck-node R-C damper (CD_005, PDN-4); R94 15 -> 10 mohm in CD_007 (Buck3 PM margin, F-6), Vishay WSL1206R0100FEA
 XC29 VB3_1V8 nd29 CAPR params: C=100u ESR=15m ESL=1.5n
-R94 nd29 0 15m
+R94 nd29 0 10m
 
 * ---------------- 1.0 V RF rail filter (L5 + C30-C41) ----------------
-* L5 Coilcraft XGL4020-400MEC 40 nH +/-20 %, DCR 0.78 mohm max (CD_005); PCB VB2_1V0 -> pins <= 1.0 mohm (LC-1 limit; 0.7 mohm layout target)
+* L5 Coilcraft XGL4020-400MEC 40 nH +/-20 %, DCR 0.78 mohm max (CD_005); PCB VB2_1V0 -> pins <= 0.7 mohm (LC-1 limit, CD_007; was 1.0)
 XL5 VB2_1V0 n10a BEAD params: L=40n RDC=0.78m RP=50
-RPCB10 n10a VDD_1V0_RF 1m
+RPCB10 n10a VDD_1V0_RF 0.7m
 XC30 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
 XC31 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
 XC32 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
-* C33 low-ESR polymer 100 uF, ESR 15 mohm nominal (spec <= 25 mohm max) [U candidate]
-XC33 VDD_1V0_RF 0 CAPR params: C=100u ESR=15m ESL=1.5n
+* C33 low-ESR polymer 100 uF, ESR 15 mohm nominal (model corners 10/25 mohm) + R97 33 mohm series damper (CD_007)
+XC33 VDD_1V0_RF n33 CAPR params: C=100u ESR=15m ESL=1.5n
+R97 n33 0 33m
 XC34 VDD_1V0_RF 0 CAPR params: C=0.8u ESR=10m ESL=0.25n
 XC35 VDD_1V0_RF 0 CAPR params: C=0.8u ESR=10m ESL=0.25n
 XC36 VDD_1V0_RF 0 CAPR params: C=0.8u ESR=10m ESL=0.25n
@@ -137,8 +155,14 @@ XC38 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 XC39 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 XC40 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
 XC41 VDD_1V0_RF 0 CAPR params: C=0.1u ESR=20m ESL=0.25n
-* C27 FITTED (user decision 2026-12-03). Buck2 total with C27 and C28 (CD_005): 436.4 uF nominal. Not an option any more.
-XC27 VDD_1V0_RF 0 CAPR params: C=100u ESR=15m ESL=1.5n
+* C27 FITTED (user decision 2026-12-03). Buck2 total with C27 and C28 (CD_005): 436.4 uF; with C42/C43 (CD_007): 636.4 uF nominal.
+* CD_007: C27 + R98, C42 + R95, C43 + R96 (100 uF polymer + 33 mohm series damper each). Buck2 total 636.4 uF nominal.
+XC27 VDD_1V0_RF n27 CAPR params: C=100u ESR=15m ESL=1.5n
+R98 n27 0 33m
+XC42 VDD_1V0_RF n42 CAPR params: C=100u ESR=15m ESL=1.5n
+R95 n42 0 33m
+XC43 VDD_1V0_RF n43 CAPR params: C=100u ESR=15m ESL=1.5n
+R96 n43 0 33m
 
 * ---------------- 1.8 V filters (L6, FB3 VCO, FB4 CLK) ----------------
 * L6 Bourns SRP4021HMT-R15M 0.15 uH +/-20 %, DCR 3.5 mohm max (CD_005; R92 deleted in CD_004)
