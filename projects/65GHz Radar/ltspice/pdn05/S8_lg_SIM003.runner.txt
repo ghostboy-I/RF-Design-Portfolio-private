@@ -1,0 +1,1 @@
+simulator=LTspice exit=0 log=/tmp/claude-1000/s/805633669552/scratchpad/ltrun/S8_lg_SIM003.log

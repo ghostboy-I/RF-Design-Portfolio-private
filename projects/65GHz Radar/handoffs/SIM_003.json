@@ -1,0 +1,24 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_003",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["ltspice/simulation_results.md", "ltspice/pdn05/", "ltspice/waveforms/*_SIM003*"],
+  "findings": [
+    {"severity": "major", "description": "Transient tolerance runs (S7 factorial 512x2, S7 MC 100x2, S10 factorial 256, S7KS1 subset 64) produced no .meas data (runner timeout + full /home disk); REQ-014 worst case not verified. 140 fill netlists ready in ltspice/pdn05/queue_fill.txt."},
+    {"severity": "major", "description": "S5 switching run: single-instant spikes on all rails, VDD_1V0_RF 0.9489/1.0767 V (window 0.95-1.05); suspected timestep artifact, unproven. TE 100n switching min 0.94959 V."},
+    {"severity": "major", "description": "KS 1 nominal VDD_1V0_RF min 0.95026 V (0.3 mV margin); C27-removed fallback 0.94771 V FAIL."},
+    {"severity": "major", "description": "Zout VDD_1V0_RF peak 22.0 mohm @ 38.9 kHz (KS 10), 35.6 mohm (KS 1) vs CD_005 absolute target 16.7 mohm."},
+    {"severity": "minor", "description": "Buck3 start-up inrush 3.75-3.86 A in KS 10 model (CD_004: 0.755 A); ILIM unknown."},
+    {"severity": "minor", "description": "Buck3 PM 38.4 deg when R93/R94 = 47 mohm and C28/C29 ESR = 25 mohm (S8 sweep); nominal 15 mohm passes."},
+    {"severity": "info", "description": "Loop gain KS 10 over 1024 steps: Buck2 PM 55.0-90.4, Buck3 50.8-69.4 deg (PASS, behavioural). Ripple >= +10.9 dB at nominal/fsw/VIN extremes. S4 AC 512 corners PASS. Remote sense (S11) PM down to 1.4 deg."},
+    {"severity": "info", "description": "Not run: S7 ripple worst corners (wc, ac466, ac474), S8 damper load transient."}
+  ],
+  "requirements_verified": ["REQ-013"],
+  "requirements_failed": [],
+  "requirements_not_verified": ["REQ-014", "REQ-015"],
+  "simulator": "LTspice 26.1.1 for Windows",
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

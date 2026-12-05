@@ -1,0 +1,1 @@
+simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn05/S5_load_sw_SIM003.log

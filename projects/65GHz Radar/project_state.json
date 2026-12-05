@@ -171,6 +171,18 @@
       "severity": "minor",
       "description": "CD_006 topology: schematic_design.md s3.1/RQ-1 stale vs CD_005 CSV parts (D1/F1/J2/C33, L5); duplicate refdes C68/C69 x2 and TP0a-c need renumbering before G5; R36/J4/J3 pin-side placements assumed; 43 pins UNVERIFIED.",
       "owner": "circuit-designer"
+    },
+    {
+      "id": "SIM3-1",
+      "severity": "major",
+      "description": "SIM_003: REQ-014 not verified for rev 0.4. Transient tolerance runs (S7/S10 factorial+MC, KS1 subset) produced no data (runner timeout + disk full); 140 fill netlists in ltspice/pdn05/queue_fill.txt. S5 switching spikes take VDD_1V0_RF to 0.9489 V (suspected timestep artifact, unproven).",
+      "owner": "simulation-engineer"
+    },
+    {
+      "id": "PDN-7",
+      "severity": "major",
+      "description": "SIM_003: VDD_1V0_RF Zout peak 22.0 mOhm @38.9 kHz (KS10; 35.6 KS1) > 16.7 mOhm target. KS1 min 0.95026 V (0.3 mV margin). Buck3 inrush 3.75-3.86 A vs unknown ILIM. C27 fallback fails KS1.",
+      "owner": "circuit-designer"
     }
   ],
   "approved_artifacts": [

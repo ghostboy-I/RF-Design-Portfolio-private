@@ -1,0 +1,3 @@
+environment variable not found
+
+simulator=LTspice exit=1 log=/home/re3e/RF-Design-Portfolio/projects/65GHz Radar/ltspice/pdn05/S8_damp_SIM003.log
