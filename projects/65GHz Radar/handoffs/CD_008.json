@@ -1,0 +1,27 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_008",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["circuit_design/pdn.cir", "circuit_design/component_calculations.md", "circuit_design/component_selection.csv", "circuit_design/schematic_design.md", "circuit_design/simulation_handoff.md", "circuit_design/gen_topology.py", "circuit_design/system_topology.net", "circuit_design/system_topology*.svg|png"],
+  "findings": [
+    {"severity": "major", "description": "F-1 fix: C79 100 uF polymer (T520V107M006ATE015) + R100 10 mohm (WSL1206R0100FEA) R-C damper on VDD_1V2 at C21. Designer LTspice KS 1 (i) J4: VDD_1V2 1.13525 -> 1.1730 V (VSM 0.98: 1.1112 -> 1.1490 V). Buck1 total 131.4 uF > 100 uF COUT-TOTAL (SNVSAW2B 6.5): PDN-3 extended to Buck1. Rejected: 3 x 22 uF ceramic (1.1608 V, PM 18 deg, fails at VSM 0.98), VSET trim (I2C, FW-2 rejected)."},
+    {"severity": "major", "description": "New: Buck1 behavioural loop PM at KS 10 was 12.5-17.6 deg in the CD_007 netlist (never in S13). With C79/R100: >= 50.9 deg (8 IDX corners x 2 loads). SIM_005 S13-1 must include Buck1."},
+    {"severity": "major", "description": "F-2 fix: C44 100 uF polymer + R99 33 mohm on VDD_1V0_RF and LC-1 0.7 -> 0.5 mohm. KS 1 (i) J4 0.95469 -> 0.95612 V; 8 corners 0.95612-0.95701 V; ceramic ESR x2 + DCR x1.3: 0.95573 V. Zout KS 10 10.74-13.03 mohm. Buck2 total 736.4 uF (PDN-3). VSM 0.98 KS 1 still 0.9357 V (PDN-5, TI data / first-board test)."},
+    {"severity": "minor", "description": "F-3: no LP87524J slew/soft-start setting exists (SNVSAW2B 6.5, 7.3.4.1, 7.3.4.2); start-up delays need I2C (7.3.5, Table 4). Overshoot occurs ~15 ms before NRESET with U1 in reset; dispositioned vs SWRS219F 7.1 abs max 1.4 V (bypass) with criterion <= 1.12 V before / <= 1.05 V after NRESET. CD_008 makes it worse: KS 1 peak 1.0615 V (VIN 5.25, 4.4k), KS 10 1.0175 V."},
+    {"severity": "minor", "description": "Inrush with C44: designer S1 IL2 3.385 A + 0.22 = 3.61 A = 77 % of ILIM_FWD min 4.7 A (limit 80 %); Buck1 0.583 + 0.39 = 0.97 A = 42 % of 2.3 A. Hand worst with full static load (U1 in reset, pessimistic) 86 % on Buck2 and Buck1."},
+    {"severity": "minor", "description": "Risk: Buck1 is AUTO (BUCK1_FPWM = 0 for LP87524J, SNVSAW2B 7.6.1.3); at 0.3 A static it may be in PFM before the 1.2 V load step; not modelled. First-board check C-4.13.7."},
+    {"severity": "info", "description": "Part 2: schematic_design 3.1 and RQ-1 updated to the CD_005 parts (J2 PJ-202AH 5.5/2.1, D1 PMEG3050EP, F1 MF-MSMF300/6X-2, C33, L5). Refdes C68/C69 second set -> C77/C78, TP0a-c -> TP0/TP14/TP15 (CSV, schematic_design, gen_topology.py, pdn.cir). R36 flash side, J4 UART on U1 side, J3 pairing are design decisions DD-R36/DD-J4/DD-J3. gen_topology net-check PASS: 169 components, 92 nets, no duplicates, CSV/netlist sets match with no aliases, 37 UNVERIFIED pins (was 43), pdn.cir topology checks all match incl. C44/R99, C79/R100, RPCB10 0.5m."},
+    {"severity": "info", "description": "validate_project.py: VALID (circuit_design/simulation gates pending). Designer LTspice runs are scratch evidence (simscratch/CD_008, .raw deleted), not of record; nothing is simulation verified."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "open_questions": [
+    "Accept Buck1 131.4 uF and Buck2 736.4 uF (PDN-3) pending the TI E2E answer, or prefer the ceramic-only 1.2 V option (inside 100 uF, but behavioural PM 18 deg and VSM 0.98 fails)?",
+    "Accept the revised start-up criterion (<= 1.12 V before NRESET, <= 1.05 V after) in place of 'no overshoot' (PDN-S1)?",
+    "PDN-5: VSM 0.98 KS 1 corners (1.0 V 0.9357 V) still need TI loop data or the first-board acceptance test."
+  ],
+  "next_recommended_agent": "simulation-engineer",
+  "human_approval_required": true
+}

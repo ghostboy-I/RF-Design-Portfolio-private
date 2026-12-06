@@ -130,11 +130,18 @@ two(S3, "L6", "150nH_DCR3.5m", "Bourns_SRP4021HMT-R15M", "Inductor_SMD:L_Bourns_
 for r in ("C30", "C31", "C32"):
     two(S3, r, "22uF_6.3V_X7R", "Murata_GRM21BR70J226ME" + U, C0805, "VDD_1V0_RF", "GND")
 # CD_007 (PDN-7): four VDD_1V0_RF polymers, each with a 33 mohm series damping resistor to GND
-for c, r, nd in (("C33", "R97", "N_D33"), ("C27", "R98", "N_D27"), ("C42", "R95", "N_D42"), ("C43", "R96", "N_D43")):
+for c, r, nd in (("C33", "R97", "N_D33"), ("C27", "R98", "N_D27"), ("C42", "R95", "N_D42"), ("C43", "R96", "N_D43"),
+                 ("C44", "R99", "N_D44")):
+    tag = "CD_008" if c == "C44" else "CD_007"
     two(S3, c, "100uF_6.3V_polymer_ESR15m", "KEMET_T520V107M006ATE015", CT7343, "VDD_1V0_RF", nd,
-        "CD_007 R-C damped bulk" if c in ("C42", "C43") else "CD_007: now in series with " + r, pn=("+", "-"))
+        tag + " R-C damped bulk" if c in ("C42", "C43", "C44") else "CD_007: now in series with " + r, pn=("+", "-"))
     two(S3, r, "33mohm_1%_1206_0.25W", "Vishay_WSL1206R0330FEA", "Resistor_SMD:R_1206_3216Metric", nd, "GND",
-        "CD_007 series damper for " + c)
+        tag + " series damper for " + c)
+# CD_008 (SIM_004 F-1): VDD_1V2 R-C damper at Buck1 (next to C21)
+two(S3, "C79", "100uF_6.3V_polymer_ESR15m", "KEMET_T520V107M006ATE015", CT7343, "VDD_1V2", "N_D79",
+    "CD_008 Buck1 R-C damper, within 5 mm of C21", pn=("+", "-"))
+two(S3, "R100", "10mohm_1%_1206_0.25W", "Vishay_WSL1206R0100FEA", "Resistor_SMD:R_1206_3216Metric", "N_D79", "GND",
+    "CD_008 series damper for C79")
 for r in ("C34", "C35", "C36", "C37"):
     two(S3, r, "1uF_6.3V_X7R", "Murata_GRM155R70J105KA12D" + U, C0402, "VDD_1V0_RF", "GND")
 for r in ("C38", "C39", "C40", "C41"):
@@ -161,10 +168,10 @@ two(S3, "R91", "0.68R_1%", "Yageo_RL0402FR-070R68L", R0402, "N_DCLK", "GND")
 two(S3, "C65", "1uF_X7R_[U_value]", "Murata_GRM155R70J105KA12D", C0402, "VOUT_14APLL", "GND")
 two(S3, "C66", "1uF_X7R_[U_value]", "Murata_GRM155R70J105KA12D", C0402, "VOUT_14SYNTH", "GND")
 two(S3, "C67", "1uF_X7R_[U_value]", "Murata_GRM155R70J105KA12D", C0402, "VBGAP", "GND")
-for r in ("C68A", "C68B"):
-    two(S3, r, "4.7uF_10V_X5R", "Murata_GRM188R61A475KE15D", C0603, "VDD_1V2", "GND", "source lists 'C68 x2'")
-for r in ("C69A", "C69B"):
-    two(S3, r, "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_1V2", "GND", "source lists 'C69 x2'")
+for r, w in (("C68", "set 1 near H15/G15"), ("C77", "set 2 near N11/P14/P15/R6 (CD_008 renumber of 2nd C68)")):
+    two(S3, r, "4.7uF_10V_X5R", "Murata_GRM188R61A475KE15D", C0603, "VDD_1V2", "GND", w)
+for r, w in (("C69", "set 1 near H15/G15"), ("C78", "set 2 near N11/P14/P15/R6 (CD_008 renumber of 2nd C69)")):
+    two(S3, r, "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_1V2", "GND", w)
 two(S3, "C73", "1uF_10V_X7R", "Murata_GRM155R71A105KE11D", C0402, "VDD_3V3", "GND", "VIOIN")
 two(S3, "C74", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND", "VIOIN")
 
@@ -224,7 +231,7 @@ add(S6, "U3", "16Mbit_QSPI_NOR", "Macronix_MX25R1635FZUIL0", "Package_SON:USON-8
 for r, n in (("R30", "QSPI_CS_N"), ("R31", "QSPI_CLK"), ("R32", "QSPI_D0"), ("R33", "QSPI_D1"),
              ("R34", "QSPI_D2"), ("R35", "QSPI_D3")):
     two(S6, r, "33R_1%", "Yageo_RC0402FR-0733RL", R0402, n, n + "_F", "series R at U1")
-two(S6, "R36", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "QSPI_CS_N_F", "VDD_3V3", "CS pull-up; side of R30 ASSUMED (flash side)")
+two(S6, "R36", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "QSPI_CS_N_F", "VDD_3V3", "CS pull-up on the flash side of R30 (DESIGN DECISION CD_008, schematic_design 3.7)")
 two(S6, "C75", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND")
 two(S6, "C76", "1uF_10V_X7R", "Murata_GRM155R71A105KE11D", C0402, "VDD_3V3", "GND")
 
@@ -265,8 +272,8 @@ two(S8, "R28", "1k_1%", "Yageo_RC0402FR-071KL", R0402, "VDD_3V3", "N_LED5")
 add(S8, "D5", "LED_green", "Kingbright_APT1608SGC", "LED_SMD:LED_0603_1608Metric", {"A": "N_LED5", "K": "GND"})
 add(S8, "J3", "2x3_header_SOP_jumpers", "Samtec_TSW-103-07-G-D",
     "Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical",
-    {"1": "VDD_3V3" + U, "3": "VDD_3V3" + U, "5": "VDD_3V3" + U, "2": "N_SOP0_J" + U,
-     "4": "N_SOP1_J" + U, "6": "N_SOP2_J" + U}, "pin pairing ASSUMED; jumpers SNT-100-BK-G x3")
+    {"1": "VDD_3V3", "3": "VDD_3V3", "5": "VDD_3V3", "2": "N_SOP0_J",
+     "4": "N_SOP1_J", "6": "N_SOP2_J"}, "pairing 1-2 SOP0, 3-4 SOP1, 5-6 SOP2 (DESIGN DECISION CD_008, schematic_design 3.9); jumpers SNT-100-BK-G x3")
 for i, r in enumerate(("R37", "R38", "R39")):
     two(S8, r, "1k_1%", "Yageo_RC0402FR-071KL", R0402, f"N_SOP{i}_J", f"SOP{i}")
 for i, r in enumerate(("R25", "R26", "R27")):
@@ -275,12 +282,12 @@ add(S8, "J4", "2x5_header_UART_JTAG", "Samtec_TSW-105-07-G-D",
     "Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical",
     {"1": "VDD_3V3", "2": "GND", "3": "UART_CLI_TX", "4": "UART_CLI_RX", "5": "NRESET",
      "6": "UART_DATA_TX", "7": "JTAG_TCK", "8": "JTAG_TMS", "9": "JTAG_TDI", "10": "SOP0"},
-    "UART pins on the U1 side of R40-R42 (ASSUMED)")
+    "UART pins on the U1 side of R40-R42 (DESIGN DECISION CD_008, schematic_design 3.9)")
 add(S8, "J5", "1x4_header_PMIC_I2C", "Samtec_TSW-104-07-G-S",
     "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
     {"1": "VDD_3V3", "2": "GND", "3": "PMIC_SCL", "4": "PMIC_SDA"}, "bench only")
 TP = "TestPoint:TestPoint_Keystone_5015_Micro-Minature"
-for r, n in (("TP0A", "GND"), ("TP0B", "GND"), ("TP0C", "GND"), ("TP1", "VBUS_USB"), ("TP2", "VIN_5V"),
+for r, n in (("TP0", "GND"), ("TP14", "GND"), ("TP15", "GND"), ("TP1", "VBUS_USB"), ("TP2", "VIN_5V"),
              ("TP3", "VDD_3V3"), ("TP4", "VDD_1V2"), ("TP5", "VB2_1V0"), ("TP6", "VDD_1V0_RF"),
              ("TP7", "VB3_1V8"), ("TP8", "VDD_1V8_RF"), ("TP9", "NRESET"), ("TP10", "PMIC_NINT"),
              ("TP11", "WARM_RESET"), ("TP12", "OSC_CLKOUT"), ("TP13", "VIN_BARREL")):
@@ -300,7 +307,7 @@ def write_netlist(path):
         if c["sheet"] not in sheets:
             sheets.append(c["sheet"])
     L = ["# system_topology.net - 65GHz Radar whole-board netlist",
-         "# Project: projects/65GHz Radar/  Revision: 0.4 candidate (CD_007 design state)  Task: CD_006, updated CD_007",
+         "# Project: projects/65GHz Radar/  Revision: 0.4 candidate (CD_008 design state)  Task: CD_006, updated CD_007, CD_008",
          "# Generated by circuit_design/gen_topology.py from schematic_design.md s.1-5, component_selection.csv, pdn.cir",
          "# NOT simulation verified. Representation only; no design value changed.",
          "# Format: Ref | Value | MPN | Footprint-candidate | pin=net ... [| DNP] [# note]",
@@ -374,16 +381,16 @@ def net_check():
                 continue
             csv_refs.update(expand_csv_ref(row["Ref"]))
     net_refs = set(refs)
-    alias = {"C68": {"C68A", "C68B"}, "C69": {"C69A", "C69B"}, "TP0": {"TP0A", "TP0B", "TP0C"}}
+    alias = {}  # CD_008: duplicate refdes renumbered (C77, C78, TP14, TP15); no aliases remain
     non_netlist = {"PCB"}  # laminate line, not a placed part
     missing_in_net = sorted(r for r in csv_refs - net_refs - non_netlist
                             if not (r in alias and alias[r] <= net_refs))
-    aliased = set().union(*[alias[k] for k in alias if k in csv_refs])
+    aliased = set().union(set(), *[alias[k] for k in alias if k in csv_refs])
     missing_in_csv = sorted(net_refs - csv_refs - aliased)
     rep.append(f"CSV refs (expanded): {len(csv_refs)}; in CSV not in netlist: {missing_in_net or 'none'}"
                f" (PCB laminate row excluded)")
     rep.append(f"In netlist not in CSV: {missing_in_csv or 'none'}")
-    rep.append("Refdes aliases used (CSV -> netlist): C68 -> C68A/C68B, C69 -> C69A/C69B, TP0 -> TP0A/TP0B/TP0C")
+    rep.append("Refdes aliases used: none (CD_008 renumbered C68/C69 second sets to C77/C78 and TP0a-c to TP0/TP14/TP15)")
     ok &= not missing_in_net and not missing_in_csv
     unv = sum(1 for c in comps for n in c["pins"].values() if n.endswith(U))
     rep.append(f"Pins marked UNVERIFIED: {unv}")
@@ -402,7 +409,9 @@ def net_check():
                    ("C27/R98", r"XC27 VDD_1V0_RF n27 .*C=100u[\s\S]*R98 n27 0 33m"),
                    ("C42/R95", r"XC42 VDD_1V0_RF n42 .*C=100u[\s\S]*R95 n42 0 33m"),
                    ("C43/R96", r"XC43 VDD_1V0_RF n43 .*C=100u[\s\S]*R96 n43 0 33m"),
-                   ("RPCB10", r"RPCB10 n10a VDD_1V0_RF 0.7m")):
+                   ("C44/R99", r"XC44 VDD_1V0_RF n44 .*C=100u[\s\S]*R99 n44 0 33m"),
+                   ("C79/R100", r"XC79 VDD_1V2 nd79 .*C=100u[\s\S]*R100 nd79 0 10m"),
+                   ("RPCB10", r"RPCB10 n10a VDD_1V0_RF 0.5m")):
         rep.append(f"pdn.cir topology {r}: {'match' if re.search(pat, pdn) else 'MISMATCH'}")
     return ok, rep
 
@@ -433,7 +442,7 @@ def draw():
     # ------------------------------------------------ page 1
     fig, ax = plt.subplots(figsize=(30, 19))
     ax.set_xlim(0, 30); ax.set_ylim(0, 19); ax.axis("off")
-    ax.text(0.2, 18.75, "65GHz Radar - whole-board topology  |  rev 0.4 candidate (CD_007 design state)  |  CD_006/CD_007  |  "
+    ax.text(0.2, 18.75, "65GHz Radar - whole-board topology  |  rev 0.4 candidate (CD_008 design state)  |  CD_006/CD_007/CD_008  |  "
             "NOT simulation verified", fontsize=15, weight="bold", va="top")
     ax.text(0.2, 18.3, "Source: schematic_design.md s.1-5, component_selection.csv, pdn.cir. Full pin-level netlist: "
             "system_topology.net. PDN/decoupling detail: system_topology_p2.svg. [U] = unverified pin/part.",
@@ -571,7 +580,7 @@ def draw():
     for x, y, w, h, net, v in rails:
         if net == "N_D28":
             body = "N_D28: " + ", ".join(nets["N_D28"]) + "\nN_D29: " + ", ".join(nets["N_D29"]) + \
-                   "\nN_D27/33/42/43: " + ", ".join(nets["N_D27"] + nets["N_D33"] + nets["N_D42"] + nets["N_D43"]) + "\nN_DVCO: " + ", ".join(nets["N_DVCO"]) + "\nN_DCLK: " + ", ".join(nets["N_DCLK"]) + \
+                   "\nN_D27/33/42/43/44: " + ", ".join(nets["N_D27"] + nets["N_D33"] + nets["N_D42"] + nets["N_D43"] + nets["N_D44"]) + "\nN_D79: " + ", ".join(nets["N_D79"]) + "\nN_DVCO: " + ", ".join(nets["N_DVCO"]) + "\nN_DCLK: " + ", ".join(nets["N_DCLK"]) + \
                    "\n\nInternal LDO / bandgap pins:\nVOUT_14APLL: " + ", ".join(nets["VOUT_14APLL"]) + \
                    "\nVOUT_14SYNTH: " + ", ".join(nets["VOUT_14SYNTH"]) + "\nVBGAP: " + ", ".join(nets["VBGAP"])
             box(ax, x, y, w, h, "Damper / LDO nodes", body, fc="#fff", fs=8)
@@ -599,7 +608,7 @@ def draw():
 if __name__ == "__main__":
     write_netlist(os.path.join(HERE, "system_topology.net"))
     ok, rep = net_check()
-    print("NET-CHECK (CD_006/CD_007, rev 0.4)")
+    print("NET-CHECK (CD_006/CD_007/CD_008, rev 0.4)")
     for r in rep:
         print(" -", r)
     print("RESULT:", "PASS" if ok else "FAIL")

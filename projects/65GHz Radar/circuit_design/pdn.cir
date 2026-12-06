@@ -1,7 +1,20 @@
-* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.4 candidate, task CD_007 (was CD_005, CD_004, CD_003), circuit-designer
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.4 candidate, task CD_008 (was CD_007, CD_005, CD_004, CD_003), circuit-designer
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
 *
 * ===================== CHANGE LOG =====================
+* rev 0.4 (CD_008, 2026-12-06) - SIM_004 F-1/F-2/F-3 (KS 1 slow-loop bound), designer change; not simulation verified
+*  NEW C79 (100 uF polymer T520V107M006ATE015) + R100 10 mohm (WSL1206R0100FEA) R-C damper on VDD_1V2 at Buck1 (F-1),
+*      same structure as C28/R93. Designer LTspice KS 1 stim (i) J4 corner (ceramic C x0.8): VDD_1V2 min 1.13525 -> 1.1730 V
+*      (VSM 0.98: 1.1112 -> 1.1490 V). Buck1 behavioural loop PM (KS 10, never run in S13) 12.5 -> >= 55.7 deg.
+*      Buck1 total 22 + 2 x 4.7 + 100 = 131.4 uF nominal > 100 uF COUT-TOTAL [V SNVSAW2B 6.5]: PDN-3 deviation extended to Buck1.
+*      Rejected alternative: 3 x 22 uF ceramic (97.4 uF, inside the limit): 1.1608 V but behavioural PM only 18 deg and VSM 0.98 fails.
+*  NEW C44 (100 uF polymer T520V107M006ATE015) + R99 33 mohm WSL1206R0330FEA series damper on VDD_1V0_RF (F-2),
+*      and RPCB10 (LC-1) 0.7 -> 0.5 mohm. Designer LTspice KS 1 stim (i) J4 corner: 0.95469 -> 0.95612 V.
+*      Buck2 total 636.4 -> 736.4 uF nominal (PDN-3 grows; TI E2E still open).
+*  F-3 (KS 1 start-up overshoot 1.054 V before NRESET): no LP87524J setting exists for it (slew fixed 3.8 mV/us,
+*      SNVSAW2B 6.5 / 7.3.4.2); dispositioned against SWRS219F 7.1 abs max 1.4 V (bypass mode) with U1 held in reset
+*      (SWRS219F 7.12.1); first-board check. See component_calculations C-4.13.
+*  Refdes: XC68a/XC68b -> XC68/XC77 (duplicate C68 renumbered, schematic_design 3.3).
 * rev 0.4 (CD_007, 2026-12-04) - PDN-7 (SIM_003 F-3, F-4, F-5, F-6), user-approved fix
 *  NEW C42, C43: 2 x 100 uF polymer (KEMET T520V107M006ATE015, as C27/C33) on VDD_1V0_RF (Zout, F-4).
 *  NEW series damping resistors on all four VDD_1V0_RF polymers: R97 (C33), R98 (C27), R95 (C42), R96 (C43),
@@ -138,9 +151,9 @@ XC29 VB3_1V8 nd29 CAPR params: C=100u ESR=15m ESL=1.5n
 R94 nd29 0 10m
 
 * ---------------- 1.0 V RF rail filter (L5 + C30-C41) ----------------
-* L5 Coilcraft XGL4020-400MEC 40 nH +/-20 %, DCR 0.78 mohm max (CD_005); PCB VB2_1V0 -> pins <= 0.7 mohm (LC-1 limit, CD_007; was 1.0)
+* L5 Coilcraft XGL4020-400MEC 40 nH +/-20 %, DCR 0.78 mohm max (CD_005); PCB VB2_1V0 -> pins <= 0.5 mohm (LC-1 limit, CD_008; was 0.7 CD_007, 1.0 CD_004)
 XL5 VB2_1V0 n10a BEAD params: L=40n RDC=0.78m RP=50
-RPCB10 n10a VDD_1V0_RF 0.7m
+RPCB10 n10a VDD_1V0_RF 0.5m
 XC30 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
 XC31 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
 XC32 VDD_1V0_RF 0 CAPR params: C=18u ESR=3m ESL=0.5n
@@ -163,6 +176,9 @@ XC42 VDD_1V0_RF n42 CAPR params: C=100u ESR=15m ESL=1.5n
 R95 n42 0 33m
 XC43 VDD_1V0_RF n43 CAPR params: C=100u ESR=15m ESL=1.5n
 R96 n43 0 33m
+* CD_008: C44 + R99 fifth R-C damped 100 uF polymer (same parts). Buck2 total 736.4 uF nominal.
+XC44 VDD_1V0_RF n44 CAPR params: C=100u ESR=15m ESL=1.5n
+R99 n44 0 33m
 
 * ---------------- 1.8 V filters (L6, FB3 VCO, FB4 CLK) ----------------
 * L6 Bourns SRP4021HMT-R15M 0.15 uH +/-20 %, DCR 3.5 mohm max (CD_005; R92 deleted in CD_004)
@@ -191,8 +207,11 @@ XC91 VDD_1V8_CLK nkd CAPR params: C=3.5u ESR=3m ESL=0.4n
 R91 nkd 0 0.68
 
 * ---------------- 1.2 V / 3.3 V decoupling at U1 ----------------
-XC68a VDD_1V2 0 CAPR params: C=3.5u ESR=5m ESL=0.4n
-XC68b VDD_1V2 0 CAPR params: C=3.5u ESR=5m ESL=0.4n
+XC68 VDD_1V2 0 CAPR params: C=3.5u ESR=5m ESL=0.4n
+XC77 VDD_1V2 0 CAPR params: C=3.5u ESR=5m ESL=0.4n
+* CD_008: C79 100 uF polymer (ESR 15 mohm nominal, corners 10/25) + R100 10 mohm series damper, VDD_1V2 at Buck1 next to C21
+XC79 VDD_1V2 nd79 CAPR params: C=100u ESR=15m ESL=1.5n
+R100 nd79 0 10m
 XC73 VDD_3V3 0 CAPR params: C=0.7u ESR=10m ESL=0.3n
 
 * ---------------- PGOOD -> NRESET (window on buck nodes; Buck2 window follows VSET) ----------------

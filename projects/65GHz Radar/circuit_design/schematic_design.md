@@ -1,11 +1,15 @@
 # Schematic Design (netlist level) - 65GHz Radar
 
-Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_007** (previous: CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-04
+Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_008** (previous: CD_007, CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-06
 
 ## Change log
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.4 | CD_008 | **NEW C79** (100 uF polymer, KEMET T520V107M006ATE015) + **R100** 10 mohm 1 % (Vishay WSL1206R0100FEA) in series, VDD_1V2 -> N_D79 -> GND next to C21. Buck1 total 131.4 uF nominal (> 100 uF, PDN-3 extended to Buck1). New layout constraint **LC-2** (C21 -> U1 1.2 V balls <= 1.0 mohm) | SIM_004 F-1 (KS 1 VDD_1V2 1.1352 V < 1.14 V); Buck1 behavioural PM 12.5 deg found in CD_008 (C-4.13.2) |
+| 0.4 | CD_008 | **NEW C44** (100 uF polymer, same part) + **R99** 33 mohm (WSL1206R0330FEA), VDD_1V0_RF -> N_D44 -> GND (fifth damped bulk). **LC-1 limit 0.7 -> 0.5 mohm**. Buck2 total 736.4 uF nominal | SIM_004 F-2 (0.955 V aim, J4 0.95469 V) |
+| 0.4 | CD_008 | No hardware change for the KS 1 start-up overshoot (no LP87524J slew/soft-start setting exists); PDN-S1 criterion revised against SWRS219F 7.1 abs max 1.4 V while U1 is in reset (C-4.13.4) | SIM_004 F-3 |
+| 0.4 | CD_008 | Refdes: second C68/C69 set -> **C77/C78**; TP0a/b/c -> **TP0, TP14, TP15**. 3.1 updated to the CD_005 parts (J2 PJ-202AH 5.5/2.1 mm, D1 PMEG3050EP, F1 MF-MSMF300/6X-2) and C33 MPN; RQ-1 updated. R36, J4 and J3 placements are now design decisions DD-R36/DD-J4/DD-J3 | CD_006 findings |
 | 0.4 | CD_007 | **NEW C42, C43** (100 uF polymer, KEMET T520V107M006ATE015) on VDD_1V0_RF; **NEW R95-R98** 33 mohm 1 % (Vishay WSL1206R0330FEA) in series with C42, C43, C33, C27 respectively (new nets N_D42, N_D43, N_D33, N_D27). C27/C33 no longer go directly to GND. Buck2 total 636.4 uF nominal | PDN-7 / SIM_003 F-4 (Zout 22.0 mohm > 16.7) and F-3 (KS 1 margin 0.3 mV) |
 | 0.4 | CD_007 | **R93** MPN fixed: Vishay WSL1206R0150FEA (15 mohm, 1206; was TBD 0603). **R94 15 -> 10 mohm**, Vishay WSL1206R0100FEA | SIM_003 F-6 (Buck3 PM vs R94 + ESR) |
 | 0.4 | CD_007 | **LC-1 limit 1.0 -> 0.7 mohm** (VB2_1V0 -> U1 VIN_13RF pins; was the layout target) | F-3 (KS 1 margin, +0.5 mV) |
@@ -77,9 +81,9 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | GND | 0 V | J1 GND/shell (via R3/C4 for shell), J2 pin 2 | everything; one solid ground, no split (RF ground = L2 plane) |
 | SW_B0, SW_B1, SW_B2, SW_B3 | switch nodes | U2 pins 10, 12, 25, 23 | L1, L2, L3, L4 |
 | VDD_3V3 | 3.3 V | Buck0 (L1, FB_B0 pin 8 sensed at C20) | U1 VIOIN (R10, F15), U3 VCC, U5 VIO, pull-ups, D5 LED, J3/J4/J5 pin 1, TP3 |
-| VDD_1V2 | 1.2 V | Buck1 (L2, FB_B1 pin 14 sensed at C21) | U1 VDDIN (H15, N11, P15, R6), VIN_SRAM (G15), VNWA (P14), TP4 |
+| VDD_1V2 | 1.2 V | Buck1 (L2, FB_B1 pin 14 sensed at C21) | U1 VDDIN (H15, N11, P15, R6), VIN_SRAM (G15), VNWA (P14), C21, C68, C69, C77, C78, C79 (+ via N_D79/R100 to GND, CD_008), TP4 |
 | VB2_1V0 | 1.000 V (OTP default; no firmware write, CD_004) | Buck2 (L3, FB_B2 pin 1 via R47 sensed at C22) | C22, C24, C26, C28 (+ via N_D28/R93 to GND, CD_005), L5 input, TP5 |
-| VDD_1V0_RF | 1.0 V (0.95-1.05 V) | L5 | U1 VIN_13RF1 (G5, H5, J5), VIN_13RF2 (C2, D2), VOUT_PA (A2, B2); C30-C32, C34-C41; C33/C27/C42/C43 (+ pins, each to GND via its 33 mohm damper, CD_007); R48 (DNP); TP6 |
+| VDD_1V0_RF | 1.0 V (0.95-1.05 V) | L5 | U1 VIN_13RF1 (G5, H5, J5), VIN_13RF2 (C2, D2), VOUT_PA (A2, B2); C30-C32, C34-C41; C33/C27/C42/C43/C44 (+ pins, each to GND via its 33 mohm damper, CD_007/CD_008); R48 (DNP); TP6 |
 | VB3_1V8 | 1.800 V (OTP default; no firmware write, CD_004) | Buck3 (L4, FB_B3 pin 21 sensed at C23) | C23, C25, C29 (+ via N_D29/R94 to GND, CD_005), L6 input, TP7 |
 | VDD_1V8_RF | 1.8 V (1.71-1.90 V) | L6 (R92 and net N18_L6 deleted, CD_004) | U1 VIN_18BB (K5, F5), VIOIN_18 (R9), VIOIN_18DIFF (D15), FB3, FB4; C50-C56, C59, C60 (C57/C58 DNP); **C52 100 uF polymer**; TP8 |
 | VDD_1V8_VCO | 1.8 V | FB3 | U1 VIN_18VCO (B12), C61, C62, C90 (via R90) |
@@ -95,7 +99,8 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | FB_B2_S | sense | R47 / R48 common node | U2 FB_B2 (pin 1); R47 (fitted) to C22 Kelvin; R48 (DNP) to VDD_1V0_RF at the U1 VIN_13RF1 group |
 | N_DVCO, N_DCLK | damper mid-nodes | | C90-R90, C91-R91 |
 | N_D28, N_D29 (CD_005) | buck-node damper mid-nodes | | C28-R93, C29-R94 |
-| N_D33, N_D27, N_D42, N_D43 (CD_007) | VDD_1V0_RF bulk-damper mid-nodes | | C33-R97, C27-R98, C42-R95, C43-R96 |
+| N_D33, N_D27, N_D42, N_D43 (CD_007), N_D44 (CD_008) | VDD_1V0_RF bulk-damper mid-nodes | | C33-R97, C27-R98, C42-R95, C43-R96, C44-R99 |
+| N_D79 (CD_008) | VDD_1V2 damper mid-node | | C79-R100 |
 | WARM_RESET | open-drain IO | U1 N9 | R21 pull-up, TP11 |
 | NERROR_OUT | open-drain | U1 N6 | R22 pull-up, D6 LED via R23 |
 | NERROR_IN | input | U1 N7 | R24 pull-up (no external fault source) |
@@ -120,10 +125,10 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | Ref | Part | Connections | Notes |
 |---|---|---|---|
 | J1 | USB-C receptacle, USB 2.0, GCT USB4105-GF-A [U] | VBUS -> VBUS_USB; D+ (A6, B6) -> USB_DP; D- (A7, B7) -> USB_DM; CC1 (A5) -> USB_CC1; CC2 (B5) -> USB_CC2; GND -> GND; shell -> GND via R3 1 M // C4 4.7 nF | REQ-012/013. Sink-only. |
-| J2 | DC barrel jack 2.0/2.1 mm, centre positive, **rated >= 2.5 A, >= 6 V; part TBD** (PJ-002AH-SMT 2 A [U] does not meet it) | pin 1 -> VIN_BARREL, pin 2 (and switch pin, if any) -> GND | **Sole power input (CD_004).** Supply: 5 V +/-5 %, >= 2 A adapter. Worst-case input 1.48 A (C-2.2) = 59 % of 2.5 A |
+| J2 | DC barrel jack 5.5/2.1 mm, centre positive, THT right angle, **CUI Devices (Same Sky) PJ-202AH**, 5 A / 24 VDC (CD_005, RES_004; CD_008 text update) | pin 1 (centre) -> VIN_BARREL, pin 2 (sleeve) -> GND, pin 3 (sleeve switch) -> GND [U pin 3 function] | **Sole power input (CD_004).** Supply: 5 V +/-5 %, >= 2 A adapter, 5.5/2.1 mm plug. Worst-case input 1.48 A (C-2.2) = 30 % of 5 A. Centre-pin diameter 2.0 vs 2.1 mm conflicting in the listing [U] (PARTS-1 PDF check) |
 | R1, R2 | 5.1 k 1 % 0402 | USB_CC1 -> GND, USB_CC2 -> GND | USB-C sink Rd (needed so a USB-C host enables VBUS for U5). The board draws only U5's current (about 20 mA [U]) from USB (CD_004). |
-| D1 | **Schottky, IF(AV) >= 5 A, VR >= 20 V, VF <= 0.40 V at 2 A, RthJA <= 60 C/W, part TBD (RQ-1)** | VIN_BARREL (A) -> VIN_OR (K) | Reverse-polarity protection of J2. 0.58 W, Tj 85 C at 1.48 A (C-2.2). **D2 deleted (CD_004)**: no OR-ing, USB does not power the board. Give D1 a >= 50 mm^2 copper pad on both terminals |
-| F1 | PTC resettable fuse, hold >= 2.0 A at 50 C, >= 6 V, R <= 0.05 ohm [E target]; **part TBD** (MF-MSMF110-2 with 1.1 A hold is below the 1.48 A worst case) | VIN_OR -> VIN_5V | Overcurrent. Hold derating vs temperature must be checked on the chosen part [U]. |
+| D1 | **Nexperia PMEG3050EP,115**, Schottky 30 V / 5 A, SOD128, VF <= 0.36 V at 5 A (CD_005, RES_004) | VIN_BARREL (A) -> VIN_OR (K) | Reverse-polarity protection of J2. 1.48 A = 30 % of 5 A, 5.25 V = 18 % of 30 V; 0.58 W, Tj 85 C at Rth(j-a) <= 60 C/W, i.e. about 6 cm2 cathode copper (C-2.2, C-4.11.4 e). Rth(j-a)/Tj,max [U] (PARTS-1). **D2 deleted (CD_004)**: no OR-ing, USB does not power the board |
+| F1 | **Bourns MF-MSMF300/6X-2**, PTC, hold 3.0 A at 23 C, 6 V, R1max 40 mohm, 1812 (CD_005, RES_004) | VIN_OR -> VIN_5V | Overcurrent. Hold at 50 C estimated 2.2-2.4 A vs 1.48 A worst (need >= 2.0 A) [U PDF check]; Vmax 6 V vs 5.25 V (PTC interrupt rating, PARTS-1) |
 | D3 | TVS 5.0 V stand-off, Littelfuse SMF5.0A | VIN_5V (K) -> GND (A) | Surge/ESD on the input rail. |
 | D4 | 2-ch ESD, TI TPD2E2U06DRLR | USB_DP, USB_DM, GND | Connector-facing data ESD. |
 | C1 | 22 uF 10 V X7R 1206, Murata GCM31CR71A226KE02 | VIN_OR-GND | Bulk before the PTC. |
@@ -184,10 +189,14 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 |---|---|---|---|
 | L5 (was FB1) | **CD_005: Coilcraft XGL4020-400MEC, 40 nH +/-20 %, DCR 0.78 mohm max, Isat 16.7 A (10 %), Irms 35 A** [V via RES_004 excerpt; PDF check pending] (CD_004 spec was 33 nH, DCR <= 1.0 mohm; no 33 nH part exists, SIM_002 section 3 passes with 40 nH) | VB2_1V0 -> VDD_1V0_RF | 1.0 V filter. A power inductor holds its inductance at 2 A DC (a ferrite bead does not), so the 4 MHz attenuation is predictable. |
 | C30, C31, C32 | 22 uF 6.3 V X7R 0805, Murata GRM21BR70J226ME [U MPN suffix] | VDD_1V0_RF-GND, at the VIN_13RF1/2 and VOUT_PA groups | Filter C (unchanged; removing C32 costs about 5 dB of 4 MHz attenuation, C-4.2) |
-| C33 | 100 uF 6.3 V polymer, **ESR <= 25 mohm max**; candidate KEMET T520V107M006ATE015 (15 mohm grade) [U: confirm MPN, ESR, case in the KEMET datasheet] | VDD_1V0_RF-GND, within 5 mm of the VIN_13RF1 group | Damping. The ESR spread was the largest passive contributor to F-1 (C-4.4) |
+| C33 | 100 uF 6.3 V polymer tantalum, **KEMET T520V107M006ATE015** (ESR 15 mohm max [V listing via RES_004], 7343-20; alternate T520B107M006ATE015) (CD_005) | VDD_1V0_RF -> N_D33 (R97 to GND, CD_007), within 5 mm of the VIN_13RF1 group | Damping (C-4.4, C-4.12) |
 | C27 | 100 uF 6.3 V polymer as C33, **FITTED** (user decision 2026-12-03) | VDD_1V0_RF -> N_D27 (CD_007; was to GND) next to C33 | +5.4 mV low-side margin (SIM_002 S10) |
 | C42, C43 (CD_007) | 100 uF 6.3 V polymer, KEMET T520V107M006ATE015 (alt. T520B107M006ATE015) | VDD_1V0_RF -> N_D42 / N_D43, next to C27/C33 | Zout and KS 1 margin (C-4.12) |
 | R97, R98, R95, R96 (CD_007) | 33 mohm 1 % 1206, Vishay WSL1206R0330FEA | N_D33, N_D27, N_D42, N_D43 -> GND (U1 RF ground plane, one via pair each) | Series damper of C33, C27, C42, C43; P < 5 mW each |
+| C44 (CD_008) | 100 uF 6.3 V polymer, KEMET T520V107M006ATE015 (alt. T520B107M006ATE015) | VDD_1V0_RF -> N_D44, next to C42/C43 | KS 1 margin (C-4.13.3) |
+| R99 (CD_008) | 33 mohm 1 % 1206, Vishay WSL1206R0330FEA | N_D44 -> GND (one via pair) | Series damper of C44; P < 15 mW bound |
+| C79 (CD_008) | 100 uF 6.3 V polymer, KEMET T520V107M006ATE015 (alt. T520B107M006ATE015) | VDD_1V2 -> N_D79, within 5 mm of C21, return to the Buck1 PGND (PGND_B01) | Buck1 R-C damper and 1.2 V load-step margin (C-4.13.2) |
+| R100 (CD_008) | 10 mohm 1 % 1206, Vishay WSL1206R0100FEA | N_D79 -> GND | Damper R (as R94); P < 5 mW bound |
 | C28 (CD_005) | 100 uF 6.3 V polymer, ESR <= 15 mohm, KEMET T520V107M006ATE015 (alt. T520B107M006ATE015) | VB2_1V0 -> N_D28, within 5 mm of C22, return to the Buck2 PGND | Buck-node R-C damper (C-4.11.2) |
 | R93 (CD_005) | 15 mohm 1 % 1206, **Vishay WSL1206R0150FEA** (CD_007; was TBD 0603) | N_D28 -> GND | Damper R; P < 1 mW |
 | C29 (CD_005) | as C28 | VB3_1V8 -> N_D29, within 5 mm of C23 | Buck3 R-C damper |
@@ -208,8 +217,11 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | C91, R91 | 4.7 uF + 0.68 ohm as C90/R90 (mid-node N_DCLK) | VDD_1V8_CLK | F-3 R-C damper |
 | C65, C66 | 1 uF 0402 X7R [U value: from ISK design] | VOUT_14APLL (A10), VOUT_14SYNTH (B13) to GND | Internal LDO outputs; no external load |
 | C67 | 1 uF 0402 X7R [U: confirm a capacitor is used on VBGAP in the TI reference] | VBGAP (B10)-GND | |
-| C68, C69 | 4.7 uF 0603 + 100 nF 0402 (x2 sets near H15/G15 and N11/P14/P15/R6) | VDD_1V2-GND | [E] |
+| C68, C69 | 4.7 uF 0603 + 100 nF 0402, set 1 near H15/G15 | VDD_1V2-GND | [E] |
+| C77, C78 (CD_008 renumber; were the second C68/C69 set) | 4.7 uF 0603 + 100 nF 0402, set 2 near N11/P14/P15/R6 | VDD_1V2-GND | [E] |
 | C73, C74 | 1 uF + 100 nF 0402 at R10 and F15 | VDD_3V3-GND (VIOIN) | [E] |
+
+**Rev 0.4 CD_008 PDN-3 status:** Buck2 = 636.4 + C44 100 = **736.4 uF nominal**; **Buck1 = 22 + 2 x 4.7 + C79 100 = 131.4 uF nominal (new deviation from the 100 uF COUT-TOTAL, SNVSAW2B 6.5)**; Buck3 303.8 uF. TI E2E (C-4.10.1) must quote all three.
 
 **Rev 0.4 CD_007 PDN-3 status:** Buck2 = CD_005 436.4 uF + C42 + C43 (2 x 100) = **636.4 uF nominal**; Buck3 unchanged 303.8 uF. Still a deviation from the SNVSAW2B 100 uF/phase figure; TI E2E (C-4.10.1) must now quote 636 uF.
 
@@ -313,11 +325,13 @@ Use: VNA S11 of CPN1 de-embedded with CPN2/CPN3 (REQ-001a measurement, U-13). Th
 ### 3.7 Flash U3 Macronix MX25R1635FZUIL0 (8-USON 2 x 3 mm) [U pin numbers and suffix]
 
 CS# <- QSPI_CS_N (R36 10 k pull-up to VDD_3V3), SCLK <- QSPI_CLK, SIO0..SIO3 <-> QSPI_D0..D3 (WP#/SIO2, HOLD#/RESET#/SIO3), VCC = VDD_3V3 with C75 100 nF + C76 1 uF, GND and pad to GND. Series resistors R30-R35 33 ohm at U1 [E]. Image fit: see C-9.
+**Design decision DD-R36 (CD_008, was a netlist assumption in CD_006):** R36 connects to **QSPI_CS_N_F, the flash side of R30** (between R30 and U3 CS#). Reason: CS# must be held high while U1 is in reset or its QSPI pins are high-impedance/undefined during the supply ramp (SWRS219F 6.2 Signal Descriptions note: "The GPIO state during the power supply ramp is not ensured" [V]); on the flash side the pull-up acts directly on U3 and is not divided by R30 (33 ohm vs 10 k: < 0.4 % either way, so electrically equivalent; the flash side is chosen so the pull-up stays effective if R30 is removed for flash isolation/external programming).
 
 ### 3.8 USB-UART U5 Silicon Labs CP2105-F01-GMR (QFN-24 4 x 4) [U: pins from datasheet not opened]
 
 VBUS <- VBUS_USB via R6 1 k [U: per CP2105 bus-powered example], REGIN <- **VBUS_USB** with C82 1 uF (CD_004: bus-powered, so the UART enumerates whenever USB is attached; REGIN limit vs 5.25 V VBUS [U]), VDD = VREG_CP (C80 1 uF + C81 100 nF), VIO <- VDD_3V3 (C83 100 nF), D+/D- <-> USB_DP/USB_DM, RST# <- R44 10 k to VREG_CP, enhanced port (ECI) TXD -> UART_CLI_RX, RXD <- UART_CLI_TX, standard port (SCI) RXD <- UART_DATA_TX, GND/pad to GND. Unused GPIO NC. CLI = enhanced port, data = standard port, as on TI 6843 EVMs [S, not verified].
 Note: VIO from VDD_3V3 leaves the CP2105 UART pins unpowered until Buck0 is up (5 ms), which avoids back-powering U1 through its IO. R40-R42 (0 ohm) allow disconnection for an external UART adapter at J4.
+**Design decision DD-J4 (CD_008, was a netlist assumption in CD_006):** J4 pins 3/4/6 (UART_CLI_TX, UART_CLI_RX, UART_DATA_TX) connect on the **U1 side of R40-R42** (nets UART_CLI_TX, UART_CLI_RX, UART_DATA_TX; the U5 side nets are UART_CLI_TX_U5, UART_CLI_RX_U5, UART_DATA_TX_U5). Reason: with R40-R42 removed, an external 3.3 V UART adapter on J4 talks to U1 with U5 fully disconnected (no contention with U5 TXD); with R40-R42 fitted, J4 is a probe point on the live U1 UART.
 
 ### 3.9 Clock, reset, boot, indicators, headers
 
@@ -328,13 +342,13 @@ Note: VIO from VDD_3V3 leaves the CP2105 UART pins unpowered until Buck0 is up (
 | R20 | 10 k 0402 | VDD_3V3 -> NRESET |
 | C70 | 100 nF X7R 0402 | NRESET-GND |
 | SW1 | Tactile switch C&K PTS810SJM250SMTRLFS | NRESET-GND |
-| J3 | 2 x 3 header 2.54 mm + jumpers | SOP0, SOP1, SOP2 each to VDD_3V3 through R37-R39 1 k when the jumper is fitted |
+| J3 | 2 x 3 header 2.54 mm + jumpers | **Design decision DD-J3 (CD_008):** odd pins 1/3/5 = VDD_3V3; pin 2 -> N_SOP0_J -> R37 -> SOP0, pin 4 -> N_SOP1_J -> R38 -> SOP1, pin 6 -> N_SOP2_J -> R39 -> SOP2. Jumper 1-2 = SOP0, 3-4 = SOP1, 5-6 = SOP2 (each jumper across a row pair, one supply column), so a fitted jumper pulls its SOP high through 1 k and a missing jumper leaves the 10 k pull-down |
 | R25-R27 | 10 k 0402 | SOP0/1/2 -> GND |
 | J4 | 2 x 5 header 2.54 mm | 1 VDD_3V3, 2 GND, 3 UART_CLI_TX, 4 UART_CLI_RX, 5 NRESET, 6 UART_DATA_TX, 7 TCK, 8 TMS, 9 TDI, 10 TDO/SOP0 |
 | J5 | 1 x 4 header 2.54 mm | 1 VDD_3V3, 2 GND, 3 PMIC_SCL, 4 PMIC_SDA (PMIC bring-up/VSET trim, see PDN-2) |
 | D5, R28 | Green LED 0603 + 1 k | VDD_3V3 power-on |
 | D6, R23 | Red LED 0603 + 1 k | VDD_3V3 -> NERROR_OUT (open-drain sinks when a fault is reported) |
-| TP1-TP12 | Test points (Keystone 5015) | VBUS_USB, VIN_5V, VDD_3V3, VDD_1V2, VB2_1V0, VDD_1V0_RF, VB3_1V8, VDD_1V8_RF, NRESET, PMIC_NINT, WARM_RESET, OSC_CLKOUT; plus TP0a-c GND |
+| TP1-TP12 | Test points (Keystone 5015) | VBUS_USB, VIN_5V, VDD_3V3, VDD_1V2, VB2_1V0, VDD_1V0_RF, VB3_1V8, VDD_1V8_RF, NRESET, PMIC_NINT, WARM_RESET, OSC_CLKOUT; GND test points **TP0, TP14, TP15** (CD_008 renumber of TP0a/b/c); TP13 VIN_BARREL |
 
 Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 only. Flashing (1,0,1): SOP2 + SOP0. Debug (0,1,1): SOP1 + SOP0. SOP thresholds (3.3 V mode): VIL 0.65 V max, VIH 1.57 V min [V]. With a jumper fitted: 3.3 x 10k/11k = 3.0 V (high); without: 0 V via 10 k. SOP0 is also TDO and SOP2 is also PMIC_CLKOUT, both outputs after boot: the 1 k series resistor limits the current if U1 drives low against a fitted jumper (3.3 mA).
 
@@ -346,6 +360,7 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 4. NRESET rises with R20 x C70: threshold 1.57 V reached 0.65 ms after PGOOD release (C-10).
 5. Boot: QSPI read starts 8 ms after NRESET release with the crystal [V Fig 7-3].
 6. SOP: static jumpers, so setup and hold are met by construction.
+6a. **CD_008:** under the KS 1 slow-loop bound VDD_1V0_RF peaks at 1.050-1.054 V at the end of Buck2's ramp (about 2.5 ms after EN1), about 15 ms before NRESET release; U1 is in reset and VDDIN/VIOIN are not yet up. SWRS219F 7.1 abs max (1-V LDO bypass) 1.4 V; 7.4 recommended 0.95-1.05 V applies in operation; 7.12.1 requires stable rails before reset de-assertion. Criterion: <= 1.12 V (80 % of abs max) before NRESET, 0.95-1.05 V after (C-4.13.4). The LP87524J slew (3.8 mV/us) and soft start are fixed (SNVSAW2B 6.5, 7.3.4.2); no setting exists to change them.
 7. Power-down: if any monitored rail leaves its window, PGOOD pulls NRESET low (deglitch 4-10 us [V]).
 7a. **Deleted in CD_004 (FW-2 rejected by the user). Both rails stay at their OTP defaults 1.000 / 1.800 V; no firmware action sets any rail.** Former text, for traceability: **Rev 0.4 (FW-2):** after boot and before the RF front end is powered (before the first mmWave power-on API call), U1 firmware writes Buck2 VSET = 1.010 V and Buck3 VSET = 1.820 V over I2C (2 codes above the 1.000 V / 1.800 V OTP defaults; 5 mV steps for Buck2 [V SNVSAW2B, via CD_002]; Buck3 step size at 1.8 V [U]: confirm 1.820 V is a valid code, otherwise use the nearest code >= 1.815 V). The output slews at 3.8 mV/us, so the step takes about 3 us. PGOOD's Buck2 window follows the VSET register [U: confirm in SNVSAW2B]. Until the write, the rail runs at 1.000 V with U1's RF section off, which is within its window. If the write fails, the 1.0 V low corners miss 0.95 V by up to 2 mV and the VCO/CLK low corners miss 1.71 V by up to 9 mV in the designer sweep (C-4.5, C-4.9): degraded mode, firmware must treat a failed write as a fault. Register values are volatile (reload from OTP at every power-up) [U: confirm].
 8. VPP: left unconnected (never powered).
@@ -362,12 +377,13 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 - PDN-3: Buck2 192 uF nominal remains a deviation; Buck3 103.8 uF nominal / ~80 uF effective (see 3.3, C-4.7). Needs TI data (C-4.10).
 - FW-2: closed by removal (CD_004).
 - RQ-2: LP87524B/P OTP default table (C-4.0).
-- RQ-1: select L5 (33 nH, DCR <= 1 mohm), L6 (150 nH, DCR <= 5 mohm), C52 (ESR 25-40 mohm), D1, F1, J2 (>= 2.5 A) (and confirm C33) from manufacturer datasheets - research-engineer.
+- RQ-1 (updated CD_008): **parts selected in CD_005 (RES_004)**: L5 Coilcraft XGL4020-400MEC (40 nH, 0.78 mohm max), L6 Bourns SRP4021HMT-R15M, C33/C27/C28/C29/C42/C43 KEMET T520V107M006ATE015, C52 KEMET T520B107M006ATE040, D1 Nexperia PMEG3050EP,115, F1 Bourns MF-MSMF300/6X-2, J2 CUI PJ-202AH (5.5/2.1 mm). Remaining: human datasheet PDF checks (PARTS-1: F1 hold at 50 C and 6 V continuous, D1 Rth(j-a), J2 centre pin 2.0 vs 2.1 mm, L5 Isat definition, WSL1206 rating) (the CD_008 additions C44/C79/R99/R100 reuse existing line items).
 - LC-1 (layout): VB2_1V0 -> U1 VIN_13RF path resistance <= 1.0 mohm (CD_004) (plane, not trace); keep L3/L4 and their switch nodes >= 5 mm from L5/L6 and the filter capacitors; C24/C25 placed with the shortest PGND loop.
 - PWR-1: 5 V >= 2 A barrel only; USB data only (CD_004). PWR-2 closed by design (D1 Tj 85 C), pending the D1 datasheet.
 - ANT-1: graded columns + 2-section feeds (3.5); EM_003 verification pending; chirp fallback in C-11.1; TX back-off 16 dB (C-12) assumes G_TX,max 12.2 dBi.
 - **CD_005 open items:** PDN-5 (KS 1 still 1.5 mV short, disposition in C-4.11.3, needs a decision); PDN-3 (Buck2 436 / Buck3 304 uF, TI E2E); ILIM vs inrush 1.8-2.1 A (C-4.10.1); EM-4/EM-6 pending EM_004; TX squint design-target change (C-11.2) needs orchestrator acceptance; chirp-synchronous line check on the first board (C-4.11.4 c); PARTS-1 human PDF checks; R93/R94 MPN [U].
 - LC-1 (CD_005): VB2_1V0 -> U1 VIN_13RF path target **0.7 mohm** (limit 1.0 mohm); C28/R93 and C29/R94 next to C22/C23 with a short PGND return.
+- **LC-1 (CD_008): limit tightened to 0.5 mohm** (VB2_1V0 -> U1 VIN_13RF plane). **LC-2 (CD_008, new): C21 -> U1 VDDIN/VIN_SRAM/VNWA balls <= 1.0 mohm** (FB_B1 senses at C21; -1 mV per mohm under KS 1). C44-R99 and C79-R100 loops <= 5 mohm each. **PDN-8 (CD_008):** Buck2 736.4 uF, Buck1 131.4 uF (PDN-3), inrush hand worst no-load 74 % / 42 % of ILIM_FWD min (C-4.13); start-up overshoot criterion revised (C-4.13.4), first-board checks C-4.13.7. Buck1 FPWM is 0 (AUTO) in the J OTP: PFM-to-PWM transition at the 1.2 V load step is not modelled (risk, first board).
 - **LC-1 (CD_007): limit tightened to 0.7 mohm** (VB2_1V0 -> U1 VIN_13RF, plane). Damper loops (C28-R93, C29-R94, C27/C33/C42/C43-R95..R98) add <= 5 mohm of copper/via resistance each (C-4.12.4). **PDN-7 (CD_007):** Buck2 636.4 uF nominal (PDN-3 grows; TI E2E still open); inrush 2.44 A model / 3.0 A hand worst vs ILIM_FWD min 4.7 A (C-4.12.3).
 - FW-1: Firmware must configure 1-V LDO bypass and PA-LDO disable (SWRS219F Table 7-3 note 2 points to the DFP Interface Control document [V]).
 - UART-1: MSS_UARTB_TX ball F14 and CP2105 port mapping [U].
@@ -378,5 +394,6 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 No design value changed in CD_006. Generated by `circuit_design/gen_topology.py` from sections 1-5 of this file, `component_selection.csv` and `pdn.cir`:
 - `circuit_design/system_topology.net`: single whole-board netlist grouped by sheet (input/protection, PMIC, rail filters, U1, antennas/coupons, flash, USB-UART, clock/reset/boot/headers), one line per component, plus a net index. Pins marked `:UNVERIFIED` are [U] here or have no pin number in the source. Footprints are candidates only.
 - `circuit_design/system_topology.svg` / `.png` (= `system_topology_p1`): whole-board topology. `system_topology_p2.svg` / `.png`: power tree and decoupling by rail.
-- Net-check (run `python3 gen_topology.py`): every net has >= 2 connections apart from the coupon launch ports, no refdes is duplicated, and the refdes sets in the CSV and the netlist match (aliases: C68 -> C68A/B, C69 -> C69A/B, TP0 -> TP0A-C).
-- Netlist-only assumptions: R36 is on the flash side of R30. J4 UART pins are on the U1 side of R40-R42. J3 odd pins = VDD_3V3, even pins -> R37-R39. U3 uses the standard 8-pin SPI-NOR pinout [U]. U5 pins are named by function [U].
+- Net-check (run `python3 gen_topology.py`): every net has >= 2 connections apart from the coupon launch ports, no refdes is duplicated, and the refdes sets in the CSV and the netlist match (CD_008: no aliases; result in the CD_008 handoff).
+- CD_008: the former netlist-only assumptions for R36, J4 and J3 are now design decisions DD-R36 (3.7), DD-J4 (3.8) and DD-J3 (3.9). Remaining netlist assumptions: U3 uses the standard 8-pin SPI-NOR pinout [U]; U5 pins are named by function [U].
+- CD_008: duplicate refdes removed: second C68/C69 set -> **C77/C78**; TP0a/b/c -> **TP0, TP14, TP15** (CSV, this file, gen_topology.py, pdn.cir XC68/XC77). No aliases remain in the net-check.
