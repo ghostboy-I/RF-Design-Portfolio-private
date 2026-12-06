@@ -1,0 +1,15 @@
+S12_norm_sw: points 1868304, min dt 0.0 ps
+  v(vdd_1v0_rf)    excl 0.895-0.915 ms: min 0.96961 max 1.00923
+  v(vdd_1v0_rf)    min 0.96961 @ 0.59450 ms  max 1.00923 @ 1.36575 ms  samples >5 mV off running median: 4
+  v(vb2_1v0)       excl 0.895-0.915 ms: min 0.98006 max 1.00820
+  v(vb2_1v0)       min 0.98006 @ 0.59450 ms  max 1.00820 @ 1.37080 ms  samples >5 mV off running median: 2
+  v(vdd_1v8_rf)    excl 0.895-0.915 ms: min 1.78050 max 1.80836
+  v(vdd_1v8_rf)    min 1.78050 @ 0.59450 ms  max 1.80836 @ 1.00900 ms  samples >5 mV off running median: 0
+  v(vdd_1v8_vco)   excl 0.895-0.915 ms: min 1.77717 max 1.80419
+  v(vdd_1v8_vco)   min 1.77717 @ 0.50525 ms  max 1.80419 @ 1.18715 ms  samples >5 mV off running median: 0
+  v(vdd_1v8_clk)   excl 0.895-0.915 ms: min 1.77917 max 1.80619
+  v(vdd_1v8_clk)   min 1.77917 @ 0.50525 ms  max 1.80619 @ 1.18714 ms  samples >5 mV off running median: 0
+  v(vdd_1v2)       excl 0.895-0.915 ms: min 1.19564 max 1.21489
+  v(vdd_1v2)       min 1.18772 @ 0.90150 ms  max 1.21489 @ 1.30155 ms  samples >5 mV off running median: 1
+  v(vdd_3v3)       excl 0.895-0.915 ms: min 3.29177 max 3.30621
+  v(vdd_3v3)       min 3.29177 @ 1.30750 ms  max 3.30621 @ 1.30584 ms  samples >5 mV off running median: 0

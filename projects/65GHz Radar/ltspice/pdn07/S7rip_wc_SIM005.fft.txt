@@ -1,0 +1,4 @@
+V(vdd_1v0_rf): worst 2.937 uVrms @ 4.4000 MHz, limit 11, margin 11.5 dB; floor 0.0000 uV
+V(vdd_1v8_rf): worst 3.098 uVrms @ 4.4000 MHz, limit 13, margin 12.5 dB; floor 0.0000 uV
+V(vdd_1v8_vco): worst 0.017 uVrms @ 4.4000 MHz, limit 13, margin 57.9 dB; floor 0.0000 uV
+V(vdd_1v8_clk): worst 0.017 uVrms @ 4.4000 MHz, limit 13, margin 57.9 dB; floor 0.0000 uV

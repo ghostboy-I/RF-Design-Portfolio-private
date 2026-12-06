@@ -173,9 +173,15 @@
       "owner": "user"
     },
     {
-      "id": "PDN-8",
-      "severity": "major",
-      "description": "CD_008 fixes (quick runs, unverified): VDD_1V2 C79 100uF+R100 10 mOhm -> KS1 1.1730 V (Buck1 PM 12.5-17.6 deg found, now >=50.9); VDD_1V0_RF C44+R99 33 mOhm, LC-1 0.5 mOhm -> KS1 0.95612 V; start-up overshoot 1.0615 V before NRESET dispositioned vs IWR6843 abs max 1.4 V (criterion <=1.12 V before / <=1.05 V after NRESET) - USER APPROVED 2026-12-06. Buck1 131.4 uF, Buck2 736.4 uF (PDN-3) - USER APPROVED 2026-12-06. Awaiting SIM_005. USER APPROVED 2026-12-06: Buck1 131.4 uF / Buck2 736.4 uF pending TI E2E; start-up criterion <=1.12 V before NRESET, <=1.05 V after; -2% set-point KS1 case stays under PDN-5 (TI loop data or first-board test).",
+      "id": "PDN-9",
+      "severity": "minor",
+      "description": "SIM_005: Buck2 inrush 3.61 A = 96 % of 80 %-of-ILIM_FWD-min (77 % of 4.7 A): no more Buck2 capacitance; full-static-load start-up not simulated. Buck1 PM 47.9 deg at R100 20 mOhm + C79 ESR 25 mOhm: set layout/part constraints R100+layout <=20 mOhm, C79 ESR <=25 mOhm. Buck1 PFM not modelled. S7 factorial and S7-KS1 0.98/1.02 with stimulus (ii) NOT RUN (stim ii was milder in all completed sets).",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "PWR-2",
+      "severity": "minor",
+      "description": "REQ-015 not verified: SIM_005 input power 3.887 W with optimistic 95.5 % PMIC efficiency (conduction only); needs datasheet-efficiency calc or bench measurement.",
       "owner": "circuit-designer"
     }
   ],

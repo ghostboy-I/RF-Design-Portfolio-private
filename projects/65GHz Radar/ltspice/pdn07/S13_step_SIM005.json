@@ -1,0 +1,322 @@
+[
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=1",
+"edge": "1V0 on",
+"dev_mV": 52.20133066177368,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=1",
+"edge": "1V0 off",
+"dev_mV": 55.03743886937418,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=1",
+"edge": "1V2 on",
+"dev_mV": 26.13520622253418,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=1",
+"edge": "1V2 off",
+"dev_mV": 26.30376815793212,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=10",
+"edge": "1V0 on",
+"dev_mV": 18.186450004577637,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=10",
+"edge": "1V0 off",
+"dev_mV": 18.214941024767505,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=10",
+"edge": "1V2 on",
+"dev_mV": 11.200308799743652,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_nom_SIM005",
+"step": "ks=10",
+"edge": "1V2 off",
+"dev_mV": 11.203885078430176,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=0",
+"edge": "1V0 on",
+"dev_mV": 52.48183012008667,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=0",
+"edge": "1V0 off",
+"dev_mV": 55.253803729908846,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=0",
+"edge": "1V2 on",
+"dev_mV": 26.829838752746582,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=0",
+"edge": "1V2 off",
+"dev_mV": 27.00495719906515,
+"overshoot_pct": 0.0,
+"ring_extrema": 1
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=0",
+"edge": "1V0 on",
+"dev_mV": 17.00568199157715,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=0",
+"edge": "1V0 off",
+"dev_mV": 17.03357696533203,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=0",
+"edge": "1V2 on",
+"dev_mV": 10.825753211975098,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=0",
+"edge": "1V2 off",
+"dev_mV": 10.829210281345203,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=130",
+"edge": "1V0 on",
+"dev_mV": 52.16109752655029,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=130",
+"edge": "1V0 off",
+"dev_mV": 55.021584033851155,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=130",
+"edge": "1V2 on",
+"dev_mV": 25.86960792541504,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=130",
+"edge": "1V2 off",
+"dev_mV": 25.994181632932325,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=130",
+"edge": "1V0 on",
+"dev_mV": 17.114996910095215,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=130",
+"edge": "1V0 off",
+"dev_mV": 17.143845558153735,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=130",
+"edge": "1V2 on",
+"dev_mV": 12.496709823608398,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=130",
+"edge": "1V2 off",
+"dev_mV": 12.500405311584473,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=381",
+"edge": "1V0 on",
+"dev_mV": 52.23894119262695,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=381",
+"edge": "1V0 off",
+"dev_mV": 55.01711368550577,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=381",
+"edge": "1V2 on",
+"dev_mV": 26.235103607177734,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=381",
+"edge": "1V2 off",
+"dev_mV": 26.39544010159667,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=381",
+"edge": "1V0 on",
+"dev_mV": 21.22807502746582,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=381",
+"edge": "1V0 off",
+"dev_mV": 21.242856979370117,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=381",
+"edge": "1V2 on",
+"dev_mV": 11.448860168457031,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=381",
+"edge": "1V2 off",
+"dev_mV": 11.452078819274902,
+"overshoot_pct": 0.0,
+"ring_extrema": 1
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=511",
+"edge": "1V0 on",
+"dev_mV": 51.967620849609375,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=511",
+"edge": "1V0 off",
+"dev_mV": 54.833173751728914,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=511",
+"edge": "1V2 on",
+"dev_mV": 26.365041732788086,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=1 idx=511",
+"edge": "1V2 off",
+"dev_mV": 26.469230651828603,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=511",
+"edge": "1V0 on",
+"dev_mV": 20.886600017547607,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=511",
+"edge": "1V0 off",
+"dev_mV": 20.90394496915171,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=511",
+"edge": "1V2 on",
+"dev_mV": 12.557506561279297,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+},
+{
+"file": "S13_step_cor_SIM005",
+"step": "ks=10 idx=511",
+"edge": "1V2 off",
+"dev_mV": 12.56108283996582,
+"overshoot_pct": 0.0,
+"ring_extrema": 0
+}
+]

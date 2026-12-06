@@ -1,0 +1,3 @@
+h1 12.99 kHz: 1V0 5269.7 uVrms, 1V8_RF 4047.9, VCO 4079.9, CLK 4079.9; VCO/RF +0.07 dB CLK/RF +0.07 dB
+h11 142.86 kHz: 1V0 422.1 uVrms, 1V8_RF 350.7, VCO 404.8, CLK 404.8; VCO/RF +1.25 dB CLK/RF +1.25 dB <- nearest 137.5 kHz (limit +3 dB)
+h21 272.73 kHz: 1V0 179.1 uVrms, 1V8_RF 119.9, VCO 85.1, CLK 85.1; VCO/RF -2.97 dB CLK/RF -2.97 dB <- nearest 275 kHz (limit 0 dB)
