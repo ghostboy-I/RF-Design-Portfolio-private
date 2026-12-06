@@ -53,18 +53,6 @@
       "owner": "pcb-engineer"
     },
     {
-      "id": "ANT-1",
-      "severity": "major",
-      "description": "EM_002: graded patches (RX 1.247..1.185 mm, TX 1.230..1.192 mm) pass Mode F nominally with 0-25 MHz margin; Mode N fails -4 dB at 60.25 GHz (RX -3.9, TX -3.1 dB). Needs a broadband feed transformer or a trimmed low end of the Mode N band.",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "CHIRP-1",
-      "severity": "major",
-      "description": "Proposed chirp start shift: Mode N 60.25 GHz, Mode F 61.55 GHz",
-      "owner": "user"
-    },
-    {
       "id": "TH-1",
       "severity": "major",
       "description": "Tj 89 C at 48% duty > 80 C derating; ~24% duty limit",
@@ -73,7 +61,7 @@
     {
       "id": "PDN-3",
       "severity": "major",
-      "description": "Buck2 336 uF (C27 fitted) and Buck3 203.8 uF > TI ~100 uF/phase: user-approved pending TI E2E + PDN-S13",
+      "description": "Buck1 131.4 uF, Buck2 736.4 uF, Buck3 ~304 uF > TI ~100 uF/buck: user-approved 2026-12-06 pending TI E2E answer (C-4.10.1 draft must quote these).",
       "owner": "user"
     },
     {
@@ -81,42 +69,6 @@
       "severity": "minor",
       "description": "EM_001: 75 um series line works (89 ohm, same BW/gain); adopt in C-11",
       "owner": "circuit-designer"
-    },
-    {
-      "id": "EIRP-1",
-      "severity": "major",
-      "description": "EM_001: TX column gain 11.9-12.2 dBi > 10.5 assumed; raise TX back-off >=1.7 dB (REQ-018)",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "EM-CONV",
-      "severity": "major",
-      "description": "EM_001 mesh convergence fail: +0.55 GHz shift at 1.5x mesh; columns need 1.5-2.5 h refined runs; tolerance sweeps not run",
-      "owner": "simulation-engineer"
-    },
-    {
-      "id": "PDN-2",
-      "severity": "critical",
-      "description": "SIM_001 F-1: 1.0 V RF rail fails 0.95-1.05 V window (worst 0.916 V, 32/64 corners); FB1 L/DCR with 1.4 A chirp step + 2% setpoint",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "PDN-F5",
-      "severity": "major",
-      "description": "SIM_001 F-5: 1.8 V RF rail ripple margin 1.6-3.9 dB (<6 dB target), worst corner fails by 0.5 dB",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "PDN-F2F3",
-      "severity": "major",
-      "description": "SIM_001 F-2/F-3: filter peaking +9.45 dB without C33/C52; VCO/CLK sub-filter +16.9 dB resonance at 251 kHz",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "PDN-F4",
-      "severity": "major",
-      "description": "SIM_001 F-4: if real PMIC loop is slow, 1.2 V and VCO rails also fail; need TI loop data",
-      "owner": "research-engineer"
     },
     {
       "id": "PWR-1",
@@ -134,30 +86,6 @@
       "id": "PARTS-1",
       "severity": "major",
       "description": "RES_004: no 33 nH/<=1 mohm inductor; XGL4020-400MEC 40 nH proposed (SIM_002 variant). Human must verify from PDFs: F1 MF-MSMF300 50C derating, D1 PMEG3050EP Rth (needs ~6 cm2 Cu), J2 PJ-202AH pin dia. LP87524J confirmed (no OTP variant helps).",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "EM-4",
-      "severity": "major",
-      "description": "EM_003: 1.5x mesh shifts RX S11 min +0.875 GHz (+1.4%); RX fails Mode N -3.08/Mode F -6.22 dB. Lengthen patches ~+22 um, retune S1/S2 in fine mesh.",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "EM-5",
-      "severity": "major",
-      "description": "EM_003: RX 2-section feed squint +4..+12 deg (QWT control +0..+4); TX +1..+6. Redesign feed or keep QWT.",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "EM-6",
-      "severity": "major",
-      "description": "EM_003: substrate h 0.0847 mm corner fails RX/TX bands; fallback chirp band also fails in fine mesh (-3.88 dB) and TX h-low (-3.34 dB).",
-      "owner": "circuit-designer"
-    },
-    {
-      "id": "PDN-4",
-      "severity": "major",
-      "description": "SIM_002 S13: behavioural loop (KS10) PM Buck3 14.9-22.9 deg, Buck2 21.9-51.2 deg (<45). Not TI's loop; needs TI E2E answer or validated model.",
       "owner": "circuit-designer"
     },
     {
@@ -189,5 +117,91 @@
     "requirements/requirements.md@0.3",
     "research/research_report.md@0.3 (PDN sections)",
     "research/antenna_research_report.md@0.3"
+  ],
+  "closed_issues": [
+    {
+      "id": "ANT-1",
+      "severity": "major",
+      "description": "EM_002: graded patches (RX 1.247..1.185 mm, TX 1.230..1.192 mm) pass Mode F nominally with 0-25 MHz margin; Mode N fails -4 dB at 60.25 GHz (RX -3.9, TX -3.1 dB). Needs a broadband feed transformer or a trimmed low end of the Mode N band.",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: EM_005: Mode N passes all corners"
+    },
+    {
+      "id": "CHIRP-1",
+      "severity": "major",
+      "description": "Proposed chirp start shift: Mode N 60.25 GHz, Mode F 61.55 GHz",
+      "owner": "user",
+      "closed": "2026-12-06: CD_009: Mode F nominal 61.38 GHz + CAL-1"
+    },
+    {
+      "id": "EIRP-1",
+      "severity": "major",
+      "description": "EM_001: TX column gain 11.9-12.2 dBi > 10.5 assumed; raise TX back-off >=1.7 dB (REQ-018)",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: EM_005 G_TX,max 12.43 dBi <= 12.8 with 16 dB back-off"
+    },
+    {
+      "id": "EM-CONV",
+      "severity": "major",
+      "description": "EM_001 mesh convergence fail: +0.55 GHz shift at 1.5x mesh; columns need 1.5-2.5 h refined runs; tolerance sweeps not run",
+      "owner": "simulation-engineer",
+      "closed": "2026-12-06: EM_004: x2.0 converged"
+    },
+    {
+      "id": "PDN-2",
+      "severity": "critical",
+      "description": "SIM_001 F-1: 1.0 V RF rail fails 0.95-1.05 V window (worst 0.916 V, 32/64 corners); FB1 L/DCR with 1.4 A chirp step + 2% setpoint",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: SIM_005 1.0 V pass (except PDN-5 case)"
+    },
+    {
+      "id": "PDN-F5",
+      "severity": "major",
+      "description": "SIM_001 F-5: 1.8 V RF rail ripple margin 1.6-3.9 dB (<6 dB target), worst corner fails by 0.5 dB",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: SIM_005 ripple margin >=9.6 dB"
+    },
+    {
+      "id": "PDN-F2F3",
+      "severity": "major",
+      "description": "SIM_001 F-2/F-3: filter peaking +9.45 dB without C33/C52; VCO/CLK sub-filter +16.9 dB resonance at 251 kHz",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: SIM_005 S4 peaking <=4.61 dB"
+    },
+    {
+      "id": "PDN-F4",
+      "severity": "major",
+      "description": "SIM_001 F-4: if real PMIC loop is slow, 1.2 V and VCO rails also fail; need TI loop data",
+      "owner": "research-engineer",
+      "closed": "2026-12-06: SIM_005 KS1 passes except PDN-5"
+    },
+    {
+      "id": "EM-4",
+      "severity": "major",
+      "description": "EM_003: 1.5x mesh shifts RX S11 min +0.875 GHz (+1.4%); RX fails Mode N -3.08/Mode F -6.22 dB. Lengthen patches ~+22 um, retune S1/S2 in fine mesh.",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: EM_004/005 x2.0 supersede x1.5"
+    },
+    {
+      "id": "EM-5",
+      "severity": "major",
+      "description": "EM_003: RX 2-section feed squint +4..+12 deg (QWT control +0..+4); TX +1..+6. Redesign feed or keep QWT.",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: EM_004 x2.0 squint <=+3 deg (x1.5 artefact)"
+    },
+    {
+      "id": "EM-6",
+      "severity": "major",
+      "description": "EM_003: substrate h 0.0847 mm corner fails RX/TX bands; fallback chirp band also fails in fine mesh (-3.88 dB) and TX h-low (-3.34 dB).",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: EM_005 all h corners pass with per-board cal"
+    },
+    {
+      "id": "PDN-4",
+      "severity": "major",
+      "description": "SIM_002 S13: behavioural loop (KS10) PM Buck3 14.9-22.9 deg, Buck2 21.9-51.2 deg (<45). Not TI's loop; needs TI E2E answer or validated model.",
+      "owner": "circuit-designer",
+      "closed": "2026-12-06: SIM_005 PM >=50.8 deg all bucks"
+    }
   ]
 }
