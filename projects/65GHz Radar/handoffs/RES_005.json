@@ -1,0 +1,19 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_005",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["procurement/bom_costed.csv", "procurement/bom_sources.md"],
+  "findings": [
+    {"severity": "major", "description": "GRM188R60J475KE19D (C90, C91) and GRM188R61A475KE15D (C68, C77) are obsolete at DigiKey; designer must pick replacements"},
+    {"severity": "major", "description": "MPNs not found at DigiKey: GRM155R71A105KE11D (C73 C76 C80 C82), GRM188R72E472KW07D (C4), NX3225SA-40.000M-STD-CSR-1 (Y1); GRM21BR70J226ME (C30-C32 C50 C51) is truncated (NEEDS_MPN)"},
+    {"severity": "major", "description": "IWR6843ABGABL tray only orderable at DK from 176 pcs (39.38 USD, 26 wk); L3/L4 IHLP1616 only TR 4000 at DK; L5 XGL4020-400MEC only direct from Coilcraft; Mouser/TI store/Coilcraft pages unreachable, so no price confirmed for these"},
+    {"severity": "minor", "description": "Long lead or zero DigiKey stock: LP87524J (26 wk), T520V107 (39 wk, 1646 stock), T520B107 ATE040 (34 wk), GCM31 22 uF (21 wk), DFE252012PD (21 wk), SMF5.0A (20 wk), CP2105 (52 wk)"},
+    {"severity": "minor", "description": "Murata GCM parts need packaging suffix (L/K) in MPN; fab cost for RO4835IND hybrid is a wide estimate (about 500 USD per 5 boards, 300-1000 range), no quote obtained"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}
