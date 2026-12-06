@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_007",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "artifacts": ["research/res007_parts_and_firmware.md"],
+  "findings": [
+    {"severity": "info", "description": "CP-1: full CP2105 QFN-24 pin table obtained from datasheet Rev 1.2 (mirror cdn.components.ru; silabs.com returned 403). ECI = TXD 13 / RXD 12, SCI = TXD 21 / RXD 20; exposed pad labelled GND (optional). Linux cp210x driver: interface 0 = ECI, interface 1 = SCI."},
+    {"severity": "major", "description": "CP-1: datasheet says a VBUS divider (24k/47k, Fig 9 note 5) is required if REGIN may be unpowered while VBUS is 5 V; VBUS abs max is 5.8 V (VDD >= 3 V) or VDD+3.6 V when VDD unpowered. Board VDD/VIO comes up after Buck0, so the circuit-designer must decide."},
+    {"severity": "major", "description": "PARTS-1: land patterns for PJ-202AH and Murata DFE252012F-R47M=P2 NOT obtained (manufacturer sites returned 403 or the sheet has no land pattern). PJ-202AH centre-pin size also conflicts between listings (2.0 mm vs 2.1 mm ID). Human must download these datasheets."},
+    {"severity": "minor", "description": "PARTS-1: MX25R1635F Rev 1.6 gives USON-8 package outline only (no recommended land pattern); XGL4020 and SRP4021HMT land patterns obtained from drawings with a geometric reading of dimension labels (marked estimate)."},
+    {"severity": "major", "description": "FW-1: required setting is a source change, not a CLI command: rlRfLdoBypassCfg_t.ldoBypassEnable = 3 (bit0 RF LDO bypass, bit1 PA LDO input disable), supplyMonIrDrop = 1, ioSupplyIndicator = 0, sent with rlRfSetLdoBypassConfig() in MmwDemo_openSensor() before MMWave_open(). TI 3D people tracking (non-AOP) shipped default could not be opened and is unconfirmed; older 68xx people counting lab reportedly uses 0. Bit semantics rest on TI E2E quotes (e2e blocked)."},
+    {"severity": "info", "description": "L-2: IHLP-1616AB R47 M1A and M11 have identical specs (DCR 19/21 mohm typ/max, Irms 6.0 A, Isat 5.7 A, SRF 117 MHz, 40 V); MA1 is a different High Saturation series (DCR 20/22 mohm, Irms 5.0 A, Isat 13.0 A, SRF 101 MHz, 50 V). Suffix is the series code, not packaging (packaging codes are EK/ER). All 4.06 x 4.45 x 1.2 mm max."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}
