@@ -111,6 +111,36 @@
       "severity": "minor",
       "description": "REQ-015 not verified: SIM_005 input power 3.887 W with optimistic 95.5 % PMIC efficiency (conduction only); needs datasheet-efficiency calc or bench measurement.",
       "owner": "circuit-designer"
+    },
+    {
+      "id": "FW-1",
+      "severity": "major",
+      "description": "Confirm the TI people-tracking firmware sets 1.0 V LDO bypass and PA-LDO disable (all 1.0 V balls fed externally). HOLD 5 in the bring-up procedure",
+      "owner": "research-engineer"
+    },
+    {
+      "id": "ANT-GEO",
+      "severity": "major",
+      "description": "antGeometry/antPhaseRot cfg values must come from the as-built layout; validate with the corner-reflector angle check",
+      "owner": "pcb-engineer"
+    },
+    {
+      "id": "Y1-T",
+      "severity": "minor",
+      "description": "Y1 local temperature rise near U1 must be <=25 C (CS14527-40M rated -10..+75 C)",
+      "owner": "pcb-engineer"
+    },
+    {
+      "id": "L-2",
+      "severity": "minor",
+      "description": "IHLP1616ABERR47 M11/MA1 DCR and footprint against the Vishay datasheet; M1A sold only by the reel at DigiKey",
+      "owner": "research-engineer"
+    },
+    {
+      "id": "DCB-1",
+      "severity": "major",
+      "description": "DC-bias check in Murata SimSurfing: GRM185R61C475KE11D >=3.0 uF at 1.8 V; GRM21BZ70J226ME44L at 1.0/1.8 V",
+      "owner": "user"
     }
   ],
   "approved_artifacts": [

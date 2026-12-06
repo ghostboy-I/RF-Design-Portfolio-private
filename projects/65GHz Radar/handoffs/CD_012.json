@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_012",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["docs/bringup_procedure.md"],
+  "findings": [
+    {"severity": "major", "description": "FW-1: all 1.0 V balls incl. VOUT_PA are fed externally; whether the TI people-tracking image configures 1-V LDO bypass + PA-LDO disable is unverified. Procedure adds HOLD 5 before any sensorStart."},
+    {"severity": "major", "description": "Antenna geometry (antGeometry/antPhaseRot) numeric values are not in openems/ or circuit_design/; marked [U], must come from the as-built layout and be validated by the corner-reflector angle check."},
+    {"severity": "minor", "description": "No idle-current figure or resistance-to-GND reference exists in the sources; provisional [E][U] thresholds used (idle < 0.55 A from C-2.1 typical operating figure)."},
+    {"severity": "minor", "description": "Bench current limit 1.5 A is only 0.7 % above the modelled start-up input peak 1.49 A (C-4.13.6); brief CC entry tolerated, >100 ms is abort."},
+    {"severity": "minor", "description": "Y1-T (C-8.1) is not in project_state.json open_issues; recommend adding it."},
+    {"severity": "minor", "description": "Corner-reflector CAL-1 method (Method B) is designed in this task, not from a source; mismatch sensitivity only 0.46 dB per antenna at S11 -10 dB, so it locates the window centre weakly. Coupon VNA (Method A) preferred."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "design-reviewer",
+  "human_approval_required": false
+}
