@@ -1,11 +1,12 @@
 # Schematic Design (netlist level) - 65GHz Radar
 
-Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_008** (previous: CD_007, CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-06
+Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_009** (previous: CD_008, CD_007, CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-06
 
 ## Change log
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.4 | CD_009 | **RX6 quarter-wave transformer 0.254 x 0.720 mm -> 0.380 mm wide x 0.800 mm long (~36 ohm)**, between the 0.232 mm wide 50 ohm microstrip and the patch-1 edge, centred on the column axis; width tolerance +/-20 um (fab note FAB-QWT). Nothing else in the antennas changes. Mode F chirp start: nominal 61.38 GHz, set per board by CAL-1 (mandatory). New PCB constraints LC-3 (R100 + layout <= 20 mohm, C79 ESR <= 25 mohm) and LC-4 (no further Buck2 capacitance) | EM_005 option 2 (user-approved 2026-12-06); SIM_005 Buck1 PM 47.9 deg corner and inrush 96 % finding |
 | 0.4 | CD_008 | **NEW C79** (100 uF polymer, KEMET T520V107M006ATE015) + **R100** 10 mohm 1 % (Vishay WSL1206R0100FEA) in series, VDD_1V2 -> N_D79 -> GND next to C21. Buck1 total 131.4 uF nominal (> 100 uF, PDN-3 extended to Buck1). New layout constraint **LC-2** (C21 -> U1 1.2 V balls <= 1.0 mohm) | SIM_004 F-1 (KS 1 VDD_1V2 1.1352 V < 1.14 V); Buck1 behavioural PM 12.5 deg found in CD_008 (C-4.13.2) |
 | 0.4 | CD_008 | **NEW C44** (100 uF polymer, same part) + **R99** 33 mohm (WSL1206R0330FEA), VDD_1V0_RF -> N_D44 -> GND (fifth damped bulk). **LC-1 limit 0.7 -> 0.5 mohm**. Buck2 total 736.4 uF nominal | SIM_004 F-2 (0.955 V aim, J4 0.95469 V) |
 | 0.4 | CD_008 | No hardware change for the KS 1 start-up overshoot (no LP87524J slew/soft-start setting exists); PDN-S1 criterion revised against SWRS219F 7.1 abs max 1.4 V while U1 is in reset (C-4.13.4) | SIM_004 F-3 |
@@ -266,7 +267,19 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 
 ### 3.5 Antennas (sheet 4, PCB-defined "components", L1 copper on RO4835IND)
 
-**CD_005 (EM-4/EM-5/EM-6) - supersedes the CD_004 table below; pending EM_004 (fine mesh x1.5).** C-11.2.
+**CD_009 (EM_005, user-approved 2026-12-06) - CURRENT antenna dimensions; supersedes the RX feed row of the CD_005 table below.** C-11.3.
+| Item | RX6 column (ANT_RX1..RX4, all four identical, and CPN1) | TX4 column (ANT_TX1..TX3) |
+|---|---|---|
+| Patch L, feed end first | 1.269 / 1.257 / 1.244 / 1.232 / 1.219 / 1.207 mm (unchanged) | 1.252 / 1.239 / 1.227 / 1.214 mm (unchanged) |
+| Patch W | 1.605 mm | 1.605 mm |
+| Series line | ws 0.059 / ls 1.357 mm | ws 0.059 / ls 1.357 mm |
+| Feed: 50 ohm GCPW (0.218/0.100) -> 50 ohm microstrip (W 0.232 mm, l 0.15 mm) -> transformer -> patch-1 edge | **single-section QWT W 0.380 mm x l 0.800 mm (~36 ohm, HJ estimate calibrated to EM-0), centred on the column axis; was 0.254 x 0.720** | 2-section unchanged: S1 0.292 x 1.154 mm, S2 0.085 x 1.376 mm |
+| Fab tolerance (FAB-QWT) | QWT width +/-20 um (costs up to 1.7 dB F_ADC at the limit); length +/-20 um (<= 0.2 dB) | as fab standard |
+| Column y-position | patch 1 moves +0.080 mm away from the feed vs CD_005 (QWT 0.080 mm longer); feed reference plane unchanged | unchanged (+1.80 mm) |
+| Chirp | Mode N: 60.75 GHz start (CAL-1 up to 61.38); **Mode F: nominal start 61.38 GHz, calibrated per board (CAL-1, mandatory, REQ-001a)** | common RX+TX window at nominal h 60.96-61.70 GHz |
+EM_005 (openEMS 0.37, x2.0 mesh, h 0.102): RX F_ADC -14.79 dB at 61.55 GHz start, N_ADC -8.61 dB, F_ramp -10.88 dB, squint +0..+3 deg, G(62.0) 13.54 dBi. Simulation result only; not hardware verified.
+
+**CD_005 (EM-4/EM-5/EM-6) - RX feed row superseded by CD_009 above; other rows still valid.** C-11.2.
 | Item | RX6 column | TX4 column |
 |---|---|---|
 | Patch L, feed end first (+22 um fine-mesh correction) | **1.269 / 1.257 / 1.244 / 1.232 / 1.219 / 1.207 mm** | **1.252 / 1.239 / 1.227 / 1.214 mm** |
@@ -306,7 +319,7 @@ Coordinates: x = azimuth, y = elevation, origin at the RX1 column centre. The ta
 
 | Ref | Description | Feed net | Position |
 |---|---|---|---|
-| ANT_RX1..RX4 | 6-patch series-fed column, uniform, patch W 1.605 x L 1.252 mm, 100 ohm interconnect (W 0.059 mm, 1.515 mm), element pitch 2.767 mm, column length ~15.1 mm, open end; input fed through a 47 ohm quarter-wave section (W 0.254 mm, 0.72 mm) from the 50 ohm GCPW | RF_RX1..4 | x = 0, 2.402, 4.804, 7.206 mm (lambda/2 at 62.4 GHz) |
+| ANT_RX1..RX4 | 6-patch series-fed column, uniform, patch W 1.605 x L 1.252 mm, 100 ohm interconnect (W 0.059 mm, 1.515 mm), element pitch 2.767 mm, column length ~15.1 mm, open end; input fed through a quarter-wave section from the 50 ohm GCPW (CD_002 value 47 ohm 0.254 x 0.72 mm; **current: 0.380 x 0.800 mm, CD_009 table above**) | RF_RX1..4 | x = 0, 2.402, 4.804, 7.206 mm (lambda/2 at 62.4 GHz) |
 | ANT_TX1, ANT_TX3 | 4-patch series-fed column, same patch, 58 ohm quarter-wave section (W 0.182 mm), length ~9.6 mm | RF_TX1, RF_TX3 | TX1 and TX3 placed in azimuth 2 lambda apart (9.609 mm), same elevation, beside the RX group (ISK ordering, matches TI antGeometry) [S] |
 | ANT_TX2 | as TX1 | RF_TX2 | azimuth midway (lambda from TX1), elevation offset +2.402 mm (lambda/2) |
 
@@ -388,6 +401,10 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 - FW-1: Firmware must configure 1-V LDO bypass and PA-LDO disable (SWRS219F Table 7-3 note 2 points to the DFP Interface Control document [V]).
 - UART-1: MSS_UARTB_TX ball F14 and CP2105 port mapping [U].
 - CP-1: CP2105 pin-level data, REGIN limit, VBUS sense resistor [U].
+- **Layout constraints added in CD_009 (for the PCB engineer):**
+  - **FAB-QWT:** RX6 QWT 0.380 x 0.800 mm, centred on the column, between the 0.232 mm 50 ohm microstrip and the patch-1 edge, in all four RX columns and in CPN1. Fab note: width tolerance +/-20 um or better (after etch compensation); request etch compensation from the fab for L1.
+  - **LC-3 (SIM_005, Buck1 PM corner 47.9 deg):** R100 (10 mohm) plus the copper/via resistance of the C79-R100 damper loop (VDD_1V2 -> C79 -> N_D79 -> R100 -> GND) **<= 20 mohm total**, i.e. <= 10 mohm of layout; **C79 ESR <= 25 mohm** (T520V107M006ATE015 is 15 mohm max; no substitution with a higher-ESR part).
+  - **LC-4 (SIM_005, inrush 96 % of the 80 % ILIM_FWD rule):** **no further capacitance on Buck2** (VB2_1V0 / VDD_1V0_RF) beyond the 736.4 uF nominal; no extra DNP-fitted bulk or 'pin option' parts (C27B/C27C footprints, if reserved, stay DNP and require a new inrush check before fitting).
 
 ## 7. Whole-system topology files (CD_006, rev 0.4, representation only)
 

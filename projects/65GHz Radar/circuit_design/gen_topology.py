@@ -210,7 +210,7 @@ S5 = "5 Antennas / feeds / test coupons (PCB-defined, L1 RO4835IND)"
 for i in (1, 2, 3, 4):
     add(S5, f"ANT_RX{i}", "6-patch_series_column_RX_QWT", "PCB-defined", "PCB:ANT_RX6_CD005",
         {"FEED": f"RF_RX{i}", "GND": "GND"},
-        "patch L 1.269..1.207 mm, W 1.605; QWT 0.254x0.720; 50R GCPW 0.218/0.100 from U1; pending EM_004")
+        "patch L 1.269..1.207 mm, W 1.605; QWT 0.380x0.800 (CD_009); 50R GCPW 0.218/0.100 from U1; pending EM_004")
 for i in (1, 2, 3):
     add(S5, f"ANT_TX{i}", "4-patch_series_column_TX_2sec", "PCB-defined", "PCB:ANT_TX4_CD005",
         {"FEED": f"RF_TX{i}", "GND": "GND"},

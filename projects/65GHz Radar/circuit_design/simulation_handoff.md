@@ -1,6 +1,6 @@
 # Simulation Handoff - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_008** (updates CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
+Revision **0.4 candidate** | Task **CD_009** (updates CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
 Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x refs), `component_selection.csv`, `pdn.cir` (all rev 0.4).
 **Nothing here is simulation verified.** The designer ran LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001-calibrated buck (component_calculations.md C-4.9). Those runs are design-space exploration, not results of record. All SIM_001 (rev 0.3) PDN results are void for rev 0.4 and must be re-run.
 
@@ -8,6 +8,7 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
+| 0.4 (CD_009) | Antenna: RX QWT now **0.380 x 0.800 mm** (EM_005 option 2, user-approved); every earlier RX QWT 0.254 x 0.720 value below is historical. Mode F nominal start 61.38 GHz, per-board CAL-1 mandatory. No PDN netlist change (pdn.cir = CD_008); SIM_005 constraints LC-3/LC-4 recorded in schematic_design.md section 6. Any future EM run uses the CD_009 RX geometry |
 | 0.4 (CD_008) | New **SIM_005** PDN test list: pdn.cir CD_008 (C79 + R100 on VDD_1V2, C44 + R99 on VDD_1V0_RF, RPCB10 0.5 mohm); Buck1 added to S13-1; revised S1 overshoot criterion (<= 1.12 V before NRESET); ceramic ESR/DCR bit added to S7-KS1; carries every set SIM_004 did not run (S2/S3/S6, S4, S7-rip, S8, S12, S13-3, S9) |
 | 0.4 (CD_007) | New **SIM_004** PDN test list (PDN-7): pdn.cir CD_007 (C42/C43, R95-R98 33 mohm, RPCB10 0.7 mohm, R94 10 mohm, UVLO-timed soft start). Adds the full transient tolerance set SIM_003 did not run, Zout corners, inrush vs ILIM_FWD [V SNVSAW2B], S5 switching at 1 ns / 0.5 ns max step. EM_004 list unchanged |
 | 0.4 (CD_005) | New **SIM_003** (PDN) and **EM_004** (antenna) test lists below; they supersede the scenario tables of parts (a)/(b) where they differ. pdn.cir: L5 40 nH / 0.78 mohm, L6 3.5 mohm, **C28+R93 / C29+R94 buck-node dampers**, C27 comment fixed. S13-2 uses absolute Zout targets. Chirp-synchronous lines are judged by S12 ratios, not Table 7-2. Antenna: RX QWT, TX 2-section, all L +22 um, Mode N fallback chirp |

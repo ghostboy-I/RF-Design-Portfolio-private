@@ -1,0 +1,17 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_009",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["circuit_design/schematic_design.md", "circuit_design/component_calculations.md", "circuit_design/component_selection.csv", "circuit_design/simulation_handoff.md", "circuit_design/gen_topology.py", "circuit_design/system_topology.*"],
+  "findings": [
+    {"severity": "info", "description": "RX6 QWT changed 0.254x0.720 -> 0.380x0.800 mm (~36 ohm), centred, between 0.232 mm 50 ohm MSL and patch-1 edge; width tol +/-20 um (FAB-QWT). Patch-1 moves +0.080 mm. No other antenna change (EM_005 option 2, user-approved 2026-12-06)"},
+    {"severity": "major", "description": "Per-board Mode F chirp-start calibration (CAL-1) mandatory for REQ-001a: nominal default 61.38 GHz; corner windows 61.78-62.00 (h 0.0847) to 60.00-61.30 GHz (h 0.1193). Simulation-only evidence, >= 1.6 dB margin comparable to 1-2 dB EM uncertainty"},
+    {"severity": "info", "description": "New PCB constraints LC-3 (R100 + damper-loop layout <= 20 mohm, C79 ESR <= 25 mohm) and LC-4 (no further Buck2 capacitance) from SIM_005"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "orchestrator (G3 review); PCB engineer after G3/G4",
+  "human_approval_required": false
+}

@@ -1,11 +1,12 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_008** (previous: CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.4 candidate** | Task **CD_009** (previous: CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
 | Rev | Section | Change |
 |---|---|---|
+| 0.4 (CD_009) | C-11.3 (new), C-13, C-4.13 note | EM_005 option 2 adopted (user 2026-12-06): RX QWT 0.254 x 0.720 -> 0.380 x 0.800 mm (~36 ohm); Mode F nominal start 61.38 GHz with mandatory per-board CAL-1; SIM_005 constraints LC-3 (R100 + layout <= 20 mohm, C79 ESR <= 25 mohm) and LC-4 (no more Buck2 capacitance) |
 | 0.4 (CD_008) | C-4.13 (new), C-5, C-6 | SIM_004 F-1/F-2/F-3 option study: SNVSAW2B configuration limits (no slew/soft-start setting); **C79 100 uF polymer + R100 10 mohm** on VDD_1V2 (KS 1 1.2 V min 1.1352 -> 1.1730 V; Buck1 behavioural PM 12.5 -> >= 50.9 deg; Buck1 131.4 uF > 100 uF, PDN-3); **C44 + R99 33 mohm** fifth damped polymer on VDD_1V0_RF and **LC-1 0.5 mohm** (KS 1 J4 0.95469 -> 0.95612 V; Zout KS 10 10.7-13.0 mohm); start-up overshoot dispositioned against SWRS219F abs max 1.4 V with U1 in reset; new LC-2 (1.2 V path <= 1.0 mohm) |
 | 0.4 (CD_007) | C-4.12 (new), C-6 | PDN-7 (SIM_003 F-3/F-4/F-5/F-6): C42/C43 added; R95-R98 33 mohm series dampers on all four VDD_1V0_RF polymers; LC-1 0.7 mohm limit; R94 15 -> 10 mohm; R93/R94 MPNs; inrush shown to be a model artifact and checked against ILIM_FWD [V SNVSAW2B]; Zout KS 10 22.0 -> 13.2 mohm, KS 1 min 0.95026 -> 0.95527 V (designer LTspice) |
 | 0.4 (CD_005) | C-4.11 (new), C-4.10.1 | PDN-4: KS 10 calibration judged **not valid** at 336-436 uF; buck-node R-C dampers **C28+R93** (Buck2) and **C29+R94** (Buck3) added (behavioural PM 19-34 / 14-16 deg -> 61-77 / 57-65 deg). PDN-5: C28 lifts the KS 1 minimum by 2.1 mV (LTspice 0.9464 -> 0.9485 V); KS 1 still fails by 1.5 mV and passive capacitance cannot close it (about 1.5 mV per extra 100 uF). PDN-6: L5 = XGL4020-400MEC, L6 = SRP4021HMT-R15M; absolute Zout targets; chirp-synchronous line excluded from Table 7-2 (reason given); inrush re-estimated; E2E draft asks for max Cout and ILIM |
@@ -708,7 +709,7 @@ Methods: microstrip Hammerstad-Jensen (Z0, eeff); GCPW with lower ground: confor
 | 50 ohm GCPW, gap 0.075 / 0.125 / 0.150 mm | W = 0.208 / 0.225 / 0.230 mm | 2.58-2.70 | |
 | 100 ohm series line (patch interconnect) | W = 0.059 mm | 2.51 | 3.03 mm |
 | 120 ohm (alternative, below 75 um fab limit -> not used) | W = 0.035 mm | | |
-| RX quarter-wave transformer 47 ohm | W = 0.254 mm, length lambda_g/4 = 0.72 mm | 2.78 | 2.88 mm |
+| RX quarter-wave transformer 47 ohm (CD_002; **superseded CD_009: 0.380 x 0.800 mm, ~36 ohm, C-11.3**) | W = 0.254 mm, length lambda_g/4 = 0.72 mm | 2.78 | 2.88 mm |
 | TX quarter-wave transformer 58 ohm | W = 0.182 mm, length 0.73 mm | 2.70 | 2.92 mm |
 
 Note: the 100 ohm line width (59 um) is below the 75 um minimum feature in the RES_002 fab note. Either the fab must support 50-60 um lines on the RF layer, or use ~85 ohm (about 0.085 mm [E]) and re-tune the inter-patch length. **Flag ANT-FAB-1.**
@@ -813,6 +814,30 @@ Options:
 **Mode N fallback chirp adopted** (EM_003 failed the fine mesh, which is the user's pre-approval condition). The EM_003 statement that the "fallback band also fails in fine mesh (-3.88 dB)" was at the uncorrected lengths (response 0.85 GHz high). It must be re-checked at the +22 um lengths in EM_004.
 Residual (EM-6 stays open until EM_004-e): the fine-mesh corner runs at the corrected lengths, and the RX QWT at the h corners (not yet simulated).
 
+## C-11.3 Rev 0.4 CD_009: RX quarter-wave transformer retune (EM_005, REQ-001a Mode F)
+
+**Change.** RX6 QWT W 0.254 -> **0.380 mm**, l 0.720 -> **0.800 mm**, user-approved 2026-12-06 (EM_005 option 2). Everything else unchanged.
+
+**Impedance check (Hammerstad-Jensen, h 0.102 mm, er 3.48, calibrated to EM-0 per C-11.1):** W/h = 0.380/0.102 = 3.73 -> Z0 about 36 ohm, eeff about 2.85. Required single-section value for a real load R at patch 1: Z_T = sqrt(50 x R); 36 ohm corresponds to R about 26 ohm, i.e. the transformer now matches the column input near the low Re Z_col part of the band (C-11.1: Re Z_col 10-49 ohm) rather than the 44.5 ohm closed-form value. Electrical length 0.800 mm at 62.4 GHz: lambda_g = c/(f sqrt(eeff)) = 4.806/sqrt(2.85)/1 = 2.85 mm -> 0.800/2.85 x 360 = about 101 deg (slightly longer than 90 deg; the extra length rotates the residual column reactance; value from the full-wave optimum, not from this formula) [E].
+
+**EM_005 evidence (openEMS 0.37, mesh x2.0, simulation only):**
+| h (mm) | RX+TX common Mode F start window | best start |
+|---|---|---|
+| 0.0847 | 61.78-62.00 GHz | 61.88 GHz |
+| 0.0893 | 61.61-61.93 GHz | 61.78 GHz |
+| 0.1020 (nominal) | **60.96-61.70 GHz** | **61.38 GHz (3.3 dB margin)** |
+| 0.1147 | 60.23-61.43 GHz | 60.83 GHz |
+| 0.1193 | 60.00-61.30 GHz | 60.63 GHz |
+Nominal h: RX F_ADC -14.79 dB at the 61.55 GHz start (was -7.76), N_ADC -8.61, F_ramp -10.88 dB, squint +0..+3 deg, G(62.0) 13.54 dBi (-0.06 dB, no effect on C-12 link/EIRP: G_TX unchanged, G_TX,max <= 12.43 dBi at all corners, <= 12.8 limit).
+
+**Tolerance.** Width +/-20 um: F_ADC degrades by up to 1.7 dB (worst about -13.1 dB, still pass at nominal h); length +/-20 um: <= 0.2 dB (analytic de-embed, EM_005). Fab note FAB-QWT: width +/-20 um.
+
+**Consequence (REQ-001a).** No single fixed Mode F start passes at all h corners (windows 61.78-62.00 at h 0.0847 to 60.00-61.30 at h 0.1193; TX limits as much as RX). Per-board Mode F chirp-start calibration (CAL-1) is therefore **mandatory**: nominal firmware default 61.38 GHz, then each board's start is set inside its measured window (search range 60.00-62.00 GHz; ramp 1.06 GHz keeps the end <= 63.06 GHz, inside REQ-003 60-64 GHz). With calibration every corner passes with >= 1.6 dB margin in EM_005; this margin is comparable to the x2.0 in-band uncertainty (1-2 dB), so first-board S11/measurement remains required. Range resolution and sweep width are unchanged by a start shift (REQ-005/006).
+
+**SIM_005 constraints recorded (CD_009, no hardware change):** LC-3: R100 + damper-loop layout <= 20 mohm and C79 ESR <= 25 mohm (SIM_005 S8: Buck1 PM 47.9 deg at R100 20.15 mohm + ESR 25 mohm; 50.9-63.0 deg at nominal). LC-4: no further Buck2 capacitance (inrush 3.61 A vs 3.76 A = 96 % of the 80 % ILIM_FWD rule at VIN 5.25 V, max C).
+
+**Not modelled:** roughness, tan d, solder mask, radome, BGA transition, column coupling, er tolerance.
+
 ## C-12 (rev 0.4, CD_005) EIRP and TX back-off with G_TX,max = 12.3 dBi (REG-1, REQ-018) - supersedes the CD_003 section below
 
 EM_003: TX4 2-section G_max 12.29 dBi (nominal h, sampled at 11 frequencies); h 0.0847: 12.21; h 0.1193: 12.34; 75 um line: 12.33 dBi. Fine mesh: +0.1 dB (EM_003-f). PEC metal (rough copper lowers it 0.3-0.5 dB [E], which is ignored here, so the estimate is conservative).
@@ -868,7 +893,7 @@ Shared timing from the TI reference (RES_001 s.4.1 [S]): idle 30 us, ADC start 2
 | TX back-off field (rev 0.4) | 1052688 (16 dB; was 921102 = 14 dB) | 1052688 | 1052688 | 1052688 |
 Proposed profile lines (fields per RES_001 [S]):
 - Mode N: `profileCfg 0 60.25 30.00 25.00 59.10 1052688 0 54.71 1 96 2950.00 2 1 36` (rev 0.4: back-off field only) - **superseded by CD_005: Mode N uses the fallback profile `profileCfg 0 60.75 30.00 13.00 47.00 1052688 0 54.71 1 96 2950.00 2 1 36` (C-11.2 EM-6; start may be raised to <= 61.38 GHz by CAL-1). ADC start 13 us must still be confirmed against TI synthesizer settling guidance [U]**
-- Mode F: `profileCfg 0 61.55 30.00 25.00 59.10 1052688 0 18.00 1 96 2950.00 2 1 36` (rev 0.4: back-off field only; start frequencies and slopes pending ANT-1)
+- Mode F: `profileCfg 0 61.55 30.00 25.00 59.10 1052688 0 18.00 1 96 2950.00 2 1 36` (rev 0.4: back-off field only) - **superseded by CD_009: nominal default `profileCfg 0 61.38 30.00 25.00 59.10 1052688 0 18.00 1 96 2950.00 2 1 36` (ramp 61.38-62.44 GHz, ADC band 61.83-62.42 GHz); the start is set per board by CAL-1 (mandatory, window 60.00-62.00 GHz search; C-11.3)**
 The start-frequency shifts are needed because the antenna is narrowband (C-11); the original Mode F (60.75 GHz start) sits 1.2 GHz below the antenna centre and would fail S11. Both stay inside 60-64 GHz (REQ-003) and the FCC 57-64 GHz band. **Change to the TI default start frequency: needs orchestrator/user acceptance** (open item CHIRP-1). CFAR/tracker parameters for Mode F must be re-tuned (RES_001).
 
 ## C-14 Thermal, U1 (TH-1, REQ-016)

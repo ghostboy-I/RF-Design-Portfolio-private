@@ -168,8 +168,8 @@
     },
     {
       "id": "EM-7",
-      "severity": "major",
-      "description": "EM_005 (x2.0): recommend RX QWT 0.254x0.720 -> 0.380x0.800 mm (width +-20 um): RX F_ADC -14.8 dB at 61.55 start, common Mode F window 60.96-61.70 GHz at h 0.102. Across h corners no single fixed start passes (TX window shifts ~1.2 GHz) -> per-board Mode F start calibration mandatory (REQ-001a). Awaiting user approval; then circuit-designer applies.",
+      "severity": "minor",
+      "description": "RESOLVED in design by CD_009 (RX QWT 0.380x0.800, user-approved). Remaining: per-board Mode F start calibration (CAL-1), worst-corner margin 1.6 dB ~ EM uncertainty -> first-board VNA/corner-reflector check.",
       "owner": "user"
     },
     {
