@@ -1,0 +1,18 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_006",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["procurement/bom_costed.csv", "procurement/bom_sources.md", "handoffs/RES_006.json"],
+  "findings": [
+    {"severity": "major", "description": "CD_010 MPNs C1005X7R1A105K050BB, C1608X7R2E472K080AA, C2012X7R0J226M125AC do not exist at DigiKey; GRM188R61C475KAAJD exists but is NRND/discontinued. Proposed orderable replacements: GRM155Z71A105KE01D (C73 C76 C80 C82, 0 stock), C0603C472KARACAUTO (C4), GRM21BZ70J226ME44L (C30-C32 C50 C51), GRM185R61C475KE11D (C90 C91 C68 C77)"},
+    {"severity": "major", "description": "DC-bias (>= 3.0 uF at 1.8 V for C90/C91, 1.2 V comparison, 22 uF 0805 at 1.0/1.8 V) NOT obtained: SimSurfing/pim.murata.com are script-rendered and not readable; needs human SimSurfing check"},
+    {"severity": "minor", "description": "Y1 resolved: NDK CS14527-40M (= EXS00A-CS14527 = prior NX3225SA-40.000MHz-STD-CSR-1), 8 pF, ESR 50 ohm max, drive 200 uW max, 0.75 USD qty1, 5116 stock; operating range only -10..+75 C"},
+    {"severity": "minor", "description": "U1 IWR6843ABGABL, L5 XGL4020-400MEC and L3/L4 IHLP1616ABERR47M1A small-qty prices still unconfirmed; Mouser, TI store, Arrow, Newark timed out and Coilcraft 403. IHLP1616ABERR47M11 (Isat 5.7 A) and MA1 variants have DK cut tape but differ from M1A (Isat 6 A)"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}
