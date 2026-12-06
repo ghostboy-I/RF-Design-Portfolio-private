@@ -26,3 +26,4 @@
 
 | 2026-12-06 | CD_008 user decisions | (1) Accept Buck1 131.4 µF and Buck2 736.4 µF output capacitance (above TI 100 µF/buck, PDN-3) until TI E2E answer. (2) Start-up criterion for VDD_1V0_RF: ≤1.12 V before NRESET release (80 % of IWR6843 1.4 V abs max, SWRS219F 7.1), ≤1.05 V after. (3) −2 % set-point KS1 case (0.9357 V) stays under PDN-5: close by TI loop data or first-board scope test. | User |
 | 2026-12-06 | EM_005 RX QWT | User approved RX6 QWT 0.254x0.720 -> 0.380x0.800 mm (width ±20 µm); per-board Mode F chirp-start calibration stays mandatory (nominal start 61.38 GHz). | User |
+| 2026-12-06 | G3/G4 | User approved G3 (circuit design) and G4 (simulation) at rev 0.4 with listed exceptions. | User |

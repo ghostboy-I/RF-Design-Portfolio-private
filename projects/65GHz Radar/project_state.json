@@ -1,8 +1,8 @@
 {
   "project_id": "65GHz Radar",
   "project_name": "60-64 GHz People-Tracking Radar (IWR6843 + patch arrays)",
-  "current_revision": "0.3",
-  "current_stage": "circuit_design",
+  "current_revision": "0.4",
+  "current_stage": "pcb",
   "release_status": "not_released",
   "agents": {
     "research-engineer": {
@@ -27,8 +27,8 @@
   "approval_gates": {
     "requirements": "approved",
     "research": "approved",
-    "circuit_design": "pending",
-    "simulation": "pending",
+    "circuit_design": "approved",
+    "simulation": "approved",
     "pcb": "pending",
     "independent_review": "pending",
     "human_release": "pending"
