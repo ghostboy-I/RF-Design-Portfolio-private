@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_013",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "artifacts": ["circuit_design/schematic_design.md", "circuit_design/component_calculations.md", "circuit_design/component_selection.csv", "circuit_design/gen_topology.py", "circuit_design/system_topology.net", "circuit_design/system_topology*.svg/png", "docs/bringup_procedure.md"],
+  "findings": [
+    {"severity": "minor", "description": "CP-1 closed: U5 CP2105 pin numbers added (DS Rev 1.2 Table 7 via RES_007 mirror). R6 1k -> 24k and NEW R101 47k (U5_VBUS->GND) per DS Fig 9 note 5: U5_VBUS 2.89-3.50 V worst case, below VDD+3.6 V even with VDD=0 (start-up), above 2.5 V detect threshold. Net-check PASS (171 parts, 25 pins still UNVERIFIED elsewhere)."},
+    {"severity": "info", "description": "Barrel unpowered + USB present: U5 fully powered from REGIN, enumerates, VIO=0 so UART silent; no abs-max violation (UART pins <= VIO+3.6 V, U1 outputs at 0 V). VIO kept on VDD_3V3 to avoid back-powering U1; RST# stays on VREG_CP."},
+    {"severity": "minor", "description": "CP-2 (new, open): barrel on + USB off gives VIO=3.3 V with VDD=0 (outside VIO<=VDD operating range); back-powering behaviour not in the data read. Human datasheet check; fallback DNP R40-R42."},
+    {"severity": "minor", "description": "L-1 corrected: L3/L4 Isat is 5.7 A (not 6 A; 6 A is Irms). Normal op 39 % of Isat (pass). At ILIM_FWD max Buck2 6.0 A = 105 % of Isat (fault-only soft saturation), Buck3 5.4 A = 95 %. Accepted as minor. IHLP1616ABERR47M11 adopted as approved cut-tape alternate (identical part); MA1 rejected (DCR 22 mohm)."},
+    {"severity": "major", "description": "FW-1 requirement recorded: rlRfLdoBypassCfg_t.ldoBypassEnable = 3, supplyMonIrDrop = 1, ioSupplyIndicator = 0 via rlRfSetLdoBypassConfig() in MmwDemo_openSensor() before MMWave_open(); must be checked in the image's mss_main.c before sensorStart (bring-up HOLD 5). Shipped TI image default unconfirmed; remains open until checked."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "change_classification": "minor: USB VBUS-sense node only (one value change, one added resistor), BOM alternate with no electrical change, documentation. No PDN/RF/antenna change. G3: orchestrator re-check of the delta; G4 results remain valid (pdn.cir unaffected). kicad/ not edited: PCB_001 schematic needs R6 value change and R101 added.",
+  "next_recommended_agent": "pcb-engineer",
+  "human_approval_required": false
+}

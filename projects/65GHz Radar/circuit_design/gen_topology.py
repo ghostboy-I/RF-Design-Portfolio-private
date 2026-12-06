@@ -97,8 +97,8 @@ add(S2, "U2", "LP87524J-Q1_quad_buck", "TI_LP87524JRNFRQ1",
     "J OTP: B0 3.3V/1.5A, B1 1.2V/1.5A, B2 1.000V/4A, B3 1.800V/2.5A; fsw 4 MHz; pin 26 [U]")
 two(S2, "L1", "0.47uH", "Murata_DFE252012PD-R47M=P2", "Inductor_SMD:L_Murata_DFE252012F", "SW_B0", "VDD_3V3")
 two(S2, "L2", "0.47uH", "Murata_DFE252012PD-R47M=P2", "Inductor_SMD:L_Murata_DFE252012F", "SW_B1", "VDD_1V2")
-two(S2, "L3", "0.47uH", "Vishay_IHLP1616ABERR47M1A", "Inductor_SMD:L_Vishay_IHLP-1616", "SW_B2", "VB2_1V0")
-two(S2, "L4", "0.47uH", "Vishay_IHLP1616ABERR47M1A", "Inductor_SMD:L_Vishay_IHLP-1616", "SW_B3", "VB3_1V8")
+two(S2, "L3", "0.47uH", "Vishay_IHLP1616ABERR47M1A", "Inductor_SMD:L_Vishay_IHLP-1616", "SW_B2", "VB2_1V0", "alt IHLP1616ABERR47M11 (CD_013, identical)")
+two(S2, "L4", "0.47uH", "Vishay_IHLP1616ABERR47M1A", "Inductor_SMD:L_Vishay_IHLP-1616", "SW_B3", "VB3_1V8", "alt IHLP1616ABERR47M11 (CD_013, identical)")
 for r in ("C10", "C11", "C12", "C13"):
     two(S2, r, "10uF_10V_X7R", "Murata_GCM21BR71A106KE22L", C0805, "VIN_5V", "GND")
 for r in ("C14", "C15", "C17", "C18"):
@@ -238,12 +238,15 @@ two(S6, "C76", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VDD_3V3", "GN
 # ---------------------------------------------------------------- sheet 7 USB-UART
 S7 = "7 USB-UART U5"
 add(S7, "U5", "CP2105_dual_USB-UART", "SiliconLabs_CP2105-F01-GMR", "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm",
-    {"VBUS": "U5_VBUS" + U, "REGIN": "VBUS_USB" + U, "VDD": "VREG_CP" + U, "VIO": "VDD_3V3" + U,
-     "D+": "USB_DP" + U, "D-": "USB_DM" + U, "RST#": "U5_RST_N" + U,
-     "ECI_TXD": "UART_CLI_RX_U5" + U, "ECI_RXD": "UART_CLI_TX_U5" + U,
-     "SCI_RXD": "UART_DATA_TX_U5" + U, "GND": "GND" + U, "EP": "GND" + U},
-    "datasheet not opened: pin names only, all [U]; unused GPIO/SCI_TXD/handshake NC")
-two(S7, "R6", "1k_1%", "Yageo_RC0402FR-071KL", R0402, "VBUS_USB", "U5_VBUS", "VBUS sense [U]")
+    {"1": "NC", "2": "GND", "3": "USB_DP", "4": "USB_DM", "5": "VDD_3V3", "6": "VREG_CP",
+     "7": "VBUS_USB", "8": "U5_VBUS", "9": "U5_RST_N", "10": "NC", "11": "NC",
+     "12": "UART_CLI_TX_U5", "13": "UART_CLI_RX_U5", "14": "NC", "15": "NC", "16": "NC",
+     "17": "NC", "18": "NC", "19": "NC", "20": "UART_DATA_TX_U5", "21": "NC",
+     "22": "NC", "23": "NC", "24": "NC", "EP": "GND"},
+    "CD_013: pins per CP2105 DS Rev 1.2 Table 7 (RES_007, mirror): 1 SUSPEND_SCI, 2 GND, 3 D+, 4 D-, 5 VIO, "
+    "6 VDD, 7 REGIN, 8 VBUS, 9 RST#, 12 RXD_ECI, 13 TXD_ECI, 16 NC/VPP (open), 20 RXD_SCI, 21 TXD_SCI (NC), EP GND")
+two(S7, "R6", "24k_1%", "Yageo_RC0402FR-0724KL", R0402, "VBUS_USB", "U5_VBUS", "CD_013 VBUS divider top (DS Fig 9 note 5)")
+two(S7, "R101", "47k_1%", "Yageo_RC0402FR-0747KL", R0402, "U5_VBUS", "GND", "CD_013 VBUS divider bottom (DS Fig 9 note 5)")
 two(S7, "R44", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "U5_RST_N", "VREG_CP")
 two(S7, "C80", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VREG_CP", "GND")
 two(S7, "C81", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VREG_CP", "GND")
@@ -516,8 +519,8 @@ def draw():
     wire(ax, [(2.9, 6.0), (4.2, 6.0)], "USB_DP/DM", S, fs=8)
     wire(ax, [(2.9, 7.2), (3.5, 7.2), (3.5, 8.6), (9.4, 8.6), (9.4, 7.8)], "VBUS_USB (U5 only, not VIN_5V)",
          P, lpos=2, ldx=0.1, fs=8)
-    box(ax, 8.6, 3.6, 3.6, 4.2, "U5 CP2105", "CP2105-F01-GMR [U pins]\nREGIN<-VBUS_USB C82\n"
-        "VBUS<-R6 1k\nVDD=VREG_CP C80,C81\nRST# R44\nVIO=VDD_3V3 C83\nECI = CLI, SCI = DATA", fc="#e8eefc", fs=8)
+    box(ax, 8.6, 3.6, 3.6, 4.2, "U5 CP2105", "CP2105-F01-GMR (pins DS Rev1.2)\nREGIN(7)<-VBUS_USB C82\n"
+        "VBUS(8)<-R6 24k/R101 47k\nVDD=VREG_CP C80,C81\nRST# R44\nVIO=VDD_3V3 C83\nECI = CLI, SCI = DATA", fc="#e8eefc", fs=8)
     wire(ax, [(7.4, 6.0), (8.6, 6.0)], "", S)
     box(ax, 13.6, 3.6, 3.4, 2.6, "R40 / R41 / R42 0R", "UART_CLI_TX  U1->U5\nUART_CLI_RX  U5->U1\n"
         "UART_DATA_TX U1->U5", fc="#fff", fs=8)

@@ -1,6 +1,6 @@
 # First-Board Bring-Up Procedure - 65GHz Radar (IWR6843 + patch arrays)
 
-Project: `projects/65GHz Radar/` | Design revision: **0.4** | Task: **CD_012** | Author: circuit-designer | Date: 2026-12-06
+Project: `projects/65GHz Radar/` | Design revision: **0.5-draft** | Task: **CD_012, HOLD 5 updated CD_013** | Author: circuit-designer | Date: 2026-12-06
 Status: **procedure draft, not executed.** No number in this document has been measured on hardware. The design is **not hardware verified**; the simulation evidence (G4) is not proof of physical performance.
 
 ## 0. How to read this document
@@ -83,7 +83,7 @@ Method:
 |---|---|---|---|---|---|
 | R1 | VIN_BARREL | TP13 | J2 centre; D1 anode only (SD 2) | > 100 k (D1 blocks toward VIN_OR in this polarity) | < 1 k |
 | R2 | VIN_5V | TP2 | U2 VIN/VANA, C1-C3 + C10-C13 bulk, D3 (cathode), R10/R11 to U2 pins (SD 2, SD 3.2) | > 1 k | < 100 ohm (check D3 orientation, V5) |
-| R3 | VBUS_USB | TP1 | U5 REGIN with C82, U5 VBUS via R6 1 k (SD 3.8) | > 1 k | < 100 ohm |
+| R3 | VBUS_USB | TP1 | U5 REGIN with C82, U5 VBUS via R6 24 k + R101 47 k to GND (71 k, CD_013) (SD 3.8) | > 1 k (71 k divider in parallel with U5 REGIN) | < 100 ohm |
 | R4 | VDD_3V3 | TP3 | U1 VIOIN, U3, U5 VIO, pull-ups, D5 LED + R28 1 k (SD 2) | > 500 ohm | < 50 ohm |
 | R5 | VDD_1V2 | TP4 | U1 VDDIN/VIN_SRAM/VNWA (digital core), C21, C68/C69, C77/C78, C79 (SD 2) | > 10 ohm | < 1 ohm |
 | R6 | VB2_1V0 | TP5 | C22/C24/C26, C28, L5 -> VDD_1V0_RF (L5 DCR <= 0.78 mohm, so R6 = R7) (SD 2, SD 3.3) | same as R7 (difference < 1 ohm) | < 1 ohm |
@@ -184,7 +184,7 @@ Captures required (save scope images to the board folder):
 
 ## 6. USB / CP2105 enumeration and port identification
 
-U5 CP2105 is bus-powered from VBUS_USB (REGIN), so it enumerates whenever USB is attached, even with J2 unpowered; its UART pins (VIO) are only powered once VDD_3V3 is up (SD 3.8).
+U5 CP2105 is bus-powered from VBUS_USB (REGIN), so it enumerates whenever USB is attached, even with J2 unpowered; its UART pins (VIO) are only powered once VDD_3V3 is up (SD 3.8). CD_013: U5 VBUS pin 8 sees ~3.3 V through the R6 24 k / R101 47 k divider (TP1 still reads the full 5 V). The ports are silent until J2 power is on: that is expected, not a fault. CLI = interface 0 (`-if00-port0`, ECI), data = interface 1 (`-if01-port0`, SCI).
 
 | Step | Action | Expected | Source |
 |---|---|---|---|
@@ -217,7 +217,8 @@ SOP settings [V SWRS219F Table 8-1 via SD 3.9]: SOP[2:0] = **101 = flashing** (j
 | F-8 | Power on. Repeat the start-up capture S-B quickly (same board, now booting firmware) | S-B pass |
 | F-9 | CLI port at 115200: `version` | Version banner; record it |
 
-**HOLD 5 (FW-1, before any `sensorStart`):** the firmware must configure the **1-V internal LDO bypass and PA-LDO disable**, because VIN_13RF1/2 and **VOUT_PA are all fed from the external 1.0 V rail** (SD 3.4, SD 6 FW-1; SWRS219F Table 7-3 note 2 points to the DFP Interface Control document). Whether the flashed people-tracking image does this is **[U]** (RF-LDO-bypass setting in the image/cfg not confirmed in the sources). Do not start the RF front end until engineering confirms FW-1 for the exact image, and record the confirmation reference in section 11.
+**HOLD 5 (FW-1, before any `sensorStart`):** the firmware must configure the **1-V internal LDO bypass and PA-LDO disable**, because VIN_13RF1/2 and **VOUT_PA are all fed from the external 1.0 V rail** (SD 3.4, SD 6 FW-1; SWRS219F Table 7-3 note 2 points to the DFP Interface Control document). **Required setting (CD_013, from RES_007):** in the image source, `rlRfLdoBypassCfg_t` with **`ldoBypassEnable = 3`** (bit0 = RF LDO bypass, bit1 = PA LDO input disable), `supplyMonIrDrop = 1`, `ioSupplyIndicator = 0`, applied by `rlRfSetLdoBypassConfig()` in `MmwDemo_openSensor()` **before** `MMWave_open()`. This is compiled into the firmware; there is no CLI command for it, so a .cfg file cannot fix it.
+Check, before the first `sensorStart`: open the exact image's `mss_main.c` (same source tag/commit as the flashed binary), find the `rlRfSetLdoBypassConfig()` call and confirm the value is 3 and the call precedes `MMWave_open()`. If the call is missing or the value is 0, 1 or 2: **STOP**, rebuild with the setting, reflash, re-check. Whether TI's shipped people-tracking image sets 3 is **unconfirmed** (an older people-counting lab reportedly uses 0), so assume it does not until checked. Bit meanings rest on TI E2E quotes [U]; confirm against the DFP Interface Control document if available. Record in section 11: image name/version, file and line of the call, value seen, reviewer, date.
 
 ---
 
@@ -292,7 +293,7 @@ Start from TI's Radar Toolbox 3D people-tracking cfg for the IWR6843 ISK (not th
 | `sensorPosition` | Installation height, azimuth tilt and elevation tilt of the actual mounting; not specified in the sources | - | **[U]** (set at installation) |
 | Frame period / duty (`frameCfg`) | TI reference 55 ms frame (47 % duty) fails the 80 C derated Tj at 50 C ambient; above about 35 C ambient use a **110 ms frame (~24 % duty)** | CC C-14 (TH-1) | Mandatory above ~35 C ambient until TH-1 closes |
 | Mode F detection/tracker parameters (CFAR, tracker gating) | Must be re-tuned for Mode F (18 MHz/us slope, 25.6 cm resolution, 24.6 m Rmax) | CC C-13 | Open [U] |
-| 1-V LDO bypass / PA-LDO disable | Required by the hardware (all 1.0 V balls fed externally) | SD 3.4, FW-1 | **[U]** how the image/cfg sets it (HOLD 5) |
+| 1-V LDO bypass / PA-LDO disable | Required by the hardware (all 1.0 V balls fed externally) | SD 3.4, FW-1 | `ldoBypassEnable = 3` in `mss_main.c` before `MMWave_open()` (source change, not cfg); check per HOLD 5 (CD_013) |
 
 File naming [E]: `cfg/<board serial>_modeF.cfg`, `cfg/<board serial>_modeN.cfg`, each with a header comment giving the CAL-1 start, the 8.2 measurement date and the firmware version.
 

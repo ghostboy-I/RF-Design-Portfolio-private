@@ -1,11 +1,12 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_009** (previous: CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.5-draft** | Task **CD_013** (previous: CD_011, CD_009, CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
 | Rev | Section | Change |
 |---|---|---|
+| 0.5-draft (CD_013) | C-3, C-3.1, C-4 inrush note, C-15 (new) | RES_007: L3/L4 Isat corrected 6 A -> 5.7 A (M1A = M11); M11 approved alternate; L-1 margin restated. CP2105 VBUS divider R6 24 k / R101 47 k (C-15). |
 | 0.4 (CD_011) | C-3.1 (new), C-5 note, C-8.1 (new) | RES_006 MPN adoption, no value change. L3/L4 kept IHLP1616ABERR47M1A (M11/MA1 not verified). Y1 = NDK CS14527-40M: CL, ESR, drive and temperature checked. C90/C91 DC-bias >= 3.0 uF at 1.8 V remains OPEN. |
 | 0.4 (CD_009) | C-11.3 (new), C-13, C-4.13 note | EM_005 option 2 adopted (user 2026-12-06): RX QWT 0.254 x 0.720 -> 0.380 x 0.800 mm (~36 ohm); Mode F nominal start 61.38 GHz with mandatory per-board CAL-1; SIM_005 constraints LC-3 (R100 + layout <= 20 mohm, C79 ESR <= 25 mohm) and LC-4 (no more Buck2 capacitance) |
 | 0.4 (CD_008) | C-4.13 (new), C-5, C-6 | SIM_004 F-1/F-2/F-3 option study: SNVSAW2B configuration limits (no slew/soft-start setting); **C79 100 uF polymer + R100 10 mohm** on VDD_1V2 (KS 1 1.2 V min 1.1352 -> 1.1730 V; Buck1 behavioural PM 12.5 -> >= 50.9 deg; Buck1 131.4 uF > 100 uF, PDN-3); **C44 + R99 33 mohm** fifth damped polymer on VDD_1V0_RF and **LC-1 0.5 mohm** (KS 1 J4 0.95469 -> 0.95612 V; Zout KS 10 10.7-13.0 mohm); start-up overshoot dispositioned against SWRS219F abs max 1.4 V with U1 in reset; new LC-2 (1.2 V path <= 1.0 mohm) |
@@ -93,16 +94,27 @@ Inputs: fsw = 4 MHz (3.6-4.4 MHz) [V]; L = 0.47 uH [V Table 53]; Vin = 5.25 V (w
 
 Datasheet ripple: 4 mVpp typ (PWM, ESR < 2 mohm, L = 0.47 uH, Vin 3.7 V, Vout 1 V) [V]. This is much larger than the capacitive term, i.e. it is dominated by ESL/switching spikes. **Conservative source used for the RF rails**: 4 mVpp scaled by dI_L(5.25 V)/dI_L(3.7 V): 1.0 V: 4.44 mVpp; 1.8 V: 6.48 mVpp. Treating it as a triangle, the fundamental is V1,rms = (8/pi^2)(Vpp/2)/sqrt(2): **1272 uVrms (1.0 V), 1858 uVrms (1.8 V)** at fsw. This over-states the 4 MHz tone (spikes put energy in high harmonics), so it is a worst-case bound.
 
-Inductor peak: I_pk = I_out + dI/2. Buck2: 2.0 + 0.22 = 2.22 A vs IHLP1616AB-1A Isat 6 A typ [V TI table] -> 37 %. Buck3: 0.85 + 0.31 = 1.16 A -> 19 %. Buck0/1 (DFE252012PD Isat 5.2 A): 1.25 A -> 24 %. All <= 80 % in normal operation.
-At current limit (fault), ILIM_FWD max Buck2 = 6.0 A [V] equals the IHLP typical Isat: **no margin at current limit** (TI's own table lists it, so accepted, flagged as minor L-1). DCR 21 mohm max: P = 2.0^2 x 0.021 = 84 mW.
+Inductor peak: I_pk = I_out + dI/2. Buck2: 2.0 + 0.22 = 2.22 A vs IHLP1616AB-1A Isat 5.7 A [V RES_007, Vishay; CD_013 correction, the TI-table 6 A is Irms] -> 39 %. Buck3: 0.85 + 0.31 = 1.16 A -> 20 %. Buck0/1 (DFE252012PD Isat 5.2 A): 1.25 A -> 24 %. All <= 80 % in normal operation.
+At current limit (fault), ILIM_FWD max Buck2 = 6.0 A [V] is **105 % of Isat 5.7 A (-5 % margin)**; Buck3 5.4 A = 95 % (+5 %). **CD_013 L-1 restated:** the inductor can enter soft saturation (Isat defined at a 20 % L drop for IHLP [E]) only in a current-limit fault, where the PMIC cycle-by-cycle limit still bounds the peak; TI Table 53 recommends this inductor family for the LP8752x. Accepted, L-1 remains minor; not acceptable as a normal-operation condition (normal 39 %). DCR 21 mohm max: P = 2.0^2 x 0.021 = 84 mW.
 
 ### C-3.1 L3/L4 ordering code (CD_011)
 
 DigiKey sells IHLP1616ABERR47M1A only as a 4,000-pc reel (RES_006). Cut-tape variants M11 and MA1 exist.
 Design needs (from C-3 above): L = 0.47 uH; normal-operation peak 2.22 A (Buck2), so Isat >= 2.22/0.8 = 2.8 A for the 80 % derating rule; DCR <= 21 mohm max (84 mW, the value used in C-3 and the PDN model); same IHLP-1616 land pattern; and Isat as close as possible to ILIM_FWD max 6.0 A (L-1).
-- M11: Isat 5.7 A (RES_006 distributor figure, not datasheet). Normal operation: 2.22/5.7 = 39 %, passes. At current limit it is 5 % below 6.0 A, so L-1 gets slightly worse (IHLP powder cores saturate softly, so the effect at ILIM is a further gradual L drop, not a hard collapse [E]). DCR and pad drawing: **not checked**.
+- **CD_013 update (RES_007):** M1A and M11 are the same part electrically (suffix = series code, packaging codes are EK/ER): L 0.47 uH, DCR 19/21 mohm typ/max, Irms 6.0 A, **Isat 5.7 A**, SRF 117 MHz, 40 V, 4.06 x 4.45 x 1.2 mm max. So the 6 A assumed above was Irms; M1A itself is 5.7 A and the margins in C-3 are corrected. M11 meets every need in the list (DCR 21 <= 21 mohm, same size/land pattern, 0.47 uH): **M11 adopted as approved cut-tape alternate** (no electrical change; PDN model DCR unchanged). MA1 rejected (different High-Saturation series, DCR 22 mohm max > 21; Isat 13 A would remove L-1 but changes DCR and SRF, would need re-simulation).
+- (CD_011 text, superseded) M11: Isat 5.7 A (RES_006 distributor figure, not datasheet). Normal operation: 2.22/5.7 = 39 %, passes. At current limit it is 5 % below 6.0 A, so L-1 gets slightly worse (IHLP powder cores saturate softly, so the effect at ILIM is a further gradual L drop, not a hard collapse [E]). DCR and pad drawing: **not checked**.
 - MA1: no Isat/DCR figure available to this task.
 - **Decision: keep M1A** as the design part. The Vishay IHLP-1616AB-1A datasheet (https://www.vishay.com/docs/34252/ihlp1616ab1a.pdf) could not be opened in CD_011 (no web access), so neither alternate can be confirmed against DCR <= 21 mohm and the footprint. M11 is a **conditional alternate** for the prototype build: acceptable if the datasheet shows DCR max <= 21 mohm, L 0.47 uH +/-20 % and the same land pattern. Issue L-2 to research-engineer. Buying a reel or a DigiKey Digi-Reel of M1A also avoids the question.
+
+## C-15 CP2105 VBUS sense divider (CD_013, CP-1)
+
+Data [V-mirror, CP2105 DS Rev 1.2 via RES_007]: VBUS abs max 5.8 V (VDD >= 3.0 V) or VDD + 3.6 V (VDD unpowered); VBUS detection threshold 2.5 V min; Fig 9 note 5 divider 24 k (top) / 47 k (bottom). USB VBUS at the device: 4.40-5.25 V [USB 2.0, E: low-power device minimum].
+Formula: V8 = VBUS x R101 / (R6 + R101). Nominal 5.0 V -> 3.31 V.
+- Max: 5.25 V, R101 +1 %, R6 -1 % -> **3.50 V**. Limit with VDD = 0 V: 3.6 V (margin 0.10 V, 3 %); with VDD >= 3.0 V: 5.8 V (margin 2.3 V). Direct connection (old R6 1 k into a high-impedance pin) would put 5.25 V on the pin, which exceeds VDD + 3.6 V whenever VDD < 1.65 V (start-up ramp, up to 1 ms).
+- Min: 4.40 V, R101 -1 %, R6 +1 % -> **2.89 V** >= 2.5 V threshold (margin 0.39 V).
+- Power: 5.25^2 / 71 k = 0.39 mW total; R6 0.13 mW, R101 0.26 mW vs 63 mW rating (0.4 %), well inside the 50 % derating rule.
+- VBUS bias current 120 uA max is the regulator bias, not the VBUS pin; VBUS pin input leakage not stated in the data read [U]: a 1 uA leakage would shift V8 by 16 mV (negligible).
+Decision: fit the divider. Classification: minor, USB-sense only.
 
 ## C-4 RF rail filters and the 1.0 V window - **rev 0.4 (CD_003)**
 
@@ -456,7 +468,7 @@ Formula: I_L,pk = C_total x dV/dt + I_load + dI_L/2. dI_L/2 from C-3 at VIN 5.25
 
 U1 is held in reset (NRESET low until PGOOD + 11 ms debounce), so the full static load during the ramp is pessimistic [E]. Even at the limit, the time to reach 0.35 V is 0.35 V x 636.4 uF / 4.7 A = 47 us << 1 ms, so the short-circuit timer cannot trip [E].
 Designer LTspice (S1 bench with the CD_007 model, KS 10, VIN 4.75/5.0/5.25 V, no load during start-up, 3.8 mV/us): **IL2 peak 2.438 A, IL3 peak 1.158 A** (averaged model, no ripple), I_in peak 1.35-1.49 A, NRESET margin 11.64 ms, VDD_1V0_RF max 1.0138 V. Was 3.75-3.86 A (artifact) in SIM_003.
-Margin to ILIM_FWD min: Buck2 2.44 A + 0.22 = 2.66 A (57 %), Buck3 1.16 + 0.32 = 1.47 A (35 %). L5/L6/L3/L4 saturation: unchanged C-3/C-4 margins (Isat >= 6 A typ for L3/L4).
+Margin to ILIM_FWD min: Buck2 2.44 A + 0.22 = 2.66 A (57 %), Buck3 1.16 + 0.32 = 1.47 A (35 %). L5/L6/L3/L4 saturation: unchanged C-3/C-4 margins (Isat 5.7 A for L3/L4, CD_013; inrush peaks 2.66 A / 1.47 A = 47 % / 26 % of Isat).
 
 #### C-4.12.4 Results (designer LTspice, nominal unless stated; not of record)
 

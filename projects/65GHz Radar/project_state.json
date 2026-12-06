@@ -131,22 +131,10 @@
       "owner": "pcb-engineer"
     },
     {
-      "id": "L-2",
-      "severity": "minor",
-      "description": "IHLP1616ABERR47 M11/MA1 DCR and footprint against the Vishay datasheet; M1A sold only by the reel at DigiKey",
-      "owner": "research-engineer"
-    },
-    {
       "id": "DCB-1",
       "severity": "major",
       "description": "DC-bias check in Murata SimSurfing: GRM185R61C475KE11D >=3.0 uF at 1.8 V; GRM21BZ70J226ME44L at 1.0/1.8 V",
       "owner": "user"
-    },
-    {
-      "id": "CP-1",
-      "severity": "critical",
-      "description": "U5 CP2105 pads unconnected: pin map unknown (datasheet not obtained)",
-      "owner": "research-engineer"
     },
     {
       "id": "LC-1/2-PCB",
@@ -170,6 +158,12 @@
       "id": "KEEPOUT",
       "severity": "minor",
       "description": "2.5 mm component keep-out from patches vs TI 4.8 mm guideline. User decision",
+      "owner": "user"
+    },
+    {
+      "id": "CP-2",
+      "severity": "minor",
+      "description": "CP2105 VIO=3.3 V with VDD=0 (barrel on, USB off): back-power behaviour unverified; fallback DNP R40-R42",
       "owner": "user"
     }
   ],
@@ -262,6 +256,20 @@
       "description": "SIM_002 S13: behavioural loop (KS10) PM Buck3 14.9-22.9 deg, Buck2 21.9-51.2 deg (<45). Not TI's loop; needs TI E2E answer or validated model.",
       "owner": "circuit-designer",
       "closed": "2026-12-06: SIM_005 PM >=50.8 deg all bucks"
+    },
+    {
+      "id": "L-2",
+      "severity": "minor",
+      "description": "IHLP1616ABERR47 M11/MA1 DCR and footprint against the Vishay datasheet; M1A sold only by the reel at DigiKey",
+      "owner": "research-engineer",
+      "resolution": "CD_013"
+    },
+    {
+      "id": "CP-1",
+      "severity": "critical",
+      "description": "U5 CP2105 pads unconnected: pin map unknown (datasheet not obtained)",
+      "owner": "research-engineer",
+      "resolution": "CD_013"
     }
   ],
   "current_revision_working": "0.5-draft"
