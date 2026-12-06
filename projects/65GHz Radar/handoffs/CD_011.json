@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_011",
+  "revision": "0.4",
+  "status": "completed",
+  "artifacts": ["circuit_design/component_selection.csv", "circuit_design/component_calculations.md", "circuit_design/schematic_design.md", "circuit_design/simulation_handoff.md", "circuit_design/gen_topology.py", "circuit_design/system_topology.net", "handoffs/CD_011.json"],
+  "findings": [
+    {"severity": "major", "description": "DC-bias still unverified: C90/C91 GRM185R61C475KE11D must hold >= 3.0 uF at 1.8 V (C-4.8 assumes ~3.5 uF); GRM21BZ70J226ME44L at 1.0/1.8 V also open. Needs human SimSurfing check."},
+    {"severity": "minor", "description": "L-2: L3/L4 kept IHLP1616ABERR47M1A (DK reel-only). M11 (Isat 5.7 A, distributor figure) passes normal-operation derating (39 %) but is 5 % below ILIM max 6.0 A; DCR and land pattern of M11/MA1 not verified from the Vishay datasheet. M11 is a conditional alternate only."},
+    {"severity": "minor", "description": "Y1-T: CS14527-40M rated -10..+75 C covers REQ-016 0..+50 C ambient, but the crystal sits beside U1 (~1.75 W); board temperature rise at Y1 must stay <= 25 C. Not yet calculated or measured."},
+    {"severity": "minor", "description": "Y1 ESR 50 ohm max and drive 200 uW max are both exactly at the IWR6843 limits (no margin). CL 8 pF matches C71/C72 12 pF (8.0-9.0 pF total)."},
+    {"severity": "minor", "description": "GRM155Z71A105KE01D had 0 DigiKey stock on 2026-12-06 (RES_006): lead-time risk for C73/C76/C80/C82."},
+    {"severity": "info", "description": "Topology diagrams (system_topology*.png/svg) not redrawn (--no-draw); page-1 Y1 box still says NX3225SA. Netlist regenerated; net-check PASS. CSV rows C1-C3 C20-C26 and C10-C13 have 9 fields vs 8-column header (pre-existing)."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "research-engineer",
+  "human_approval_required": true
+}

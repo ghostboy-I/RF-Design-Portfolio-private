@@ -71,7 +71,7 @@ add(S1, "J2", "DC_barrel_5V_>=2A_centre+", "CUI_PJ-202AH",
 two(S1, "R1", "5.1k_1%", "Yageo_RC0402FR-075K1L", R0402, "USB_CC1", "GND")
 two(S1, "R2", "5.1k_1%", "Yageo_RC0402FR-075K1L", R0402, "USB_CC2", "GND")
 two(S1, "R3", "1M_1%", "Yageo_RC0402FR-071ML", R0402, "J1_SHIELD", "GND")
-two(S1, "C4", "4.7nF_250V_X7R", "TDK_C1608X7R2E472K080AA", C0603, "J1_SHIELD", "GND")
+two(S1, "C4", "4.7nF_250V_X7R", "KEMET_C0603C472KARACAUTO", C0603, "J1_SHIELD", "GND")
 add(S1, "D1", "Schottky_30V_5A", "Nexperia_PMEG3050EP,115", "Diode_SMD:D_SOD-128",
     {"A": "VIN_BARREL", "K": "VIN_OR"}, "reverse polarity, >=50 mm2 Cu per pad")
 two(S1, "F1", "PTC_hold3.0A@23C_6V", "Bourns_MF-MSMF300/6X-2", "Fuse:Fuse_1812_4532Metric", "VIN_OR", "VIN_5V")
@@ -128,7 +128,7 @@ S3 = "3 Rail post-filters / decoupling at U1"
 two(S3, "L5", "40nH_DCR0.78m", "Coilcraft_XGL4020-400MEC", "Inductor_SMD:L_Coilcraft_XGL4020", "VB2_1V0", "VDD_1V0_RF")
 two(S3, "L6", "150nH_DCR3.5m", "Bourns_SRP4021HMT-R15M", "Inductor_SMD:L_Bourns_SRP4020TA", "VB3_1V8", "VDD_1V8_RF")
 for r in ("C30", "C31", "C32"):
-    two(S3, r, "22uF_6.3V_X7R", "TDK_C2012X7R0J226M125AC", C0805, "VDD_1V0_RF", "GND")
+    two(S3, r, "22uF_6.3V_X7R", "Murata_GRM21BZ70J226ME44L", C0805, "VDD_1V0_RF", "GND")
 # CD_007 (PDN-7): four VDD_1V0_RF polymers, each with a 33 mohm series damping resistor to GND
 for c, r, nd in (("C33", "R97", "N_D33"), ("C27", "R98", "N_D27"), ("C42", "R95", "N_D42"), ("C43", "R96", "N_D43"),
                  ("C44", "R99", "N_D44")):
@@ -147,7 +147,7 @@ for r in ("C34", "C35", "C36", "C37"):
 for r in ("C38", "C39", "C40", "C41"):
     two(S3, r, "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_1V0_RF", "GND")
 for r in ("C50", "C51"):
-    two(S3, r, "22uF_6.3V_X7R", "TDK_C2012X7R0J226M125AC", C0805, "VDD_1V8_RF", "GND")
+    two(S3, r, "22uF_6.3V_X7R", "Murata_GRM21BZ70J226ME44L", C0805, "VDD_1V8_RF", "GND")
 two(S3, "C52", "100uF_6.3V_polymer_ESR40m", "KEMET_T520B107M006ATE040", CT3528, "VDD_1V8_RF", "GND", pn=("+", "-"))
 for r in ("C53", "C54", "C55", "C56"):
     two(S3, r, "1uF_6.3V_X7R", "Murata_GRM155R70J105KA12D" + U, C0402, "VDD_1V8_RF", "GND")
@@ -159,20 +159,20 @@ two(S3, "FB3", "220R@100MHz", "Murata_BLM18PG221SN1D", "Inductor_SMD:L_0603_1608
 two(S3, "FB4", "220R@100MHz", "Murata_BLM18PG221SN1D", "Inductor_SMD:L_0603_1608Metric", "VDD_1V8_RF", "VDD_1V8_CLK")
 two(S3, "C61", "1uF_6.3V_X7R", "Murata_GRM155R70J105KA12D", C0402, "VDD_1V8_VCO", "GND")
 two(S3, "C62", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_1V8_VCO", "GND")
-two(S3, "C90", "4.7uF_6.3V_X5R", "Murata_GRM188R61C475KAAJD", C0603, "VDD_1V8_VCO", "N_DVCO")
+two(S3, "C90", "4.7uF_6.3V_X5R", "Murata_GRM185R61C475KE11D", C0603, "VDD_1V8_VCO", "N_DVCO")
 two(S3, "R90", "0.68R_1%", "Yageo_RL0402FR-070R68L", R0402, "N_DVCO", "GND")
 two(S3, "C63", "1uF_6.3V_X7R", "Murata_GRM155R70J105KA12D", C0402, "VDD_1V8_CLK", "GND")
 two(S3, "C64", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_1V8_CLK", "GND")
-two(S3, "C91", "4.7uF_6.3V_X5R", "Murata_GRM188R61C475KAAJD", C0603, "VDD_1V8_CLK", "N_DCLK")
+two(S3, "C91", "4.7uF_6.3V_X5R", "Murata_GRM185R61C475KE11D", C0603, "VDD_1V8_CLK", "N_DCLK")
 two(S3, "R91", "0.68R_1%", "Yageo_RL0402FR-070R68L", R0402, "N_DCLK", "GND")
 two(S3, "C65", "1uF_X7R_[U_value]", "Murata_GRM155R70J105KA12D", C0402, "VOUT_14APLL", "GND")
 two(S3, "C66", "1uF_X7R_[U_value]", "Murata_GRM155R70J105KA12D", C0402, "VOUT_14SYNTH", "GND")
 two(S3, "C67", "1uF_X7R_[U_value]", "Murata_GRM155R70J105KA12D", C0402, "VBGAP", "GND")
 for r, w in (("C68", "set 1 near H15/G15"), ("C77", "set 2 near N11/P14/P15/R6 (CD_008 renumber of 2nd C68)")):
-    two(S3, r, "4.7uF_10V_X5R", "Murata_GRM188R61C475KAAJD", C0603, "VDD_1V2", "GND", w)
+    two(S3, r, "4.7uF_10V_X5R", "Murata_GRM185R61C475KE11D", C0603, "VDD_1V2", "GND", w)
 for r, w in (("C69", "set 1 near H15/G15"), ("C78", "set 2 near N11/P14/P15/R6 (CD_008 renumber of 2nd C69)")):
     two(S3, r, "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_1V2", "GND", w)
-two(S3, "C73", "1uF_10V_X7R", "TDK_C1005X7R1A105K050BB", C0402, "VDD_3V3", "GND", "VIOIN")
+two(S3, "C73", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VDD_3V3", "GND", "VIOIN")
 two(S3, "C74", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND", "VIOIN")
 
 # ---------------------------------------------------------------- sheet 4 U1
@@ -233,7 +233,7 @@ for r, n in (("R30", "QSPI_CS_N"), ("R31", "QSPI_CLK"), ("R32", "QSPI_D0"), ("R3
     two(S6, r, "33R_1%", "Yageo_RC0402FR-0733RL", R0402, n, n + "_F", "series R at U1")
 two(S6, "R36", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "QSPI_CS_N_F", "VDD_3V3", "CS pull-up on the flash side of R30 (DESIGN DECISION CD_008, schematic_design 3.7)")
 two(S6, "C75", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND")
-two(S6, "C76", "1uF_10V_X7R", "TDK_C1005X7R1A105K050BB", C0402, "VDD_3V3", "GND")
+two(S6, "C76", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VDD_3V3", "GND")
 
 # ---------------------------------------------------------------- sheet 7 USB-UART
 S7 = "7 USB-UART U5"
@@ -245,9 +245,9 @@ add(S7, "U5", "CP2105_dual_USB-UART", "SiliconLabs_CP2105-F01-GMR", "Package_DFN
     "datasheet not opened: pin names only, all [U]; unused GPIO/SCI_TXD/handshake NC")
 two(S7, "R6", "1k_1%", "Yageo_RC0402FR-071KL", R0402, "VBUS_USB", "U5_VBUS", "VBUS sense [U]")
 two(S7, "R44", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "U5_RST_N", "VREG_CP")
-two(S7, "C80", "1uF_10V_X7R", "TDK_C1005X7R1A105K050BB", C0402, "VREG_CP", "GND")
+two(S7, "C80", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VREG_CP", "GND")
 two(S7, "C81", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VREG_CP", "GND")
-two(S7, "C82", "1uF_10V_X7R", "TDK_C1005X7R1A105K050BB", C0402, "VBUS_USB", "GND", "REGIN")
+two(S7, "C82", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VBUS_USB", "GND", "REGIN")
 two(S7, "C83", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND", "VIO")
 two(S7, "R40", "0R", "Yageo_RC0402JR-070RL", R0402, "UART_CLI_TX", "UART_CLI_TX_U5", "U1 N5 -> U5 ECI RXD")
 two(S7, "R41", "0R", "Yageo_RC0402JR-070RL", R0402, "UART_CLI_RX_U5", "UART_CLI_RX", "U5 ECI TXD -> U1 N4")
@@ -255,7 +255,7 @@ two(S7, "R42", "0R", "Yageo_RC0402JR-070RL", R0402, "UART_DATA_TX", "UART_DATA_T
 
 # ---------------------------------------------------------------- sheet 8 clock/reset/boot/headers
 S8 = "8 Clock / reset / boot / indicators / headers / test points"
-add(S8, "Y1", "40.000MHz_CL8pF_ESR<=50R", "NDK_NX3225SA-40.000M-STD-CSR-1" + U,
+add(S8, "Y1", "40.000MHz_CL8pF_ESR<=50R", "NDK_CS14527-40M",
     "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", {"1": "CLKP", "2": "GND", "3": "CLKM", "4": "GND"})
 two(S8, "C71", "12pF_C0G_50V", "Murata_GRM1555C1H120JA01D", C0402, "CLKP", "GND")
 two(S8, "C72", "12pF_C0G_50V", "Murata_GRM1555C1H120JA01D", C0402, "CLKM", "GND")
@@ -523,7 +523,7 @@ def draw():
         "UART_DATA_TX U1->U5", fc="#fff", fs=8)
     wire(ax, [(12.2, 4.9), (13.6, 4.9)], "", S, arrow=False)
     wire(ax, [(17.0, 4.9), (23.0, 4.9), (23.0, 8.0), (23.4, 8.0)], "UART (N5, N4, F14[U])", S, ldx=0.2, fs=8)
-    box(ax, 18.4, 0.4, 3.0, 2.4, "Y1 40 MHz", "NX3225SA [U]\nC71, C72 12 pF\npins 1 CLKP 3 CLKM", fc="#eef", fs=8)
+    box(ax, 18.4, 0.4, 3.0, 2.4, "Y1 40 MHz", "CS14527-40M\nC71, C72 12 pF\npins 1 CLKP 3 CLKM", fc="#eef", fs=8)
     wire(ax, [(21.4, 1.6), (24.0, 1.6), (24.0, 5.2)], "CLKP / CLKM", S, ldx=0.2, fs=8)
     box(ax, 13.6, 0.4, 4.2, 2.6, "Reset", "R20 10k + C70 100n\nSW1 tactile, TP9\nPGOOD (U2.16) OD\n-> NRESET -> U1 R3",
         fc="#eef", fs=8)

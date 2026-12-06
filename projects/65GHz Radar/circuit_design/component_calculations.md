@@ -6,6 +6,7 @@ Revision **0.4 candidate** | Task **CD_009** (previous: CD_008, CD_007, CD_005, 
 
 | Rev | Section | Change |
 |---|---|---|
+| 0.4 (CD_011) | C-3.1 (new), C-5 note, C-8.1 (new) | RES_006 MPN adoption, no value change. L3/L4 kept IHLP1616ABERR47M1A (M11/MA1 not verified). Y1 = NDK CS14527-40M: CL, ESR, drive and temperature checked. C90/C91 DC-bias >= 3.0 uF at 1.8 V remains OPEN. |
 | 0.4 (CD_009) | C-11.3 (new), C-13, C-4.13 note | EM_005 option 2 adopted (user 2026-12-06): RX QWT 0.254 x 0.720 -> 0.380 x 0.800 mm (~36 ohm); Mode F nominal start 61.38 GHz with mandatory per-board CAL-1; SIM_005 constraints LC-3 (R100 + layout <= 20 mohm, C79 ESR <= 25 mohm) and LC-4 (no more Buck2 capacitance) |
 | 0.4 (CD_008) | C-4.13 (new), C-5, C-6 | SIM_004 F-1/F-2/F-3 option study: SNVSAW2B configuration limits (no slew/soft-start setting); **C79 100 uF polymer + R100 10 mohm** on VDD_1V2 (KS 1 1.2 V min 1.1352 -> 1.1730 V; Buck1 behavioural PM 12.5 -> >= 50.9 deg; Buck1 131.4 uF > 100 uF, PDN-3); **C44 + R99 33 mohm** fifth damped polymer on VDD_1V0_RF and **LC-1 0.5 mohm** (KS 1 J4 0.95469 -> 0.95612 V; Zout KS 10 10.7-13.0 mohm); start-up overshoot dispositioned against SWRS219F abs max 1.4 V with U1 in reset; new LC-2 (1.2 V path <= 1.0 mohm) |
 | 0.4 (CD_007) | C-4.12 (new), C-6 | PDN-7 (SIM_003 F-3/F-4/F-5/F-6): C42/C43 added; R95-R98 33 mohm series dampers on all four VDD_1V0_RF polymers; LC-1 0.7 mohm limit; R94 15 -> 10 mohm; R93/R94 MPNs; inrush shown to be a model artifact and checked against ILIM_FWD [V SNVSAW2B]; Zout KS 10 22.0 -> 13.2 mohm, KS 1 min 0.95026 -> 0.95527 V (designer LTspice) |
@@ -94,6 +95,14 @@ Datasheet ripple: 4 mVpp typ (PWM, ESR < 2 mohm, L = 0.47 uH, Vin 3.7 V, Vout 1 
 
 Inductor peak: I_pk = I_out + dI/2. Buck2: 2.0 + 0.22 = 2.22 A vs IHLP1616AB-1A Isat 6 A typ [V TI table] -> 37 %. Buck3: 0.85 + 0.31 = 1.16 A -> 19 %. Buck0/1 (DFE252012PD Isat 5.2 A): 1.25 A -> 24 %. All <= 80 % in normal operation.
 At current limit (fault), ILIM_FWD max Buck2 = 6.0 A [V] equals the IHLP typical Isat: **no margin at current limit** (TI's own table lists it, so accepted, flagged as minor L-1). DCR 21 mohm max: P = 2.0^2 x 0.021 = 84 mW.
+
+### C-3.1 L3/L4 ordering code (CD_011)
+
+DigiKey sells IHLP1616ABERR47M1A only as a 4,000-pc reel (RES_006). Cut-tape variants M11 and MA1 exist.
+Design needs (from C-3 above): L = 0.47 uH; normal-operation peak 2.22 A (Buck2), so Isat >= 2.22/0.8 = 2.8 A for the 80 % derating rule; DCR <= 21 mohm max (84 mW, the value used in C-3 and the PDN model); same IHLP-1616 land pattern; and Isat as close as possible to ILIM_FWD max 6.0 A (L-1).
+- M11: Isat 5.7 A (RES_006 distributor figure, not datasheet). Normal operation: 2.22/5.7 = 39 %, passes. At current limit it is 5 % below 6.0 A, so L-1 gets slightly worse (IHLP powder cores saturate softly, so the effect at ILIM is a further gradual L drop, not a hard collapse [E]). DCR and pad drawing: **not checked**.
+- MA1: no Isat/DCR figure available to this task.
+- **Decision: keep M1A** as the design part. The Vishay IHLP-1616AB-1A datasheet (https://www.vishay.com/docs/34252/ihlp1616ab1a.pdf) could not be opened in CD_011 (no web access), so neither alternate can be confirmed against DCR <= 21 mohm and the footprint. M11 is a **conditional alternate** for the prototype build: acceptable if the datasheet shows DCR max <= 21 mohm, L 0.47 uH +/-20 % and the same land pattern. Issue L-2 to research-engineer. Buying a reel or a DigiKey Digi-Reel of M1A also avoids the question.
 
 ## C-4 RF rail filters and the 1.0 V window - **rev 0.4 (CD_003)**
 
@@ -646,7 +655,7 @@ PDN-2 options: (a) Buck2 VSET 1.010-1.015 V via I2C (5 mV steps [V]); Vmax then 
 | **Rev 0.4:** C33 100 uF 6.3 V polymer, ESR <= 25 mohm (1.0 V only) | 1.03 V | 6.3 V | 16 % | OK |
 | **Rev 0.4 CD_004:** C52 100 uF 6.3 V polymer, ESR 25-40 mohm (1.8 V); C27 option as C33 | 1.84 V / 1.04 V | 6.3 V | 29 % / 17 % | OK |
 | **Rev 0.4 CD_008:** C44 (1.0 V) / C79 (1.2 V) 100 uF 6.3 V polymer | 1.03 V / 1.27 V | 6.3 V | 16 % / 20 % | OK |
-| **Rev 0.4:** C90/C91 4.7 uF 6.3 V X5R 0603 | 1.84 V | 6.3 V | 29 % | OK (effective C ~3.5 uF at 1.8 V [E], used in C-4.8) |
+| **Rev 0.4:** C90/C91 4.7 uF X5R 0603 (CD_011: GRM185R61C475KE11D, 16 V) | 1.84 V | 16 V | 12 % | OK. Effective C ~3.5 uF at 1.8 V [E] used in C-4.8; requirement **>= 3.0 uF at 1.8 V is NOT verified** (DC-bias curve not obtained, RES_006) |
 | 1 uF / 100 nF 0402 | 3.37 V | 6.3-16 V | <= 53 % | 3.3 V-rail 1 uF must be >= 10 V (C73, C76, C80-C83) |
 | C71/C72 12 pF C0G 50 V | 1.8 V | 50 V | < 4 % | OK |
 | C4 4.7 nF 250 V | shield, ESD | 250 V | n/a | OK |
@@ -686,6 +695,14 @@ PDN-2 options: (a) Buck2 VSET 1.010-1.015 V via I2C (5 mV steps [V]); Vmax then 
 ## C-8 Crystal load capacitors
 
 CL = Cf1 Cf2/(Cf1 + Cf2) + Cp [V SWRS219F Eq. 1]. CL = 8 pF (typ, range 5-12 [V]); Cp = 2-3 pF (stray + U1 pin) [E]. Cf1 = Cf2 = 2(CL - Cp) = 10-12 pF -> **12 pF C0G**. Check: 6 + 2.5 = 8.5 pF (inside 5-12 pF). Frequency pulling from a 0.5 pF CL error is a few ppm [E], well inside +/-200 ppm total [V]. ESR <= 50 ohm and drive 200 uW must be confirmed for the chosen ordering code [U].
+
+### C-8.1 Y1 = NDK CS14527-40M (CD_011)
+
+Spec STD-CSR-1 (read by RES_006): 40.000 MHz, CL 8 pF, ESR (Rr) 50 ohm max, drive level 200 uW max, operating -10 to +75 C.
+- Load: 12 pF in series with 12 pF = 6.0 pF; + Cp 2-3 pF [E] = 8.0-9.0 pF vs crystal CL 8 pF. Error 0 to +1 pF, pulling a few ppm [E], inside +/-200 ppm. C71/C72 stay 12 pF. If board measurement shows high, 10 pF is the fallback (5 + 3 = 8 pF).
+- ESR 50 ohm max = SWRS219F limit 50 ohm: meets, no margin.
+- Drive: crystal max 200 uW = U1 requirement: at limit (as already flagged in C-8).
+- Temperature: REQ-016 is 0 to +50 C ambient. Crystal range -10..+75 C gives 10 C below and 25 C above ambient. Y1 sits next to U1, which dissipates up to about 1.75 W (C-2, Table 7-4); the local board temperature must stay <= 75 C, i.e. <= 25 C rise at the crystal at 50 C ambient. **Not calculated or measured** (no board thermal model yet), so issue **Y1-T (minor)**: PCB/thermal check of board temperature at Y1, or select an extended-range (-40..+85 C) 8 pF part if the rise exceeds about 20 C.
 
 ## C-9 QSPI flash image fit (Q-3)
 

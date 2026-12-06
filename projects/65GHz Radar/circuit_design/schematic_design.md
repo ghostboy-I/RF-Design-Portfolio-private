@@ -6,6 +6,7 @@ Project: `projects/65GHz Radar/` | Revision: **0.4 candidate** | Task: **CD_009*
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.4 | CD_011 | **BOM MPN adoption from RES_006, no electrical value/net/refdes change:** C68/C77/C90/C91 -> **Murata GRM185R61C475KE11D** (GRM188R61C475KAAJD NRND); C73/C76/C80/C82 -> **Murata GRM155Z71A105KE01D**; C4 -> **KEMET C0603C472KARACAUTO**; C30-C32/C50/C51 -> **Murata GRM21BZ70J226ME44L** (the CD_010 TDK codes do not exist); **Y1 = NDK CS14527-40M** (CL 8 pF, ESR 50 ohm max, 200 uW max, -10..+75 C). L3/L4 **kept** IHLP1616ABERR47M1A (C-3.1). DC-bias of C90/C91 (>= 3.0 uF at 1.8 V) still **open, not verified**. | RES_006 |
 | 0.4 | CD_010 | **BOM MPN fixes only, no electrical value/net change:** C68/C77/C90/C91 GRM188R60J475KE19D / GRM188R61A475KE15D (obsolete) -> **Murata GRM188R61C475KAAJD** (4.7 uF X5R 0603, 16 V); C73/C76/C80/C82 -> **TDK C1005X7R1A105K050BB**; C4 -> **TDK C1608X7R2E472K080AA**; C30-C32/C50/C51 -> **TDK C2012X7R0J226M125AC**; GCM31CR71A226KE02 / GCM21BR71A106KE22 -> **...L** suffix; Y1 MPN still unresolved [U]; L3/L4/L5 kept with purchase route; alternates (not replacements) recorded in component_selection.csv. New codes not datasheet-verified (no web access): verify before order | RES_005 (user-authorised BOM fix) |
 | 0.4 | CD_009 | **RX6 quarter-wave transformer 0.254 x 0.720 mm -> 0.380 mm wide x 0.800 mm long (~36 ohm)**, between the 0.232 mm wide 50 ohm microstrip and the patch-1 edge, centred on the column axis; width tolerance +/-20 um (fab note FAB-QWT). Nothing else in the antennas changes. Mode F chirp start: nominal 61.38 GHz, set per board by CAL-1 (mandatory). New PCB constraints LC-3 (R100 + layout <= 20 mohm, C79 ESR <= 25 mohm) and LC-4 (no further Buck2 capacitance) | EM_005 option 2 (user-approved 2026-12-06); SIM_005 Buck1 PM 47.9 deg corner and inrush 96 % finding |
 | 0.4 | CD_008 | **NEW C79** (100 uF polymer, KEMET T520V107M006ATE015) + **R100** 10 mohm 1 % (Vishay WSL1206R0100FEA) in series, VDD_1V2 -> N_D79 -> GND next to C21. Buck1 total 131.4 uF nominal (> 100 uF, PDN-3 extended to Buck1). New layout constraint **LC-2** (C21 -> U1 1.2 V balls <= 1.0 mohm) | SIM_004 F-1 (KS 1 VDD_1V2 1.1352 V < 1.14 V); Buck1 behavioural PM 12.5 deg found in CD_008 (C-4.13.2) |
@@ -135,7 +136,7 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | D4 | 2-ch ESD, TI TPD2E2U06DRLR | USB_DP, USB_DM, GND | Connector-facing data ESD. |
 | C1 | 22 uF 10 V X7R 1206, Murata GCM31CR71A226KE02 | VIN_OR-GND | Bulk before the PTC. |
 | C2, C3 | 22 uF 10 V X7R 1206, GCM31CR71A226KE02 | VIN_5V-GND, near U2 | The "at least 22 uF common capacitance on the system power rail" required by SNVSAW2B 8.2.1.2 [V]. |
-| R3, C4 | 1 M 0402 / 4.7 nF 250 V 0603 | J1 shell -> GND | Shield bleed. |
+| R3, C4 | 1 M 0402 / 4.7 nF 250 V 0603 (KEMET C0603C472KARACAUTO) | J1 shell -> GND | Shield bleed. |
 | TP1, TP2, TP13 | Test points | VBUS_USB, VIN_5V, VIN_BARREL | TP13 added (CD_004) |
 
 ### 3.2 PMIC U2 LP87524JRNFRQ1 (sheet 2), pin numbers [V SNVSAW2B Pin Functions]
@@ -173,7 +174,7 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | Ref | Value / MPN | Connection | Notes |
 |---|---|---|---|
 | L1, L2 | 0.47 uH, Murata DFE252012PD-R47M (TI Table 53) [V value in TI table; Isat 5.2 A, DCR 27 mohm max] | SW_B0 -> VDD_3V3; SW_B1 -> VDD_1V2 | Isat 5.2 A > ILIM_FWD max 3.0 A |
-| L3, L4 | 0.47 uH, Vishay IHLP1616AB-1A series (TI Table 53) [V: 6 A typ, DCR 21 mohm max]; exact ordering code [U] | SW_B2 -> VB2_1V0; SW_B3 -> VB3_1V8 | Isat 6 A typ vs ILIM_FWD max 6.0 A (Buck2) / 5.4 A (Buck3): no margin on Buck2 at current limit, see C-3 |
+| L3, L4 | 0.47 uH, Vishay IHLP1616AB-1A series (TI Table 53) [V: 6 A typ, DCR 21 mohm max]; ordering code IHLP1616ABERR47M1A kept (CD_011, C-3.1; M11 = conditional alternate only) | SW_B2 -> VB2_1V0; SW_B3 -> VB3_1V8 | Isat 6 A typ vs ILIM_FWD max 6.0 A (Buck2) / 5.4 A (Buck3): no margin on Buck2 at current limit, see C-3 |
 | C10-C13 | 10 uF 10 V X7R 0805, Murata GCM21BR71A106KE22 (TI Table 54) | VIN_Bx-PGND | Required 10 uF per phase [V] |
 | C14, C15, C17, C18 | 100 nF 16 V X7R 0402 | VIN_Bx-PGND | HF [E] |
 | C16 | 1 uF 10 V X7R 0402 | VANA-AGND | [E] |
@@ -190,7 +191,7 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | Ref | Value / MPN | Connection | Purpose |
 |---|---|---|---|
 | L5 (was FB1) | **CD_005: Coilcraft XGL4020-400MEC, 40 nH +/-20 %, DCR 0.78 mohm max, Isat 16.7 A (10 %), Irms 35 A** [V via RES_004 excerpt; PDF check pending] (CD_004 spec was 33 nH, DCR <= 1.0 mohm; no 33 nH part exists, SIM_002 section 3 passes with 40 nH) | VB2_1V0 -> VDD_1V0_RF | 1.0 V filter. A power inductor holds its inductance at 2 A DC (a ferrite bead does not), so the 4 MHz attenuation is predictable. |
-| C30, C31, C32 | 22 uF 6.3 V X7R 0805, Murata GRM21BR70J226ME [U MPN suffix] | VDD_1V0_RF-GND, at the VIN_13RF1/2 and VOUT_PA groups | Filter C (unchanged; removing C32 costs about 5 dB of 4 MHz attenuation, C-4.2) |
+| C30, C31, C32 | 22 uF 6.3 V X7R 0805, Murata GRM21BZ70J226ME44L (CD_011; DC-bias open) | VDD_1V0_RF-GND, at the VIN_13RF1/2 and VOUT_PA groups | Filter C (unchanged; removing C32 costs about 5 dB of 4 MHz attenuation, C-4.2) |
 | C33 | 100 uF 6.3 V polymer tantalum, **KEMET T520V107M006ATE015** (ESR 15 mohm max [V listing via RES_004], 7343-20; alternate T520B107M006ATE015) (CD_005) | VDD_1V0_RF -> N_D33 (R97 to GND, CD_007), within 5 mm of the VIN_13RF1 group | Damping (C-4.4, C-4.12) |
 | C27 | 100 uF 6.3 V polymer as C33, **FITTED** (user decision 2026-12-03) | VDD_1V0_RF -> N_D27 (CD_007; was to GND) next to C33 | +5.4 mV low-side margin (SIM_002 S10) |
 | C42, C43 (CD_007) | 100 uF 6.3 V polymer, KEMET T520V107M006ATE015 (alt. T520B107M006ATE015) | VDD_1V0_RF -> N_D42 / N_D43, next to C27/C33 | Zout and KS 1 margin (C-4.12) |
@@ -207,21 +208,21 @@ J-variant defaults [V SNVSAW2B]: Buck0 3.3 V/1.5 A, Buck1 1.2 V/1.5 A, Buck2 1.0
 | C38-C41 | 100 nF 10 V X7R 0201/0402 | as C34-C37 | HF decoupling [E] |
 | L6 (was FB2) | **CD_005: Bourns SRP4021HMT-R15M, 150 nH +/-20 %, DCR 3.5 mohm max, Isat 22 A** [V Digi-Key via RES_004] | VB3_1V8 -> VDD_1V8_RF | 1.8 V filter |
 | R92 | **deleted (CD_004)**; damping by C52 | | |
-| C50, C51 | 22 uF 6.3 V X7R 0805 | VDD_1V8_RF-GND | Filter C |
+| C50, C51 | 22 uF 6.3 V X7R 0805, Murata GRM21BZ70J226ME44L | VDD_1V8_RF-GND | Filter C |
 | C52 | **100 uF 6.3 V polymer, ESR 25-40 mohm (restored, CD_004)**; CD_005: KEMET T520B107M006ATE040 (40 mohm max) [V listing via RES_004] | VDD_1V8_RF-GND, within 5 mm of the K5/F5 group | 1.8 V filter damper (Z0 33 mohm); peaking +2.7 to +3.9 dB, VCO min +24.5 mV at 1.800 V (C-4.0.2) |
 | C53-C56 | 1 uF 0402 X7R, one per 1.8 V ball group: K5, F5, R9, D15 | | [E] |
 | C57, C58 | 1 uF 0402 **DNP** (footprints only; fitting them changes the antiresonance near fsw and must be re-simulated) | | |
 | C59, C60 | 100 nF 0402 at K5 and F5 | | [E]. Rev 0.4: further 100 nF per ball are not fitted unless re-simulated |
 | FB3, FB4 | Ferrite bead 0603, Murata BLM18PG221SN1D (220 ohm at 100 MHz) [U ratings] | VDD_1V8_RF -> VDD_1V8_VCO; VDD_1V8_RF -> VDD_1V8_CLK | VCO / CLK isolation |
 | C61, C62 | 1 uF + 100 nF 0402 | VDD_1V8_VCO (B12) | |
-| C90, R90 | 4.7 uF 6.3 V X5R 0603 + 0.68 ohm 1 % 0402 in series (C90 to VDD_1V8_VCO, R90 to GND, mid-node N_DVCO) | VDD_1V8_VCO | F-3 R-C damper (C-4.8) |
+| C90, R90 | 4.7 uF X5R 0603 Murata GRM185R61C475KE11D (16 V; must hold >= 3.0 uF at 1.8 V, DC-bias OPEN) + 0.68 ohm 1 % 0402 in series (C90 to VDD_1V8_VCO, R90 to GND, mid-node N_DVCO) | VDD_1V8_VCO | F-3 R-C damper (C-4.8) |
 | C63, C64 | 1 uF + 100 nF 0402 | VDD_1V8_CLK (B11) | |
 | C91, R91 | 4.7 uF + 0.68 ohm as C90/R90 (mid-node N_DCLK) | VDD_1V8_CLK | F-3 R-C damper |
 | C65, C66 | 1 uF 0402 X7R [U value: from ISK design] | VOUT_14APLL (A10), VOUT_14SYNTH (B13) to GND | Internal LDO outputs; no external load |
 | C67 | 1 uF 0402 X7R [U: confirm a capacitor is used on VBGAP in the TI reference] | VBGAP (B10)-GND | |
-| C68, C69 | 4.7 uF 0603 + 100 nF 0402, set 1 near H15/G15 | VDD_1V2-GND | [E] |
-| C77, C78 (CD_008 renumber; were the second C68/C69 set) | 4.7 uF 0603 + 100 nF 0402, set 2 near N11/P14/P15/R6 | VDD_1V2-GND | [E] |
-| C73, C74 | 1 uF + 100 nF 0402 at R10 and F15 | VDD_3V3-GND (VIOIN) | [E] |
+| C68, C69 | 4.7 uF 0603 (GRM185R61C475KE11D) + 100 nF 0402, set 1 near H15/G15 | VDD_1V2-GND | [E] |
+| C77, C78 (CD_008 renumber; were the second C68/C69 set) | 4.7 uF 0603 (GRM185R61C475KE11D) + 100 nF 0402, set 2 near N11/P14/P15/R6 | VDD_1V2-GND | [E] |
+| C73, C74 | 1 uF (GRM155Z71A105KE01D) + 100 nF 0402 at R10 and F15 | VDD_3V3-GND (VIOIN) | [E] |
 
 **Rev 0.4 CD_008 PDN-3 status:** Buck2 = 636.4 + C44 100 = **736.4 uF nominal**; **Buck1 = 22 + 2 x 4.7 + C79 100 = 131.4 uF nominal (new deviation from the 100 uF COUT-TOTAL, SNVSAW2B 6.5)**; Buck3 303.8 uF. TI E2E (C-4.10.1) must quote all three.
 
@@ -351,7 +352,7 @@ Note: VIO from VDD_3V3 leaves the CP2105 UART pins unpowered until Buck0 is up (
 
 | Ref | Part | Connection |
 |---|---|---|
-| Y1 | 40.000 MHz crystal, 3.2 x 2.5 mm, CL 8 pF, ESR <= 50 ohm, total tolerance well inside +/-200 ppm, drive >= 200 uW; candidate NDK NX3225SA-40.000M-STD-CSR-1 [U: CL/ESR of this ordering code must be confirmed against SWRS219F Table 7-5] | pin 1 CLKP, pin 3 CLKM, pins 2/4 GND |
+| Y1 | 40.000 MHz crystal, 3.2 x 2.5 mm, CL 8 pF, ESR <= 50 ohm, total tolerance well inside +/-200 ppm, drive >= 200 uW; **NDK CS14527-40M** (CD_011/RES_006, spec STD-CSR-1: CL 8 pF, ESR 50 ohm max, drive 200 uW max, -10..+75 C; = NX3225SA-40.000M-STD-CSR-1) | pin 1 CLKP, pin 3 CLKM, pins 2/4 GND |
 | C71, C72 | 12 pF C0G 50 V 0402 (Murata GRM1555C1H120JA01D) | CLKP-GND, CLKM-GND (C-8) |
 | R20 | 10 k 0402 | VDD_3V3 -> NRESET |
 | C70 | 100 nF X7R 0402 | NRESET-GND |
