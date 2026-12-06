@@ -1,0 +1,70 @@
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.277_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 19367635 | runtime 2932
+ fmin 61.925 S11min -17.7 | N_ADC -6.70 F_ADC -11.39 N_ramp -6.34 F_ramp -11.14 | F(start 61.10/61.13/61.55) ['-14.91', '-15.44', '-11.39']
+ Mode F start window: 60.48-61.70 | Mode N start window: 60.75-61.38
+ Gmax 12.28 @62.40 G62 12.24 squint N_ADC (-3.0, 0.0) F_ADC (-2.0, -1.0) dGbs N 0.19 F 0.06
+
+## em004_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 19514545 | runtime 3514
+ fmin 62.050 S11min -16.3 | N_ADC -6.60 F_ADC -11.64 N_ramp -6.24 F_ramp -11.37 | F(start 61.10/61.13/61.55) ['-12.01', '-12.51', '-11.64']
+ Mode F start window: 60.86-61.70 | Mode N start window: 60.75-61.38
+ Gmax 12.37 @62.20 G62 12.37 squint N_ADC (0.0, 2.0) F_ADC (1.0, 1.0) dGbs N 0.15 F 0.04
+
+## em004_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 23127369 | runtime 5468
+ fmin 61.725 S11min -33.2 | N_ADC -5.24 F_ADC -7.76 N_ramp -5.13 F_ramp -7.59 | F(start 61.10/61.13/61.55) ['-13.07', '-12.61', '-7.76']
+ Mode F start window: 60.68-61.30 | Mode N start window: 60.75-61.38
+ Gmax 13.62 @62.20 G62 13.60 squint N_ADC (0.0, 3.0) F_ADC (1.0, 1.0) dGbs N 0.27 F 0.06
+
+## em005_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.0847_er3.48_nf | cells 19514545 | runtime 4776
+ fmin 62.475 S11min -19.1 | N_ADC -6.27 F_ADC -11.08 N_ramp -3.81 F_ramp -6.72 | F(start 61.10/61.13/61.55) ['-6.72', '-7.06', '-11.08']
+ Mode F start window: 61.46-62.00 | Mode N start window: 60.75-61.38
+ Gmax 12.28 @62.40 G62 12.22 squint N_ADC (0.0, 2.0) F_ADC (1.0, 1.0) dGbs N 0.12 F 0.04
+
+## em005_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.0893_er3.48_nf | cells 19514545 | runtime 5480
+ fmin 62.375 S11min -18.3 | N_ADC -7.41 F_ADC -12.94 N_ramp -4.45 F_ramp -7.94 | F(start 61.10/61.13/61.55) ['-7.94', '-8.34', '-12.94']
+ Mode F start window: 61.33-61.93 | Mode N start window: 60.75-61.38
+ Gmax 12.31 @62.40 G62 12.28 squint N_ADC (0.0, 2.0) F_ADC (1.0, 1.0) dGbs N 0.13 F 0.04
+
+## em005_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.1147_er3.48_nf | cells 19044315 | runtime 5964
+ fmin 61.600 S11min -14.9 | N_ADC -6.13 F_ADC -9.24 N_ramp -5.88 F_ramp -9.09 | F(start 61.10/61.13/61.55) ['-12.33', '-12.15', '-9.24']
+ Mode F start window: 60.23-61.43 | Mode N start window: 60.75-61.38
+ Gmax 12.42 @61.80 G62 12.41 squint N_ADC (0.0, 3.0) F_ADC (1.0, 1.0) dGbs N 0.18 F 0.05
+
+## em005_N4_qwt_L1252-1239-1227-1214_W1.605_ws0.059_ls1.357_q0.292x1.154-0.085x1.376_m2.00_gcpw_pec_h0.1193_er3.48_nf | cells 19044315 | runtime 5103
+ fmin 61.375 S11min -14.8 | N_ADC -6.03 F_ADC -8.65 N_ramp -5.81 F_ramp -8.53 | F(start 61.10/61.13/61.55) ['-11.21', '-11.06', '-8.65']
+ Mode F start window: 60.00-61.30 | Mode N start window: 60.75-61.38
+ Gmax 12.43 @61.80 G62 12.42 squint N_ADC (0.0, 3.0) F_ADC (1.0, 2.0) dGbs N 0.19 F 0.05
+
+## em005_N6_qwt_L1257-1245-1232-1220-1207-1195_W1.605_ws0.059_ls1.357_q0.254x0.720-0.000x0.000_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 23030093 | runtime 6318
+ fmin 62.275 S11min -41.3 | N_ADC -7.89 F_ADC -16.34 N_ramp -4.44 F_ramp -8.59 | F(start 61.10/61.13/61.55) ['-8.59', '-9.11', '-16.34']
+ Mode F start window: 61.21-61.93 | Mode N start window: 60.75-61.38
+ Gmax 13.65 @62.59 G62 13.51 squint N_ADC (0.0, 2.0) F_ADC (0.0, 1.0) dGbs N 0.19 F 0.05
+
+## em005_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.380x0.800-0.000x0.000_m2.00_gcpw_pec_h0.0847_er3.48_nf | cells 23334205 | runtime 9382
+ fmin 62.800 S11min -24.4 | N_ADC -5.36 F_ADC -7.79 N_ramp -4.68 F_ramp -5.56 | F(start 61.10/61.13/61.55) ['-5.56', '-5.72', '-7.79']
+ Mode F start window: 61.78-62.33 | Mode N start window: 60.75-61.38
+ Gmax 13.53 @62.59 G62 13.40 squint N_ADC (0.0, 2.0) F_ADC (1.0, 1.0) dGbs N 0.23 F 0.07
+
+## em005_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.380x0.800-0.000x0.000_m2.00_gcpw_pec_h0.0893_er3.48_nf | cells 23334205 | runtime 12818
+ fmin 62.700 S11min -21.5 | N_ADC -6.41 F_ADC -9.39 N_ramp -5.41 F_ramp -6.67 | F(start 61.10/61.13/61.55) ['-6.67', '-6.87', '-9.39']
+ Mode F start window: 61.61-62.25 | Mode N start window: 60.75-61.38
+ Gmax 13.54 @62.40 G62 13.46 squint N_ADC (0.0, 3.0) F_ADC (1.0, 1.0) dGbs N 0.24 F 0.07
+
+## em005_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.380x0.800-0.000x0.000_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 23334205 | runtime 7665
+ fmin 62.300 S11min -16.9 | N_ADC -8.61 F_ADC -14.79 N_ramp -7.84 F_ramp -10.88 | F(start 61.10/61.13/61.55) ['-10.88', '-11.22', '-14.79']
+ Mode F start window: 60.96-62.00 | Mode N start window: 60.75-61.38
+ Gmax 13.56 @62.20 G62 13.54 squint N_ADC (0.0, 3.0) F_ADC (1.0, 1.0) dGbs N 0.28 F 0.07
+
+## em005_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.380x0.800-0.000x0.000_m2.00_gcpw_pec_h0.1147_er3.48_nf | cells 22771935 | runtime 4385
+ fmin 61.625 S11min -16.5 | N_ADC -7.31 F_ADC -10.23 N_ramp -7.11 F_ramp -10.07 | F(start 61.10/61.13/61.55) ['-13.64', '-13.43', '-10.23']
+ Mode F start window: 60.00-61.58 | Mode N start window: 60.75-61.38
+ Gmax 13.55 @62.00 G62 13.55 squint N_ADC (0.0, 3.0) F_ADC (1.0, 1.0) dGbs N 0.30 F 0.07
+
+## em005_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.380x0.800-0.000x0.000_m2.00_gcpw_pec_h0.1193_er3.48_nf | cells 22771935 | runtime 6380
+ fmin 61.350 S11min -17.7 | N_ADC -6.97 F_ADC -9.17 N_ramp -6.84 F_ramp -9.05 | F(start 61.10/61.13/61.55) ['-12.06', '-11.87', '-9.17']
+ Mode F start window: 60.00-61.38 | Mode N start window: 60.75-61.38
+ Gmax 13.54 @62.00 G62 13.54 squint N_ADC (0.0, 3.0) F_ADC (1.0, 1.0) dGbs N 0.31 F 0.07
+
+## em005_N6_qwt_L1269-1257-1244-1232-1219-1207_W1.605_ws0.059_ls1.357_q0.400x0.860-0.000x0.000_m2.00_gcpw_pec_h0.1020_er3.48_nf | cells 23517054 | runtime 10485
+ fmin 62.350 S11min -19.9 | N_ADC -8.29 F_ADC -14.71 N_ramp -7.19 F_ramp -9.94 | F(start 61.10/61.13/61.55) ['-9.94', '-10.30', '-14.71']
+ Mode F start window: 61.11-62.00 | Mode N start window: 60.75-61.38
+ Gmax 13.53 @62.20 G62 13.51 squint N_ADC (0.0, 3.0) F_ADC (1.0, 1.0) dGbs N 0.27 F 0.07

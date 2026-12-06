@@ -169,7 +169,7 @@
     {
       "id": "EM-7",
       "severity": "major",
-      "description": "EM_004 (x2.0 mesh of record; x1.5 not converged, EM_003 x1.5 conclusions withdrawn): RX Mode F S11 -7.76 dB over F_ADC at 61.55 GHz start FAIL; both arrays pass for Mode F chirp start 60.86-61.30 GHz. Decide: move start (user) or RX QWT retune at x2.0. Substrate-h corners need rerun at x2.0.",
+      "description": "EM_005 (x2.0): recommend RX QWT 0.254x0.720 -> 0.380x0.800 mm (width +-20 um): RX F_ADC -14.8 dB at 61.55 start, common Mode F window 60.96-61.70 GHz at h 0.102. Across h corners no single fixed start passes (TX window shifts ~1.2 GHz) -> per-board Mode F start calibration mandatory (REQ-001a). Awaiting user approval; then circuit-designer applies.",
       "owner": "user"
     },
     {

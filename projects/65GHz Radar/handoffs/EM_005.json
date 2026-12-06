@@ -1,0 +1,27 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "EM_005",
+  "revision": "0.4",
+  "status": "completed",
+  "simulator": "openEMS 0.37.0.post1.dev87+gccb44721f (FDTD), mesh x2.0 only (RX6 22.8-23.5 M cells, TX4 19.0-19.5 M), PEC, lossless er 3.48, PML_8; end criterion -50 dB reached in all 11 runs (-50.10 to -50.80 dB)",
+  "artifacts": [
+    "openems/em005_results.md",
+    "openems/em005_feed.py", "openems/em005_summary.py", "openems/em005_plots.py", "openems/em005_q.sh", "openems/em005_queue1.txt", "openems/em005_queue2.txt", "openems/em005_queue3.txt", "openems/em005_queue4.txt",
+    "openems/results/em005_*", "openems/results/em005_summary.txt",
+    "openems/plots/em005_options_S11.png", "openems/plots/em005_e_h_corners_S11.png", "openems/plots/em005_e_start_windows.png", "openems/plots/em005_*",
+    "openems/logs/e5_*.log", "openems/logs/em005_queue.log"
+  ],
+  "findings": [
+    {"severity": "major", "description": "Recommended fix for REQ-001a Mode F: RX6 QWT 0.254x0.720 -> 0.380x0.800 mm (about 36 ohm). x2.0 h 0.102: RX F_ADC -14.79 dB at the 61.55 GHz start (was -7.76), N_ADC -8.61, F_ramp -10.88, squint +0..+3 deg, G62 13.54 dBi. Common RX+TX Mode F start window 60.96-61.70 GHz (best 61.38, 3.3 dB margin). Geometry change for circuit-designer"},
+    {"severity": "major", "description": "Substrate-h corners at x2.0 (h 0.0847-0.1193): no single Mode F start passes at all corners (common windows 61.78-62.00 at h 0.0847 to 60.00-61.30 at h 0.1193; TX also limits). At a fixed 61.55 start the RX fails at h 0.0847/0.0893/0.1193 and the TX at 0.1147/0.1193. With per-board start calibration (REQ-001a) every corner passes with >= 1.6 dB margin; best starts 60.63-61.88 GHz"},
+    {"severity": "minor", "description": "Option 1 (chirp start only, no geometry change): common window 60.86-61.30 GHz, best start 61.13 GHz, 2.5 dB margin at nominal h; narrowest option"},
+    {"severity": "minor", "description": "Option 3 (all RX patches -12 um): F_ADC -16.34 dB, but window 61.21-61.93 (0.72 GHz), N_ramp -4.44 dB, single run; not recommended"},
+    {"severity": "minor", "description": "QWT width sensitivity (analytic): +/-20 um width costs up to 1.7 dB in F_ADC; length +/-20 um <= 0.2 dB"},
+    {"severity": "info", "description": "Not modelled: roughness, tan d, solder mask, radome, BGA transition, column coupling, er tolerance. x2.0 in-band S11 uncertainty about 1-2 dB (EM_004-f), comparable to the thinnest corner margin (1.6 dB)"}
+  ],
+  "requirements_verified": ["REQ-001a (conditional: with RX QWT 0.380x0.800 and per-board Mode F start calibration; simulation only)", "REQ-018"],
+  "requirements_failed": ["REQ-001a with CD_005 RX geometry at the fixed 61.55 GHz Mode F start"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}
