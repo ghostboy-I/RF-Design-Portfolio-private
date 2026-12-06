@@ -1,0 +1,18 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_010",
+  "revision": "0.4",
+  "status": "requires_review",
+  "artifacts": ["circuit_design/component_selection.csv", "circuit_design/schematic_design.md", "circuit_design/gen_topology.py", "circuit_design/system_topology.net", "handoffs/CD_010.json"],
+  "findings": [
+    {"severity": "major", "description": "Y1 orderable MPN still unresolved: no web access in CD_010 to verify a 40 MHz CL 8 pF ESR<=50 ohm 3225 code (C-8)"},
+    {"severity": "major", "description": "Replacement MPNs (GRM188R61C475KAAJD, C1005X7R1A105K050BB, C1608X7R2E472K080AA, C2012X7R0J226M125AC) chosen from part-number decoding, not opened datasheets; existence/stock and DC-bias (C90/C91 >= 3.0 uF at 1.8 V) must be verified before order"},
+    {"severity": "minor", "description": "L3/L4 and L5 kept (no verified equivalent); purchase via DigiKey Digi-Reel/Mouser cut tape and Coilcraft direct/samples"},
+    {"severity": "minor", "description": "No drop-in alternates for LP87524J, CP2105, DFE252012PD, T520B ATE040; SMF5.0A second sources Vishay/onsemi listed [U]"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "research-engineer",
+  "human_approval_required": false
+}
