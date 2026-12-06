@@ -23,3 +23,5 @@
 | 2026-12-04 | CD_005: PDN-6 L5 = XGL4020-400MEC 40 nH; L6 = SRP4021HMT-R15M; absolute Zout targets 16.7 mohm (1.0 V) / 90 mohm (1.8 V) with time-domain escape rule; Table 7-2 applied to asynchronous ripple only, chirp-synchronous lines judged by S12 ratios (reason: 1.0 V chirp line about 1.6 mVrms vs 7 uVrms, unachievable by any design) | Designer |
 
 | 2026-12-04 | User decisions on CD_005 | (1) Approve the PDN-4 dampers: Buck2 436.4 µF, Buck3 303.8 µF. (2) PDN-5 (KS1 min 0.9485 V) accepted; close by TI loop data or a first-board scope test (≥0.955 V). (3) TX squint target accepted: ±5° over the Mode F ADC band, broadside gain within 1.5 dB of peak over the Mode N ADC band; TX keeps the 2-section feed. | User |
+
+| 2026-12-06 | CD_008 user decisions | (1) Accept Buck1 131.4 µF and Buck2 736.4 µF output capacitance (above TI 100 µF/buck, PDN-3) until TI E2E answer. (2) Start-up criterion for VDD_1V0_RF: ≤1.12 V before NRESET release (80 % of IWR6843 1.4 V abs max, SWRS219F 7.1), ≤1.05 V after. (3) −2 % set-point KS1 case (0.9357 V) stays under PDN-5: close by TI loop data or first-board scope test. | User |

@@ -175,7 +175,7 @@
     {
       "id": "PDN-8",
       "severity": "major",
-      "description": "CD_008 fixes (quick runs, unverified): VDD_1V2 C79 100uF+R100 10 mOhm -> KS1 1.1730 V (Buck1 PM 12.5-17.6 deg found, now >=50.9); VDD_1V0_RF C44+R99 33 mOhm, LC-1 0.5 mOhm -> KS1 0.95612 V; start-up overshoot 1.0615 V before NRESET dispositioned vs IWR6843 abs max 1.4 V (criterion <=1.12 V before / <=1.05 V after NRESET) - USER DECISION. Buck1 131.4 uF, Buck2 736.4 uF (PDN-3) - USER DECISION. Awaiting SIM_005.",
+      "description": "CD_008 fixes (quick runs, unverified): VDD_1V2 C79 100uF+R100 10 mOhm -> KS1 1.1730 V (Buck1 PM 12.5-17.6 deg found, now >=50.9); VDD_1V0_RF C44+R99 33 mOhm, LC-1 0.5 mOhm -> KS1 0.95612 V; start-up overshoot 1.0615 V before NRESET dispositioned vs IWR6843 abs max 1.4 V (criterion <=1.12 V before / <=1.05 V after NRESET) - USER APPROVED 2026-12-06. Buck1 131.4 uF, Buck2 736.4 uF (PDN-3) - USER APPROVED 2026-12-06. Awaiting SIM_005. USER APPROVED 2026-12-06: Buck1 131.4 uF / Buck2 736.4 uF pending TI E2E; start-up criterion <=1.12 V before NRESET, <=1.05 V after; -2% set-point KS1 case stays under PDN-5 (TI loop data or first-board test).",
       "owner": "circuit-designer"
     }
   ],
