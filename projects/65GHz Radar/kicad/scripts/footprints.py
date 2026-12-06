@@ -1,0 +1,164 @@
+"""PCB_001 footprint assignment + generator for project footprints (kicad/library/radar65.pretty).
+Every assignment carries a verification status and source. Antenna geometry: CD_009 / EM_005 (mm)."""
+from pathlib import Path
+import netparse as NP
+SYS = "/usr/share/kicad/footprints"
+LIBDIR = NP.PRJ / "kicad" / "library" / "radar65.pretty"
+
+# ----------------------------------------------------------------- antenna geometry of record
+GCPW_W, GCPW_GAP, GCPW_GW = 0.218, 0.100, 0.8          # EM-0 / emlib.gcpw_feed
+FENCE_D, FENCE_OFF, FENCE_PITCH = 0.100, 0.100, 0.300   # via d, offset from gap edge, pitch (emlib)
+MSL_W, MSL_L = 0.232, 0.150
+PATCH_W, WS, LS = 1.605, 0.059, 1.357
+RX_L = [1.269, 1.257, 1.244, 1.232, 1.219, 1.207]
+RX_FEED = [(0.380, 0.800)]                               # CD_009 QWT (FAB-QWT +/-20 um)
+TX_L = [1.252, 1.239, 1.227, 1.214]
+TX_FEED = [(0.292, 1.154), (0.085, 1.376)]               # CD_005 2-section (unchanged)
+
+def column(Ls, feed):
+    """list of (w, y0, y1) copper rectangles, origin = end of GCPW (feed reference), column towards -y"""
+    r, y = [(MSL_W, 0.0, -MSL_L)], -MSL_L
+    for w, l in feed: r.append((w, y, y - l)); y -= l
+    for k, L in enumerate(Ls):
+        r.append((PATCH_W, y, y - L)); y -= L
+        if k < len(Ls) - 1: r.append((WS, y, y - LS)); y -= LS
+    return r, -y
+
+# ----------------------------------------------------------------- assignment table
+# ref-pattern -> (footprint, status, source)
+V, UV = "VERIFIED", "UNVERIFIED"
+def std(lib, name): return f"{lib}:{name}"
+FP_ASSIGN = {}
+def _assign():
+    comps, _ = NP.parse()
+    for c in comps:
+        cand = c["fp_candidate"]; ref = c["ref"]
+        lib, _, name = cand.partition(":")
+        st, src = V, "KiCad 10.0.8 library, IPC-7351 nominal; size code matches MPN package"
+        if ref == "U1":
+            fp, st, src = "radar65:TI_ABL0161_FCBGA-161_10.4x10.4mm_P0.65mm", V, "TI SWRS219F rev F p.79-80 ABL0161B: 161 balls, 0.65 pitch, land 0.32 mm NSMD (preferred), mask +0.05; ball map from sec 6.2"
+        elif ref == "U2":
+            fp, st, src = "radar65:Texas_RNF0026C_VQFN-HR-26_4x4.5mm_P0.5mm", V, "TI SNVSAW2B p.73 RNF0026C example board layout 4223207/B (netlist candidate said RNF0026A; datasheet drawing is RNF0026C)"
+        elif ref == "U3":
+            fp, st, src = std("Package_SON", "Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm"), UV, "Macronix MX25R1635F datasheet not accessible (download blocked); generic 3x2 USON-8 0.5 mm used as CANDIDATE; pin order [U] per netlist"
+        elif ref == "U5":
+            fp, st, src = std("Package_DFN_QFN", "QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm"), UV, "CP2105 datasheet not accessible; QFN-24 4x4 0.5 mm candidate, EP size [U]; symbol pins are NAMES ONLY (no numbers in netlist) -> pads not connected (CP-1 BLOCKER)"
+        elif name == "L_Murata_DFE252012F":
+            fp, st, src = "radar65:L_Murata_DFE252012F_2.5x2.0mm", UV, "not in KiCad lib; Murata datasheet not accessible; body 2.5x2.0 (1008) generic land 0.9x2.2 @ +/-1.0 mm [U]"
+        elif name == "L_Coilcraft_XGL4020":
+            fp, st, src = "radar65:L_Coilcraft_XGL4020_4.0x4.0mm", UV, "not in KiCad lib; Coilcraft datasheet not accessible (download blocked); land 1.2x3.4 @ +/-1.55 mm [U]"
+        elif name == "L_Bourns_SRP4020TA":
+            fp, st, src = "radar65:L_Bourns_SRP4020TA_4.45x4.06mm", UV, "land from Bourns SRP4020TA datasheet Recommended Layout (5.2 overall, 2.4 pad height, 2.2 gap -> 1.5x2.4 @ +/-1.85). MPN is SRP4021HMT-R15M (different series): land not confirmed -> PARTS-1"
+        elif name == "TestPoint_Keystone_5015_Micro-Minature":
+            fp, src = std("TestPoint", "TestPoint_Keystone_5015_Micro_Mini"), "KiCad 10 library name of the netlist candidate (renamed in KiCad 10, same part 5015)"
+        elif ref == "J2":
+            fp, st, src = cand, UV, "netlist candidate is the PJ-102AH land; part is CUI PJ-202AH -> land/pin pitch must be checked against the PJ-202AH drawing (PARTS-1)"
+        elif ref == "SW1":
+            fp, st, src = cand, UV, "KiCad PTS810 land has paired pads 1/1 and 2/2; netlist pins 1,2 -> pad 1 and 3,4 -> pad 2 (pin numbers [U] in netlist)"
+        elif ref.startswith("ANT_RX"):
+            fp, st, src = "radar65:ANT_RX6_CD009", V, "CD_009 / EM_005 table: MSL 0.232x0.150, QWT 0.380x0.800, patches 1.269..1.207 x W1.605, ws 0.059 ls 1.357"
+        elif ref.startswith("ANT_TX"):
+            fp, st, src = "radar65:ANT_TX4_CD005", V, "CD_005 table (unchanged in CD_009): MSL 0.232x0.150, S1 0.292x1.154, S2 0.085x1.376, patches 1.252..1.214 x W1.605"
+        elif ref == "CPN1":
+            fp, st, src = "radar65:CPN_RX6_GSG", V, "copy of ANT_RX6_CD009 + GCPW of the RF_RX1 feed length + GSG 250 um probe launch [E]"
+        elif ref in ("CPN2", "CPN3"):
+            fp, st, src = f"radar65:CPN_THRU_GSG_{11 if ref=='CPN2' else 21}mm", V, "GCPW 0.218/0.100 thru, L_T = 2x0.5 launch + 10 mm (CPN2), +10 mm (CPN3); net-tie P1-P2"
+        else:
+            fp = cand
+            chip = name.startswith(("R_0402", "R_1206", "C_0402", "C_0603", "C_0805", "C_1206", "L_0603", "LED_0603", "CP_EIA", "Fuse_1812"))
+            st = "LIB-STD" if chip else "LIB-UNCHECKED"
+            src = "KiCad 10.0.8 library, IPC-7351 nominal for the EIA size code of the MPN" if chip else "KiCad 10.0.8 library land; manufacturer drawing not opened in PCB_001"
+            if ref == "D4": st, src = "PINS-VERIFIED", "KiCad SOT-553 land (DRL = SOT-5X3); pin map IO1=3 IO2=5 GND=4 NC=1,2 from TI TPD2E2U06 Pin Functions"
+            if not Path(f"{SYS}/{lib}.pretty/{name}.kicad_mod").exists():
+                raise SystemExit(f"missing footprint {cand} for {ref}")
+        FP_ASSIGN[ref] = (fp, st, src)
+_assign()
+
+# ----------------------------------------------------------------- footprint writer
+def fpfile(name, descr, pads, graphics, attr="smd", extra=""):
+    t = [f'(footprint "{name}" (version 20241229) (generator "pcb001_footprints") (layer "F.Cu")',
+         f'(descr "{descr}")', f'(attr {attr})', extra,
+         '(property "Reference" "REF**" (at 0 -1 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))',
+         f'(property "Value" "{name}" (at 0 1 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))']
+    t += graphics + pads + [')']
+    (LIBDIR / f"{name}.kicad_mod").write_text("\n".join(t) + "\n")
+
+def rpad(num, x, y, w, h, layers='"F.Cu" "F.Mask" "F.Paste"', shape="rect", extra=""):
+    return f'(pad "{num}" smd {shape} (at {x:.4f} {y:.4f}) (size {w:.4f} {h:.4f}) (layers {layers}){extra})'
+
+def crt(x0, y0, x1, y1, layer="F.CrtYd", w=0.05, fill="no"):
+    return f'(fp_rect (start {x0:.3f} {y0:.3f}) (end {x1:.3f} {y1:.3f}) (stroke (width {w}) (type solid)) (fill {fill}) (layer "{layer}"))'
+
+def build_all():
+    LIBDIR.mkdir(parents=True, exist_ok=True)
+    rows = "ABCDEFGHJKLMNPR"
+    balls = [l.strip() for l in open(Path(__file__).with_name("iwr6843_abl0161_balls.txt")) if l.strip() and not l.startswith("#")]
+    pads = []
+    for b in balls:
+        i, c = rows.index(b[0]), int(b[1:])
+        pads.append(f'(pad "{b}" smd circle (at {(c-8)*0.65:.3f} {(i-7)*0.65:.3f}) (size 0.32 0.32) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.05))')
+    g = [crt(-5.45, -5.45, 5.45, 5.45), crt(-5.2, -5.2, 5.2, 5.2, "F.Fab", 0.1),
+         '(fp_line (start -5.3 -4.3) (end -5.3 -5.3) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))',
+         '(fp_line (start -5.3 -5.3) (end -4.3 -5.3) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))',
+         '(fp_circle (center -5.6 -5.6) (end -5.5 -5.6) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))']
+    fpfile("TI_ABL0161_FCBGA-161_10.4x10.4mm_P0.65mm", "TI IWR6843 ABL0161B FCBGA, 161 balls, 0.65 mm, 0.32 mm NSMD land (SWRS219F p.80). A1 top-left.", pads, g)
+    # LP87524J RNF0026C (SNVSAW2B p.73). Pin 1 top-left; 1-8 left (top->bottom), 9-13 bottom, 14-21 right (bottom->top), 22-26 top (right->left)
+    p = []
+    for k, n in enumerate(range(2, 8)):            # left small pads
+        p.append(rpad(n, -1.9, -1.25 + k*0.5, 0.6, 0.25, extra=" (roundrect_rratio 0.2)", shape="roundrect"))
+    for k, n in enumerate(range(15, 21)):          # right small pads bottom->top
+        p.append(rpad(n, 1.9, 1.25 - k*0.5, 0.6, 0.25, extra=" (roundrect_rratio 0.2)", shape="roundrect"))
+    yc = (0.66 + 2.48) / 2
+    for k, n in enumerate([9, 10, 11, 12, 13]):
+        p.append(rpad(n, -1.0 + k*0.5, yc, 0.25, 1.82))
+    for k, n in enumerate([26, 25, 24, 23, 22]):
+        p.append(rpad(n, -1.0 + k*0.5, -yc, 0.25, 1.82))
+    # L-shaped corner pads: vertical bar 0.35 x 0.825 + horizontal 0.775 x 0.4 (outer)
+    for n, sx, sy in [(1, -1, -1), (21, 1, -1), (8, -1, 1), (14, 1, 1)]:
+        p.append(rpad(n, sx*1.62, sy*2.135, 0.35, 0.87))
+        p.append(rpad(n, sx*1.82, sy*1.90, 0.775, 0.40))
+    p.append(rpad("EP", 0, 0, 2.24, 0.66))
+    for x in (-0.87, 0.0, 0.87):
+        p.append(f'(pad "EP" thru_hole circle (at {x:.3f} 0) (size 0.4 0.4) (drill 0.2) (layers "*.Cu"))')
+    g = [crt(-2.5, -2.85, 2.5, 2.85), crt(-2.0, -2.25, 2.0, 2.25, "F.Fab", 0.1),
+         '(fp_circle (center -2.45 -2.55) (end -2.35 -2.55) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))']
+    fpfile("Texas_RNF0026C_VQFN-HR-26_4x4.5mm_P0.5mm", "TI RNF0026C VQFN-HR-26 4.0x4.5 mm, land per SNVSAW2B 4223207/B example board layout; EP = pin 27 (thermal pad), 3 x 0.2 mm vias per TI drawing", p, g)
+    # two-terminal inductors
+    for name, d, w, h, x, bx, by in [("L_Murata_DFE252012F_2.5x2.0mm", "UNVERIFIED land", 0.9, 2.2, 1.0, 1.25, 1.0),
+                                       ("L_Coilcraft_XGL4020_4.0x4.0mm", "UNVERIFIED land", 1.2, 3.4, 1.55, 2.0, 2.0),
+                                       ("L_Bourns_SRP4020TA_4.45x4.06mm", "Bourns SRP4020TA recommended layout", 1.5, 2.4, 1.85, 2.225, 2.03)]:
+        fpfile(name, d, [rpad(1, -x, 0, w, h), rpad(2, x, 0, w, h)],
+               [crt(-max(bx, x + w/2) - 0.25, -max(by, h/2) - 0.25, max(bx, x + w/2) + 0.25, max(by, h/2) + 0.25), crt(-bx, -by, bx, by, "F.Fab", 0.1)])
+    # antennas
+    NOP = '"F.Cu" "F.Mask"'
+    for name, Ls, feed in [("ANT_RX6_CD009", RX_L, RX_FEED), ("ANT_TX4_CD005", TX_L, TX_FEED)]:
+        rects, tot = column(Ls, feed)
+        p = [rpad("FEED", 0, (y0 + y1)/2, w, abs(y1 - y0), NOP) for w, y0, y1 in rects]
+        p.append(rpad("GND", 0.75, 0.35, 0.25, 0.25, NOP))
+        m = PATCH_W/2 + 2.5
+        g = [crt(-m, -tot - 2.5, m, 0, "F.Mask", 0.0, "yes"), crt(-PATCH_W/2 - 0.25, -tot - 0.25, PATCH_W/2 + 0.25, 0.6),
+             f'(fp_text user "{name}" (at 0 {-tot-1.5:.2f} 0) (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.1))))']
+        fpfile(name, f"60 GHz series-fed patch column, origin = GCPW end (feed reference plane), length {tot:.3f} mm; no mask over the column. GND pad = coplanar ground tie only",
+               p, g, attr="smd exclude_from_pos_files exclude_from_bom")
+    return
+
+def build_coupons(lfeed_rx1):
+    NOP = '"F.Cu" "F.Mask"'
+    rects, tot = column(RX_L, RX_FEED)
+    p = [rpad("P1", 0, (y0 + y1)/2, w, abs(y1 - y0), NOP) for w, y0, y1 in rects]
+    p.append(rpad("P1", 0, lfeed_rx1/2, GCPW_W, lfeed_rx1, NOP))       # GCPW strip, same length as RF_RX1
+    p.append(rpad("GND", 0.75, lfeed_rx1 - 0.15, 0.25, 0.25, NOP))
+    m = PATCH_W/2 + 2.5
+    g = [crt(-m, -tot - 2.5, m, 0, "F.Mask", 0.0, "yes"), crt(-PATCH_W/2 - 0.25, -tot - 0.25, PATCH_W/2 + 0.25, lfeed_rx1 + 0.3),
+         crt(-1.2, 0, 1.2, lfeed_rx1, "F.Mask", 0.0, "yes")]
+    fpfile("CPN_RX6_GSG", f"Coupon CPN1: RX6 column copy + {lfeed_rx1:.3f} mm GCPW (RF_RX1 feed length) + GSG 250 um launch at +y end", p, g, attr="smd exclude_from_pos_files exclude_from_bom")
+    for L, nm in [(11.0, "CPN_THRU_GSG_11mm"), (21.0, "CPN_THRU_GSG_21mm")]:
+        p = [rpad("P1", 0.15, 0, 0.3, GCPW_W, NOP), rpad("P2", L - 0.15, 0, 0.3, GCPW_W, NOP),
+             rpad("GND", 0.15, 0.75, 0.25, 0.25, NOP)]
+        g = [f'(fp_poly (pts (xy 0.3 {-GCPW_W/2}) (xy {L-0.3} {-GCPW_W/2}) (xy {L-0.3} {GCPW_W/2}) (xy 0.3 {GCPW_W/2})) (stroke (width 0) (type solid)) (fill yes) (layer "F.Cu"))',
+             crt(-0.2, -1.2, L + 0.2, 1.2, "F.Mask", 0.0, "yes"), crt(-0.3, -1.3, L + 0.3, 1.3)]
+        fpfile(nm, f"Coupon GCPW thru 0.218/0.100, length {L} mm incl. 2 x 0.5 mm launch, GSG 250 um", p, g, attr="smd exclude_from_pos_files exclude_from_bom", extra='(net_tie_pad_groups "P1,P2")')
+
+if __name__ == "__main__":
+    build_all()
+    for k, v in FP_ASSIGN.items(): print(k, *v, sep=" | ")

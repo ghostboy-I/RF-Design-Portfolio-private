@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "radar65")(type "KiCad")(uri "${KIPRJMOD}/../library/radar65.kicad_sym")(options "")(descr "65GHz Radar project symbols (PCB_001)"))
+)

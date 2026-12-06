@@ -1,0 +1,23 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "pcb-engineer",
+  "task_id": "PCB_001",
+  "revision": "0.5-draft (inputs: rev 0.4 netlist as of CD_011)",
+  "status": "requires_review",
+  "artifacts": ["kicad/project/radar65.kicad_pro", "kicad/project/radar65.kicad_sch", "kicad/project/radar65.kicad_dru", "kicad/schematic/sheet1..8.kicad_sch", "kicad/pcb/radar65.kicad_pcb", "kicad/library/radar65.kicad_sym", "kicad/library/radar65.pretty/", "kicad/scripts/ (run_all.sh, gen_sch.py, gen_pcb.py, footprints.py, autoroute.py, check_netlist.py, setup_project.py)", "kicad/reports/footprint_verification.csv", "kicad/reports/pcb_build_log.json", "kicad/reports/autoroute_log.json", "verification/erc_report.json", "verification/erc_report.rpt", "verification/drc_report.json", "verification/drc_report.rpt", "manufacturing/bom.csv", "manufacturing/positions.csv", "manufacturing/gerbers/", "manufacturing/drill_files/", "manufacturing/fabrication_notes.md"],
+  "findings": [
+    {"severity": "info", "description": "The schematic netlist exported by KiCad equals system_topology.net: 92/92 nets and 0 mismatches (check_netlist.py). ERC reports 0 errors and 5 warnings (single-pin coupon nets)."},
+    {"severity": "info", "description": "RF: 4 RX feeds matched at 7.606 mm (delta < 1 um); TX feeds are 7.21, 15.71 and 19.42 mm and are not matched (per-TX phase calibration needed). GCPW 0.218/0.100 with microvia fence 0.10/0.30 pitch. Antenna and coupon copper is generated from CD_009/EM_005 dimensions."},
+    {"severity": "major", "description": "DRC: 199 solder_mask_bridge errors. All of them are inside the intentional mask-free RF areas: the same board with the RF mask openings removed gives 0. There is also 1 courtyard overlap (C23 with U1) and 34 unconnected items (mostly QSPI, JTAG, UART, SOP, PMIC I2C, NRESET, plus VOUT_14APLL, OSC_CLKOUT, VDD_1V8_RF and GND islands). Routing is incomplete."},
+    {"severity": "critical", "description": "CP-1: the U5 CP2105 symbol pins are names only and are not mapped to QFN-24 pads, so 12 parity errors remain and U5 is unconnected. The datasheet could not be downloaded."},
+    {"severity": "major", "description": "LC-1 estimate is about 0.8-0.9 mOhm against a 0.5 mOhm limit, so it is NOT MET. The cause is the about 14 mm PMIC-to-U1 distance forced by the RX feed corridor. LC-2 estimate is about 1.7 mOhm against 1.0 mOhm, NOT MET. LC-3 estimate is about 4 mOhm against a 10 mOhm layout limit, met. LC-4 is respected: no added Buck2 capacitance. All are hand estimates; PDN extraction is needed."},
+    {"severity": "major", "description": "Unverified lands (PARTS-1): U3 (generic USON-8 3x2, Macronix PDF unavailable), J2 (PJ-102AH land used for PJ-202AH), L5 XGL4020 and L1/L2 DFE252012F (generic lands), L6 (SRP4020TA land used for the SRP4021HMT part), SW1 pin pairing. U1 (SWRS219F), U2 (SNVSAW2B RNF0026C, the netlist candidate said RNF0026A) and the D4 pinout were verified from TI PDFs."},
+    {"severity": "major", "description": "D1 has no dedicated about 6 cm2 thermal copper (PARTS-1/PWR-2). Components keep >= 2.5 mm from the patch copper, not the TI 4.8 mm guideline. The bulk polymer caps sit on the bottom side under the RX array, shielded by L2."},
+    {"severity": "major", "description": "FAB-2: hybrid RO4835IND 0.102 + FR-4 6-layer stack, 59 um lines, laser microvias and VIPPO all need fab confirmation. FAB-QWT +/-20 um is stated in fabrication_notes.md."},
+    {"severity": "info", "description": "The inputs changed during the task (CD_010/CD_011, MPN-only, including Y1 now NDK CS14527-40M on the same 3225 land). The final build uses the CD_011 netlist."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "pcb-engineer (PCB_002: finish routing, PDN rework for LC-1/LC-2) after circuit-designer/research resolve CP-1 and PARTS-1; then design-reviewer",
+  "human_approval_required": false
+}

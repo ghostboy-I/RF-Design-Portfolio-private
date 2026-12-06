@@ -1,0 +1,153 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-06T18:34:14",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986",
+            "violations": [
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CPN1_P1'",
+                            "pos": {
+                                "x": 64.77,
+                                "y": 168.91
+                            },
+                            "uuid": "59723dad-56b9-57fc-9558-7d14727cd0f7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CPN2_P1'",
+                            "pos": {
+                                "x": 64.77,
+                                "y": 185.42
+                            },
+                            "uuid": "a2e5f12b-4014-5451-a1ad-8792c0f8a977"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CPN2_P2'",
+                            "pos": {
+                                "x": 64.77,
+                                "y": 187.96
+                            },
+                            "uuid": "d7a4aaa3-4317-5a53-a763-a67fc2a4abd8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CPN3_P1'",
+                            "pos": {
+                                "x": 64.77,
+                                "y": 205.74
+                            },
+                            "uuid": "7c01800b-03a2-5542-973d-abebc913c1df"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CPN3_P2'",
+                            "pos": {
+                                "x": 64.77,
+                                "y": 208.28
+                            },
+                            "uuid": "acc54994-5ad9-54f2-bbc3-d1d96a52f222"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                }
+            ]
+        },
+        {
+            "path": "/S1 Input - protection/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/e51944be-00f7-5f98-8615-599c65cbb7bf",
+            "violations": []
+        },
+        {
+            "path": "/S2 PMIC U2/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/f9083a23-5709-5ff8-9708-102db0904da5",
+            "violations": []
+        },
+        {
+            "path": "/S3 Rail post-filters - decoupling at U1/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/65b9b1f7-a16a-5b96-ba8d-76909fa6af16",
+            "violations": []
+        },
+        {
+            "path": "/S4 Radar SoC U1/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/6f6c295f-5ee4-5db2-a881-2c12a31fb1eb",
+            "violations": []
+        },
+        {
+            "path": "/S5 Antennas - feeds - test coupons/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/6185a4ab-4248-5285-b459-9b7f3664e951",
+            "violations": []
+        },
+        {
+            "path": "/S6 QSPI flash U3/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/afc7bb8a-30df-5170-853b-d84f1622e54c",
+            "violations": []
+        },
+        {
+            "path": "/S7 USB-UART U5/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/b9188269-b87f-5331-bd82-66d9e9cbc7fc",
+            "violations": []
+        },
+        {
+            "path": "/S8 Clock - reset - boot - indicators - headers - test points/",
+            "uuid_path": "/fe460830-bc04-58ce-b92a-f4bcdfe56986/e8b3a6e2-e8b5-5021-a9c3-c641606ebf58",
+            "violations": []
+        }
+    ],
+    "source": "radar65.kicad_sch"
+}

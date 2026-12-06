@@ -141,6 +141,36 @@
       "severity": "major",
       "description": "DC-bias check in Murata SimSurfing: GRM185R61C475KE11D >=3.0 uF at 1.8 V; GRM21BZ70J226ME44L at 1.0/1.8 V",
       "owner": "user"
+    },
+    {
+      "id": "CP-1",
+      "severity": "critical",
+      "description": "U5 CP2105 pads unconnected: pin map unknown (datasheet not obtained)",
+      "owner": "research-engineer"
+    },
+    {
+      "id": "LC-1/2-PCB",
+      "severity": "major",
+      "description": "PCB_001 estimates LC-1 0.8-0.9 mohm (limit 0.5) and LC-2 1.7 mohm (limit 1.0); PDN rework needed",
+      "owner": "pcb-engineer"
+    },
+    {
+      "id": "PCB-ROUTE",
+      "severity": "major",
+      "description": "34 unconnected items, C23/U1 courtyard overlap, D1 thermal copper missing",
+      "owner": "pcb-engineer"
+    },
+    {
+      "id": "TX-LEN",
+      "severity": "minor",
+      "description": "TX feeds 7.21/15.71/19.42 mm unmatched; needs per-TX phase cal. User decision",
+      "owner": "user"
+    },
+    {
+      "id": "KEEPOUT",
+      "severity": "minor",
+      "description": "2.5 mm component keep-out from patches vs TI 4.8 mm guideline. User decision",
+      "owner": "user"
     }
   ],
   "approved_artifacts": [
@@ -233,5 +263,6 @@
       "owner": "circuit-designer",
       "closed": "2026-12-06: SIM_005 PM >=50.8 deg all bucks"
     }
-  ]
+  ],
+  "current_revision_working": "0.5-draft"
 }
