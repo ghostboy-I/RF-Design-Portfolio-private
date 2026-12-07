@@ -1,0 +1,21 @@
+Version 4
+SymbolType BLOCK
+LINE Normal 0 40 24 40
+LINE Normal 24 28 24 52
+LINE Normal 24 28 40 40
+LINE Normal 24 52 40 40
+LINE Normal 40 28 40 52
+LINE Normal 40 40 64 40
+LINE Normal 0 40 0 96
+LINE Normal 64 40 64 96
+WINDOW 0 32 0 Bottom 1
+WINDOW 3 32 16 Bottom 1
+SYMATTR Prefix X
+SYMATTR Value TVS_5.0V_standoff
+SYMATTR Description Littelfuse_SMF5.0A
+PIN 0 96 VTOP 8
+PINATTR PinName A
+PINATTR SpiceOrder 1
+PIN 64 96 VTOP 8
+PINATTR PinName K
+PINATTR SpiceOrder 2

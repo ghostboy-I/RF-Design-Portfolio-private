@@ -1,0 +1,17 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal 12 32 52 48
+LINE Normal 0 40 64 40
+LINE Normal 0 40 0 96
+LINE Normal 64 40 64 96
+WINDOW 0 32 0 Bottom 1
+WINDOW 3 32 16 Bottom 1
+SYMATTR Prefix X
+SYMATTR Value PTC_hold3.0A@23C_6V
+SYMATTR Description Bourns_MF-MSMF300/6X-2
+PIN 0 96 VTOP 8
+PINATTR PinName 1
+PINATTR SpiceOrder 1
+PIN 64 96 VTOP 8
+PINATTR PinName 2
+PINATTR SpiceOrder 2
