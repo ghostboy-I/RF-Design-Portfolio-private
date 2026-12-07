@@ -1,7 +1,12 @@
-* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.5-draft, task CD_017 (was CD_016, CD_014, CD_008, CD_007, CD_005, CD_004, CD_003), circuit-designer
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.5-draft, task CD_018 (was CD_017, CD_016, CD_014, CD_008, CD_007, CD_005, CD_004, CD_003), circuit-designer
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
 *
 * ===================== CHANGE LOG =====================
+* rev 0.5-draft (CD_018, 2026-12-07) - SIM_009 F-1 / F-2, model only (no schematic change; not simulation verified)
+*  F-1: TPS3808 BN hard clamp u(1.5-V(N)) -> soft clamp min(1,max(0,(1.5-V(N))*20)) (TW timing unchanged below N=1.45);
+*      TPS3808 BF gated by the output selector (XU6C active only SUPV=3, XU7 only SUPV=3 and S3G18=1; otherwise inert).
+*  SINIT=0 OP: IC=0 removed from TPS38 CS/CQ and TPS3808 CN/CQ (non-uic OP conflict in xu6a:BS); uic runs unchanged.
+*  F-2: DC0 (Buck0 VVOUT_DC factor) and PGUV0 (Buck0 PGOOD UV offset) added; Bok 3V3 window referenced to 3.3*DC0. Defaults = CD_017.
 * rev 0.5-draft (CD_017, 2026-12-07) - PG-1 option (b): NRESET supervisor VARIANTS for SIM_009 (model only; not simulation verified)
 *  .param SUPV: 0 = CD_016 baseline (U2 PGOOD on NRESET, Bpg), 1 = S1 TPS38A010122DSKRQ1 (SENSE1 3V3 divider, SENSE2 = PMIC_PGOOD,
 *      CTS2 330 nF), 2 = S2 TPS38A010122DSKRQ1 (SENSE1 3V3, SENSE2 1V8 divider), 3 = S3 TPS3808G33-Q1 CT 6.8 nF C0G (+ optional G18 -> MR, S3G18=1).
@@ -113,6 +118,9 @@
 .param RS1=0 RS2=0 RPCB10V=0.5m RPCB12V=1u RSNS=50m
 * ---- CD_017 supervisor variant (SUPV 0..3) and corners (SDLY, STH 0/1/2); fault-injection hooks (defaults: none) ----
 .param SUPV=0 SDLY=1 STH=1 S3G18=0 VT3N=3.07 SINIT=1
+* CD_018 (SIM_009 F-2): Buck0 DC level factor DC0 (VVOUT_DC +/-2 % PWM: 0.98/1/1.02) and Buck0 PGOOD UV offset PGUV0 below VVOUT_DC
+*  (-53/-40/-29 mV [V SNVSAW2B 6.5]). The PGOOD window is referenced to the part's own DC level, not to 3.300 V. Defaults = CD_017.
+.param DC0=1 PGUV0=0.04
 .param FT=1 FTR=2 FRMP=1u FK0=1 FKR0=1 FK1=1 FKR1=1 FK2=1 FKR2=1 FK3=1 FKR3=1
 
 * ---------------- behavioural buck (SIM_001 calibrated) ----------------
@@ -165,7 +173,7 @@ XC12 VIN_5V 0 CAPR params: C=5u ESR=3m ESL=0.4n
 XC13 VIN_5V 0 CAPR params: C=5u ESR=3m ESL=0.4n
 
 * ---------------- PMIC (U2) ----------------
-XB0 VIN_5V VDD_3V3 VDD_3V3 0 BUCK params: VO=3.3 TDEL={D0} KP={KPB} KI={KIB} RI={RIB} FK={FK0} FKR={FKR0}
+XB0 VIN_5V VDD_3V3 VDD_3V3 0 BUCK params: VO={3.3*DC0} TDEL={D0} KP={KPB} KI={KIB} RI={RIB} FK={FK0} FKR={FKR0}
 XB1 VIN_5V VB1_1V2 FB_B1_S 0 BUCK params: VO=1.2 TDEL={D1} KP={KPB} KI={KIB} RI={RIB} FK={FK1} FKR={FKR1}
 * CD_014: FB select networks. RS=0 local (R47, RS1L), RS=1 remote Kelvin at U1 balls (R48, RS1R). RSNS = trace R [E].
 RS1L VB1_1V2 FB_B1_S {RSNS+RS1*1G}
@@ -256,7 +264,7 @@ RPCB12 VB1_1V2 VDD_1V2 {RPCB12V}
 XC73 VDD_3V3 0 CAPR params: C=0.7u ESR=10m ESL=0.3n
 
 * ---------------- PGOOD -> NRESET (SUPV=0) or -> PMIC_PGOOD (SUPV>0); window on FB nodes; Buck2 window follows VSET ----------------
-Bok OK 0 V=u(V(VDD_3V3)-3.26)*u(3.35-V(VDD_3V3))*u(V(FB_B1_S)-1.16)*u(1.25-V(FB_B1_S))*u(V(FB_B2_S)-({VO2}-0.04))*u(({VO2}+0.05)-V(FB_B2_S))*u(V(VB3_1V8)-({VO3}-0.04))*u(({VO3}+0.05)-V(VB3_1V8))
+Bok OK 0 V=u(V(VDD_3V3)-(3.3*{DC0}-{PGUV0}))*u((3.3*{DC0}+0.05)-V(VDD_3V3))*u(V(FB_B1_S)-1.16)*u(1.25-V(FB_B1_S))*u(V(FB_B2_S)-({VO2}-0.04))*u(({VO2}+0.05)-V(FB_B2_S))*u(V(VB3_1V8)-({VO3}-0.04))*u(({VO3}+0.05)-V(VB3_1V8))
 * CD_016 (SIM_007 F-2): falling-edge deglitch. NG integrates 1/TDG V/s while OK=0 (clamped 1.5 V), resets (tau 1 us) when OK=1.
 * Invalid confirmed when V(NG)>1 (OK low for > TDG): DB discharges (tau 1 us), PGOOD pulls NRESET and the 11 ms valid debounce restarts.
 * Shorter excursions hold DB (no release). SNVSAW2B: invalid filter 4-10 us (typ 7 us, 7.3.7.1 / EC table). Corners: TDG=4u / 10u.
@@ -301,10 +309,10 @@ BF 0 F I=(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}+{VH}-V(sns))*u(V(F)-0.5)-V(F))
 CF F 0 1n
 RF F 0 1G
 BS 0 S I=V(F)*(1-V(S))*1.273/{TCTS}-(1-V(F))*V(S)*40*1.273/{TCTS}
-CS S 0 1 IC=0
+CS S 0 1
 RS S 0 1G
 BQ 0 Q I=(u(V(S)-0.72)+(1-u(V(S)-0.72))*u(V(Q)-0.5)*u(V(F)-0.5)-V(Q))*1m
-CQ Q 0 1n IC=0
+CQ Q 0 1n
 RQ Q 0 1G
 BT 0 T I=u(V(vdd)-2.7)*u(1.5-V(T))/2m-(1-u(V(vdd)-2.7))*V(T)*1e6
 CT T 0 1 IC={1.2*INIT}
@@ -316,20 +324,21 @@ BO rst 0 I=u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*V(rst)/60*(1-u(V(R)-0.72))
 .ends TPS38CH
 
 * --- TPS3808Gxx-Q1 (SBVS085J). SENSE fixed threshold, open-drain RESET, MR with 90 k pull-up, CT delay ---
-*  F : comparator with hysteresis H (fraction of VIT).  N : SENSE transient filter, fault confirmed after TW below VIT
+*  F : comparator with hysteresis H (fraction of VIT); forced 0 when the output is not selected (CD_018).
+*  N : SENSE transient filter (soft clamp at 1.45-1.5, CD_018), fault confirmed after TW below VIT
 *      (tw / tpHL 20 us at 5 % overdrive, Fig 9: about 2 us at 50 % overdrive; TW corner 2u/10u/20u [E from the figure]).
 *  MR : asserts when V(mr) < 0.3 VDD, no filter (tw MR 1 ns, tpHL 150 ns [V]).  R : linear CT timer, release at R = 1 (t = TD).
 *  Output: 400 ohm when asserted (VOL 0.4 V at 1 mA [V]). VDD < 1.8 V: held asserted [E].
 .subckt TPS3808 sns vdd mr rst params: VIT=3.07 H=0.01 TW=10u TD=39.4m SV=0 ELO=3 EHI=3 GX=1 INIT=1
 Rmr mr vdd 90k
-BF 0 F I=(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}*(1+{H})-V(sns))*u(V(F)-0.5)-V(F))*1m
+BF 0 F I=(u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}*(1+{H})-V(sns))*u(V(F)-0.5))-V(F))*1m
 CF F 0 1n
 RF F 0 1G
-BN 0 N I=V(F)*u(1.5-V(N))/{TW}-(1-V(F))*V(N)*1e6
-CN N 0 1 IC=0
+BN 0 N I=V(F)*min(1,max(0,(1.5-V(N))*20))/{TW}-(1-V(F))*V(N)*1e6
+CN N 0 1
 RN N 0 1G
 BQ 0 Q I=(u(V(N)-1)+(1-u(V(N)-1))*u(V(Q)-0.5)*u(V(F)-0.5)-V(Q))*1m
-CQ Q 0 1n IC=0
+CQ Q 0 1n
 RQ Q 0 1G
 BR 0 R I=(1-u(V(Q)-0.5))*u(V(mr)-0.3*V(vdd))*u(V(vdd)-1.8)*u(1.5-V(R))/{TD}-(1-(1-u(V(Q)-0.5))*u(V(mr)-0.3*V(vdd))*u(V(vdd)-1.8))*V(R)*1e6
 CR R 0 1 IC={1.2*INIT}
@@ -356,6 +365,8 @@ XU6C VDD_3V3 VDD_3V3 SUP_MR NRESET TPS3808 params: VIT={VT3N*(1+0.015*(STH-1))} 
 XU7 VDD_1V8_RF VDD_3V3 U7_MR SUP_MR TPS3808 params: VIT={1.67*(1+0.015*(STH-1))} H={0.01+0.0075*STH*(STH-1)}
 + TW={pick3(SDLY,2u,10u,20u)} TD={pick3(SDLY,3.46m,6.21m,10.74m)} SV={SUPV} ELO=3 EHI=3 GX={S3G18} INIT={SINIT}
 * SINIT=1: supervisor states preset to 'released' for the uic bench runs (SCEN 3, with .ic V(NRESET)=3.3). Use SINIT=0 for start-up (SCEN 1).
+* CD_018: SCEN 1 start-up with SINIT=0 must use '.tran ... uic' (cold start: all nodes 0 = power-off state). Without uic the DC OP
+*  still needs pseudo-transient (LTspice 26.1.1, CD_018 smoke test); with uic S9-2 runs in about 4 min.
 * Suggested measurements (SIM_009): .meas tran TNR_FALL WHEN V(NRESET)=0.65 FALL=1  /  .meas tran TNR_RISE WHEN V(NRESET)=1.57 RISE=LAST
 *   .meas tran NR_MIN MIN V(NRESET) FROM=0.45m TO=1.5m  /  .meas tran PG_MIN MIN V(PMIC_PGOOD)
 

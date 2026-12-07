@@ -1,6 +1,6 @@
 # Simulation Handoff - 65GHz Radar
 
-Revision **0.5-draft** | Task **CD_017** (updates CD_014, CD_009, CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
+Revision **0.5-draft** | Task **CD_018** (updates CD_017, CD_014, CD_009, CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
 Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x refs), `component_selection.csv`, `pdn.cir` (all rev 0.4).
 **Nothing here is simulation verified.** The designer ran LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001-calibrated buck (component_calculations.md C-4.9). Those runs are design-space exploration, not results of record. All SIM_001 (rev 0.3) PDN results are void for rev 0.4 and must be re-run.
 
@@ -8,6 +8,7 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
+| 0.5-draft (CD_018) | **SIM_009 re-run request** (section 'CD_018 re-run: SIM_009' below): F-1 TPS3808 model fixed (soft clamp in BN, XU6C/XU7 inert unless selected), SINIT=0 operating point fixed (no IC=0 on state caps), F-2 dispositioned: Buck0 PGOOD window now referenced to the Buck0 DC level (`DC0`, `PGUV0`); S9-4 (a)/(b) redefined. Every SIM_009 result must be repeated on the CD_018 netlist |
 | 0.5-draft (CD_017) | New **SIM_009** request: NRESET supervisor variants (pdn.cir `SUPV` 0-3, corners `SDLY`/`STH`, rail-fault hooks `FK<n>`/`FKR<n>`/`FT`/`FTR`/`FRMP`, new nets PMIC_PGOOD, SUP_SENSE1/2, SUP_MR). SIM_007/SIM_008 test lists are not in this file; SIM_008 results are the baseline for S9-0 |
 | 0.5-draft (CD_014) | New **SIM_006** request: LC-1/LC-2 sense and copper variants in pdn.cir (RS1/RS2/RPCB10V/RPCB12V switches, new nodes VB1_1V2, FB_B1_S, FB_B2_S, RPCB12). CP-2 (U5 self-powered) has no PDN-model impact beyond ~20 mA [U] on VDD_3V3 |
 | 0.4 (CD_009) | Antenna: RX QWT now **0.380 x 0.800 mm** (EM_005 option 2, user-approved); every earlier RX QWT 0.254 x 0.720 value below is historical. Mode F nominal start 61.38 GHz, per-board CAL-1 mandatory. No PDN netlist change (pdn.cir = CD_008); SIM_005 constraints LC-3/LC-4 recorded in schematic_design.md section 6. Any future EM run uses the CD_009 RX geometry |
@@ -17,6 +18,31 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 | 0.4 (CD_004) | **No firmware VSET write**: VO2 = 1.000 V, VO3 = 1.800 V in every scenario (old S10 deleted). L5 DCR 1 mohm + PCB 1 mohm; L6 DCR 5 mohm, R92 deleted, C52 100 uF polymer (ESR 25-40 mohm) restored; C27 DNP option (new S10). Input: barrel source VBAR/VIN_BARREL, D1 0.30 V + 0.06 ohm, F1 0.05 ohm; USB not in the power path. New **PDN-S13 loop-stability check** (Buck2 236 uF, Buck3 204 uF). Part (b): new **EM_003** request (graded columns + 2-section feeds) |
 | 0.4 (CD_003) | Part (a) rewritten for the rev 0.4 PDN: L5/L6 replace FB1/FB2; C24/C26 (Buck2) and C25 (Buck3) added; C52 removed (C32 kept); C33 low-ESR (corner 10/25 mohm); C90/R90, C91/R91 VCO/CLK dampers; Buck2 VO2 = 1.010 V and Buck3 VO3 = 1.820 V (plus the 1.000 / 1.800 V no-write case); R92 15 mohm in series with L6; SIM_001 calibrations (KS 10, ESLB 0.9 nH, Bin) are now in pdn.cir; new scenarios PDN-S10 (VSET-write failure), PDN-S11 (remote-sense DNP option, informative), PDN-S12 (F-3 check); corners updated. Part (b): back-off now 16 dB; antenna geometry pending ANT-1 (no new EM work requested from this task) |
 | 0.3 (CD_002) | initial |
+
+---
+
+## CD_018 re-run: SIM_009 on pdn.cir CD_018 (current; supersedes the CD_017 SIM_009 list below where they differ)
+
+Base netlist: `circuit_design/pdn.cir` **CD_018**, sha256 `f2179c572a4134542b99cbe63cab7e19b736671ba5d35ea0b3a1f18aeea15e49` (CD_017 was 4a10aaa9...). Everything else (copper Vb, corners, nets, measurements, pass limits) is as in the CD_017 list below unless changed here. **No SIM_009 (CD_017) result may be reused** (new revision); run S9-0 again as the regression.
+
+### What changed in pdn.cir (CD_017 -> CD_018), model only, no schematic change
+1. **F-1, TPS3808 subckt:** `BN` clamp `u(1.5-V(N))` replaced by the soft clamp `min(1,max(0,(1.5-V(N))*20))` (the SIM_009 D2/D4 form). Slope 1/TW is unchanged below N = 1.45 V, so the trip at N = 1 still occurs exactly TW after SENSE < VIT; timing and thresholds are unchanged (C-18.3/C-18.2).
+2. **F-1, inert when not selected:** `BF` is multiplied by the same selector as `BO` (`u(SV-ELO+0.5)*u(EHI+0.5-SV)*GX`). XU6C is active only for SUPV=3; XU7 only for SUPV=3 and S3G18=1. Otherwise F = N = Q = 0 permanently. **Drop the `VT3N=0.1` test-bench workaround** (gen11 `fault()` / `startup()`): VT3N now has no effect unless SUPV=3.
+3. **SINIT=0 start-up:** `IC=0` removed from the TPS38 `CS`/`CQ` and TPS3808 `CN`/`CQ` state capacitors. With IC=0 the non-uic OP forced S = 0 while F = 1 (SENSE = 0 at t = 0) demanded S = 1, a 1e6 A conflict in `xu6a:BS`. uic benches are unchanged (uic starts these nodes at 0 anyway). CT/CR keep IC={1.2*INIT}/{INIT}. This alone does **not** make the non-uic OP converge in the full netlist (still pseudo-transient); the fix of record is S9-2 with `uic`, which with the F-1 fix runs in about 4 min.
+4. **F-2:** new params `DC0` (Buck0 DC level factor, VVOUT_DC +/-2 %: 0.98 / 1 / 1.02) and `PGUV0` (Buck0 PGOOD UV offset below VVOUT_DC: 0.053 / 0.040 / 0.029 V). `XB0 VO={3.3*DC0}`; Bok 3V3 window = `3.3*DC0 - PGUV0 .. 3.3*DC0 + 0.05`. Defaults (1, 0.04) give the CD_017 window 3.26-3.35 V exactly.
+
+### Changed / added scenarios
+| ID | Change |
+|---|---|
+| S9-0 | Unchanged; expect the SIM_009 numbers (FB_B2_S min 0.959015846 V at KS 1 J4). XU6C/XU7 are now inert at SUPV=0, so any difference > 0.1 mV is a model edit error |
+| S9-2 | Run as specified with SINIT=0 and **`.tran 0 110m 0 2u uic`** (cold start: every node at 0 is the real power-off state; VBAR starts at VSTART=0). Without uic the DC OP still fails Newton/Gmin/source stepping and is only found by pseudo-transient (CD_018 smoke test), so do not use the non-uic OP. Note the SIM_009 gen11 `startup()` bug: `TO={tend}` in `V10_PRE`/`*_MINPOST` is not substituted (LTspice 'No such parameter', later .meas lines lost); use the literal end time |
+| S9-3 | Run the full matrix including the previously blocked 1V8a (all variants), 1V8b Kimm, S3/S3G18 3V3, plus the Kimm set and the CH=1 repeats |
+| S9-4 (a) | **Redefined:** sag `FK0=0.85` and recovery to `FKR0=0.95` keeps Buck0 *out of its own regulation band* (3.135 V is below Buck0 VVOUT_DC min 3.234 V): this is a persisting Buck0 fault. Expected: **S1 holds NRESET (correct, C-18.9)**; S2 releases; S3 G33 per C-18.4, then G30 (`VT3N=2.79`) |
+| S9-4 (b) | **Redefined:** Buck0 at its DC minimum: `DC0=0.98 PGUV0=0.029` (narrowest window), sag `FK0=0.85`, recovery `FKR0=1` (rail returns to 3.234 V). Expected: **S1, S2 and S3 release** in every corner (Kimm, Ktyp, Krel). Repeat S1 Krel with `PGUV0=0.053` |
+| S9-4 (e) | **New:** Buck0 at DC maximum `DC0=1.02`, no fault, 30 ms SCEN 3 bench at Ktyp, SUPV 1: PMIC_PGOOD never asserts (OV side of the window) |
+| S9-4 (c)/(d) | Unchanged; now also for S3 |
+
+Priority: S9-0, S9-2 (all), S9-4 (a)/(b) S1/S3, S9-3 blocked cases, then the rest. The designer smoke tests (C-18.9) are single points and not results of record.
 
 ---
 

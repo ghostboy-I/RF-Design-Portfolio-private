@@ -1,6 +1,6 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.5-draft** | Task **CD_017** (C-18; previous: CD_016, CD_014, CD_013, CD_011, CD_009, CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.5-draft** | Task **CD_018** (C-18.9; previous: CD_017, CD_016, CD_014, CD_013, CD_011, CD_009, CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
@@ -1088,3 +1088,30 @@ Boot: QSPI read starts 8 ms after NRESET release [V Fig 7-3]; boot-ready about 3
 1. **S1** - only variant that keeps a hardware reset on all four rails and removes PG-1 with x1.89 margin at the worst corner; costs: real-fault reaction on 1.0/1.2/1.8 V delayed to 25-61 ms, a frame-period constraint (>= 19.2 ms, one burst onset per 19.2 ms), 330 nF on CTS2, WSON-10.
 2. **S2** - fastest response on 3V3 and 1V8 with deglitch and good release margin; **loses hardware reset for 1.0/1.2 V** (C-17/RES_009: no internal monitor) - firmware must act on the PGOOD GPIO.
 3. **S3** - cheapest/hand-solderable, but G33 fails the -5 % release check (needs the G30 change, user approval), no deglitch, no 1.0/1.2 V coverage, 1.8 V only with a second IC that also fails the release check.
+
+
+### C-18.9 (CD_018) SIM_009 F-1 / F-2 resolution. Model only, no schematic or BOM change. Not simulation verified.
+pdn.cir CD_018 sha256 `f2179c572a4134542b99cbe63cab7e19b736671ba5d35ea0b3a1f18aeea15e49` (CD_017 was 4a10aaa9...). Timing and thresholds of C-18.2/C-18.3 are unchanged.
+
+**F-1 (TPS3808 model).**
+- `BN` now uses `I = V(F)*min(1,max(0,(1.5-V(N))*20))/TW - (1-V(F))*V(N)*1e6`. Below N = 1.45 V the slope is exactly 1/TW, so the trip at N = 1 still happens TW after SENSE < VIT (2/10/20 us). The clamp is continuous, not a step; this is the SIM_009 D2/D4 form.
+- `BF` is multiplied by the output selector `u(SV-ELO+0.5)*u(EHI+0.5-SV)*GX`. XU6C is active only for SUPV=3, XU7 only for SUPV=3 with S3G18=1. Otherwise F, N and Q stay at 0, so a disabled TPS3808 cannot stall the solver. The SIM_009 `VT3N=0.1` bench workaround is no longer needed.
+- `IC=0` removed from TPS38 `CS`/`CQ` and TPS3808 `CN`/`CQ`. uic benches are unaffected (these nodes start at 0 under uic anyway).
+- SINIT=0 start-up: the non-uic DC OP of the full netlist **still fails** direct Newton, Gmin and source stepping and is found only by pseudo-transient (also fails at block level without Gmin: a 2-supervisor harness needs Gmin stepping). Not fixed in the model. **Fix of record: S9-2 runs with `uic`** (all nodes 0 = true cold start, VBAR from 0 V). This is the physically correct initial state, not an approximation.
+
+**F-2 (S1 does not release with 3V3 in 3.135-3.26 V).** From SNVSAW2B (local PDF, read as text, [V]):
+- 6.5 EC: Buck0 VVOUT_DC accuracy for VOUT >= 1 V is +/-2 % in PWM (-2 % / +2 % + 20 mV in PFM), so a working Buck0 sits at **3.234-3.366 V**. The PGOOD UV threshold is **-53/-40/-29 mV "compared to DC output voltage level, VVOUT_DC"**, i.e. referenced to the part's own regulated level, not to 3.300 V. The absolute UV threshold therefore lies at 3.181-3.337 V, and a regulating Buck0 is always >= 29 mV inside its own window (>= 22 mV after the 14 mVpp PFM ripple). [E: the UV comparator tracks the same reference as the regulator, which is how "compared to VVOUT_DC" is read.]
+- So 3V3 at 3.135-3.18 V (and at any level below its own DC - 29 mV) is possible **only with Buck0 out of regulation**: sustained current limit/overload, input dropout (VIN < VOUT + 0.5 V = 3.8 V; the input is 4.75 V min), thermal or other fault. In S1 holding NRESET in that state is **correct, conservative behaviour**: U1 is not released on a rail the PMIC itself reports as faulted. The cost is that a board stuck in that state stays in reset (visible, not a silent failure). The SIM_009 S9-4 (a)/(b) cases forced the Buck0 *reference* low (FKR0 0.95/0.98) while the model window stayed at 3.26 V absolute, which models a faulted Buck0 and was not the "Buck0 at its DC minimum" case. The model was the error for (b).
+- 7.6.1.36/37: PG0_SEL[1:0] = 0x1 (voltage) and PGOOD_WINDOW = 1 (OV + UV) are marked `*` = loaded from OTP at every READ OTP state; the bits are R/W only via I2C and revert at every POR/NRST. Masking Buck0 (or Buck1-3 only on SENSE2) therefore needs an I2C write after every power-up. U1 is not connected to the PMIC I2C (CD_004, user decision), and in S1 U1 is held in reset until PGOOD is valid, so it could not do the write anyway. PGOOD_WINDOW = 0 (UV only) would not change the UV case. **No S1 change is possible or needed.**
+- **Disposition: F-2 is correct behaviour, closed by evidence, no circuit change.** Model change: `DC0` (Buck0 DC factor, 0.98/1/1.02) and `PGUV0` (0.053/0.040/0.029 V) added; Bok 3V3 window = 3.3*DC0 - PGUV0 .. 3.3*DC0 + 0.05 V. Defaults give the CD_017 window (3.26-3.35 V) exactly, so SUPV=0 regression is unaffected.
+- The SIM_009 handoff expectation "S1 releases at 3.135 V" was wrong (my CD_017 text). Corrected in simulation_handoff.md (S9-4 a/b redefined).
+
+**Designer smoke tests (LTspice 26.1.1 for Windows, batch, single point, variant Vb, SIM_009 gen11 method; scratch `simscratch/cd018/`, .raw deleted). NOT results of record and NOT G4 evidence.** Run on pdn.cir CD_018 before two comment-only edits (no element line differs from the final file).
+
+| Run | Config | Result |
+|---|---|---|
+| S9-2 S1 Ktyp KS 1, SINIT=0, **uic**, 110 ms | start-up | completed in 233 s (no failure). NRESET max before all rails in window 9.3 mV; last rail in window (3V3 3.135 V) 5.95 ms; **NRESET release 50.50 ms** (C-18.6 expects 41-77 ms), margin 44.5 ms; PGOOD valid 16.98 ms; VDD_1V0_RF max before release 1.062 V (<= 1.12 V); burst at 95 ms: NRESET min 3.2997 V (PGOOD asserts, min 0.065 V, absorbed by CTS2); all rails at nominal at release |
+| same, **no uic** (2 ms) | SINIT=0 OP | Newton, Gmin and source stepping fail; pseudo-transient finds the OP (same as CD_017). Use uic |
+| S9-3 3V3 FK0 0.85, **S3 (G33) Kslow**, 170 ms | previously blocked (F-1) | completed in 356 s. NRESET falls at 1.096 ms (96 us after FT; 3V3 2.805 V at the fall), released 149.81 ms = 68.8 ms after FTR (td max 68.2 ms + R20/C70) |
+| S9-3 1V8a FK3 0.85, **S1** Kslow, 170 ms | previously blocked (XU7 always active) | completed in 361 s. XU7 inert (SUPV=1). Detected through PGOOD at 62.6 ms (61.6 ms after FT, = tCTS2 max), released 69.6 ms after FTR, as for the other S1 rail faults |
+| S9-4 (b) redefined, **S1 Krel**, DC0 0.98, PGUV0 0.029, sag FK0 0.85, recover FKR0 1 (3.234 V) | F-2 | completed in 319 s. Asserts 7.16 ms (3V3 2.935 V), PGOOD valid again 51.4 ms, **NRESET released 96.6 ms**. With the window referenced to the Buck0 DC level, S1 releases |

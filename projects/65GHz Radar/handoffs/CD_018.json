@@ -1,0 +1,18 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_018",
+  "revision": "0.5-draft (CD_018, pdn.cir sha256 f2179c572a4134542b99cbe63cab7e19b736671ba5d35ea0b3a1f18aeea15e49)",
+  "status": "completed",
+  "artifacts": ["circuit_design/pdn.cir", "circuit_design/component_calculations.md", "circuit_design/simulation_handoff.md"],
+  "findings": [
+    {"severity": "info", "description": "F-1 fixed in model: TPS3808 BN soft clamp min(1,max(0,(1.5-V(N))*20)) (TW timing unchanged); BF gated by output selector so XU6C (SUPV=3) and XU7 (SUPV=3, S3G18=1) are inert otherwise. Smoke: S3 3V3 Kslow and S1 1V8a Kslow complete (previously stalled)."},
+    {"severity": "minor", "description": "SINIT=0 non-uic DC OP still fails Newton/Gmin/source stepping (pseudo-transient only), even with IC=0 removed from state caps. Resolution: S9-2 runs with uic (cold start = all nodes 0). Smoke S9-2 S1 Ktyp KS1: 233 s, NRESET release 50.5 ms, margin 44.5 ms, no re-assert at 95 ms burst."},
+    {"severity": "info", "description": "F-2 dispositioned as correct behaviour: SNVSAW2B PGOOD UV is -53/-40/-29 mV relative to VVOUT_DC (Buck0 3.234-3.366 V), so 3V3 below its own window only occurs with Buck0 out of regulation. PG0_SEL / PGOOD_WINDOW are OTP defaults, changeable only by volatile I2C writes (U1 not on PMIC I2C), so no S1 change. Model window now referenced to 3.3*DC0 (DC0, PGUV0 params; defaults = CD_017). Smoke S9-4(b) S1 Krel DC0 0.98 PGUV0 0.029: releases at 96.6 ms."},
+    {"severity": "minor", "description": "SIM_009 gen11 startup(): 'TO={tend}' is not substituted in V10_PRE/*_MINPOST .meas lines (LTspice 'No such parameter'); later measurements lost. Simulation-engineer to fix."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "simulation-engineer",
+  "human_approval_required": false
+}
