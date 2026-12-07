@@ -31,3 +31,4 @@
 | 2026-12-06 | LC-1/LC-2 fix: 2 oz copper on inner layer L3, local sense (SIM_006 variant Vb). Buck2 remote sense rejected (GM 3.3 dB) | User approval; SIM_006 |
 | 2026-12-06 | TX feed lengths 7.21/15.71/19.42 mm accepted unmatched; per-TX phase calibration required at bring-up | User decision (TX-LEN) |
 | 2026-12-06 | 2.5 mm component keep-out from patch copper accepted (TI guideline 4.8 mm); verify against measured pattern on board 1 | User decision (KEEPOUT) |
+| 2026-12-07 | PG-1: option (b) adopted. A voltage supervisor on VDD_3V3 drives U1 NRESET; PMIC PGOOD goes to a U1 GPIO (PMIC_PGOOD). Significant change: G3/G4 to be re-run on implementation | User decision; SIM_007/SIM_008, CD_016 |
