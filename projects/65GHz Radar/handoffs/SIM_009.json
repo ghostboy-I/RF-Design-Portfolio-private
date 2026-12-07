@@ -1,0 +1,32 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_009",
+  "revision": "0.5-draft (CD_017, pdn.cir sha256 4a10aaa9f306dd37792ef1992118aca2544d92ff92527648ae92581129eebc40)",
+  "status": "completed",
+  "simulator": "LTspice 26.1.1 for Windows (batch, Wine/muvm); 331 single-point runs, all logs complete, none failed",
+  "artifacts": [
+    "ltspice/simulation_results_sim009.md",
+    "ltspice/sim009/netlists/",
+    "ltspice/sim009/logs/",
+    "ltspice/sim009/scripts/",
+    "ltspice/sim009/data/S9_SIM009_summary.json",
+    "ltspice/sim009/data/S9_SIM009_tables.md",
+    "ltspice/sim009/diag/"
+  ],
+  "findings": [
+    {"severity": "major", "description": "F-1 model defect: TPS3808 subckt BN hard clamp u(1.5-V(N)) collapses the LTspice timestep ('trouble with instance xu6c:BN', Simulation Failed, or stall) whenever a TPS3808 SENSE stays below VIT; XU6C/XU7 are instantiated in every variant. Blocks S9-2 (all), S9-3 1V8a (all) / 1V8b Kimm / S3 3V3, S9-4 S3 and G33 vs G30. Scratch-only smooth clamp localises it (not adopted). Model fix + new CD revision needed."},
+    {"severity": "major", "description": "F-2 S1: after a 3V3 brown-out NRESET is never released while 3V3 recovers to 3.135 V or 3.234 V, because SENSE2 = PMIC_PGOOD needs 3V3 > 3.26 V (U2 PGOOD window). Contradicts handoff expectation; errs toward holding reset."},
+    {"severity": "info", "description": "S9-0 regression reproduces SIM_008 exactly (FB_B2_S min 0.959015846 V, assert 0.54 ms)."},
+    {"severity": "info", "description": "S9-1 KS 1 burst dips: NRESET never asserts for S1/S2/S3 at 64/64 Kimm corners plus 8 Ktyp/Kslow and 8 KS 10; NR_MIN 3.2997 V. PMIC_PGOOD asserts 61/64 (as predicted), low 11.02 ms (S9-1b) / 11.045 ms (UV -29 mV), margin 13.7 ms to tCTS2 min 24.7 ms; S9-5 harness: no CTS2 build-up (max 0.49 vs 0.72)."},
+    {"severity": "info", "description": "S9-3 Kslow: S1 asserts on 1V0/1V2/1V8(1.674 V)/3V3 (det 61.6/61.6/61.6/2.09 ms, release 69.6 ms); S2 asserts on 3V3 only (det 2.09 ms, release 58.5 ms); S3/S3G18 no assertion on 1V0/1V2/1V8b (expected design limitation); S0 asserts on all in 10-16 us."},
+    {"severity": "info", "description": "S9-4 S2 releases after recovery in all corners (63-98 ms); (c) UVLO dip asserts in 0.15 ms, low 44.9 ms; (d) 3.06 V dip no false trip. S9-6 MR recovery 0.64 ms all variants."},
+    {"severity": "minor", "description": "Not run: S9-3 Kimm set and CH=1 repeats (time), S9-2 (blocked). Start-up DC OP with SINIT=0 fails in xu6a:BS."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "requirements_partial": ["REQ-014 (burst immunity PASS for S1/S2/S3; fault coverage partial; start-up not verified)"],
+  "recommendation": "Provisional ranking: 1 S1 (only variant covering all rails; resolve F-2), 2 S2 (clean 3V3 detection/release; 1V0/1V2 unmonitored), 3 S3 (not assessable until F-1 fixed). Choice is the user's.",
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": false
+}
