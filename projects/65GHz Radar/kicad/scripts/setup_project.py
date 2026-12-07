@@ -60,7 +60,7 @@ STACK = [("F.SilkS", "Top Silk Screen", None), ("F.Paste", "Top Solder Paste", N
          ("F.Mask", "Top Solder Mask", 0.015),
          ("F.Cu", "copper", 0.035), ("dielectric 1", "core", (0.102, "RO4835IND LoPro", 3.48, 0.0037)),
          ("In1.Cu", "copper", 0.018), ("dielectric 2", "prepreg", (0.20, "FR4 high-Tg (370HR-class)", 4.0, 0.02)),
-         ("In2.Cu", "copper", 0.035), ("dielectric 3", "core", (0.20, "FR4 high-Tg (370HR-class)", 4.2, 0.02)),
+         ("In2.Cu", "copper", 0.070), ("dielectric 3", "core", (0.20, "FR4 high-Tg (370HR-class)", 4.2, 0.02)),
          ("In3.Cu", "copper", 0.070), ("dielectric 4", "prepreg", (0.20, "FR4 high-Tg (370HR-class)", 4.0, 0.02)),
          ("In4.Cu", "copper", 0.035), ("dielectric 5", "core", (0.20, "FR4 high-Tg (370HR-class)", 4.2, 0.02)),
          ("B.Cu", "copper", 0.035), ("B.Mask", "Bottom Solder Mask", 0.015), ("B.Paste", "Bottom Solder Paste", None),

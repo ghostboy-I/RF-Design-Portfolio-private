@@ -19,7 +19,6 @@ PADMAP = {
 }
 for r in ("C28", "C29", "C33", "C27", "C42", "C43", "C44", "C79", "C52"):
     PADMAP[r] = {"+": "1", "-": "2"}   # KiCad CP_EIA: pad 1 = anode (+)
-PADMAP["U3"] = {"EP": "9"}       # KiCad Winbond USON-8 3x2: exposed pad = 9
 EXTRA_NC = {"D4": ["1", "2"]}           # datasheet NC pins not listed in the netlist
 
 def parse():

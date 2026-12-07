@@ -50,17 +50,17 @@ PL = {
  # USB / UART (top-left, outside 4.8 mm antenna component keep-out)
  "J1": (103.1, 107.5, 270, "F"), "D4": (109.3, 106.0, 90, "F"), "R1": (109.0, 109.6, 0, "F"), "R2": (109.0, 110.8, 0, "F"),
  "R3": (109.0, 103.0, 0, "F"), "C4": (109.6, 101.6, 0, "F"), "TP1": (110.4, 110.6, 0, 'F'),
- "U5": (104.0, 114.6, 0, 'F'), "R6": (108.6, 117.0, 90, 'F'), "R44": (107.4, 117.0, 90, 'F'), "C80": (107.4, 113.4, 90, 'F'),
+ "U5": (104.0, 114.6, 0, 'F'), "R6": (108.6, 115.8, 90, 'F'), "R101": (109.8, 115.8, 90, "F"), "R44": (107.4, 115.8, 90, 'F'), "C80": (107.4, 113.4, 90, 'F'),
  "C81": (108.6, 113.4, 90, 'F'), "C82": (101.6, 112.2, 0, 'B'), "C83": (101.4, 117.6, 0, 'F'),
- "R40": (104.0, 112.0, 0, 'B'), "R41": (105.6, 112.0, 0, 'B'), "R42": (107.2, 112.0, 0, 'B'),
+ "R40": (104.0, 110.6, 0, 'B'), "R41": (105.6, 110.6, 0, 'B'), "R42": (107.2, 110.6, 0, 'B'),
  # PMIC Buck2/Buck3 side (above U2)
  "U2": (108.0, 133.0, 0, "F"),
  "L3": (107.5, 125.0, 90, 'F'), "L4": (112.2, 125.0, 90, 'F'),
- "C22": (101.7, 122.4, 90, 'F'), "C24": (104.2, 120.0, 90, 'F'), "C26": (102.2, 127.6, 90, 'F'),
+ "C22": (106.9, 119.3, 90, 'F'), "C24": (104.2, 120.0, 90, 'F'), "C26": (102.2, 127.6, 90, 'F'),
  "C28": (102.6, 121.0, 90, "B"), "R93": (102.6, 115.6, 90, "B"),
- "C23": (115.9, 127.2, 90, 'F'), "C25": (114.0, 121.6, 0, 'F'),
+ "C23": (107.8, 124.7, 90, "B"), "C25": (114.0, 121.6, 0, 'F'),
  "C29": (111.0, 124.6, 90, "B"), "R94": (111.0, 119.2, 90, "B"),
- "R47": (104.9, 131.0, 90, 'F'), "R48": (103.8, 131.0, 90, 'F'), "TP5": (102.6, 136.6, 0, 'F'), "TP7": (113.9, 131.4, 0, 'F'),
+ "R47": (108.6, 119.3, 90, 'F'), "R48": (103.8, 131.0, 90, 'F'), "TP5": (102.6, 136.6, 0, 'F'), "TP7": (113.9, 131.4, 0, 'F'),
  # PMIC Buck0/Buck1 side (below U2)
  "L1": (104.6, 139.6, 0, 'F'), "L2": (110.4, 139.6, 0, 'F'),
  "C20": (104.6, 142.4, 0, 'F'), "C21": (110.2, 142.4, 0, 'F'),
@@ -275,8 +275,8 @@ def in_ko(x, y, m=0.3):
 
 
 # ------------------------------------------------------------------ placement legaliser: spiral search for the nearest overlap-free spot
-FIXED = {"U1", "U2", "J1", "J2", "J3", "J4", "J5", "SW1", "L1", "L2", "L3", "L4", "L5", "C17", "C18", "C14", "C15", "C23"} | set(ANT_POS) | set(COUPON_POS)
-THT = {"J1", "J2", "J3", "J4", "J5"}
+FIXED = {"U1", "U2", "J1", "J2", "J3", "J4", "J5", "SW1", "L1", "L2", "L3", "L4", "L5", "C17", "C18", "C14", "C15", "C23", "C22", "R47", "C21"} | set(ANT_POS) | set(COUPON_POS)
+THT = {"J1", "J2", "J3", "J4", "J5", "U5"}
 moved = {}
 def ov(a, c, m=0.0):
     return min(a[2], c[2]) - max(a[0], c[0]) > -m and min(a[3], c[3]) - max(a[1], c[1]) > -m
@@ -311,14 +311,14 @@ def ko_hit(bb, side="F"):
     xs = [bb[0], (bb[0] + bb[2]) / 2, bb[2]]; ys = [bb[1], (bb[1] + bb[3]) / 2, bb[3]]
     return any(in_ko(x, y, 0.5) for x in xs for y in ys)
 for r in order:
-    fp = FPS[r]; side = "B" if fp.IsFlipped() else "F"
+    fp = FPS[r]; side = "T" if r in THT else ("B" if fp.IsFlipped() else "F")
     bb0 = courtyard_bbox(fp); p0 = fp.GetPosition(); x0, y0 = P.ToMM(p0.x), P.ToMM(p0.y)
     ok = False
     for dx, dy in spiral:
         bb = [bb0[0] + dx, bb0[1] + dy, bb0[2] + dx, bb0[3] + dy]
         if not (BX0 + 0.4 < bb[0] and bb[2] < BX1 - 0.4 and BY0 + 0.4 < bb[1] and bb[3] < BY1 - 0.4): continue
         if ko_hit(bb, side): continue
-        if any(ov(bb, pb) for pb, ps in placed if ps in (side, "T")): continue
+        if any(ov(bb, pb) for pb, ps in placed if ps in (side, "T") or side == "T"): continue
         if (dx, dy) != (0.0, 0.0):
             fp.SetPosition(V2(x0 + dx, y0 + dy)); moved[r] = (round(x0 + dx, 2), round(y0 + dy, 2))
         placed.append((bb, side)); ok = True; break
@@ -396,9 +396,9 @@ for n, w in SHORT.items():
 # ------------------------------------------------------------------ explicit PMIC routes (switch nodes, VIN pins to their caps, sense lines)
 EXPL = [("U2", "25", "L3", "1", 0.3),
         ("U2", "26", "C14", "1", 0.2), ("U2", "22", "C15", "1", 0.2), ("U2", "9", "C17", "1", 0.2), ("U2", "13", "C18", "1", 0.2),
-        ("L3", "2", "L5", "1", 1.0), ("L3", "2", "C22", "1", 0.8), ("C22", "1", "C24", "1", 0.8),
+        ("L3", "2", "L5", "1", 1.0), ("L3", "2", "C22", "1", 0.8),
         ("U2", "18", "C16", "1", 0.25), ("U2", "11", "U2", "EP", 0.25), ("U2", "24", "U2", "EP", 0.25),
-        ("U2", "21", "L4", "2", 0.15), ("U2", "8", "L1", "2", 0.15), ("U2", "14", "L2", "2", 0.15),
+        ("U2", "21", "L4", "2", 0.15), ("U2", "8", "L1", "2", 0.15),
         ("U2", "2", "U2", "3", 0.15), ("U2", "3", "U2", "4", 0.15), ("U2", "15", "U2", "17", 0.15)]
 expl_log = {}
 def padof(r, num):
@@ -415,6 +415,9 @@ for (ra, pa, rb, pb, w, ys) in [("U2", "23", "L4", "1", 0.3, (128.3, 128.35, 128
                                ("U2", "12", "L2", "1", 0.3, (138.0, 138.1, 139.6))]:
     a, c = padof(ra, pa), padof(rb, pb)
     expl_log[f"{ra}.{pa}-{rb}.{pb}"] = route_via_y(a, c, w, a.GetNetname(), ys)
+# PCB_002: FB_B1 Kelvin sense U2.14 -> C21 pad 1 (sense at C21 per schematic_design 2 / pdn.cir)
+_a, _c = padof("U2", "14"), padof("C21", "1")
+expl_log["U2.14-C21.1 (FB_B1 Kelvin)"] = route_via_y(_a, _c, 0.15, "VDD_1V2", [xy(_a)[1] + d for d in (0.0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8, 5.4)])
 for ra, pa, rb, pb, w in EXPL:
     a, c = padof(ra, pa), padof(rb, pb)
     if a.GetNetname() != c.GetNetname():
@@ -458,7 +461,7 @@ for ref, fp in FPS.items():
     for pad in fp.Pads():
         n = pad.GetNetname()
         if n not in PLANE_NETS or pad.GetAttribute() in (P.PAD_ATTRIB_PTH, P.PAD_ATTRIB_NPTH): continue
-        if ref == "U2" and pad.GetNumber() == "EP": continue
+        if ref == "U2" and pad.GetNumber() in ("EP", "14"): continue      # PCB_002: U2.14 = FB_B1 Kelvin to C21 only
         px, py = xy(pad)
         fx, fy = P.ToMM(fp.GetPosition().x), P.ToMM(fp.GetPosition().y)
         bb = pad.GetBoundingBox(); hw, hh = P.ToMM(bb.GetWidth()) / 2, P.ToMM(bb.GetHeight()) / 2
@@ -496,6 +499,7 @@ bites = 0
 for xa, xb in [(BX0, SLOTS[0][0]), (SLOTS[0][1], SLOTS[1][0]), (SLOTS[1][1], SLOTS[2][0]), (SLOTS[2][1], BX1)]:
     x = xa + 0.6
     while x < xb - 0.5:
+        if abs(x - 120.0) < 0.9: x += 0.8; continue       # PCB_002: GND tie strip through the middle bridge
         for yy in (BY1 + 0.25, TY0 - 0.25):
             mb = P.FOOTPRINT(b); mb.SetReference("MB"); mb.SetPosition(V2(x, yy)); mb.Reference().SetVisible(False)
             mb.SetAttributes(P.FP_EXCLUDE_FROM_BOM | P.FP_EXCLUDE_FROM_POS_FILES | P.FP_BOARD_ONLY)
@@ -503,6 +507,14 @@ for xa, xb in [(BX0, SLOTS[0][0]), (SLOTS[0][1], SLOTS[1][0]), (SLOTS[1][1], SLO
             pd.SetSize(V2(0.5, 0.5)); pd.SetDrillSize(V2(0.5, 0.5)); ls_ = P.LSET.AllCuMask(); ls_.AddLayer(P.F_Mask); ls_.AddLayer(P.B_Mask); pd.SetLayerSet(ls_)
             pd.SetPosition(V2(x, yy)); mb.Add(pd); b.Add(mb); bites += 1
         x += 0.8
+# PCB_002: coupon-tab GND tied to the main GND (L2 + L5 strips across the middle bridge; cut on break-off)
+for lay_ in ("In1", "In4"):
+    track([(120.0, 149.2), (120.0, 153.8)], 0.5, lay_, "GND")
+tab_vias = 0
+for vx_ in [104.0 + 3.0 * k for k in range(19)]:
+    for vy_ in (153.9, 167.1):
+        if free(vx_, vy_, 0.2, "GND", set(L), 0.2):
+            via(vx_, vy_, "GND"); tab_vias += 1
 # coupon fences (GCPW on the tab)
 cp1 = COUPON_POS["CPN1"]
 cpn1_line = [(cp1[0] - RF_LEN["RF_RX1"], cp1[1]), (cp1[0], cp1[1])]
@@ -548,16 +560,63 @@ for n_, xs_, ys_ in (("VDD_1V0_RF", (112.9, 113.7), (116.9, 117.6, 120.0, 120.7)
         for vy in ys_:
             if free(vx, vy, 0.2, n_, set(L), 0.16):
                 via(vx, vy, n_); lc1_vias[n_] += 1
+# PCB_002 (LC-1): VIPPO via-in-pad in L5 pads 1/2 and L3 pad 2 (filled + capped, same process as U1), denser L5-output array
+for ref_, num_ in (("L5", "1"), ("L5", "2"), ("L3", "2")):
+    pd_ = padof(ref_, num_); px_, py_ = xy(pd_); n_ = pd_.GetNetname()
+    sz_ = pd_.GetBoundingBox(); hw_, hh_ = P.ToMM(sz_.GetWidth()) / 2, P.ToMM(sz_.GetHeight()) / 2
+    offs = [(0, d) for d in (-1.2, -0.6, 0, 0.6, 1.2)] if hh_ > hw_ else [(d, 0) for d in (-0.8, -0.2, 0.4)] + [(d, -0.5) for d in (-0.5, 0.1, 0.7)]
+    for dx_, dy_ in offs:
+        if free(px_ + dx_, py_ + dy_, 0.2, n_, set(L), 0.16):
+            via(px_ + dx_, py_ + dy_, n_); lc1_vias[n_ + "_in_pad"] = lc1_vias.get(n_ + "_in_pad", 0) + 1
+for vx in (113.15, 113.75):
+    for vy in (117.0, 117.6, 118.2, 118.8, 119.4, 120.0, 120.6):
+        if free(vx, vy, 0.2, "VDD_1V0_RF", set(L), 0.16):
+            via(vx, vy, "VDD_1V0_RF"); lc1_vias["VDD_1V0_RF"] += 1
 zone([(100.6, 131.7), (119.0, 131.7), (119.0, 131.9), (127.4, 131.9), (127.4, 140.2), (115.0, 140.2), (115.0, 146.0), (100.6, 146.0)], "In3", "VDD_1V2", 1, 0.2, name="L4_VDD_1V2")
 zone([(100.6, 146.4), (137.0, 146.4), (137.0, 149.7), (100.6, 149.7)], "In3", "VIN_5V", 1, 0.2, name="L4_VIN_5V")
 # L3 (In2): 1V8 RF, VB3, 3V3, VIN_5V
 zone([(113.0, 126.0), (127.6, 126.0), (127.6, 142.0), (113.0, 142.0)], "In2", "VDD_1V8_RF", 3, 0.2, name="L3_VDD_1V8_RF")
 zone([(107.0, 116.0), (114.0, 116.0), (114.0, 128.4), (107.0, 128.4)], "In2", "VB3_1V8", 2, 0.2, name="L3_VB3_1V8")
 zone([(100.6, 128.8), (112.6, 128.8), (112.6, 137.0), (103.0, 137.0), (103.0, 149.4), (100.6, 149.4)], "In2", "VIN_5V", 2, 0.2, name="L3_VIN_5V_PMIC")
-zone([(114.0, 122.0), (127.6, 122.0), (127.6, 131.45), (114.0, 131.45)], "B", "VDD_1V0_RF", 2, 0.2, name="L6_VDD_1V0_RF_patch")
+# PCB_002 (LC-1): VDD_1V0_RF in parallel on L3 (In2) and an enlarged L6 (B.Cu) area, plus stitching vias (see pdn_extract.py)
+zone([(114.0, 116.2), (127.6, 116.2), (127.6, 131.45), (114.0, 131.45)], "B", "VDD_1V0_RF", 2, 0.2, name="L6_VDD_1V0_RF")
+zone([(114.3, 104.0), (136.8, 104.0), (136.8, 130.55), (122.9, 130.55), (122.9, 131.35), (121.1, 131.35), (121.1, 130.55),
+      (118.0, 130.55), (118.0, 122.8), (114.3, 122.8)], "In2", "VDD_1V0_RF", 4, 0.2, name="L3_VDD_1V0_RF")
+RFSEG = [(pa_, pb_) for pts_ in RF_PATHS.values() for pa_, pb_ in zip(pts_, pts_[1:])]
+def rf_dist(x, y):
+    best = 99.0
+    for (xa, ya), (xb, yb) in RFSEG:
+        dx, dy = xb - xa, yb - ya; t_ = max(0.0, min(1.0, ((x - xa) * dx + (y - ya) * dy) / (dx * dx + dy * dy)))
+        best = min(best, math.hypot(x - xa - t_ * dx, y - ya - t_ * dy))
+    return best
+stitch = {"VDD_1V0_RF": 0, "VDD_1V2": 0}
+for n_, (xa_, ya_, xb_, yb_), stp in (("VDD_1V0_RF", (113.0, 116.4, 127.4, 131.3), 0.8), ("VDD_1V2", (111.5, 131.9, 127.2, 145.8), 0.8)):
+    yy_ = ya_
+    while yy_ <= yb_:
+        xx_ = xa_
+        while xx_ <= xb_:
+            if not in_ko(xx_, yy_, 0.4) and not BGA_KEEP(xx_, yy_) and rf_dist(xx_, yy_) > 1.25 and free(xx_, yy_, 0.2, n_, set(L), 0.2):
+                via(xx_, yy_, n_); stitch[n_] += 1
+            xx_ += stp
+        yy_ += stp
+
 for yy in (147.2, 148.4):
     via(101.8, yy, "VIN_5V")      # stitch L3 / L4 VIN_5V regions
 zone([(100.6, 100.6), (159.4, 100.6), (159.4, 149.4), (100.6, 149.4)], "In2", "VDD_3V3", 0, 0.2, name="L3_VDD_3V3")
+
+# ------------------------------------------------------------------ PCB_002: D1 (PMEG3050EP) cathode thermal copper, ~6 cm2 (C-2.2 / PWR-2)
+# Nexperia rates RthJA with a 6 cm2 cathode pad on single-sided FR-4; here the cathode net VIN_OR gets copper on
+# L1 + L3 + L6, joined by a through-via array at the cathode pad. Areas are reported from the filled zones.
+d1k = [pd for pd in FPS["D1"].Pads() if pd.GetNetname() == "VIN_OR"][0]
+d1x, d1y = xy(d1k)
+zone([(136.9, 140.8), (144.4, 140.8), (144.4, 149.4), (136.9, 149.4)], "F", "VIN_OR", 6, 0.2, name="L1_VIN_OR_D1_thermal")
+zone([(129.5, 140.6), (159.4, 140.6), (159.4, 149.4), (129.5, 149.4)], "In2", "VIN_OR", 6, 0.25, name="L3_VIN_OR_D1_thermal")
+zone([(129.5, 140.6), (159.4, 140.6), (159.4, 149.4), (129.5, 149.4)], "B", "VIN_OR", 6, 0.25, name="L6_VIN_OR_D1_thermal")
+d1_vias = 0
+for vx_ in (d1x - 1.6, d1x - 0.8, d1x, d1x + 0.8):
+    for vy_ in (d1y - 2.0, d1y + 2.0, d1y + 2.8, d1y - 2.8):
+        if inside_board(vx_, vy_) and free(vx_, vy_, 0.2, "VIN_OR", set(L), 0.2):
+            via(vx_, vy_, "VIN_OR"); d1_vias += 1
 
 # board-level mask openings over RF feed corridors (EM model: no solder mask)
 rect(RXC - 3.603 - 1.2, YG_RX, RXC + 3.603 + 1.2, CY - 5.0, P.F_Mask, 0, True)
@@ -568,14 +627,14 @@ for k in TX_BALL: rect(TX_COLX[k] - 1.2, YG_TX[k], TX_COLX[k] + 1.2, CY - 2.0, P
 def text(s, x, y, layer=P.F_SilkS, size=0.8):
     t = P.PCB_TEXT(b); t.SetText(s); t.SetPosition(V2(x, y)); t.SetLayer(layer)
     t.SetTextSize(V2(size, size)); t.SetTextThickness(mm(size * 0.15)); b.Add(t)
-text("65GHz Radar rev 0.5-draft PCB_001", 140.0, 148.6)
+text("65GHz Radar rev 0.5-draft PCB_002", 140.0, 148.6)
 text("BREAKAWAY 60 GHz COUPONS CPN1-3", 140.0, 166.6)
 text("U1 ABL0161: VIPPO via-in-pad, filled+capped; microvias L1-L2 0.10/0.25 mm", 130.0, 101.5, P.Cmts_User, 0.6)
 
 filler = P.ZONE_FILLER(b)
 filler.Fill(b.Zones())
 P.SaveBoard(str(PCB), b)
-json.dump(dict(rf_len=RF_LEN, rf_paths=RF_PATHS, fence=fence, bga=bga_stats, fan_ok=fan_ok, fan_fail=fan_fail, routed_short=routed_short, lc1_vias=lc1_vias, explicit=expl_log, unrouted_short=unrouted_short, local=local_log, moved=moved, nudge_iters=nudge_iters, bites=bites,
+json.dump(dict(rf_len=RF_LEN, rf_paths=RF_PATHS, fence=fence, bga=bga_stats, fan_ok=fan_ok, fan_fail=fan_fail, routed_short=routed_short, lc1_vias=lc1_vias, explicit=expl_log, unrouted_short=unrouted_short, tab_vias=tab_vias, d1_vias=d1_vias, pdn_stitch=stitch, local=local_log, moved=moved, nudge_iters=nudge_iters, bites=bites,
                yg_rx=YG_RX, yg_tx=YG_TX, ant_pos=ANT_POS, rx_ko=RX_KO, tx_ko=TX_KO),
           open(OUT / "reports" / "pcb_build_log.json", "w"), indent=1)
 print("saved", PCB, "fence", fence, "bga", bga_stats, "fan ok", fan_ok, "fail", len(fan_fail))

@@ -1,0 +1,11 @@
+(footprint "L_Bourns_SRP4021HMT_4.2x4.0mm" (version 20241229) (generator "pcb001_footprints") (layer "F.Cu")
+(descr "Bourns SRP4021HMT recommended layout: 3.5 wide, 5.2 outer span, 2.2 gap")
+(attr smd)
+
+(property "Reference" "REF**" (at 0 -1 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+(property "Value" "L_Bourns_SRP4021HMT_4.2x4.0mm" (at 0 1 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+(fp_rect (start -2.850 -2.250) (end 2.850 2.250) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+(fp_rect (start -2.100 -2.000) (end 2.100 2.000) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+(pad "1" smd rect (at -1.8500 0.0000) (size 1.5000 3.5000) (layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "2" smd rect (at 1.8500 0.0000) (size 1.5000 3.5000) (layers "F.Cu" "F.Mask" "F.Paste"))
+)

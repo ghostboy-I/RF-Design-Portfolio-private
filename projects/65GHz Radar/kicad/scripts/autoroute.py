@@ -135,7 +135,7 @@ def route(n, pa, la, pb, lb, w):
     while s is not None: path.append(s); s = came[s]
     return path[::-1]
 
-def commit(n, path, w):
+def commit(n, path, w, pa=None, pb=None):
     net = b.FindNet(n); o = nid(n)
     segs, vias = [], []
     cur = [path[0]]
@@ -154,32 +154,43 @@ def commit(n, path, w):
             d1 = (sg[idx][1] - comp[-1][1], sg[idx][2] - comp[-1][2]); d2 = (sg[idx + 1][1] - sg[idx][1], sg[idx + 1][2] - sg[idx][2])
             if d1[0] * d2[1] - d1[1] * d2[0] != 0: comp.append(sg[idx])
         comp.append(sg[-1])
-        for a, c in zip(comp, comp[1:]):
-            t = P.PCB_TRACK(b); t.SetStart(P.VECTOR2I(P.FromMM(X0 + a[1] * G), P.FromMM(Y0 + a[2] * G)))
-            t.SetEnd(P.VECTOR2I(P.FromMM(X0 + c[1] * G), P.FromMM(Y0 + c[2] * G))); t.SetWidth(P.FromMM(w))
+        pts_ = [(X0 + q[1] * G, Y0 + q[2] * G) for q in comp]
+        if pa is not None and sg is segs[0]: pts_.insert(0, pa)          # PCB_002: exact pad/track end points
+        if pb is not None and sg is segs[-1]: pts_.append(pb)
+        for (ax_, ay_), (cx_, cy_) in zip(pts_, pts_[1:]):
+            if abs(ax_ - cx_) < 1e-6 and abs(ay_ - cy_) < 1e-6: continue
+            t = P.PCB_TRACK(b); t.SetStart(P.VECTOR2I(P.FromMM(ax_), P.FromMM(ay_)))
+            t.SetEnd(P.VECTOR2I(P.FromMM(cx_), P.FromMM(cy_))); t.SetWidth(P.FromMM(w))
             t.SetLayer(LAY[k]); t.SetNet(net); b.Add(t)
-            mark_seg(k, X0 + a[1] * G, Y0 + a[2] * G, X0 + c[1] * G, Y0 + c[2] * G, w / 2, o, INF)
+            mark_seg(k, ax_, ay_, cx_, cy_, w / 2, o, INF)
     for i, j in vias:
         v = P.PCB_VIA(b); v.SetPosition(P.VECTOR2I(P.FromMM(X0 + i * G), P.FromMM(Y0 + j * G))); v.SetNet(net)
         v.SetViaType(P.VIATYPE_THROUGH); v.SetLayerPair(P.F_Cu, P.B_Cu); v.SetWidth(P.FromMM(VIA_D)); v.SetDrill(P.FromMM(VIA_DR)); b.Add(v)
         for k in LAY: mark_disc(k, X0 + i * G, Y0 + j * G, VIA_D / 2, o, INF)
         HOLES.append((X0 + i * G, Y0 + j * G, VIA_DR / 2))
 
-def layers_of(desc):
+THRU = {}
+def thru_at(n, x, y):
+    return any(math.dist((x, y), q) < 0.05 for q in THRU.get(n, []))
+def layers_of(desc, n=None, pos=None):
     if "F.Cu - " in desc or "PTH" in desc: return ["F", "B"]
+    if pos is not None and thru_at(n, *pos): return ["F", "B"]
     if "on F.Cu" in desc: return ["F"]
     if "on B.Cu" in desc: return ["B"]
     return None
 
 drc = json.load(open(sys.argv[1]))
 build()
+for t in b.GetTracks():
+    if t.Type() == P.PCB_VIA_T and P.Cast_to_PCB_VIA(t).GetViaType() == P.VIATYPE_THROUGH:
+        THRU.setdefault(t.GetNetname(), []).append((mm(t.GetPosition().x), mm(t.GetPosition().y)))
 done, failed = [], []
 pairs = []
 for u in drc["unconnected_items"]:
     a, c = u["items"]
     n = re.search(r"\[([^\]]+)\]", a["description"]).group(1)
     if n.startswith("RF_") or a["description"].startswith("Zone") or c["description"].startswith("Zone"): failed.append((n, "zone/rf")); continue
-    la, lc = layers_of(a["description"]), layers_of(c["description"])
+    la, lc = layers_of(a["description"], n, (a["pos"]["x"], a["pos"]["y"])), layers_of(c["description"], n, (c["pos"]["x"], c["pos"]["y"]))
     if not la or not lc: failed.append((n, "inner-layer item")); continue
     pairs.append((math.dist((a["pos"]["x"], a["pos"]["y"]), (c["pos"]["x"], c["pos"]["y"])), n, (a["pos"]["x"], a["pos"]["y"]), la, (c["pos"]["x"], c["pos"]["y"]), lc))
 prio = lambda p: (0 if p[1].startswith(("SW_B", "VB", "VDD_1V0", "VIN")) else 1 if p[1].startswith(("CLK", "VDD", "VOUT", "VBGAP")) else 2, p[0])
@@ -188,7 +199,7 @@ for d_, n, pa, la, pb, lb in sorted(pairs, key=prio):
     p = route(n, pa, la, pb, lb, w)
     if p is None and w > W: p = route(n, pa, la, pb, lb, W); w = W
     if p is None: failed.append((n, f"no path {pa}->{pb}")); continue
-    commit(n, p, w); done.append(n)
+    commit(n, p, w, pa, pb); done.append(n)
 P.ZONE_FILLER(b).Fill(b.Zones())
 P.SaveBoard(str(PCB), b)
 json.dump(dict(routed=done, failed=failed), open(NP.PRJ / "kicad" / "reports" / "autoroute_log.json", "w"), indent=1)

@@ -1,5 +1,5 @@
 (footprint "L_Murata_DFE252012F_2.5x2.0mm" (version 20241229) (generator "pcb001_footprints") (layer "F.Cu")
-(descr "UNVERIFIED land")
+(descr "PLACEHOLDER land (PARTS-1, Murata reference spec pending)")
 (attr smd)
 
 (property "Reference" "REF**" (at 0 -1 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))

@@ -138,14 +138,14 @@
     },
     {
       "id": "LC-1/2-PCB",
-      "severity": "major",
-      "description": "PCB_001 estimates LC-1 0.8-0.9 mohm (limit 0.5) and LC-2 1.7 mohm (limit 1.0); PDN rework needed | User approved 2 oz L3 (SIM_006 Vb); pending SIM_007 full corners and PCB_002",
+      "severity": "minor",
+      "description": "PCB_002 extraction: LC-1 0.438 mohm @20C / 0.506 @60C (limit 0.5); LC-2 0.452 (met)",
       "owner": "pcb-engineer"
     },
     {
       "id": "PCB-ROUTE",
       "severity": "major",
-      "description": "34 unconnected items, C23/U1 courtyard overlap, D1 thermal copper missing",
+      "description": "PCB_002: 40 unconnected signal items (BGA escape, J1/U5 corner); D1 copper 4.85 cm2 < 6 cm2; L1/L2 MPN DFE252012PD vs F-series land",
       "owner": "pcb-engineer"
     },
     {

@@ -40,19 +40,19 @@ def _assign():
         elif ref == "U2":
             fp, st, src = "radar65:Texas_RNF0026C_VQFN-HR-26_4x4.5mm_P0.5mm", V, "TI SNVSAW2B p.73 RNF0026C example board layout 4223207/B (netlist candidate said RNF0026A; datasheet drawing is RNF0026C)"
         elif ref == "U3":
-            fp, st, src = std("Package_SON", "Winbond_USON-8-1EP_3x2mm_P0.5mm_EP0.2x1.6mm"), UV, "Macronix MX25R1635F datasheet not accessible (download blocked); generic 3x2 USON-8 0.5 mm used as CANDIDATE; pin order [U] per netlist"
+            fp, st, src = "radar65:Macronix_USON-8-1EP_2x3mm_P0.5mm_EP0.2x1.6mm_ESTIMATED", "ESTIMATED-LAND", "PCB_002: package outline [V] Macronix MX25R1635F Rev 1.6 s.19-3 p.81 (D 2.0, E 3.0, e 0.5, b 0.25, L 0.40-0.50, EP 1.6x0.2); NO land pattern in the datasheet -> lands are an IPC-7351-style ESTIMATE (RES_007 2.1): 0.25 x 0.70 mm, toe +0.2 mm, EP 1.6x0.2 land, no vias/traces under EP. Replace with Macronix CAD land when available (PARTS-1)"
         elif ref == "U5":
-            fp, st, src = std("Package_DFN_QFN", "QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm"), UV, "CP2105 datasheet not accessible; QFN-24 4x4 0.5 mm candidate, EP size [U]; symbol pins are NAMES ONLY (no numbers in netlist) -> pads not connected (CP-1 BLOCKER)"
+            fp, st, src = "radar65:SiliconLabs_QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm", "VERIFIED-MIRROR", "PCB_002: CP2105 DS Rev 1.2 Tables 8/9 pp.10-11 via RES_007 mirror [V-mirror]: C1=C2 3.95 (3.90-4.00), e 0.5, X1 0.25 (0.20-0.30), Y1 0.70 (0.65-0.75), EP 2.75 (2.70-2.80), NSMD mask +0.06, stencil 0.125, EP paste 2x2 x 1.10 mm on 1.30 pitch; pins 1-24 per DS Table 7 / Fig 2 (CD_013 netlist)"
         elif name == "L_Murata_DFE252012F":
-            fp, st, src = "radar65:L_Murata_DFE252012F_2.5x2.0mm", UV, "not in KiCad lib; Murata datasheet not accessible; body 2.5x2.0 (1008) generic land 0.9x2.2 @ +/-1.0 mm [U]"
+            fp, st, src = "radar65:L_Murata_DFE252012F_2.5x2.0mm", UV, "PLACEHOLDER (flagged, PARTS-1, Murata reference specification pending from user): body 2.5x2.0 (1008) [V, -R33M sheet]; generic land 0.9x2.2 @ +/-1.0 mm [U]. Netlist MPN reads DFE252012PD-R47M=P2 (PD series) while the land/name is F series: confirm series with the datasheet"
         elif name == "L_Coilcraft_XGL4020":
-            fp, st, src = "radar65:L_Coilcraft_XGL4020_4.0x4.0mm", UV, "not in KiCad lib; Coilcraft datasheet not accessible (download blocked); land 1.2x3.4 @ +/-1.55 mm [U]"
+            fp, st, src = "radar65:L_Coilcraft_XGL4020_4.0x4.0mm", "VERIFIED-INFERENCE", "PCB_002: Coilcraft Doc 1529-3 rev 02/19/26 Recommended Land Pattern (RES_007 2.3): pads 0.98 x 3.40 mm, 2.37 mm centre-to-centre (read as pitch, gap 1.39; inference [E], confirm against Coilcraft CAD footprint)"
         elif name == "L_Bourns_SRP4020TA":
-            fp, st, src = "radar65:L_Bourns_SRP4020TA_4.45x4.06mm", UV, "land from Bourns SRP4020TA datasheet Recommended Layout (5.2 overall, 2.4 pad height, 2.2 gap -> 1.5x2.4 @ +/-1.85). MPN is SRP4021HMT-R15M (different series): land not confirmed -> PARTS-1"
+            fp, st, src = "radar65:L_Bourns_SRP4021HMT_4.2x4.0mm", "VERIFIED-INFERENCE", "PCB_002: Bourns SRP4021HMT datasheet Recommended Layout (RES_007 2.5): pad width 3.5, outer span 5.2, gap 2.2 -> pads 1.5 x 3.5 at +/-1.85 (pad length by arithmetic [E]). Replaces the SRP4020TA land used in PCB_001"
         elif name == "TestPoint_Keystone_5015_Micro-Minature":
             fp, src = std("TestPoint", "TestPoint_Keystone_5015_Micro_Mini"), "KiCad 10 library name of the netlist candidate (renamed in KiCad 10, same part 5015)"
         elif ref == "J2":
-            fp, st, src = cand, UV, "netlist candidate is the PJ-102AH land; part is CUI PJ-202AH -> land/pin pitch must be checked against the PJ-202AH drawing (PARTS-1)"
+            fp, st, src = cand, UV, "PLACEHOLDER (flagged, PARTS-1, PJ-202AH datasheet pending from user): PJ-102AH land used; pin size 2.0 vs 2.1 mm and hole sizes unconfirmed"
         elif ref == "SW1":
             fp, st, src = cand, UV, "KiCad PTS810 land has paired pads 1/1 and 2/2; netlist pins 1,2 -> pad 1 and 3,4 -> pad 2 (pin numbers [U] in netlist)"
         elif ref.startswith("ANT_RX"):
@@ -124,11 +124,35 @@ def build_all():
          '(fp_circle (center -2.45 -2.55) (end -2.35 -2.55) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))']
     fpfile("Texas_RNF0026C_VQFN-HR-26_4x4.5mm_P0.5mm", "TI RNF0026C VQFN-HR-26 4.0x4.5 mm, land per SNVSAW2B 4223207/B example board layout; EP = pin 27 (thermal pad), 3 x 0.2 mm vias per TI drawing", p, g)
     # two-terminal inductors
-    for name, d, w, h, x, bx, by in [("L_Murata_DFE252012F_2.5x2.0mm", "UNVERIFIED land", 0.9, 2.2, 1.0, 1.25, 1.0),
-                                       ("L_Coilcraft_XGL4020_4.0x4.0mm", "UNVERIFIED land", 1.2, 3.4, 1.55, 2.0, 2.0),
-                                       ("L_Bourns_SRP4020TA_4.45x4.06mm", "Bourns SRP4020TA recommended layout", 1.5, 2.4, 1.85, 2.225, 2.03)]:
+    for name, d, w, h, x, bx, by in [("L_Murata_DFE252012F_2.5x2.0mm", "PLACEHOLDER land (PARTS-1, Murata reference spec pending)", 0.9, 2.2, 1.0, 1.25, 1.0),
+                                       ("L_Coilcraft_XGL4020_4.0x4.0mm", "Coilcraft XGL4020 recommended land, Doc 1529-3 rev 02/19/26: 0.98 x 3.40 pads, 2.37 mm pitch (pitch reading inferred)", 0.98, 3.40, 1.185, 2.0, 2.0),
+                                       ("L_Bourns_SRP4021HMT_4.2x4.0mm", "Bourns SRP4021HMT recommended layout: 3.5 wide, 5.2 outer span, 2.2 gap", 1.5, 3.5, 1.85, 2.1, 2.0)]:
         fpfile(name, d, [rpad(1, -x, 0, w, h), rpad(2, x, 0, w, h)],
                [crt(-max(bx, x + w/2) - 0.25, -max(by, h/2) - 0.25, max(bx, x + w/2) + 0.25, max(by, h/2) + 0.25), crt(-bx, -by, bx, by, "F.Fab", 0.1)])
+    # CP2105 QFN-24 (DS Rev 1.2 Tables 8/9): pins 1-6 left top->bottom, 7-12 bottom L->R, 13-18 right bottom->top, 19-24 top R->L
+    p, c, mk = [], 3.95 / 2, " (solder_mask_margin 0.06)"
+    for k in range(6):
+        o = -1.25 + k * 0.5
+        p.append(rpad(1 + k, -c, o, 0.70, 0.25, extra=mk)); p.append(rpad(7 + k, o, c, 0.25, 0.70, extra=mk))
+        p.append(rpad(13 + k, c, -o, 0.70, 0.25, extra=mk)); p.append(rpad(19 + k, -o, -c, 0.25, 0.70, extra=mk))
+    p.append(rpad("EP", 0, 0, 2.75, 2.75, '"F.Cu" "F.Mask"', extra=mk))
+    for sx in (-0.65, 0.65):
+        for sy in (-0.65, 0.65):
+            p.append(rpad("", sx, sy, 1.10, 1.10, '"F.Paste"'))
+    for vx, vy in ((0, -0.65), (0, 0.65), (-0.65, 0), (0.65, 0)):
+        p.append(f'(pad "EP" thru_hole circle (at {vx} {vy}) (size 0.35 0.35) (drill 0.2) (layers "*.Cu"))')
+    g = [crt(-2.6, -2.6, 2.6, 2.6), crt(-2.0, -2.0, 2.0, 2.0, "F.Fab", 0.1),
+         '(fp_circle (center -2.55 -1.9) (end -2.45 -1.9) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))']
+    fpfile("SiliconLabs_QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm", "CP2105 QFN-24 4x4 0.5 mm, Silicon Labs DS Rev 1.2 Table 9 land; EP paste 2x2 1.10 mm @ 1.30 mm (stencil 0.125 mm); 4 filled+capped EP vias in the paste streets", p, g)
+    # Macronix USON-8 2x3 (ESTIMATED lands: datasheet gives outline only)
+    p = []
+    for k in range(4):
+        p.append(rpad(1 + k, -1.35, -0.75 + 0.5 * k, 0.70, 0.25)); p.append(rpad(8 - k, 1.35, -0.75 + 0.5 * k, 0.70, 0.25))
+    p.append(rpad("EP", 0, 0, 0.2, 1.6))
+    g = [crt(-1.95, -1.25, 1.95, 1.25), crt(-1.5, -1.0, 1.5, 1.0, "F.Fab", 0.1),
+         '(fp_text user "EST. LAND" (at 0 0 90) (layer "F.Fab") (effects (font (size 0.3 0.3) (thickness 0.05))))',
+         '(fp_circle (center -1.9 -1.15) (end -1.8 -1.15) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))']
+    fpfile("Macronix_USON-8-1EP_2x3mm_P0.5mm_EP0.2x1.6mm_ESTIMATED", "ESTIMATED land (no Macronix land pattern in Rev 1.6): 0.25x0.70 pads, rows 2.70 c-c, EP 0.2x1.6; no vias/traces under EP. PARTS-1", p, g)
     # antennas
     NOP = '"F.Cu" "F.Mask"'
     for name, Ls, feed in [("ANT_RX6_CD009", RX_L, RX_FEED), ("ANT_TX4_CD005", TX_L, TX_FEED)]:
@@ -161,4 +185,8 @@ def build_coupons(lfeed_rx1):
 
 if __name__ == "__main__":
     build_all()
-    for k, v in FP_ASSIGN.items(): print(k, *v, sep=" | ")
+    import csv
+    comps, _ = NP.parse(); cm = {c["ref"]: c for c in comps}
+    with open(NP.PRJ / "kicad" / "reports" / "footprint_verification.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["Ref", "MPN", "Netlist_candidate", "Assigned_footprint", "Status", "Source"])
+        for k, v in FP_ASSIGN.items(): w.writerow([k, cm[k]["mpn"], cm[k]["fp_candidate"], v[0], v[1], v[2]])
