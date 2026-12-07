@@ -1,0 +1,61 @@
+22:40:42 S62_lg_V0_KS10_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_V0_KS10_SIM006.log
+22:40:52 S65_zout_V0_SIM006 OK 10s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S65_zout_V0_SIM006.log
+22:41:07 S62_lg_V0_KS1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_V0_KS1_SIM006.log
+22:41:19 S62_lg_Vl_KS10_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Vl_KS10_SIM006.log
+22:41:31 S62_lg_Vl_KS1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Vl_KS1_SIM006.log
+22:41:42 S62_lg_Va1_KS10_SIM006 OK 11s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va1_KS10_SIM006.log
+22:41:54 S62_lg_Va1_KS10_rsns1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va1_KS10_rsns1_SIM006.log
+22:42:06 S62_lg_Va1_KS1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va1_KS1_SIM006.log
+22:42:18 S62_lg_Va1_KS1_rsns1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va1_KS1_rsns1_SIM006.log
+22:42:30 S62_lg_Va2_KS10_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va2_KS10_SIM006.log
+22:42:41 S62_lg_Va2_KS10_rsns1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va2_KS10_rsns1_SIM006.log
+22:42:53 S62_lg_Va2_KS1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va2_KS1_SIM006.log
+22:43:05 S62_lg_Va2_KS1_rsns1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va2_KS1_rsns1_SIM006.log
+22:43:17 S62_lg_Va3_KS10_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va3_KS10_SIM006.log
+22:43:29 S62_lg_Va3_KS1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Va3_KS1_SIM006.log
+22:43:40 S62_lg_Vb_KS10_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Vb_KS10_SIM006.log
+22:43:52 S62_lg_Vb_KS1_SIM006 OK 12s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S62_lg_Vb_KS1_SIM006.log
+22:44:03 S65_zout_Vl_SIM006 OK 11s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S65_zout_Vl_SIM006.log
+22:44:13 S65_zout_Va1_SIM006 OK 10s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S65_zout_Va1_SIM006.log
+22:44:23 S65_zout_Va2_SIM006 OK 10s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S65_zout_Va2_SIM006.log
+22:44:33 S65_zout_Va3_SIM006 OK 10s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S65_zout_Va3_SIM006.log
+22:44:43 S65_zout_Vb_SIM006 OK 10s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S65_zout_Vb_SIM006.log
+22:48:16 S61_V0_KS1_c000_SIM006 OK 201s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61_V0_KS1_c000_SIM006.log
+22:51:40 S61_V0_KS1_c032_SIM006 OK 204s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61_V0_KS1_c032_SIM006.log
+22:52:37 S61k_V0_KS10_SIM006 OK 43s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61k_V0_KS10_SIM006.log
+22:53:19 S61k_Vl_KS10_SIM006 OK 42s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61k_Vl_KS10_SIM006.log
+22:54:02 S61k_Va1_KS10_SIM006 OK 43s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61k_Va1_KS10_SIM006.log
+22:54:47 S61k_Va2_KS10_SIM006 OK 44s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61k_Va2_KS10_SIM006.log
+23:03:32 S61k_Va3_KS10_SIM006 FAIL-TO-RUN 525s TIMEOUT
+23:04:15 S61k_Vb_KS10_SIM006 OK 43s simulator=LTspice exit=0 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61k_Vb_KS10_SIM006.log
+23:09:36 S61_V0_KS1_c064_SIM006 FAIL-TO-RUN 322s simulator=LTspice exit=5 log=/home/re3e/RF-Design-Portfolio/simscratch/sim006/S61_V0_KS1_c064_SIM006.log
+23:12:12 SP61_V0_KS1_J4_SIM006 att1 OK 22s
+23:12:34 SP61_V0_KS1_J68_SIM006 att1 OK 21s
+23:12:56 SP61_V0_KS1_J0_SIM006 att1 OK 22s
+23:13:10 SP61_Vb_KS1_J4_SIM006 att1 OK 14s
+23:13:23 SP61_Vb_KS1_J68_SIM006 att1 OK 13s
+23:13:41 SP61_Vb_KS1_J0_SIM006 att1 OK 14s
+23:13:55 SP61_Va3_KS1_J4_SIM006 att1 OK 14s
+23:14:09 SP61_Va3_KS1_J68_SIM006 att1 OK 14s
+23:14:23 SP61_Va3_KS1_J0_SIM006 att1 OK 14s
+23:14:37 SP61_Va1_KS1_J4_SIM006 att1 OK 14s
+23:14:51 SP61_Va1_KS1_J68_SIM006 att1 OK 14s
+23:15:05 SP61_Va1_KS1_J0_SIM006 att1 OK 14s
+23:15:19 SP61_Va3_KS10_J0_SIM006 att1 OK 14s
+23:15:34 SP61_Va3_KS10_J4_SIM006 att1 OK 15s
+23:15:48 SP61_Va3_KS10_J68_SIM006 att1 OK 14s
+23:16:01 SP61_Vl_KS1_J4_SIM006 att1 OK 14s
+23:16:16 SP61_Va1_KS1_J4_rsns1_SIM006 att1 OK 15s
+23:16:31 SP61_Va1_KS10_J4_rsns1_SIM006 att1 OK 15s
+23:17:43 SP63_maxC_V0_KS1_SIM006 att1 OK 70s
+23:18:55 SP63_maxC_V0_KS10_SIM006 att1 OK 71s
+23:20:09 SP63_maxC_Vb_KS1_SIM006 att1 OK 69s
+23:21:19 SP63_maxC_Vb_KS10_SIM006 att1 OK 69s
+23:22:29 SP63_maxC_Va3_KS1_SIM006 att1 OK 70s
+23:23:40 SP63_maxC_Va3_KS10_SIM006 att1 OK 70s
+23:24:51 SP63_maxC_Va1_KS1_SIM006 att1 OK 71s
+23:25:59 SP63_maxC_Va1_KS10_SIM006 att1 OK 68s
+23:27:06 S64_rip_V0_SIM006 att1 OK 66s
+23:28:14 S64_rip_Vb_SIM006 att1 OK 66s
+23:29:34 S64_rip_Va3_SIM006 att1 OK 68s
+23:30:47 S64_rip_Va1_SIM006 att1 OK 72s

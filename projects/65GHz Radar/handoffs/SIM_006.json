@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_006",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "simulator": "LTspice 26.1.1 for Windows (Wine/muvm, batch)",
+  "artifacts": ["ltspice/simulation_results_sim006.md", "ltspice/sim006/netlists/", "ltspice/sim006/logs/", "ltspice/sim006/scripts/", "ltspice/sim006/data/", "ltspice/sim006/S65_zout_SIM006.png", "ltspice/sim006/S64_rip_V0_SIM006.png"],
+  "findings": [
+    {"severity": "major", "description": "Va1/Va2 (Buck2 remote sense): KS 10 PM 40.6 deg, GM 3.3 dB (-180 deg at 95 kHz), 64/64 cases GM < 10 dB; Zout VDD_1V0_RF up to 26.4 mohm > 16.7. Stop condition: not adoptable without TI loop data"},
+    {"severity": "minor", "description": "Va3 (Buck1 remote): Buck1 PM 47.3 deg at R100 20.15 mohm + C79 ESR 25 mohm (0.8 deg below local); 1.0 V KS 1 min 0.95559 V (aim +0.59 mV); no 1.0 V benefit"},
+    {"severity": "info", "description": "Vb (2 oz L3) passes all run tests: 1.0 V KS 1 min 0.95609 V, VDD_1V2 1.17216 V, Buck1/2 PM 48.0/58.2 deg, Zout 10.79-13.12 mohm, start-up 1.0621 V pre-NRESET. Recommended"},
+    {"severity": "info", "description": "PGOOD window dips ~20 us at the KS 1 first chirp edge in all variants incl. V0; NRESET held by debounce"},
+    {"severity": "info", "description": "LTspice/Wine crashes: 3 stepped files crashed or hung (S61_V0_KS1_c064 exit 5 at j=84, c096 killed, S61k_Va3_KS10 hung); data discarded. 0 of 29 single-point runs crashed. Reduced corner coverage (see results section 0); Va2 transient KS 1 and Vl/Va2 start-up/ripple dropped"}
+  ],
+  "requirements_verified": ["REQ-014 (Vb, Va3, V0, Vl at the tested corners; behavioural model)"],
+  "requirements_failed": ["REQ-014 (Va1, Va2: loop GM/PM and Zout)"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

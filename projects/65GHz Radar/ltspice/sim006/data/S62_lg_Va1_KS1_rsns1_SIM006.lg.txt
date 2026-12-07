@@ -1,0 +1,3 @@
+B1: n=64 maxcross 1 PM 91.8-107.7 deg | GM min inf dB | fc 23.6-24.9 kHz | worst ld=0 p33=0.01 l5m=0.8 lcux=3e-10 cs=1 r100x=0.01
+B2: n=64 maxcross 1 PM 95.0-97.7 deg | GM min 23.3 dB | fc 4.3-4.5 kHz | worst ld=0 p33=0.01 l5m=1.2 lcux=3e-10 cs=1 r100x=0.01
+B3: n=64 maxcross 1 PM 102.7-105.2 deg | GM min inf dB | fc 10.2-10.9 kHz | worst ld=0 p33=0.01 l5m=0.8 lcux=1e-15 cs=1 r100x=0.01
