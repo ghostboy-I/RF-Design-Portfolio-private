@@ -31,7 +31,7 @@ Rules for the technician:
 | E2 | Lead from E1 to a **5.5/2.1 mm barrel plug, centre positive** | J2 is 5.5/2.1 mm, centre + (SD 3.1, CSV J2). J2 centre-pin diameter 2.0 vs 2.1 mm conflicting in the listing **[U]** (PARTS-1): check the plug fits firmly before use | SD 3.1 |
 | E3 | DMM | DC V (4.5 digits preferred: 1.0 V window is +/-50 mV, PDN-5 guard is 5 mV), resistance, diode test | CC C-1, C-4.11.3 |
 | E4 | Oscilloscope | >= 4 channels, **20 MHz bandwidth limit** setting, single-shot trigger, 10:1 probes with short ground spring for rail ripple | 20 MHz BW is the specified measurement condition (CC C-4.13.7, C-4.11.3 item 4) |
-| E5 | Corner reflector (trihedral) on a non-metallic stand, plus tape measure / laser distance meter (+/-1 cm) | For CAL-1 fallback and range-bias/RX-phase calibration (section 8). Size/RCS not specified in the project **[U]** | PS CAL-1 (corner-reflector fallback) |
+| E5 | Corner reflector (trihedral) on a non-metallic stand, plus tape measure / laser distance meter (+/-1 cm) | For CAL-1 cross-check and range-bias/RX-phase calibration (section 8). Size/RCS not specified in the project **[U]** | PS CAL-1 (corner-reflector fallback) |
 | E6 | USB-C cable (USB 2.0 data) | J1 is USB 2.0 data/UART only; it does **not** power the radar (SD 3.1, SD 3.8) | SD 1, PS PWR-1 |
 | E7 | 5 V, >= 2 A barrel adapter, 5.5/2.1 mm, centre + (USB-C 5 V/3 A class adapter equivalent recommended) | Used after bench bring-up passes. Worst-case input 1.48 A at 4.75 V (CC C-2.2); 1.59 A x 1.25 = 2.0 A sizing (CC C-2.1) | CC C-2.1, C-2.2, DD 2026-12-03 (CD_003 review) |
 | E8 | PC with TI UniFlash, TI Radar Toolbox (3D people tracking), Silicon Labs CP210x VCP driver | Flashing and CLI (sections 6-9) | Task brief; CP2105 is U5 (CSV) |
@@ -250,7 +250,9 @@ Mode N: start 60.75 GHz (fallback profile), may be raised up to **61.38 GHz** by
 5. Estimate h from where the result falls in the EM_005 table (consistency check only).
 6. Limitation: CPN1 is an RX column only; the TX columns (2-section feed) limit the window as much as RX (CC C-11.3) and are not on a coupon. Cross-check with Method B. **[U]**: correlation between coupon and on-board antenna not established.
 
-**Method B (fallback, or cross-check): corner reflector** [E: method designed here; not in the sources, results provisional [U]].
+**Method A (VNA coupon measurement) is MANDATORY for every board (user decision 2026-12-06). A board without a Method A result fails CAL-1.**
+
+**Method B (cross-check only, never a substitute for Method A): corner reflector** [E: method designed here; not in the sources, results provisional [U]].
 Principle: an antenna mismatch reduces the received echo by -10 log(1 - |S11|^2) per antenna, i.e. **0.46 dB at S11 = -10 dB, 1.26 dB at -6 dB, 2.2 dB at -4 dB** [E], twice for the TX + RX round trip. So the echo amplitude versus start frequency shows the window edges, weakly. Gain variation with frequency (G(62.0) 13.54 dBi RX, CC C-11.3) and the IF chain also shape the curve, so Method B can only locate the window centre, not prove S11.
 1. Board in an open area (no metal within 1 m of the beam path [E]), boresight horizontal, corner reflector at **1.5 m +/-0.01 m** on boresight [E: far field of a ~15 mm column is ~0.1 m (2D^2/lambda, D 15.1 mm column length SD 3.5); 1.5 m keeps the target in Mode F range and clear of near-field].
 2. Use the Mode F profile from CC C-13 with only the start frequency changed: `profileCfg 0 <start> 30.00 25.00 59.10 1052688 0 18.00 1 96 2950.00 2 1 36`. **Do not change the back-off field 1052688 (16 dB per TX, REQ-018, CC C-12).** Respect the TH-1 duty limit (section 10).
