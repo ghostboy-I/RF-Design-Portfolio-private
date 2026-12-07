@@ -1,6 +1,6 @@
 # First-Board Bring-Up Procedure - 65GHz Radar (IWR6843 + patch arrays)
 
-Project: `projects/65GHz Radar/` | Design revision: **0.5-draft** | Task: **CD_012, HOLD 5 updated CD_013** | Author: circuit-designer | Date: 2026-12-06
+Project: `projects/65GHz Radar/` | Design revision: **0.5-draft** | Task: **CD_012, HOLD 5 updated CD_013, section 6 updated CD_014 (U5 self-powered)** | Author: circuit-designer | Date: 2026-12-06
 Status: **procedure draft, not executed.** No number in this document has been measured on hardware. The design is **not hardware verified**; the simulation evidence (G4) is not proof of physical performance.
 
 ## 0. How to read this document
@@ -83,8 +83,8 @@ Method:
 |---|---|---|---|---|---|
 | R1 | VIN_BARREL | TP13 | J2 centre; D1 anode only (SD 2) | > 100 k (D1 blocks toward VIN_OR in this polarity) | < 1 k |
 | R2 | VIN_5V | TP2 | U2 VIN/VANA, C1-C3 + C10-C13 bulk, D3 (cathode), R10/R11 to U2 pins (SD 2, SD 3.2) | > 1 k | < 100 ohm (check D3 orientation, V5) |
-| R3 | VBUS_USB | TP1 | U5 REGIN with C82, U5 VBUS via R6 24 k + R101 47 k to GND (71 k, CD_013) (SD 3.8) | > 1 k (71 k divider in parallel with U5 REGIN) | < 100 ohm |
-| R4 | VDD_3V3 | TP3 | U1 VIOIN, U3, U5 VIO, pull-ups, D5 LED + R28 1 k (SD 2) | > 500 ohm | < 50 ohm |
+| R3 | VBUS_USB | TP1 | U5 VBUS via R6 24 k + R101 47 k to GND (71 k, CD_013), D4 ESD; CD_014: U5 REGIN no longer on this net (SD 3.8) | > 10 k (about 71 k divider) | < 100 ohm |
+| R4 | VDD_3V3 | TP3 | U1 VIOIN, U3, U5 VIO/VDD/REGIN (CD_014), pull-ups, D5 LED + R28 1 k (SD 2) | > 500 ohm | < 50 ohm |
 | R5 | VDD_1V2 | TP4 | U1 VDDIN/VIN_SRAM/VNWA (digital core), C21, C68/C69, C77/C78, C79 (SD 2) | > 10 ohm | < 1 ohm |
 | R6 | VB2_1V0 | TP5 | C22/C24/C26, C28, L5 -> VDD_1V0_RF (L5 DCR <= 0.78 mohm, so R6 = R7) (SD 2, SD 3.3) | same as R7 (difference < 1 ohm) | < 1 ohm |
 | R7 | VDD_1V0_RF | TP6 | U1 VIN_13RF1/2, VOUT_PA, C30-C44 (SD 2) | > 10 ohm | < 1 ohm |
@@ -184,14 +184,15 @@ Captures required (save scope images to the board folder):
 
 ## 6. USB / CP2105 enumeration and port identification
 
-U5 CP2105 is bus-powered from VBUS_USB (REGIN), so it enumerates whenever USB is attached, even with J2 unpowered; its UART pins (VIO) are only powered once VDD_3V3 is up (SD 3.8). CD_013: U5 VBUS pin 8 sees ~3.3 V through the R6 24 k / R101 47 k divider (TP1 still reads the full 5 V). The ports are silent until J2 power is on: that is expected, not a fault. CLI = interface 0 (`-if00-port0`, ECI), data = interface 1 (`-if01-port0`, SCI).
+**CD_014: U5 CP2105 is self-powered from VDD_3V3 (VDD = REGIN = VIO, regulator bypassed, CP2105 DS Fig 9).** USB VBUS only reaches the U5 VBUS sense pin through the R6 24 k / R101 47 k divider (about 3.3 V on pin 8; TP1 reads the full 5 V). **The board does not enumerate on USB while J2 is unpowered: that is expected, not a fault** (accepted design consequence, user 2026-12-06). Power J2 first; the ports appear about 5 ms (Buck0) plus the U5 power-on reset after J2 power-up, and disappear (host disconnect) when J2 is switched off. CLI = interface 0 (`-if00-port0`, ECI), data = interface 1 (`-if01-port0`, SCI).
 
 | Step | Action | Expected | Source |
 |---|---|---|---|
 | U-1 | Install the Silicon Labs CP210x VCP driver on the PC | | |
-| U-2 | Board unpowered on J2. Connect J1 to the PC | Two new serial ports appear (CP2105 = dual UART). On Windows typically named "Enhanced COM Port" and "Standard COM Port" [U: driver naming not in sources]. Board current from USB about 20 mA [U] | SD 3.1 R1/R2, SD 3.8 |
-| U-3 | If no enumeration: check D4, J1 CC resistors R1/R2 5.1 k (SD 3.1), cable is a data cable | | |
-| U-4 | Power J2 (5.0 V / 1.5 A). Board must already be flashed for U-5 (section 7) | | |
+| U-2 | Board unpowered on J2. Connect J1 to the PC | **No** new serial port (U5 unpowered, CD_014). USB current about 0 mA (divider only, 5 V / 71 k = 70 uA) | SD 3.8 (CD_014) |
+| U-2a | Power J2 (5.0 V / 1.5 A) with J1 still connected (after section 5 power-up checks have passed) | Within about 1 s two new serial ports appear (CP2105 = dual UART). On Windows typically named "Enhanced COM Port" and "Standard COM Port" [U: driver naming not in sources]. TP3 (VDD_3V3) 3.135-3.465 V | SD 3.8 (CD_014) |
+| U-3 | If no enumeration with J2 powered: check VDD_3V3 at TP3 and at U5 pins 5/6/7 (all 3.3 V), U5_VBUS (pin 8) about 3.3 V, U5 RST# high (R44 to VDD_3V3), D4, J1 CC resistors R1/R2 5.1 k (SD 3.1), cable is a data cable | | |
+| U-4 | (J2 is already powered from U-2a.) Board must already be flashed for U-5 (section 7) | | |
 | U-5 | Port mapping by design: **CLI = CP2105 enhanced port (ECI) <-> U1 MSS_UARTA (RS232_TX/RX, balls N5/N4)**; **data = CP2105 standard port (SCI) <- U1 MSS_UARTB_TX (ball F14)**. Both mapping and the F14 ball are **[U]** (UART-1, CP-1) | | SD 2, SD 3.8, SD 6 |
 | U-6 | Identify the CLI port **by test, not by name**: open each port at **115200 baud, 8N1**, press Enter, type `version` + Enter | The CLI port answers with the SDK/firmware version banner; the other port is silent | Task brief |
 | U-7 | Data port: **921600 baud**. It only streams after `sensorStart` (section 9). Confirm binary data arrives on the port that did not answer `version` | Binary TLV stream | Task brief |
@@ -352,7 +353,8 @@ Firmware image (name, version banner): ________________ UniFlash version: ______
 | S-B2 | Same, after NRESET | <= 1.05 V (DD 2026-12-06) | | |
 | S-C | VDD_1V2 start-up peak | <= 1.32 V (CC C-1) | | |
 | S-D | Idle ripple TP6 / TP8 (20 MHz BW) | record [U] | | |
-| U-2 | CP2105 enumerates, 2 COM ports | COM numbers: CLI ____ data ____ | | |
+| U-2 | No enumeration with J2 off (CD_014) | none | | |
+| U-2a | CP2105 enumerates after J2 on, 2 COM ports | COM numbers: CLI ____ data ____ | | |
 | U-6 | CLI answers `version` at 115200 | Banner | | |
 | U-7 | Data port streams at 921600 after sensorStart | TLV data | | |
 | F-5 | Image size | < 2.0 MB (CC C-9) | ____ MB | |

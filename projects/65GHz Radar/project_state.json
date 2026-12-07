@@ -161,9 +161,9 @@
       "owner": "user"
     },
     {
-      "id": "CP-2",
+      "id": "CD14-Q1",
       "severity": "minor",
-      "description": "CP2105 VIO=3.3 V with VDD=0 (barrel on, USB off): back-power behaviour unverified; fallback DNP R40-R42",
+      "description": "CP2105 VBUS pin margin 0.10 V at VDD=0 (3.50 vs 3.6 V); option R101 39k",
       "owner": "user"
     }
   ],
@@ -270,6 +270,13 @@
       "description": "U5 CP2105 pads unconnected: pin map unknown (datasheet not obtained)",
       "owner": "research-engineer",
       "resolution": "CD_013"
+    },
+    {
+      "id": "CP-2",
+      "severity": "minor",
+      "description": "CP2105 VIO=3.3 V with VDD=0 (barrel on, USB off): back-power behaviour unverified; fallback DNP R40-R42",
+      "owner": "user",
+      "resolution": "CD_014 self-powered (DS Fig 9)"
     }
   ],
   "current_revision_working": "0.5-draft"

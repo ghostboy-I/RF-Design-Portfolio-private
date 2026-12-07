@@ -1,11 +1,12 @@
 # Schematic Design (netlist level) - 65GHz Radar
 
-Project: `projects/65GHz Radar/` | Revision: **0.5-draft** | Task: **CD_013** (previous: CD_011, CD_009, CD_008, CD_007, CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-06
+Project: `projects/65GHz Radar/` | Revision: **0.5-draft** | Task: **CD_014** (previous: CD_013, CD_011, CD_009, CD_008, CD_007, CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-06
 
 ## Change log
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.5-draft | CD_014 | **CP-2 fix (user-approved): U5 CP2105 self-powered, internal regulator bypassed (DS Rev 1.2 Fig 9).** U5 VDD (pin 6) and REGIN (pin 7) moved to **VDD_3V3** (with VIO pin 5); **net VREG_CP deleted**; C80/C81 now VDD_3V3 decoupling at pin 6, C82 now VDD_3V3 at REGIN pin 7 (was on VBUS_USB); **R44 RST# pull-up VREG_CP -> VDD_3V3**. VBUS_USB now feeds only the R6 24 k / R101 47 k divider (U5_VBUS), TP1 and the ESD path. Consequence (accepted by the user): **USB does not enumerate while J2 is unpowered**. No refdes added/removed, no value change. **LC-1/LC-2 remote sense assessed (C-16): not adopted in the schematic**; pdn.cir sense variants added for SIM. Classification: CP-2 = minor (USB-UART only, no PDN/RF change; G3 delta re-review, G4 unaffected; G5 needs a schematic/PCB net update, kicad/ not touched). Remote sense = **significant if adopted** (see C-16 / handoff) | CP-2 (Table 3 VIO <= VDD), LC-1/LC-2 |
 | 0.5-draft | CD_013 | **U5 CP2105 pin numbers added** (DS Rev 1.2 Table 7 via RES_007). **R6 1 k -> 24 k, NEW R101 47 k (U5_VBUS -> GND)**: VBUS sense divider per DS Fig 9 note 5 (C-15). VIO/RST unpowered-barrel behaviour defined (3.8). L3/L4: Isat corrected to 5.7 A (M1A = M11, RES_007); **IHLP1616ABERR47M11 approved cut-tape alternate**; L-1 margin corrected (C-3, C-3.1). FW-1: required `ldoBypassEnable = 3` recorded (3.4, 6). Classification: minor (USB sense node only, no PDN/RF change; G3 re-review of the delta only, G4 unaffected) | RES_007 CP-1, L-2, FW-1 |
 | 0.4 | CD_011 | **BOM MPN adoption from RES_006, no electrical value/net/refdes change:** C68/C77/C90/C91 -> **Murata GRM185R61C475KE11D** (GRM188R61C475KAAJD NRND); C73/C76/C80/C82 -> **Murata GRM155Z71A105KE01D**; C4 -> **KEMET C0603C472KARACAUTO**; C30-C32/C50/C51 -> **Murata GRM21BZ70J226ME44L** (the CD_010 TDK codes do not exist); **Y1 = NDK CS14527-40M** (CL 8 pF, ESR 50 ohm max, 200 uW max, -10..+75 C). L3/L4 **kept** IHLP1616ABERR47M1A (C-3.1). DC-bias of C90/C91 (>= 3.0 uF at 1.8 V) still **open, not verified**. | RES_006 |
 | 0.4 | CD_010 | **BOM MPN fixes only, no electrical value/net change:** C68/C77/C90/C91 GRM188R60J475KE19D / GRM188R61A475KE15D (obsolete) -> **Murata GRM188R61C475KAAJD** (4.7 uF X5R 0603, 16 V); C73/C76/C80/C82 -> **TDK C1005X7R1A105K050BB**; C4 -> **TDK C1608X7R2E472K080AA**; C30-C32/C50/C51 -> **TDK C2012X7R0J226M125AC**; GCM31CR71A226KE02 / GCM21BR71A106KE22 -> **...L** suffix; Y1 MPN still unresolved [U]; L3/L4/L5 kept with purchase route; alternates (not replacements) recorded in component_selection.csv. New codes not datasheet-verified (no web access): verify before order | RES_005 (user-authorised BOM fix) |
@@ -58,14 +59,14 @@ Primary sources opened in this task:
 ## 1. Block diagram
 
 ```
-J1 USB-C (data/UART only; VBUS -> U5 CP2105 REGIN/VBUS only, not to VIN_5V)
+J1 USB-C (data/UART only; VBUS -> R6/R101 divider -> U5 VBUS sense only, not to VIN_5V; U5 is self-powered from VDD_3V3, CD_014)
 J2 5 V >= 2 A barrel --D1 Schottky--> VIN_OR --F1 PTC--> VIN_5V --(D3 TVS)
                                                           |
                                                           +--> U2 LP87524J-Q1 (VIN_B0..3, VANA)
                                                           |      Buck3 1.8 V (t=0 ms)   -> VB3_1V8 -> L6 -> VDD_1V8_RF (+C52 polymer) -> FB3 -> VDD_1V8_VCO (+C90/R90 damper)
                                                           |                                                     \-> FB4 -> VDD_1V8_CLK (+C91/R91 damper)
                                                           |      Buck2 1.0 V (t=2 ms; OTP 1.000 V, no firmware write) -> VB2_1V0 -> L5 -> VDD_1V0_RF (VIN_13RF1/2, VOUT_PA)
-                                                          |      Buck0 3.3 V (t=5 ms)   -> VDD_3V3 (VIOIN, flash, CP2105 VIO, pull-ups)
+                                                          |      Buck0 3.3 V (t=5 ms)   -> VDD_3V3 (VIOIN, flash, CP2105 VDD/REGIN/VIO, pull-ups)
                                                           |      Buck1 1.2 V (t=5 ms)   -> VDD_1V2 (VDDIN, VIN_SRAM, VNWA)
                                                           |      PGOOD (open-drain, 11 ms debounce) -> NRESET
 J1 D+/D- -> D4 ESD -> U5 CP2105 -> UART_CLI (MSS_UARTA) / UART_DATA (MSS_UARTB TX) -> U1
@@ -78,13 +79,13 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 
 | Net | Nominal | Source | Loads / members |
 |---|---|---|---|
-| VBUS_USB | 5.0 V (host) | J1 VBUS (A4/A9/B4/B9) | U5 REGIN pin 7 (C82), R6 (to U5_VBUS), TP1. **Not connected to VIN_5V (CD_004)** |
+| VBUS_USB | 5.0 V (host) | J1 VBUS (A4/A9/B4/B9) | R6 (to U5_VBUS; CD_014: no longer U5 REGIN), TP1, D4 ESD. **Not connected to VIN_5V (CD_004)** |
 | VIN_BARREL | 4.75-5.25 V | J2 pin 1 (centre +) | D1 anode, TP13 |
 | VIN_OR | 4.35-4.95 V | D1 cathode | F1.1, C1 |
 | VIN_5V | 4.29-4.95 V (C-2.2) | F1.2 | D3, C2, C3, U2 VIN_B0..B3 (pins 9, 13, 22, 26), U2 VANA (pin 18), R10 (EN1), R11 (NRST), TP2 |
 | GND | 0 V | J1 GND/shell (via R3/C4 for shell), J2 pin 2 | everything; one solid ground, no split (RF ground = L2 plane) |
 | SW_B0, SW_B1, SW_B2, SW_B3 | switch nodes | U2 pins 10, 12, 25, 23 | L1, L2, L3, L4 |
-| VDD_3V3 | 3.3 V | Buck0 (L1, FB_B0 pin 8 sensed at C20) | U1 VIOIN (R10, F15), U3 VCC, U5 VIO, pull-ups, D5 LED, J3/J4/J5 pin 1, TP3 |
+| VDD_3V3 | 3.3 V | Buck0 (L1, FB_B0 pin 8 sensed at C20) | U1 VIOIN (R10, F15), U3 VCC, U5 VIO/VDD/REGIN (pins 5/6/7, C83/C80/C81/C82, CD_014), R44, pull-ups, D5 LED, J3/J4/J5 pin 1, TP3 |
 | VDD_1V2 | 1.2 V | Buck1 (L2, FB_B1 pin 14 sensed at C21) | U1 VDDIN (H15, N11, P15, R6), VIN_SRAM (G15), VNWA (P14), C21, C68, C69, C77, C78, C79 (+ via N_D79/R100 to GND, CD_008), TP4 |
 | VB2_1V0 | 1.000 V (OTP default; no firmware write, CD_004) | Buck2 (L3, FB_B2 pin 1 via R47 sensed at C22) | C22, C24, C26, C28 (+ via N_D28/R93 to GND, CD_005), L5 input, TP5 |
 | VDD_1V0_RF | 1.0 V (0.95-1.05 V) | L5 | U1 VIN_13RF1 (G5, H5, J5), VIN_13RF2 (C2, D2), VOUT_PA (A2, B2); C30-C32, C34-C41; C33/C27/C42/C43/C44 (+ pins, each to GND via its 33 mohm damper, CD_007/CD_008); R48 (DNP); TP6 |
@@ -116,9 +117,8 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | UART_DATA_TX | 3.3 V | U1 MSS_UARTB_TX, ball **F14** [U: ball chosen to match the TI mmWave SDK xWR68xx demo pinmux, recalled, not verified; allowed balls per SWRS219F are F14, H14, K13, N13, N5, P10, P7 [V]] | R42 0R -> U5 RXD_SCI pin 20 [V-mirror] |
 | USB_DP, USB_DM | USB FS | J1 A6/B6, A7/B7 | D4, U5 D+ pin 3 / D- pin 4 |
 | USB_CC1, USB_CC2 | | J1 A5/B5 | R1, R2 5.1k to GND (sink) |
-| VREG_CP | 3.45 V typ | U5 VDD pin 6 (internal regulator out, present whenever USB VBUS is present) | C80, C81, R44 |
-| U5_VBUS | 3.31 V (VBUS 5.0 V); 2.89-3.50 V worst case | R6/R101 divider (CD_013) | U5 VBUS pin 8 |
-| U5_RST_N | = VREG_CP (open-drain POR) | U5 pin 9 | R44 10 k to VREG_CP |
+| U5_VBUS | 3.31 V (VBUS 5.0 V); 2.89-3.50 V worst case; 0 V with USB detached | R6/R101 divider (CD_013; rechecked CD_014, C-15.1) | U5 VBUS pin 8 |
+| U5_RST_N | = VDD_3V3 (open-drain POR) | U5 pin 9 | R44 10 k to VDD_3V3 (CD_014) |
 | RF_TX1, RF_TX2, RF_TX3 | 60-64 GHz | U1 B4, B6, B8 | 50 ohm GCPW -> ANT_TX1/2/3 |
 | RF_RX1, RF_RX2, RF_RX3, RF_RX4 | 60-64 GHz | ANT_RX1..4 | 50 ohm GCPW -> U1 M2, K2, H2, F2 |
 | OSC_CLKOUT | 1.4 V swing | U1 A14 | TP12 (no load, debug only) |
@@ -354,10 +354,10 @@ CS# <- QSPI_CS_N (R36 10 k pull-up to VDD_3V3), SCLK <- QSPI_CLK, SIO0..SIO3 <->
 | 3 | D+ | USB_DP | via D4 ESD |
 | 4 | D- | USB_DM | via D4 ESD |
 | 5 | VIO | VDD_3V3 | C83 100 nF |
-| 6 | VDD | VREG_CP | regulator output 3.45 V typ; C80 1 uF + C81 100 nF |
-| 7 | REGIN | VBUS_USB | C82 1 uF; bus-powered (CD_004) |
+| 6 | VDD | VDD_3V3 | CD_014: regulator bypassed (DS Fig 9), VDD = 3.3 V supply input; C80 1 uF + C81 100 nF |
+| 7 | REGIN | VDD_3V3 | CD_014: tied to VDD per DS Fig 9 (self-powered); C82 1 uF at the pin |
 | 8 | VBUS | U5_VBUS | R6 24 k from VBUS_USB, R101 47 k to GND (CD_013, C-15) |
-| 9 | RST# | U5_RST_N | R44 10 k to VREG_CP (DS note 2: pull-up not required; kept, harmless) |
+| 9 | RST# | U5_RST_N | R44 10 k to VDD_3V3 (= VDD = VIO, CD_014; DS note 2: pull-up not required; kept) |
 | 10, 11 | CTS_ECI, RTS_ECI | NC | |
 | 12 | RXD_ECI | UART_CLI_TX_U5 | <- R40 <- U1 N5 |
 | 13 | TXD_ECI | UART_CLI_RX_U5 | -> R41 -> U1 N4 |
@@ -372,9 +372,17 @@ CS# <- QSPI_CS_N (R36 10 k pull-up to VDD_3V3), SCLK <- QSPI_CLK, SIO0..SIO3 <->
 
 CLI = ECI (Linux cp210x interface 0, udev `...-if00-port0`), data = SCI (interface 1, `-if01-port0`; SCI fixed baud list includes 921600). Linux port order [E]: identify by interface, not ttyUSB number.
 
-**VBUS divider decision (CD_013, C-15): fitted, R6 24 k / R101 47 k.** On this board REGIN = VBUS_USB, so VDD (VREG_CP) is powered whenever USB is present, independent of the barrel jack; the VBUS abs max is then 5.8 V (VDD >= 3.0 V) and a direct 5.25 V VBUS would have 0.55 V margin. During the regulator start-up (VDD < 3.0 V, up to 1 ms ramp) and in any back-feed case the limit is VDD + 3.6 V, which a direct 5 V violates when VDD ~ 0. With the divider U5_VBUS <= 3.50 V worst case (5.25 V, 1 % tolerances), below VDD + 3.6 V even at VDD = 0 V, and >= 2.89 V at VBUS 4.40 V, above the 2.5 V detection threshold. Cost one 0402 resistor; dissipation 0.39 mW total.
+**CD_014 power configuration (CP-2 closed): self-powered, regulator bypassed, DS Rev 1.2 Figure 9.** VIO = VDD = REGIN = VDD_3V3 (Buck0), so VIO <= VDD (DS Table 3) holds in every state: both are 0 V with J2 off and both are 3.3 V with J2 on. USB VBUS only drives the R6/R101 divider into the VBUS sense pin. Divider recheck (C-15.1): VDD = 3.3 V: U5_VBUS 2.89-3.50 V vs detection 2.5 V min and abs max 5.8 V (VDD >= 3.0 V); VDD = 0 V (J2 off, USB attached): 3.27-3.50 V at VBUS 5.0-5.25 V vs VDD + 3.6 V = 3.6 V, **margin 0.10 V (3 %)**, inside the abs max but thin (CD14-Q1); at a non-compliant 5.5 V host it reaches 3.67 V (exceeds). USB host D+/D- with U5 unpowered: the host only drives after a D+ pull-up is seen, so no drive into the unpowered pins [E]. State table:
+| J2 | USB | U5 | Result |
+|---|---|---|---|
+| off | attached | VDD = VIO = 0, VBUS pin 3.3 V | **no enumeration (accepted, user 2026-12-06)**; no back-power path through VIO (U1 also unpowered) |
+| on | off | VDD = VIO = 3.3 V, VBUS pin 0 V | U5 idle (VBUS low = detached); UART pins powered, no host |
+| on | attached | VDD = VIO = 3.3 V, VBUS 3.3 V | enumerates (two COM ports) after Buck0 is up (5 ms) and the U5 POR |
+| on -> off | attached | ports disappear when VDD_3V3 collapses | host sees a disconnect; re-enumerates on the next J2 power-up |
 
-**Barrel jack unpowered, USB attached (CD_013 decision):** U5 is fully powered from USB (REGIN, VDD, RST released by its own POR) and enumerates as two COM ports; VDD_3V3 = 0 so VIO = 0 V and the UART pins are inactive (U1 is also unpowered). Abs-max check: U5 UART pins are limited to VIO + 3.6 V = 3.6 V at VIO = 0, and U1's unpowered TX outputs sit at 0 V, so no violation. VIO stays on VDD_3V3 (not VREG_CP) on purpose: feeding VIO from VREG_CP would drive U5 TXD high into an unpowered U1 (back-powering U1 IO). RST# stays pulled to VREG_CP (follows U5 VDD, not the barrel). Consequence for the user: the COM ports exist but are silent until the barrel supply is on; after power-up the host reopens nothing (ports stay enumerated). **Opposite case (barrel on, USB off):** VDD = 0, VIO = 3.3 V. VIO above VDD is outside the operating range (VIO 1.8 V to VDD) and the datasheet table read in RES_007 does not state whether this back-powers VDD through VIO; flag CP-2 [U]: confirm against DS Table 1 / Silicon Labs AN (human check); fallback = DNP R40-R42 when using an external adapter without USB, or accept (TI EVMs use the same arrangement [S]).
+(Superseded by CD_014, kept for traceability:) **VBUS divider decision (CD_013, C-15): fitted, R6 24 k / R101 47 k.** On this board REGIN = VBUS_USB, so VDD (VREG_CP) is powered whenever USB is present, independent of the barrel jack; the VBUS abs max is then 5.8 V (VDD >= 3.0 V) and a direct 5.25 V VBUS would have 0.55 V margin. During the regulator start-up (VDD < 3.0 V, up to 1 ms ramp) and in any back-feed case the limit is VDD + 3.6 V, which a direct 5 V violates when VDD ~ 0. With the divider U5_VBUS <= 3.50 V worst case (5.25 V, 1 % tolerances), below VDD + 3.6 V even at VDD = 0 V, and >= 2.89 V at VBUS 4.40 V, above the 2.5 V detection threshold. Cost one 0402 resistor; dissipation 0.39 mW total.
+
+(Superseded by CD_014:) **Barrel jack unpowered, USB attached (CD_013 decision):** U5 is fully powered from USB (REGIN, VDD, RST released by its own POR) and enumerates as two COM ports; VDD_3V3 = 0 so VIO = 0 V and the UART pins are inactive (U1 is also unpowered). Abs-max check: U5 UART pins are limited to VIO + 3.6 V = 3.6 V at VIO = 0, and U1's unpowered TX outputs sit at 0 V, so no violation. VIO stays on VDD_3V3 (not VREG_CP) on purpose: feeding VIO from VREG_CP would drive U5 TXD high into an unpowered U1 (back-powering U1 IO). RST# stays pulled to VREG_CP (follows U5 VDD, not the barrel). Consequence for the user: the COM ports exist but are silent until the barrel supply is on; after power-up the host reopens nothing (ports stay enumerated). **Opposite case (barrel on, USB off):** VDD = 0, VIO = 3.3 V. VIO above VDD is outside the operating range (VIO 1.8 V to VDD) and the datasheet table read in RES_007 does not state whether this back-powers VDD through VIO; flag CP-2 [U]: confirm against DS Table 1 / Silicon Labs AN (human check); fallback = DNP R40-R42 when using an external adapter without USB, or accept (TI EVMs use the same arrangement [S]).
 Note: VIO from VDD_3V3 leaves the CP2105 UART pins unpowered until Buck0 is up (5 ms), which avoids back-powering U1 through its IO. R40-R42 (0 ohm) allow disconnection for an external UART adapter at J4.
 **Design decision DD-J4 (CD_008, was a netlist assumption in CD_006):** J4 pins 3/4/6 (UART_CLI_TX, UART_CLI_RX, UART_DATA_TX) connect on the **U1 side of R40-R42** (nets UART_CLI_TX, UART_CLI_RX, UART_DATA_TX; the U5 side nets are UART_CLI_TX_U5, UART_CLI_RX_U5, UART_DATA_TX_U5). Reason: with R40-R42 removed, an external 3.3 V UART adapter on J4 talks to U1 with U5 fully disconnected (no contention with U5 TXD); with R40-R42 fitted, J4 is a probe point on the live U1 UART.
 
@@ -432,7 +440,8 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 - **LC-1 (CD_007): limit tightened to 0.7 mohm** (VB2_1V0 -> U1 VIN_13RF, plane). Damper loops (C28-R93, C29-R94, C27/C33/C42/C43-R95..R98) add <= 5 mohm of copper/via resistance each (C-4.12.4). **PDN-7 (CD_007):** Buck2 636.4 uF nominal (PDN-3 grows; TI E2E still open); inrush 2.44 A model / 3.0 A hand worst vs ILIM_FWD min 4.7 A (C-4.12.3).
 - FW-1: Firmware must configure 1-V LDO bypass and PA-LDO disable (SWRS219F Table 7-3 note 2 points to the DFP Interface Control document [V]). **CD_013 (RES_007): required setting `rlRfLdoBypassCfg_t.ldoBypassEnable = 3` (bit0 RF LDO bypass, bit1 PA LDO input disable), `supplyMonIrDrop = 1`, `ioSupplyIndicator = 0`, sent with `rlRfSetLdoBypassConfig()` in `MmwDemo_openSensor()` before `MMWave_open()`.** It is a source/image setting, not a CLI command; it must be checked in the image's `mss_main.c` before any `sensorStart` (bring-up HOLD 5). The shipped people-tracking default is unconfirmed (older lab reportedly 0 = not bypassed: running that image would feed 1.0 V into an LDO configured for ~1.3 V input, an RF performance and possibly reliability risk). Bit semantics rest on TI E2E quotes [U].
 - UART-1: MSS_UARTB_TX ball F14 and CP2105 port mapping [U].
-- CP-1: **closed CD_013** (pins from DS Rev 1.2 via mirror, REGIN 3.0-5.25 V, VBUS divider fitted). CP-2 [U, new]: VIO powered while VDD unpowered (barrel on, USB off) not covered by the data read; human datasheet check.
+- CP-1: **closed CD_013** (pins from DS Rev 1.2 via mirror, REGIN 3.0-5.25 V, VBUS divider fitted). CP-2: **closed CD_014** (DS Table 3 VIO <= VDD confirmed violated by the CD_013 configuration; fixed by the Fig 9 self-powered configuration, net-check PASS). CD14-Q1: VBUS-pin margin at VDD = 0 is 0.10 V (C-15.1).
+- **LC-1/LC-2 sense options (CD_014, C-16; schematic unchanged, decision pending SIM):** as-laid PCB_001 copper LC-1 0.578 mohm (> 0.5 limit), LC-2 1.7 mohm (> 1.0 limit). Options for SIM_006: (a) remote sense, Buck2 FB_B2 via R48 to a Kelvin tap at U1 VIN_13RF1 and/or Buck1 FB_B1 to a Kelvin tap at the U1 VDDIN balls (would need a new local/remote 0R pair R102/R103 on FB_B1, refdes reserved, not added); (b) local sense with inner layer L3 at 2 oz (plane R halved: 0.289 / 0.85 mohm). If (a) is adopted: sense trace = dedicated, routed as a pair with a parallel GND reference on a quiet layer, away from SW_Bx/VIN_Bx/PGND and I2C (SNVSAW2B 10.1 item 4); there is no ground-sense pin, so U1-to-U2 ground offset is not corrected.
 - **Layout constraints added in CD_009 (for the PCB engineer):**
   - **FAB-QWT:** RX6 QWT 0.380 x 0.800 mm, centred on the column, between the 0.232 mm 50 ohm microstrip and the patch-1 edge, in all four RX columns and in CPN1. Fab note: width tolerance +/-20 um or better (after etch compensation); request etch compensation from the fab for L1.
   - **LC-3 (SIM_005, Buck1 PM corner 47.9 deg):** R100 (10 mohm) plus the copper/via resistance of the C79-R100 damper loop (VDD_1V2 -> C79 -> N_D79 -> R100 -> GND) **<= 20 mohm total**, i.e. <= 10 mohm of layout; **C79 ESR <= 25 mohm** (T520V107M006ATE015 is 15 mohm max; no substitution with a higher-ESR part).

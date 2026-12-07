@@ -238,19 +238,20 @@ two(S6, "C76", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VDD_3V3", "GN
 # ---------------------------------------------------------------- sheet 7 USB-UART
 S7 = "7 USB-UART U5"
 add(S7, "U5", "CP2105_dual_USB-UART", "SiliconLabs_CP2105-F01-GMR", "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm",
-    {"1": "NC", "2": "GND", "3": "USB_DP", "4": "USB_DM", "5": "VDD_3V3", "6": "VREG_CP",
-     "7": "VBUS_USB", "8": "U5_VBUS", "9": "U5_RST_N", "10": "NC", "11": "NC",
+    {"1": "NC", "2": "GND", "3": "USB_DP", "4": "USB_DM", "5": "VDD_3V3", "6": "VDD_3V3",
+     "7": "VDD_3V3", "8": "U5_VBUS", "9": "U5_RST_N", "10": "NC", "11": "NC",
      "12": "UART_CLI_TX_U5", "13": "UART_CLI_RX_U5", "14": "NC", "15": "NC", "16": "NC",
      "17": "NC", "18": "NC", "19": "NC", "20": "UART_DATA_TX_U5", "21": "NC",
      "22": "NC", "23": "NC", "24": "NC", "EP": "GND"},
     "CD_013: pins per CP2105 DS Rev 1.2 Table 7 (RES_007, mirror): 1 SUSPEND_SCI, 2 GND, 3 D+, 4 D-, 5 VIO, "
-    "6 VDD, 7 REGIN, 8 VBUS, 9 RST#, 12 RXD_ECI, 13 TXD_ECI, 16 NC/VPP (open), 20 RXD_SCI, 21 TXD_SCI (NC), EP GND")
+    "6 VDD, 7 REGIN, 8 VBUS, 9 RST#, 12 RXD_ECI, 13 TXD_ECI, 16 NC/VPP (open), 20 RXD_SCI, 21 TXD_SCI (NC), EP GND. "
+    "CD_014: self-powered, regulator bypassed (DS Fig 9): VDD = REGIN = VIO = VDD_3V3; VREG_CP deleted")
 two(S7, "R6", "24k_1%", "Yageo_RC0402FR-0724KL", R0402, "VBUS_USB", "U5_VBUS", "CD_013 VBUS divider top (DS Fig 9 note 5)")
 two(S7, "R101", "47k_1%", "Yageo_RC0402FR-0747KL", R0402, "U5_VBUS", "GND", "CD_013 VBUS divider bottom (DS Fig 9 note 5)")
-two(S7, "R44", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "U5_RST_N", "VREG_CP")
-two(S7, "C80", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VREG_CP", "GND")
-two(S7, "C81", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VREG_CP", "GND")
-two(S7, "C82", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VBUS_USB", "GND", "REGIN")
+two(S7, "R44", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "U5_RST_N", "VDD_3V3", "CD_014 RST# pull-up to VDD/VIO")
+two(S7, "C80", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VDD_3V3", "GND", "VDD pin 6 (CD_014)")
+two(S7, "C81", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND", "VDD pin 6 (CD_014)")
+two(S7, "C82", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VDD_3V3", "GND", "REGIN pin 7 tied to VDD (CD_014)")
 two(S7, "C83", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND", "VIO")
 two(S7, "R40", "0R", "Yageo_RC0402JR-070RL", R0402, "UART_CLI_TX", "UART_CLI_TX_U5", "U1 N5 -> U5 ECI RXD")
 two(S7, "R41", "0R", "Yageo_RC0402JR-070RL", R0402, "UART_CLI_RX_U5", "UART_CLI_RX", "U5 ECI TXD -> U1 N4")
@@ -413,9 +414,20 @@ def net_check():
                    ("C42/R95", r"XC42 VDD_1V0_RF n42 .*C=100u[\s\S]*R95 n42 0 33m"),
                    ("C43/R96", r"XC43 VDD_1V0_RF n43 .*C=100u[\s\S]*R96 n43 0 33m"),
                    ("C44/R99", r"XC44 VDD_1V0_RF n44 .*C=100u[\s\S]*R99 n44 0 33m"),
-                   ("C79/R100", r"XC79 VDD_1V2 nd79 .*C=100u[\s\S]*R100 nd79 0 10m"),
-                   ("RPCB10", r"RPCB10 n10a VDD_1V0_RF 0.5m")):
+                   # CD_014: model node VB1_1V2 = schematic VDD_1V2 at C21 (RPCB12 = LC-2 copper to the U1 balls)
+                   ("C79/R100", r"XC79 VB1_1V2 nd79 .*C=100u[\s\S]*R100 nd79 0 10m"),
+                   ("RPCB10", r"RPCB10 n10a VDD_1V0_RF \{RPCB10V\}[\s\S]*|.param RS1=0 RS2=0 RPCB10V=0.5m"),
+                   ("RPCB12/C21", r"XC21 VB1_1V2 0 [\s\S]*RPCB12 VB1_1V2 VDD_1V2 \{RPCB12V\}"),
+                   ("FB_B2 select R47/R48", r"R47 VB2_1V0 FB_B2_S [\s\S]*R48 VDD_1V0_RF FB_B2_S [\s\S]*XB2 VIN_5V VB2_1V0 FB_B2_S 0")):
         rep.append(f"pdn.cir topology {r}: {'match' if re.search(pat, pdn) else 'MISMATCH'}")
+    # CD_014 CP-2: U5 self-powered, regulator bypassed (CP2105 DS Fig 9)
+    u5 = next(c for c in comps if c["ref"] == "U5")
+    vreg = [c["ref"] for c in comps if "VREG_CP" in c["pins"].values()]
+    selfp = all(u5["pins"][k] == "VDD_3V3" for k in ("5", "6", "7"))
+    cp2_ok = selfp and not vreg and u5["pins"]["8"] == "U5_VBUS"
+    rep.append(f"CP-2 (CD_014): U5 VIO/VDD/REGIN on VDD_3V3 {selfp}; VREG_CP users {vreg or 'none'}; VBUS via U5_VBUS divider -> "
+               + ("PASS" if cp2_ok else "FAIL"))
+    ok = ok and cp2_ok
     return ok, rep
 
 # ================================================================ drawing
@@ -519,8 +531,8 @@ def draw():
     wire(ax, [(2.9, 6.0), (4.2, 6.0)], "USB_DP/DM", S, fs=8)
     wire(ax, [(2.9, 7.2), (3.5, 7.2), (3.5, 8.6), (9.4, 8.6), (9.4, 7.8)], "VBUS_USB (U5 only, not VIN_5V)",
          P, lpos=2, ldx=0.1, fs=8)
-    box(ax, 8.6, 3.6, 3.6, 4.2, "U5 CP2105", "CP2105-F01-GMR (pins DS Rev1.2)\nREGIN(7)<-VBUS_USB C82\n"
-        "VBUS(8)<-R6 24k/R101 47k\nVDD=VREG_CP C80,C81\nRST# R44\nVIO=VDD_3V3 C83\nECI = CLI, SCI = DATA", fc="#e8eefc", fs=8)
+    box(ax, 8.6, 3.6, 3.6, 4.2, "U5 CP2105", "CP2105-F01-GMR self-powered (Fig 9)\nREGIN(7)=VDD(6)=VIO(5)=VDD_3V3\n"
+        "VBUS(8)<-R6 24k/R101 47k\nC80,C81,C82,C83 on VDD_3V3\nRST# R44->3V3\nVIO=VDD_3V3 C83\nECI = CLI, SCI = DATA", fc="#e8eefc", fs=8)
     wire(ax, [(7.4, 6.0), (8.6, 6.0)], "", S)
     box(ax, 13.6, 3.6, 3.4, 2.6, "R40 / R41 / R42 0R", "UART_CLI_TX  U1->U5\nUART_CLI_RX  U5->U1\n"
         "UART_DATA_TX U1->U5", fc="#fff", fs=8)
@@ -611,7 +623,7 @@ def draw():
 if __name__ == "__main__":
     write_netlist(os.path.join(HERE, "system_topology.net"))
     ok, rep = net_check()
-    print("NET-CHECK (CD_006/CD_007/CD_008, rev 0.4)")
+    print("NET-CHECK (CD_006/CD_007/CD_008/CD_014, rev 0.5-draft)")
     for r in rep:
         print(" -", r)
     print("RESULT:", "PASS" if ok else "FAIL")

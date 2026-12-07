@@ -1,11 +1,12 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.5-draft** | Task **CD_013** (previous: CD_011, CD_009, CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.5-draft** | Task **CD_014** (previous: CD_013, CD_011, CD_009, CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
 | Rev | Section | Change |
 |---|---|---|
+| 0.5-draft (CD_014) | C-15.1 (new), C-16 (new) | CP-2: U5 self-powered, regulator bypassed (DS Fig 9); divider rechecked at VDD = 0 and 3.3 V. LC-1/LC-2 remote-sense / 2 oz assessment and pdn.cir sense variants (not adopted in the schematic). |
 | 0.5-draft (CD_013) | C-3, C-3.1, C-4 inrush note, C-15 (new) | RES_007: L3/L4 Isat corrected 6 A -> 5.7 A (M1A = M11); M11 approved alternate; L-1 margin restated. CP2105 VBUS divider R6 24 k / R101 47 k (C-15). |
 | 0.4 (CD_011) | C-3.1 (new), C-5 note, C-8.1 (new) | RES_006 MPN adoption, no value change. L3/L4 kept IHLP1616ABERR47M1A (M11/MA1 not verified). Y1 = NDK CS14527-40M: CL, ESR, drive and temperature checked. C90/C91 DC-bias >= 3.0 uF at 1.8 V remains OPEN. |
 | 0.4 (CD_009) | C-11.3 (new), C-13, C-4.13 note | EM_005 option 2 adopted (user 2026-12-06): RX QWT 0.254 x 0.720 -> 0.380 x 0.800 mm (~36 ohm); Mode F nominal start 61.38 GHz with mandatory per-board CAL-1; SIM_005 constraints LC-3 (R100 + layout <= 20 mohm, C79 ESR <= 25 mohm) and LC-4 (no more Buck2 capacitance) |
@@ -115,6 +116,34 @@ Formula: V8 = VBUS x R101 / (R6 + R101). Nominal 5.0 V -> 3.31 V.
 - Power: 5.25^2 / 71 k = 0.39 mW total; R6 0.13 mW, R101 0.26 mW vs 63 mW rating (0.4 %), well inside the 50 % derating rule.
 - VBUS bias current 120 uA max is the regulator bias, not the VBUS pin; VBUS pin input leakage not stated in the data read [U]: a 1 uA leakage would shift V8 by 16 mV (negligible).
 Decision: fit the divider. Classification: minor, USB-sense only.
+
+### C-15.1 CD_014 recheck: self-powered U5 (CP-2)
+
+Configuration [V-mirror, CP2105 DS Rev 1.2 Fig 9, Table 3 VIO 1.8 V to VDD]: VDD = REGIN = VIO = VDD_3V3 (3.3 V +/-2 % Buck0 [V SNVSAW2B]), regulator bypassed. VDD 3.234-3.366 V must lie inside the VDD range for the regulator-bypassed configuration [U: expected 3.0-3.6 V; this task did not re-open Table 3; confirm the row at G6].
+VIO <= VDD: identical net, holds in all states (CD_013 violation, J2 on / USB off: VIO 3.3 V with VDD 0 V, is removed).
+Divider V8 = VBUS x R101 / (R6 + R101), 1 % parts (Python):
+| VBUS | V8 min | V8 max | Limit VDD = 0 (VDD + 3.6 V) | Limit VDD = 3.3 V (5.8 V abs, 2.5 V detect) |
+|---|---|---|---|---|
+| 4.40 V | 2.89 V | 2.93 V | 3.6 V, pass | > 2.5 V detect, margin 0.39 V |
+| 5.00 V | 3.29 V | 3.33 V | 3.6 V, margin 0.27 V | pass |
+| 5.25 V (USB 2.0 max) | 3.45 V | **3.50 V** | **3.6 V, margin 0.10 V (3 %)** | margin 2.3 V |
+| 5.50 V (non-compliant host) | 3.62 V | 3.67 V | **exceeds** | pass |
+Result: inside abs max for USB-compliant hosts in both states. The VDD = 0 case is now a normal operating state (USB attached, J2 off), not only a 1 ms start-up transient, so the 3 % margin does not satisfy a 10 % derating intent. Option (orchestrator decision CD14-Q1, not applied: the user asked to keep the divider): R101 47 k -> 39 k gives V8 3.27 V max at 5.25 V (margin 0.33 V) and 2.70 V min at 4.40 V (0.20 V above detect). Thevenin 15.9 k; if the VBUS pin has an internal clamp to VDD [U, not stated], the back-feed into VDD_3V3 with J2 off is <= (3.50 - 0.5)/15.9 k = 0.19 mA, harmless.
+Power: unchanged 0.39 mW total. R44 10 k to VDD_3V3: 1.1 mW only while RST# is held low; 0 otherwise. U5 VDD current now adds to Buck0 (CP2105 active supply about 20 mA [U, check DS Table 4]); Buck0 load 75 mA [E] -> ~95 mA, ILIM_FWD min 2.3 A: negligible.
+
+## C-16 LC-1/LC-2 remote sense vs 2 oz inner copper (CD_014)
+
+Data [V SNVSAW2B, docs/datasheets/LP87524J-Q1_datasheet.pdf via pdftotext]: (1) Description: "supports remote voltage sensing to compensate IR drop between the regulator output and the point-of-load"; (2) pin table: FB_B0..FB_B3 are "Output voltage feedback (positive)" only; no FBN / ground-sense pin exists (Fig 5 shows an internal FBP/FBN differential stage; FBN is internal to AGND); (3) 10.1 item 4: connect FB_Bx to the processor sense pins, keep sense lines short, direct, close together, on a quiet layer, shielded by a plane, away from SW/VIN/PGND/I2C; series current-measurement resistors after the feedback connection; (4) abs max FB_Bx -0.3 V min. **Not stated anywhere in the datasheet:** FB input current/impedance, a limit on sense-trace resistance, a limit on what may sit between COUT and the sense point, or loop-stability conditions for remote sense. Only COUT 10-22 uF per phase, CPOL, total <= 100 uF and ESR 2-10 mohm are given (6.5).
+Consequences:
+- Ground sense: none. The U1-ground to U2-AGND offset (return current x ground-plane R) stays uncorrected in every option; remote sense corrects only the supply-side copper.
+- Sense-trace resistance: with an unspecified FB input current, use RSNS <= 1 ohm [E]; an input current of 10 uA [E, assumed] would then give 10 uV error. pdn.cir uses RSNS = 50 mohm.
+- DC benefit (removed IR term): Buck2 2.0 A [E peak chirp] x (0.78 mohm L5 + 0.578 mohm) = 2.7 mV; Buck1 1.0 A x 1.7 mohm = 1.7 mV. The KS 1 margins in SIM_005 are a few mV, so these terms matter, but they are small against +/-2 % VOUT accuracy (20 mV).
+- Buck2 stability risk (C-4.6 recap, updated for CD_008 parts): L5 40 nH with 557.6 uF (3 x 18 + 4 x 0.8 + 4 x 0.1 + 5 x 100 uF) -> f0 = 33.7 kHz, Z0 = 8.5 mohm; the five 15 + 33 mohm polymer branches give 9.6 mohm in parallel (Rd/Z0 = 1.13, well damped, unlike rev 0.3). Above about R/(2 pi L) = 38 kHz the L5 path behaves as a first-order L-R lag that approaches -90 deg near a 4 MHz current-mode loop's crossover (assumed 100-400 kHz [E], not published). Remote sense on Buck2 therefore remains HIGH RISK without TI confirmation (TI E2E question, C-4.10 item 3).
+- Buck1 remote sense: no filter inductor; only 1.7 mohm plus plane/via inductance (about 0.1-0.3 nH [E]) between C21 and the balls. Low risk, but needs a new local/remote 0R pair on FB_B1 (R102/R103 reserved).
+- Option (b) 2 oz L3: halves the plane term (LC-1 0.289 mohm, LC-2 0.85 mohm) with no loop change; meets both limits on paper; cost is a stack-up / fab change (PCB engineer; 2 oz inner may need a wider minimum trace/space on L3 [U]).
+Designer smoke runs (LTspice 26.1.1, KS 10 nominal, SCEN 3 only; **not of record, not a stability proof**): base V0: VDD_1V0_RF min 0.98452 V, VDD_1V2 min 1.18929 V; Va1 (Buck2 remote, 0.578/1.7 mohm): 0.98750 V / 1.18762 V; Va2 (both remote): 0.98750 V / 1.18865 V. No oscillation at KS 10 nominal; the KS 1 bound, corners and loop-gain runs are for SIM_006.
+Recommendation: (1) simulate all variants (handoff SIM_006); (2) prefer (b) 2 oz L3 if the PCB engineer accepts it (no electrical risk); (3) Buck1 remote sense as a fallback for LC-2; (4) Buck2 remote sense only with TI confirmation plus a SIM_006 pass at KS 1 and all corners.
+**G4 impact if (a) is adopted:** significant electrical change (feedback topology). Resets G4 for REQ-013/REQ-014/REQ-015 PDN results (SIM_005 void for the changed rail), needs schematic change (R102/R103, R47/R48 fitting swap) and G3 re-review; new revision. Option (b) alone is a layout/stack-up change: G4 re-run limited to the copper-resistance corners (RPCB10/RPCB12), G5 affected.
 
 ## C-4 RF rail filters and the 1.0 V window - **rev 0.4 (CD_003)**
 

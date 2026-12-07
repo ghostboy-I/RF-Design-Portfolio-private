@@ -1,0 +1,21 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_014",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "artifacts": ["circuit_design/schematic_design.md", "circuit_design/component_calculations.md", "circuit_design/component_selection.csv", "circuit_design/gen_topology.py", "circuit_design/system_topology.net", "circuit_design/system_topology*.svg/png", "circuit_design/pdn.cir", "circuit_design/simulation_handoff.md", "docs/bringup_procedure.md", "revision_history.md"],
+  "findings": [
+    {"severity": "minor", "description": "CP-2 closed: U5 CP2105 converted to self-powered, regulator bypassed (DS Fig 9): VDD pin 6, REGIN pin 7, VIO pin 5 = VDD_3V3; net VREG_CP deleted; C80/C81 (VDD) and C82 (REGIN) on VDD_3V3; R44 RST# pull-up to VDD_3V3. VIO <= VDD now holds in all states. No refdes or value change. gen_topology.py net-check PASS (new hard check CP-2 PASS)."},
+    {"severity": "minor", "description": "Divider recheck (C-15.1): VDD=3.3 V: U5_VBUS 2.89-3.50 V (detect 2.5 V, abs 5.8 V) pass. VDD=0 V (USB attached, J2 off, now a normal state): 3.50 V max at 5.25 V vs VDD+3.6 = 3.6 V, margin 0.10 V (3 %); a non-compliant 5.5 V host gives 3.67 V (exceeds). Option R101 47k -> 39k (3.27 V max, 2.70 V min) offered, not applied (CD14-Q1)."},
+    {"severity": "info", "description": "Accepted consequence: no USB enumeration with J2 unpowered. Bring-up section 6 updated (U-2 expects no ports; new U-2a enumerate after J2 on; U-3 checks U5 pins 5/6/7, RST#, VBUS pin; R3 resistance limit)."},
+    {"severity": "major", "description": "LC-1/LC-2 sense assessment (C-16): LP87524J FB_Bx are single-ended (no ground/differential sense pin); datasheet supports remote sensing (Description, 10.1 item 4) but gives no FB input current, no sense-trace resistance limit and no stability conditions. Buck2 remote sense puts L5 + 558 uF inside the loop (f0 34 kHz, well damped Rd/Z0 1.13, but ~-90 deg lag above 38 kHz): high risk without TI. Buck1 remote sense low risk (copper only). DC gain: 2.7 mV (1.0 V) / 1.7 mV (1.2 V). Option (b) 2 oz L3 halves copper (0.289/0.85 mohm) with no loop change. Not adopted in the schematic; pending SIM_006."},
+    {"severity": "info", "description": "pdn.cir CD_014: switches RS1/RS2/RPCB10V/RPCB12V/RSNS; new nodes VB1_1V2, FB_B1_S, FB_B2_S, RPCB12; PGOOD window now on FB nodes. Defaults reproduce CD_008. Designer smoke runs LTspice 26.1.1 KS10 nominal (not of record): V0 1.0 V min 0.98452 / 1.2 V min 1.18929; Va1 0.98750 / 1.18762; Va2 0.98750 / 1.18865; no oscillation."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "change_classification": "CP-2: minor (USB-UART only; G3 delta re-review; G4 unaffected; G5 KiCad nets for U5 pins 6/7, R44, C80/C81/C82 must be updated by pcb-engineer; kicad/ not touched). Remote sense: significant IF adopted (feedback topology; new revision, G3 re-review, SIM_005 PDN results void for affected rails). 2 oz L3: layout/stack-up only, G4 copper corners rerun, G5 affected.",
+  "open_questions": ["CD14-Q1: accept 0.10 V VBUS-pin margin at VDD=0 or change R101 to 39k?", "CD14-Q2: choose LC-1/LC-2 fix after SIM_006: (b) 2 oz L3 preferred; (a) Buck1 remote fallback; Buck2 remote only with TI E2E confirmation.", "CP2105 Table 3 VDD range for the regulator-bypassed configuration not re-read in this task [U]."],
+  "next_recommended_agent": "simulation-engineer",
+  "human_approval_required": true
+}

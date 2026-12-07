@@ -1,6 +1,6 @@
 # Simulation Handoff - 65GHz Radar
 
-Revision **0.4 candidate** | Task **CD_009** (updates CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
+Revision **0.5-draft** | Task **CD_014** (updates CD_009, CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
 Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x refs), `component_selection.csv`, `pdn.cir` (all rev 0.4).
 **Nothing here is simulation verified.** The designer ran LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001-calibrated buck (component_calculations.md C-4.9). Those runs are design-space exploration, not results of record. All SIM_001 (rev 0.3) PDN results are void for rev 0.4 and must be re-run.
 
@@ -8,6 +8,7 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
+| 0.5-draft (CD_014) | New **SIM_006** request: LC-1/LC-2 sense and copper variants in pdn.cir (RS1/RS2/RPCB10V/RPCB12V switches, new nodes VB1_1V2, FB_B1_S, FB_B2_S, RPCB12). CP-2 (U5 self-powered) has no PDN-model impact beyond ~20 mA [U] on VDD_3V3 |
 | 0.4 (CD_009) | Antenna: RX QWT now **0.380 x 0.800 mm** (EM_005 option 2, user-approved); every earlier RX QWT 0.254 x 0.720 value below is historical. Mode F nominal start 61.38 GHz, per-board CAL-1 mandatory. No PDN netlist change (pdn.cir = CD_008); SIM_005 constraints LC-3/LC-4 recorded in schematic_design.md section 6. Any future EM run uses the CD_009 RX geometry |
 | 0.4 (CD_008) | New **SIM_005** PDN test list: pdn.cir CD_008 (C79 + R100 on VDD_1V2, C44 + R99 on VDD_1V0_RF, RPCB10 0.5 mohm); Buck1 added to S13-1; revised S1 overshoot criterion (<= 1.12 V before NRESET); ceramic ESR/DCR bit added to S7-KS1; carries every set SIM_004 did not run (S2/S3/S6, S4, S7-rip, S8, S12, S13-3, S9) |
 | 0.4 (CD_007) | New **SIM_004** PDN test list (PDN-7): pdn.cir CD_007 (C42/C43, R95-R98 33 mohm, RPCB10 0.7 mohm, R94 10 mohm, UVLO-timed soft start). Adds the full transient tolerance set SIM_003 did not run, Zout corners, inrush vs ILIM_FWD [V SNVSAW2B], S5 switching at 1 ns / 0.5 ns max step. EM_004 list unchanged |
@@ -15,6 +16,50 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 | 0.4 (CD_004) | **No firmware VSET write**: VO2 = 1.000 V, VO3 = 1.800 V in every scenario (old S10 deleted). L5 DCR 1 mohm + PCB 1 mohm; L6 DCR 5 mohm, R92 deleted, C52 100 uF polymer (ESR 25-40 mohm) restored; C27 DNP option (new S10). Input: barrel source VBAR/VIN_BARREL, D1 0.30 V + 0.06 ohm, F1 0.05 ohm; USB not in the power path. New **PDN-S13 loop-stability check** (Buck2 236 uF, Buck3 204 uF). Part (b): new **EM_003** request (graded columns + 2-section feeds) |
 | 0.4 (CD_003) | Part (a) rewritten for the rev 0.4 PDN: L5/L6 replace FB1/FB2; C24/C26 (Buck2) and C25 (Buck3) added; C52 removed (C32 kept); C33 low-ESR (corner 10/25 mohm); C90/R90, C91/R91 VCO/CLK dampers; Buck2 VO2 = 1.010 V and Buck3 VO3 = 1.820 V (plus the 1.000 / 1.800 V no-write case); R92 15 mohm in series with L6; SIM_001 calibrations (KS 10, ESLB 0.9 nH, Bin) are now in pdn.cir; new scenarios PDN-S10 (VSET-write failure), PDN-S11 (remote-sense DNP option, informative), PDN-S12 (F-3 check); corners updated. Part (b): back-off now 16 dB; antenna geometry pending ANT-1 (no new EM work requested from this task) |
 | 0.3 (CD_002) | initial |
+
+---
+
+## CD_014 test list: SIM_006 - LC-1/LC-2 sense and copper variants (current; informs a design decision, not yet a G4 rerun)
+
+Base netlist: `circuit_design/pdn.cir` **CD_014** (sha256 6e847ea8be32...). Defaults (RS1=0, RS2=0, RPCB10V=0.5m, RPCB12V=1u) are electrically the CD_008 base (SIM_005); changes vs CD_008: Buck1 output node renamed **VB1_1V2** (C21, C79/R100 at the buck), **RPCB12** (LC-2 copper) to **VDD_1V2** (U1 balls: C68, C77, I12); FB select networks **R47/R48** (Buck2 -> FB_B2_S) and model-only **RS1L/RS1R** (Buck1 -> FB_B1_S); **PGOOD window (Bok) now reads FB_B1_S/FB_B2_S** (SNVSAW2B: PGOOD monitors the FB pins). Rebuild the SIM_005 template from this file (add params RS1, RS2, RPCB10V, RPCB12V, RSNS to the template; regex for RPCB10 is now `{RPCB10V}`). Background and data limits: component_calculations **C-16**.
+Simulator: LTspice 26.x (state the .log version). Same behavioural LP87524J (KS 10 calibrated / KS 1 slow bound) - it is **not TI's current-mode loop**, so a pass is not proof of stability with remote sense; state this in the report.
+
+### Models needed
+As SIM_005. Additional corner: copper/plane inductance in series with RPCB10 and RPCB12, 0 / 0.3 nH [E] (add an L in series; not in the base file).
+
+### Variants (VARIANT .param line)
+| ID | RS1 | RS2 | RPCB10V | RPCB12V | Meaning |
+|---|---|---|---|---|---|
+| V0 | 0 | 0 | 0.5m | 1u | CD_008 base (comparison, must reproduce SIM_005) |
+| Vl | 0 | 0 | 0.578m | 1.7m | as-laid PCB_001 copper, local sense (the LC-1/LC-2 failure reference) |
+| Va1 | 0 | 1 | 0.578m | 1.7m | (a) remote sense Buck2 only |
+| Va2 | 1 | 1 | 0.578m | 1.7m | (a) remote sense Buck2 and Buck1 |
+| Va3 | 1 | 0 | 0.578m | 1.7m | (a) remote sense Buck1 only (designer-preferred remote option) |
+| Vb | 0 | 0 | 0.289m | 0.85m | (b) local sense, L3 inner layer 2 oz (plane R halved) |
+RSNS = 50 mohm default; corner 1 ohm on Va1/Va2 (sense-trace resistance tolerance check).
+
+### Net names to probe
+VB2_1V0, FB_B2_S, VDD_1V0_RF, VB1_1V2, FB_B1_S, VDD_1V2, VDD_3V3, VDD_1V8_RF, NRESET, I(L5 path), I(RPCB12).
+
+### Expected operating points (designer, for comparison only)
+DC: local sense VDD_1V0_RF = VO2 - I x (0.78 + RPCB10) mohm (2.7 mV at 2.0 A, Vl); remote sense FB_B2_S = VDD_1V0_RF = VO2 and VB2_1V0 higher by the same amount. VDD_1V2 local = 1.2 V - 1.0 A x 1.7 mohm (Vl); remote = 1.2 V. Designer smoke (LTspice 26.1.1, KS 10 nominal, SCEN 3, not of record): V0 VDD_1V0_RF min 0.98452 V, VDD_1V2 min 1.18929 V; Va1 0.98750 / 1.18762 V; Va2 0.98750 / 1.18865 V. No oscillation seen at KS 10 nominal.
+
+### Expected waveforms
+Remote-sense variants: no sustained ringing after the 1.4 A chirp edge on VB2_1V0 / VDD_1V0_RF; any ring near f0 = 34 kHz (L5 x 558 uF) or near the loop crossover is a FAIL indicator. Buck1: no visible change in shape, DC shift only.
+
+### Scenarios and pass limits (per variant V0, Vl, Va1, Va2, Va3, Vb)
+| ID | Scenario | Pass limit |
+|---|---|---|
+| S6-1 | SCEN 3 chirp, KS 10 and KS 1, SIM_005 tolerance corners (J4 etc.) | VDD_1V0_RF 0.95-1.05 V (0.955 V aim), VDD_1V2 1.14-1.26 V, VDD_1V8_RF window as SIM_005 |
+| S6-2 | Loop gain Buck2 and Buck1 (SIM_005 S13 method), KS 10 and KS 1, polymer ESR 10/25 mohm, L5 +/-20 %, copper L 0 / 0.3 nH | PM >= 45 deg, GM >= 10 dB where a -180 deg crossing exists (SIM_005 S13-1 criterion); report crossover. Inject in series between FB_Bx_S and the BUCK fb pin (the loop now closes through R47/R48 or RS1L/RS1R, not at the buck node) |
+| S6-3 | SCEN 1 start-up (30 ms), remote variants | PGOOD/NRESET timing as SIM_005; VDD_1V0_RF <= 1.12 V before NRESET; no PGOOD chatter (PGOOD now on FB nodes) |
+| S6-4 | SCEN 2 ripple at 4 MHz, Va1/Va2 vs V0 | ripple not worse than V0 by > 20 % |
+| S6-5 | Zout VDD_1V0_RF and VDD_1V2 (SIM_005 S13-2) | as SIM_005 absolute targets |
+| S6-6 | RSNS 1 ohm corner (Va1, Va2) | same as S6-1 |
+Report per variant: pass/fail per REQ-013/014/015, and a recommendation (b) vs (a). **Stop condition:** any remote variant with PM < 45 deg at any corner is reported as not adoptable without TI data.
+
+### G4 impact
+SIM_006 is a decision study. Whatever is adopted: (a) remote sense changes the feedback topology (significant): new revision, schematic change (R47/R48 fitting swap; new R102/R103 on FB_B1), G3 re-review, G4 PDN results (SIM_005) void for the affected rails and SIM_006 becomes the basis for a full rerun. (b) 2 oz L3 changes only RPCB10/RPCB12: G4 rerun limited to the copper corners, G5 stack-up change. CP-2 (CD_014) does not affect G4.
 
 ---
 
