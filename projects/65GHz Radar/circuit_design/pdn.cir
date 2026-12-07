@@ -2,6 +2,8 @@
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
 *
 * ===================== CHANGE LOG =====================
+* rev 0.5-draft (CD_016, 2026-12-07) - SIM_007 F-2 only: PGOOD falling-edge deglitch (TDG 7u typ, 4u/10u corners) added
+*  (Bng/Cng/Rng, Bdb discharge now gated by NG). Nothing else changed. Not simulation verified.
 * rev 0.5-draft (CD_014, 2026-12-06) - LC-1/LC-2 sense VARIANTS for simulation-engineer; not simulation verified
 *  Defaults (RS1=0 RS2=0 RPCB10V=0.5m RPCB12V=1u) reproduce the CD_008 base electrically (local sense, no 1.2 V copper).
 *  NEW sense nets FB_B1_S / FB_B2_S: Buck1/Buck2 FB inputs now on their own nodes, selected by the RS1/RS2 switches:
@@ -242,7 +244,14 @@ XC73 VDD_3V3 0 CAPR params: C=0.7u ESR=10m ESL=0.3n
 
 * ---------------- PGOOD -> NRESET (window on buck nodes; Buck2 window follows VSET) ----------------
 Bok OK 0 V=u(V(VDD_3V3)-3.26)*u(3.35-V(VDD_3V3))*u(V(FB_B1_S)-1.16)*u(1.25-V(FB_B1_S))*u(V(FB_B2_S)-({VO2}-0.04))*u(({VO2}+0.05)-V(FB_B2_S))*u(V(VB3_1V8)-({VO3}-0.04))*u(({VO3}+0.05)-V(VB3_1V8))
-Bdb 0 DB I=V(OK)-(1-V(OK))*1e3*V(DB)
+* CD_016 (SIM_007 F-2): falling-edge deglitch. NG integrates 1/TDG V/s while OK=0 (clamped 1.5 V), resets (tau 1 us) when OK=1.
+* Invalid confirmed when V(NG)>1 (OK low for > TDG): DB discharges (tau 1 us), PGOOD pulls NRESET and the 11 ms valid debounce restarts.
+* Shorter excursions hold DB (no release). SNVSAW2B: invalid filter 4-10 us (typ 7 us, 7.3.7.1 / EC table). Corners: TDG=4u / 10u.
+.param TDG=7u
+Bng 0 NG I=(1-V(OK))*u(1.5-V(NG))/{TDG}-V(OK)*1e6*V(NG)
+Cng NG 0 1
+Rng NG 0 1G
+Bdb 0 DB I=V(OK)-u(V(NG)-1)*1e6*V(DB)
 Cdb DB 0 1
 Rdb DB 0 1G
 R20 VDD_3V3 NRESET 10k

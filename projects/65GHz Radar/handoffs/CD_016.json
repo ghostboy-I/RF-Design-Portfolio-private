@@ -1,0 +1,18 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_016",
+  "revision": "0.5-draft",
+  "status": "requires_review",
+  "artifacts": ["circuit_design/pdn.cir", "circuit_design/component_calculations.md (C-17)", "circuit_design/schematic_design.md (revision row CD_016)"],
+  "findings": [
+    {"severity": "major", "description": "PG-1 open: LP87524J PG2_SEL defaults to 0x1 from OTP (SNVSAW2B Table 45); Buck2 can be masked only by I2C, which U1 does not have. Option (a) not available without hardware/firmware change"},
+    {"severity": "major", "description": "After an invalid event PGOOD stays low 10-13 ms (PGOOD_SET_DELAY=1), so an RC/series-R filter on NRESET cannot ride it out (needs tau >= 17.5 ms). Robust fix is a supervisor driving NRESET with PGOOD moved to a U1 GPIO; new part, net change, user decision"},
+    {"severity": "info", "description": "Option (c) more VB2 bulk conflicts with LC-4 (inrush 96 %) and PDN-3; rejected"},
+    {"severity": "info", "description": "pdn.cir PGOOD falling deglitch added (TDG 7u, corners 4u/10u); block harness check ngspice-47: 5 us pulse held, 50 us pulse resets NRESET for 11 ms. Not a G4 result. New sha256 47248b9ae550138c3f7aa830de1ceefe97291753b9fcbd3cc4f6934fb3b8923a"}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "orchestrator (user decision on PG-1), then simulation-engineer (re-run S7-1f/S7-3c with deglitch model)",
+  "human_approval_required": true
+}
