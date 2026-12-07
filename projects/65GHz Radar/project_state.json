@@ -147,18 +147,6 @@
       "severity": "major",
       "description": "34 unconnected items, C23/U1 courtyard overlap, D1 thermal copper missing",
       "owner": "pcb-engineer"
-    },
-    {
-      "id": "TX-LEN",
-      "severity": "minor",
-      "description": "TX feeds 7.21/15.71/19.42 mm unmatched; needs per-TX phase cal. User decision",
-      "owner": "user"
-    },
-    {
-      "id": "KEEPOUT",
-      "severity": "minor",
-      "description": "2.5 mm component keep-out from patches vs TI 4.8 mm guideline. User decision",
-      "owner": "user"
     }
   ],
   "approved_artifacts": [
@@ -278,6 +266,20 @@
       "description": "CP2105 VBUS pin margin 0.10 V at VDD=0 (3.50 vs 3.6 V); option R101 39k",
       "owner": "user",
       "resolution": "CD_015 R101 39k"
+    },
+    {
+      "id": "TX-LEN",
+      "severity": "minor",
+      "description": "TX feeds 7.21/15.71/19.42 mm unmatched; needs per-TX phase cal. User decision",
+      "owner": "user",
+      "resolution": "Accepted by user 2026-12-06"
+    },
+    {
+      "id": "KEEPOUT",
+      "severity": "minor",
+      "description": "2.5 mm component keep-out from patches vs TI 4.8 mm guideline. User decision",
+      "owner": "user",
+      "resolution": "Accepted by user 2026-12-06"
     }
   ],
   "current_revision_working": "0.5-draft"

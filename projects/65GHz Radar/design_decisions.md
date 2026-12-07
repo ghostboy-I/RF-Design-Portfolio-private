@@ -29,3 +29,5 @@
 | 2026-12-06 | G3/G4 | User approved G3 (circuit design) and G4 (simulation) at rev 0.4 with listed exceptions. | User |
 | 2026-12-06 | CAL-1 Method A (VNA coupon measurement) mandatory for every board; corner-reflector Method B is a cross-check only | User decision |
 | 2026-12-06 | LC-1/LC-2 fix: 2 oz copper on inner layer L3, local sense (SIM_006 variant Vb). Buck2 remote sense rejected (GM 3.3 dB) | User approval; SIM_006 |
+| 2026-12-06 | TX feed lengths 7.21/15.71/19.42 mm accepted unmatched; per-TX phase calibration required at bring-up | User decision (TX-LEN) |
+| 2026-12-06 | 2.5 mm component keep-out from patch copper accepted (TI guideline 4.8 mm); verify against measured pattern on board 1 | User decision (KEEPOUT) |
