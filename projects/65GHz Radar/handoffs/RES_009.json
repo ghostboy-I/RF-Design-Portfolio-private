@@ -1,0 +1,18 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_009",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "artifacts": ["research/res009_supervisor.md"],
+  "findings": [
+    {"severity": "major", "description": "PMIC PGOOD must not be wire-ORed into the supervisor MR/CTRx-MR pin: TPS3808 MR has no filter (1 ns min pulse, 150 ns tpHL); TPS38 CTRx/MR has no specified filter and discharges the delay cap at once. A 50 us dip plus the 10-13 ms PGOOD debounce would reset U1 again. Only a TPS38 SENSE input with CTS >= ~220 nF (about 18-40 ms) can ignore it, at the cost of delayed real-fault response; not simulated."},
+    {"severity": "major", "description": "SWRS219F documents no internal supply monitor for 1.0/1.2/1.8 V and NERROR_OUT reports only ESM internal diagnostics; C-17 [U] assumption is unsupported. A 3.3 V-only supervisor leaves no hardware reset on 1.0/1.2/1.8 V rail faults."},
+    {"severity": "minor", "description": "TPS3808G33/G18-Q1 fixed thresholds worst-case max 3.116 V / 1.695 V are only 19 / 15 mV below the lower rail limits; TPS38A (adjustable, 0.8 V) gives about 50 mV margin but release on 3.3 V is marginal at -5 % and needs resistor tolerance check."},
+    {"severity": "minor", "description": "Price and stock are search snapshots (DigiKey pages returned 403): TPS3808G33QDBVRQ1 about $2.08 / 5,545; TPS3808G18QDBVRQ1 about $2.33 / 3,421; TPS38A010122DSKRQ1 about $3.78 / 867. Re-check live. SPICE models not located for either part."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}
