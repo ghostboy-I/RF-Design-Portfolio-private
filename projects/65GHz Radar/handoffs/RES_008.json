@@ -1,0 +1,17 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "research-engineer",
+  "task_id": "RES_008",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "artifacts": ["research/res008_fw1.md"],
+  "findings": [
+    {"severity": "major", "description": "Shipped ldoBypassEnable in TI 3D_people_tracking (6843 non-AOP) not directly verified; secondary E2E summaries say People Counting uses 0/0/0 or does not call it. Treat prebuilt .bin as not bypassing; rebuild with ldoBypassEnable=3."},
+    {"severity": "minor", "description": "ISK PMIC may be LP87702 + TPS7A5301 LDO rather than LP87524 (forum, unconfirmed); ISK working with prebuilt says nothing about 1.0 V-fed board."},
+    {"severity": "minor", "description": "supplyMonIrDrop values 0/1/2/3 = 0/3/6/9 % confirmed from mmWaveLink doxygen; threshold maths undocumented. Consider 2 if PDN drop exceeds 3 %."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

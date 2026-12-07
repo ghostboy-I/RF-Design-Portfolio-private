@@ -45,7 +45,7 @@ R1-R2,5.1 k 1%,Yageo,RC0402FR-075K1L,0402,63 mW,https://www.yageo.com,USB-C CC R
 R3,1 M 1%,Yageo,RC0402FR-071ML,0402,63 mW,https://www.yageo.com,
 R23 R28 R37-R39,1 k 1%,Yageo,RC0402FR-071KL,0402,63 mW,https://www.yageo.com,
 R6,24 k 1%,Yageo,RC0402FR-0724KL,0402,63 mW,https://www.yageo.com,CD_013: U5 VBUS divider top (was 1 k). CP2105 DS Fig 9 note 5. P = 0.13 mW
-R101,47 k 1%,Yageo,RC0402FR-0747KL,0402,63 mW,https://www.yageo.com,CD_013 NEW: U5 VBUS divider bottom. P = 0.26 mW
+R101,39 k 1%,Yageo,RC0402FR-0739KL,0402,63 mW,https://www.yageo.com,CD_015: 47k->39k (VBUS pin max 3.27 V vs 3.6 V at VDD=0; min 2.70 V > 2.5 V detect). P = 0.44 mW
 R10 R11 R14 R20-R22 R24-R27 R36 R44,10 k 1%,Yageo,RC0402FR-0710KL,0402,63 mW,https://www.yageo.com,
 R12-R13,2.2 k 1%,Yageo,RC0402FR-072K2L,0402,63 mW,https://www.yageo.com,PMIC I2C
 R30-R35,33 ohm 1%,Yageo,RC0402FR-0733RL,0402,63 mW,https://www.yageo.com,QSPI series

@@ -115,7 +115,7 @@
     {
       "id": "FW-1",
       "severity": "major",
-      "description": "Confirm the TI people-tracking firmware sets 1.0 V LDO bypass and PA-LDO disable (all 1.0 V balls fed externally). HOLD 5 in the bring-up procedure",
+      "description": "Confirm the TI people-tracking firmware sets 1.0 V LDO bypass and PA-LDO disable (all 1.0 V balls fed externally). HOLD 5 in the bring-up procedure | RES_008: shipped TI default reportedly ldoBypassEnable=0 (unverified); plan to rebuild firmware with 3,1,0. User: grep Radar Toolbox source for LdoBypass to confirm.",
       "owner": "research-engineer"
     },
     {
@@ -158,12 +158,6 @@
       "id": "KEEPOUT",
       "severity": "minor",
       "description": "2.5 mm component keep-out from patches vs TI 4.8 mm guideline. User decision",
-      "owner": "user"
-    },
-    {
-      "id": "CD14-Q1",
-      "severity": "minor",
-      "description": "CP2105 VBUS pin margin 0.10 V at VDD=0 (3.50 vs 3.6 V); option R101 39k",
       "owner": "user"
     }
   ],
@@ -277,6 +271,13 @@
       "description": "CP2105 VIO=3.3 V with VDD=0 (barrel on, USB off): back-power behaviour unverified; fallback DNP R40-R42",
       "owner": "user",
       "resolution": "CD_014 self-powered (DS Fig 9)"
+    },
+    {
+      "id": "CD14-Q1",
+      "severity": "minor",
+      "description": "CP2105 VBUS pin margin 0.10 V at VDD=0 (3.50 vs 3.6 V); option R101 39k",
+      "owner": "user",
+      "resolution": "CD_015 R101 39k"
     }
   ],
   "current_revision_working": "0.5-draft"

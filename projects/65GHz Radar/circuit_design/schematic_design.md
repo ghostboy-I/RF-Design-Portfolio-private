@@ -6,6 +6,7 @@ Project: `projects/65GHz Radar/` | Revision: **0.5-draft** | Task: **CD_014** (p
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.5-draft | CD_015 | **R101 47 k -> 39 k** (user-approved): U5 VBUS pin 8 max 3.27 V at VBUS 5.25 V with VDD = 0 (limit VDD+3.6 V = 3.6 V; was 3.50 V), 3.39 V at a 5.5 V non-compliant host; min 2.70 V at 4.40 V > 2.5 V detect. Orchestrator edit | CD14-Q1 |
 | 0.5-draft | CD_014 | **CP-2 fix (user-approved): U5 CP2105 self-powered, internal regulator bypassed (DS Rev 1.2 Fig 9).** U5 VDD (pin 6) and REGIN (pin 7) moved to **VDD_3V3** (with VIO pin 5); **net VREG_CP deleted**; C80/C81 now VDD_3V3 decoupling at pin 6, C82 now VDD_3V3 at REGIN pin 7 (was on VBUS_USB); **R44 RST# pull-up VREG_CP -> VDD_3V3**. VBUS_USB now feeds only the R6 24 k / R101 47 k divider (U5_VBUS), TP1 and the ESD path. Consequence (accepted by the user): **USB does not enumerate while J2 is unpowered**. No refdes added/removed, no value change. **LC-1/LC-2 remote sense assessed (C-16): not adopted in the schematic**; pdn.cir sense variants added for SIM. Classification: CP-2 = minor (USB-UART only, no PDN/RF change; G3 delta re-review, G4 unaffected; G5 needs a schematic/PCB net update, kicad/ not touched). Remote sense = **significant if adopted** (see C-16 / handoff) | CP-2 (Table 3 VIO <= VDD), LC-1/LC-2 |
 | 0.5-draft | CD_013 | **U5 CP2105 pin numbers added** (DS Rev 1.2 Table 7 via RES_007). **R6 1 k -> 24 k, NEW R101 47 k (U5_VBUS -> GND)**: VBUS sense divider per DS Fig 9 note 5 (C-15). VIO/RST unpowered-barrel behaviour defined (3.8). L3/L4: Isat corrected to 5.7 A (M1A = M11, RES_007); **IHLP1616ABERR47M11 approved cut-tape alternate**; L-1 margin corrected (C-3, C-3.1). FW-1: required `ldoBypassEnable = 3` recorded (3.4, 6). Classification: minor (USB sense node only, no PDN/RF change; G3 re-review of the delta only, G4 unaffected) | RES_007 CP-1, L-2, FW-1 |
 | 0.4 | CD_011 | **BOM MPN adoption from RES_006, no electrical value/net/refdes change:** C68/C77/C90/C91 -> **Murata GRM185R61C475KE11D** (GRM188R61C475KAAJD NRND); C73/C76/C80/C82 -> **Murata GRM155Z71A105KE01D**; C4 -> **KEMET C0603C472KARACAUTO**; C30-C32/C50/C51 -> **Murata GRM21BZ70J226ME44L** (the CD_010 TDK codes do not exist); **Y1 = NDK CS14527-40M** (CL 8 pF, ESR 50 ohm max, 200 uW max, -10..+75 C). L3/L4 **kept** IHLP1616ABERR47M1A (C-3.1). DC-bias of C90/C91 (>= 3.0 uF at 1.8 V) still **open, not verified**. | RES_006 |
@@ -117,7 +118,7 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | UART_DATA_TX | 3.3 V | U1 MSS_UARTB_TX, ball **F14** [U: ball chosen to match the TI mmWave SDK xWR68xx demo pinmux, recalled, not verified; allowed balls per SWRS219F are F14, H14, K13, N13, N5, P10, P7 [V]] | R42 0R -> U5 RXD_SCI pin 20 [V-mirror] |
 | USB_DP, USB_DM | USB FS | J1 A6/B6, A7/B7 | D4, U5 D+ pin 3 / D- pin 4 |
 | USB_CC1, USB_CC2 | | J1 A5/B5 | R1, R2 5.1k to GND (sink) |
-| U5_VBUS | 3.31 V (VBUS 5.0 V); 2.89-3.50 V worst case; 0 V with USB detached | R6/R101 divider (CD_013; rechecked CD_014, C-15.1) | U5 VBUS pin 8 |
+| U5_VBUS | 3.31 V (VBUS 5.0 V); 2.70-3.27 V worst case (R101 39 k, CD_015); 0 V with USB detached | R6/R101 divider (CD_013; rechecked CD_014, C-15.1) | U5 VBUS pin 8 |
 | U5_RST_N | = VDD_3V3 (open-drain POR) | U5 pin 9 | R44 10 k to VDD_3V3 (CD_014) |
 | RF_TX1, RF_TX2, RF_TX3 | 60-64 GHz | U1 B4, B6, B8 | 50 ohm GCPW -> ANT_TX1/2/3 |
 | RF_RX1, RF_RX2, RF_RX3, RF_RX4 | 60-64 GHz | ANT_RX1..4 | 50 ohm GCPW -> U1 M2, K2, H2, F2 |
@@ -356,7 +357,7 @@ CS# <- QSPI_CS_N (R36 10 k pull-up to VDD_3V3), SCLK <- QSPI_CLK, SIO0..SIO3 <->
 | 5 | VIO | VDD_3V3 | C83 100 nF |
 | 6 | VDD | VDD_3V3 | CD_014: regulator bypassed (DS Fig 9), VDD = 3.3 V supply input; C80 1 uF + C81 100 nF |
 | 7 | REGIN | VDD_3V3 | CD_014: tied to VDD per DS Fig 9 (self-powered); C82 1 uF at the pin |
-| 8 | VBUS | U5_VBUS | R6 24 k from VBUS_USB, R101 47 k to GND (CD_013, C-15) |
+| 8 | VBUS | U5_VBUS | R6 24 k from VBUS_USB, R101 39 k to GND (CD_013; 39 k CD_015) |
 | 9 | RST# | U5_RST_N | R44 10 k to VDD_3V3 (= VDD = VIO, CD_014; DS note 2: pull-up not required; kept) |
 | 10, 11 | CTS_ECI, RTS_ECI | NC | |
 | 12 | RXD_ECI | UART_CLI_TX_U5 | <- R40 <- U1 N5 |

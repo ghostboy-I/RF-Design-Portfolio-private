@@ -83,7 +83,7 @@ Method:
 |---|---|---|---|---|---|
 | R1 | VIN_BARREL | TP13 | J2 centre; D1 anode only (SD 2) | > 100 k (D1 blocks toward VIN_OR in this polarity) | < 1 k |
 | R2 | VIN_5V | TP2 | U2 VIN/VANA, C1-C3 + C10-C13 bulk, D3 (cathode), R10/R11 to U2 pins (SD 2, SD 3.2) | > 1 k | < 100 ohm (check D3 orientation, V5) |
-| R3 | VBUS_USB | TP1 | U5 VBUS via R6 24 k + R101 47 k to GND (71 k, CD_013), D4 ESD; CD_014: U5 REGIN no longer on this net (SD 3.8) | > 10 k (about 71 k divider) | < 100 ohm |
+| R3 | VBUS_USB | TP1 | U5 VBUS via R6 24 k + R101 39 k to GND (63 k, CD_015), D4 ESD; CD_014: U5 REGIN no longer on this net (SD 3.8) | > 10 k (about 63 k divider) | < 100 ohm |
 | R4 | VDD_3V3 | TP3 | U1 VIOIN, U3, U5 VIO/VDD/REGIN (CD_014), pull-ups, D5 LED + R28 1 k (SD 2) | > 500 ohm | < 50 ohm |
 | R5 | VDD_1V2 | TP4 | U1 VDDIN/VIN_SRAM/VNWA (digital core), C21, C68/C69, C77/C78, C79 (SD 2) | > 10 ohm | < 1 ohm |
 | R6 | VB2_1V0 | TP5 | C22/C24/C26, C28, L5 -> VDD_1V0_RF (L5 DCR <= 0.78 mohm, so R6 = R7) (SD 2, SD 3.3) | same as R7 (difference < 1 ohm) | < 1 ohm |
@@ -184,7 +184,7 @@ Captures required (save scope images to the board folder):
 
 ## 6. USB / CP2105 enumeration and port identification
 
-**CD_014: U5 CP2105 is self-powered from VDD_3V3 (VDD = REGIN = VIO, regulator bypassed, CP2105 DS Fig 9).** USB VBUS only reaches the U5 VBUS sense pin through the R6 24 k / R101 47 k divider (about 3.3 V on pin 8; TP1 reads the full 5 V). **The board does not enumerate on USB while J2 is unpowered: that is expected, not a fault** (accepted design consequence, user 2026-12-06). Power J2 first; the ports appear about 5 ms (Buck0) plus the U5 power-on reset after J2 power-up, and disappear (host disconnect) when J2 is switched off. CLI = interface 0 (`-if00-port0`, ECI), data = interface 1 (`-if01-port0`, SCI).
+**CD_014: U5 CP2105 is self-powered from VDD_3V3 (VDD = REGIN = VIO, regulator bypassed, CP2105 DS Fig 9).** USB VBUS only reaches the U5 VBUS sense pin through the R6 24 k / R101 39 k divider (about 3.3 V on pin 8; TP1 reads the full 5 V). **The board does not enumerate on USB while J2 is unpowered: that is expected, not a fault** (accepted design consequence, user 2026-12-06). Power J2 first; the ports appear about 5 ms (Buck0) plus the U5 power-on reset after J2 power-up, and disappear (host disconnect) when J2 is switched off. CLI = interface 0 (`-if00-port0`, ECI), data = interface 1 (`-if01-port0`, SCI).
 
 | Step | Action | Expected | Source |
 |---|---|---|---|

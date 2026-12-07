@@ -247,7 +247,7 @@ add(S7, "U5", "CP2105_dual_USB-UART", "SiliconLabs_CP2105-F01-GMR", "Package_DFN
     "6 VDD, 7 REGIN, 8 VBUS, 9 RST#, 12 RXD_ECI, 13 TXD_ECI, 16 NC/VPP (open), 20 RXD_SCI, 21 TXD_SCI (NC), EP GND. "
     "CD_014: self-powered, regulator bypassed (DS Fig 9): VDD = REGIN = VIO = VDD_3V3; VREG_CP deleted")
 two(S7, "R6", "24k_1%", "Yageo_RC0402FR-0724KL", R0402, "VBUS_USB", "U5_VBUS", "CD_013 VBUS divider top (DS Fig 9 note 5)")
-two(S7, "R101", "47k_1%", "Yageo_RC0402FR-0747KL", R0402, "U5_VBUS", "GND", "CD_013 VBUS divider bottom (DS Fig 9 note 5)")
+two(S7, "R101", "39k_1%", "Yageo_RC0402FR-0739KL", R0402, "U5_VBUS", "GND", "CD_013 VBUS divider bottom (DS Fig 9 note 5)")
 two(S7, "R44", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "U5_RST_N", "VDD_3V3", "CD_014 RST# pull-up to VDD/VIO")
 two(S7, "C80", "1uF_10V_X7R", "Murata_GRM155Z71A105KE01D", C0402, "VDD_3V3", "GND", "VDD pin 6 (CD_014)")
 two(S7, "C81", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND", "VDD pin 6 (CD_014)")
@@ -532,7 +532,7 @@ def draw():
     wire(ax, [(2.9, 7.2), (3.5, 7.2), (3.5, 8.6), (9.4, 8.6), (9.4, 7.8)], "VBUS_USB (U5 only, not VIN_5V)",
          P, lpos=2, ldx=0.1, fs=8)
     box(ax, 8.6, 3.6, 3.6, 4.2, "U5 CP2105", "CP2105-F01-GMR self-powered (Fig 9)\nREGIN(7)=VDD(6)=VIO(5)=VDD_3V3\n"
-        "VBUS(8)<-R6 24k/R101 47k\nC80,C81,C82,C83 on VDD_3V3\nRST# R44->3V3\nVIO=VDD_3V3 C83\nECI = CLI, SCI = DATA", fc="#e8eefc", fs=8)
+        "VBUS(8)<-R6 24k/R101 39k\nC80,C81,C82,C83 on VDD_3V3\nRST# R44->3V3\nVIO=VDD_3V3 C83\nECI = CLI, SCI = DATA", fc="#e8eefc", fs=8)
     wire(ax, [(7.4, 6.0), (8.6, 6.0)], "", S)
     box(ax, 13.6, 3.6, 3.4, 2.6, "R40 / R41 / R42 0R", "UART_CLI_TX  U1->U5\nUART_CLI_RX  U5->U1\n"
         "UART_DATA_TX U1->U5", fc="#fff", fs=8)
