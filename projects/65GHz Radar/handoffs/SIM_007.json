@@ -1,0 +1,21 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_007",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "simulator": "LTspice 26.1.1 for Windows (Wine/muvm, batch, single-point netlists, 103 runs, 0 crashes)",
+  "circuit_source": "circuit_design/pdn.cir sha256 6e847ea8be32ae34f1e1aa8f78fdc3e7bc7bdc097950abfbc30e8bde8ca4784c, variant Vb (RS1=0 RS2=0 RPCB10V=0.289m RPCB12V=0.85m)",
+  "artifacts": ["ltspice/simulation_results_sim007.md", "ltspice/sim007/netlists/", "ltspice/sim007/logs/", "ltspice/sim007/scripts/", "ltspice/sim007/data/", "ltspice/sim007/S71_corners_Vb_SIM007.png", "ltspice/sim007/S73_startup_Vb_SIM007.png", "ltspice/sim007/S74_rip_Vb_SIM007.png", "ltspice/sim007/S75_zout_Vb_SIM007.png"],
+  "findings": [
+    {"severity": "major", "description": "KS 1 slow-loop bound: FB_B2_S below LP87524J PGOOD UV threshold at every burst onset, 0-24.5 us below 0.960 V (typ -40 mV) and 48.9-50.0 us below 0.971 V (worst -29 mV) in 64/64 corners; max-C start-up after NRESET 21.3/48.3 us. SNVSAW2B invalid-output deglitch is 4-10 us (typ 7 us), so on hardware PGOOD would pull NRESET low for >= 11 ms (PGOOD_SET_DELAY=1). SIM_006 F-3 ('debounce holds NRESET') is a model artefact. KS 10 (calibrated): no excursion, FB_B2_S min 0.991 V (20 mV margin)"},
+    {"severity": "minor", "description": "PGOOD model (Bdb) lacks the 4-10 us falling-edge deglitch; NRESET consequence not simulated directly"},
+    {"severity": "info", "description": "Vb rail windows pass all 64 KS 1 corners: 1V0 min 0.95609 V (J68), 1V2 min 1.17216 V, 1V8/VCO/CLK >= 1.7696 V; KS 10 8 corners pass"},
+    {"severity": "info", "description": "Loop (KS 10) B1 47.98 / B2 58.22 / B3 55.27 deg worst, no -180 crossing; Zout 1V0_RF 10.79-13.12 mohm; ripple 1V0 2.520 uVrms (+12.8 dB); start-up max C 1.06210 V pre-NRESET, margin 11.645 ms; all reproduce SIM_006"},
+    {"severity": "info", "description": "Nominal-C start-up bench applies the chirp burst before NRESET (bench artefact): would only extend reset by ~11 ms on hardware"}
+  ],
+  "requirements_verified": ["REQ-014 (Vb, calibrated KS 10 loop: rail windows, loop margins, Zout, start-up, ripple, PGOOD window margin; rail windows also at KS 1 over 64 corners; behavioural model)"],
+  "requirements_failed": ["REQ-014 (reset integrity at the KS 1 slow-loop bound: Buck2 PGOOD UV excursion 18-50 us > 4-10 us deglitch)"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": true
+}

@@ -1,0 +1,3 @@
+00:04:46 SP71_Vb_KS1_J004_SIM007 att1 CRASH/TRUNCATED 8s
+00:04:53 SP71_Vb_KS1_J004_SIM007 att2 CRASH/TRUNCATED 8s
+* 00:04:46/00:04:53 J004 entries: netlist syntax error introduced by a SIM_007 meas-append script (block inserted before .ends); fixed in gen09.py, all SP71 logs deleted and re-run. Not an LTspice crash.

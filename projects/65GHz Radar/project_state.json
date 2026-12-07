@@ -147,6 +147,12 @@
       "severity": "major",
       "description": "34 unconnected items, C23/U1 courtyard overlap, D1 thermal copper missing",
       "owner": "pcb-engineer"
+    },
+    {
+      "id": "PG-1",
+      "severity": "major",
+      "description": "SIM_007: at KS1 slow-loop bound, Buck2 FB dips below PGOOD UV for 18-50 us at burst onset (> 4-10 us deglitch) -> NRESET would assert; KS10 clean (20 mV margin). Blocks G4 re-confirmation",
+      "owner": "circuit-designer"
     }
   ],
   "approved_artifacts": [
