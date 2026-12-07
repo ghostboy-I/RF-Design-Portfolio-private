@@ -1,0 +1,20 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "simulation-engineer",
+  "task_id": "SIM_008",
+  "revision": "0.5-draft (CD_016, pdn.cir sha256 47248b9ae550138c3f7aa830de1ceefe97291753b9fcbd3cc4f6934fb3b8923a)",
+  "status": "completed",
+  "simulator": "LTspice 26.1.1 for Windows (batch, Wine/muvm)",
+  "artifacts": ["ltspice/simulation_results_sim008.md", "ltspice/sim008/", "ltspice/sim008/data/S81_SIM008_summary.json"],
+  "findings": [
+    {"severity": "major", "description": "KS 1 bound, Vb: with the CD_016 deglitch NRESET asserts at the burst onset at 61/58/52 of 64 corners (TDG 4/7/10 us) and in max-C start-up at 20.24 ms for 11.66 ms at all TDG. REQ-014 reset integrity not verified."},
+    {"severity": "info", "description": "KS 10: NRESET never asserts (0/8 corners, start-up) at any TDG; FB_B2_S min 0.991 V."},
+    {"severity": "major", "description": "Loop-speed threshold at TDG 4 us: KS 1.05 (all 64 corners + max-C start-up, 0.3 mV margin) with typ UV -40 mV; KS ~1.7 (1.65 asserts 7/8, 1.7 0/8 worst corners) with worst-case UV -29 mV sensitivity. All-64 confirmation at KS 1.7/UV -29 mV not run (tool permission check unavailable)."},
+    {"severity": "minor", "description": "Start-up DC OP now converges only by pseudo-transient (new NG node); results reproduce SIM_007."},
+    {"severity": "minor", "description": "Process: early batches overlapped after harness backgrounding; overlapping launches failed in 0 s with no output and were re-run singly. All logs complete."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": ["REQ-014 (reset integrity, KS 1 bound)"],
+  "next_recommended_agent": "circuit-designer",
+  "human_approval_required": false
+}
