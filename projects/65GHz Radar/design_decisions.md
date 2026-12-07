@@ -28,3 +28,4 @@
 | 2026-12-06 | EM_005 RX QWT | User approved RX6 QWT 0.254x0.720 -> 0.380x0.800 mm (width ±20 µm); per-board Mode F chirp-start calibration stays mandatory (nominal start 61.38 GHz). | User |
 | 2026-12-06 | G3/G4 | User approved G3 (circuit design) and G4 (simulation) at rev 0.4 with listed exceptions. | User |
 | 2026-12-06 | CAL-1 Method A (VNA coupon measurement) mandatory for every board; corner-reflector Method B is a cross-check only | User decision |
+| 2026-12-06 | LC-1/LC-2 fix: 2 oz copper on inner layer L3, local sense (SIM_006 variant Vb). Buck2 remote sense rejected (GM 3.3 dB) | User approval; SIM_006 |

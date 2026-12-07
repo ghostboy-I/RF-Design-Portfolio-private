@@ -139,7 +139,7 @@
     {
       "id": "LC-1/2-PCB",
       "severity": "major",
-      "description": "PCB_001 estimates LC-1 0.8-0.9 mohm (limit 0.5) and LC-2 1.7 mohm (limit 1.0); PDN rework needed",
+      "description": "PCB_001 estimates LC-1 0.8-0.9 mohm (limit 0.5) and LC-2 1.7 mohm (limit 1.0); PDN rework needed | User approved 2 oz L3 (SIM_006 Vb); pending SIM_007 full corners and PCB_002",
       "owner": "pcb-engineer"
     },
     {
