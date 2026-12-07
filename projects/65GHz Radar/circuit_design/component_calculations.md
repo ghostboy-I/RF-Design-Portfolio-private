@@ -1,6 +1,6 @@
 # Component Calculations - 65GHz Radar
 
-Revision **0.5-draft** | Task **CD_014** (previous: CD_013, CD_011, CD_009, CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
+Revision **0.5-draft** | Task **CD_017** (C-18; previous: CD_016, CD_014, CD_013, CD_011, CD_009, CD_008, CD_007, CD_005, CD_004, CD_003; rev 0.3: CD_002) | circuit-designer | 2026-12-06. Hand and closed-form calculations (Python 3 / numpy) plus designer LTspice sanity sweeps. **Not simulation verified.**
 
 ## Change log
 
@@ -976,3 +976,115 @@ Not simulation verified. Inputs: SIM_007 (LTspice 26.1.1, Vb): KS 1 FB_B2_S belo
 - (e) Accept pending TI loop data (PDN-3/PDN-5 path): KS 10 (calibrated) is clean with 20 mV margin; KS 1 is a bound, not a measurement. Close by TI E2E loop/Bode data or a first-board scope check (FB_B2/VB2_1V0 at burst onset + TP9 NRESET with a frame loop for >= 10^4 bursts). **User decision.**
 - **Ranking:** 1 (e) accept with defined first-board test + (b) prepared as fallback; 2 (b) adopt now (most robust, costs a part and rail-fault reset coverage); 3 (d); 4 (a) only with an I2C master (rejected architecture); 5 (c) blocked by LC-4.
 - Model (SIM_007 F-2): pdn.cir PGOOD block now has the falling deglitch (TDG = 7 us, corners 4/10 us). Harness check (ngspice-47, block only, OK driven): 5 us invalid pulse -> NRESET held 3.23 V; 50 us pulse -> NRESET 3.3 mV, released again 11 ms after OK returns. Not a G4 result.
+
+## C-18 (rev 0.5-draft, CD_017) PG-1 option (b): NRESET supervisor variants S1 / S2 / S3 (for SIM_009)
+**Not simulation verified. No variant is adopted;** the choice follows SIM_009. system_topology.net, gen_topology.py, component_selection.csv and kicad/ are unchanged. Model: pdn.cir `SUPV` 0/1/2/3 (C-18.7).
+Sources: TPS38-Q1 SNVSBI8E (Aug 2023) and TPS3808Gxx-Q1 SBVS085J (Jun 2017), both downloaded from ti.com this session and read as text (**[V]** below = read there); LP87524J-Q1 SNVSAW2B (local); IWR6843 SWRS219F (local); RES_009; SIM_008 (LTspice 26.1.1). **[E]** = my estimate, **[U]** = unverified.
+
+### C-18.1 Datasheet inputs
+| Item | Value | Source |
+|---|---|---|
+| TPS38 VITN (0.8 V variant) | 0.792 / 0.800 / 0.808 V over -40..125 C | [V] SNVSBI8E 7.5 |
+| TPS38 hysteresis | 2 % of VITN (positive on UV), accuracy +/-1.5 % of the hysteresis: VHYS = 2 % x (0.985..1.015) x VITN | [V] 7.5 note 4, 8.3.x example |
+| TPS38 ISENSE | 100 nA max (0.8 V variant) | [V] 7.5 |
+| TPS38 RCTR / RCTS | 877/1000/1147 k / 88/100/122 k | [V] 7.5 |
+| TPS38 delay eq. | t = -ln(K) x R x C + t(no cap); K = 0.31 (min) / 0.28 (typ) / 0.25 (max) | [V] eq. 1-6 |
+| TPS38 t(no cap), 0.8 V | tCTR 40 us max; tCTS 8 typ / 17 us max | [V] 7.6 |
+| TPS38 discharge rules | CTR: fault must last > 5 % of tCTR for full discharge; CTS: time between fault events > 10 % of tCTS | [V] 8.3.4.1, 8.3.5.1 |
+| TPS38 VDD | 2.7-65 V, UVLO 2.7 V (falling, asserts both outputs, **no deglitch**), VPOR 1.4 V, tSD 2 ms max | [V] 7.5/7.6 |
+| TPS38 RESET | open-drain, VOL 300 mV at 5 mA, leakage 300 nA; SENSE and RESET 65 V rated | [V] 7.5, p.1 |
+| TPS38 CTRx/MR | VMR_IL 1.3 V max, VMR_IH 2.2 V min (VDD 2.7 V); never drive high | [V] 7.5, 8.3.6 |
+| TPS3808 VIT | G33 3.07 V, G30 2.79 V, G18 1.67 V; accuracy +/-1.5 % (full TJ), +/-1.25 % (-40..85 C) | [V] SBVS085J 5, 7.5 |
+| TPS3808 hysteresis | 1 % typ, 2 % max (-40..85 C), 2.5 % max (full TJ) [V; the max row without a temperature note is read as full range]; **no minimum given** | [V] 7.5 |
+| TPS3808 td | td(s) = CT(nF)/175 + 0.5 ms; table: 100 pF 0.75/1.25/1.75 ms, 180 nF 0.7/1.2/1.7 s | [V] 7.6, 8.3 |
+| TPS3808 SENSE transient | tpHL and max transient duration 20 us (VIL 0.95 VIT); Fig 9 about 2 us at 50 % overdrive | [V] 7.6, Fig 9 |
+| TPS3808 MR | 90 k pull-up (70 k min), VIL 0.3 VDD, tw 1 ns, tpHL 150 ns | [V] 7.5/7.6 |
+| TPS3808 RESET | open-drain, VOL 0.4 V at 1 mA, leakage 300 nA | [V] 7.5 |
+| LP87524J PGOOD | open-drain (OTP), VOL 0.4 V max at 2 mA, RPU 10 k typ to <= VANA; UV -53/-40/-29 mV; deglitch 4-10 us; valid debounce 10/11/13 ms | [V] SNVSAW2B 6.5 |
+| LP87524J Buck accuracy | VOUT >= 1 V: +/-2 % DC (Buck0 3.234-3.366 V, Buck3 1.764-1.836 V) | [V] 6.5 |
+| IWR6843 GPIO (3.3 V mode) | VIH 2.25 V min, VIL 0.62 V max; GPIO_0 ball H13, mode 0 = GPIO_13, reset state output disabled + internal pull-down (value not given) | [V] SWRS219F 7.4, Table 6-1 |
+| IWR6843 NRESET | VIL 0.65 V, VIH 1.57 V (3.3 V mode); NRESET not fail-safe | [V] 7.4, 6.2 |
+| Rail limits (U1) | VIOIN 3.135 V min; VIN_18xx 1.71 V min | [V] 7.4 |
+| SIM_008 rail minima during bursts | VDD_3V3 3.2991 V, VDD_1V8_RF 1.7746 V (worst of all S8 logs, KS 1/10) | LTspice 26.1.1 logs |
+| Frame | 55 ms period, one 96-loop x 3-TX burst (25.7 ms) per frame (C-13) | [E] firmware config |
+
+Capacitor corners used for X7R delay caps [E]: Cmin = C x 0.90 (tol) x 0.85 (temp) x 0.95 (DC bias at <= 3.3 V on a 25/50 V part) = 0.727 C; Cmax = 1.10 C. C0G: +/-5 %, no bias/temp loss. CTR/CTS pin voltage is not stated in SNVSBI8E (assumed <= VDD) [U].
+
+### C-18.2 Dividers and threshold windows (release margin fixed)
+Rail trip = VITN x (1 + R1/R2) +/- ISENSE x R1 (sign taken in the adverse direction), with R1/R2 at +/-1 % opposite extremes. Release = trip x (1 + VHYS). Python (`python3`, this task) over all corners:
+
+| Divider | Rail trip min / typ / max | Release min / typ / max | Spec edge | Margin trip max | **Margin release max** | Divider current |
+|---|---|---|---|---|---|---|
+| RES_009 proposal 274 k / 100 k (3V3) | 2.90 / 2.99 / 3.08 | - / 3.05 / 3.15 | 3.135 V | 55 mV | **-15 mV (FAIL)** | 8.8 uA |
+| **R112 267 k / R113 100 k, 1 %** (3V3, S1/S2) | **2.838 / 2.936 / 3.036 V** | 2.894 / 2.995 / **3.097 V** | 3.135 V | 99 mV | **+38 mV** | 9.0 uA |
+| 267 k / 100 k at 0.1 % (option) | 2.876 / 2.936 / 2.996 | 2.933 / 2.995 / 3.057 | 3.135 V | 139 mV | +78 mV | 9.0 uA |
+| **R114 100 k / R115 100 k, 1 %** (1V8, S2) | **1.558 / 1.600 / 1.642 V** | 1.589 / 1.632 / **1.676 V** | 1.71 V | 68 mV | **+34 mV** | 9.0 uA |
+| PGOOD direct on SENSE2 (S1) | 0.792 / 0.800 / 0.808 V | 0.80 / 0.816 / 0.824 V | PGOOD VOL 0.4 V / VOH 3.3 V | - | - | - |
+
+- 3V3 fix: R1 274 k -> **267 k** moves the worst release from 3.15 V (above the -5 % limit) to **3.097 V (38 mV inside)**; the price is a lower trip floor (2.838 V). Against the realistic rail (Buck0 DC min 3.234 V [V], burst min 3.299 V SIM_008) the release margin is 137 mV and the trip margin 198 mV. 0.1 % resistors would add 40 mV; not needed.
+- Unmonitored band: U1 can run between 3.135 V and the trip (2.84-3.04 V) without reset (S1/S2: up to 297 mV); S3 G33: 19-111 mV. That is the cost of a guaranteed release (C-18.4).
+- S1 SENSE2 = PGOOD: low level = PGOOD VOL 0.4 V max at 2 mA; with R110 10 k the sink current is 0.33 mA, so VOL <= 0.4 V and margin to VITN min 0.792 V is **>= 392 mV**. High level 3.3 V (SENSE rated 65 V [V]): 2.47 V above the 0.824 V release max. GPIO pull-down (U1 reset state) loads the high level; any pull-down > 3.3 k keeps it > 0.83 V [E; pull-down value U].
+- ISENSE error: 100 nA x 267 k = 27 mV on the rail (included above). Divider dissipation 30 uW (R112), 8 uW (R113): << 50 % of 62.5 mW.
+
+### C-18.3 Delays (all corners)
+| Element | Formula | min | typ | max |
+|---|---|---|---|---|
+| CTR1/CTR2 33 nF X7R (TPS38 reset delay) | 1.171 x 877 k x 24.0 nF / 1.273 x 1 M x 33 nF / 1.386 x 1147 k x 36.3 nF + 40 us | **24.6 ms** | 42.0 ms | 57.8 ms |
+| CTS1 10 nF X7R (3V3 deglitch, S1/S2); CTS2 10 nF (1V8, S2) | eq. 4-6 | **0.75 ms** | 1.28 ms | 1.88 ms |
+| CTS2 330 nF X7R (PGOOD deglitch, S1) | eq. 4-6 | **24.7 ms** | 42.0 ms | 61.4 ms |
+| (CTS2 220 nF, rejected) | | 16.5 ms | 28.0 ms | 41.0 ms |
+| TPS3808 CT 6.8 nF C0G (S3) | min: (6.46/175 + 0.5 ms) x 0.7/1.2; typ: 6.8/175 + 0.5 ms; max: (7.14/175 + 0.5 ms) x 1.7/1.029 | **21.8 ms** | 39.4 ms | 68.2 ms |
+| TPS3808G18 CT 1 nF C0G (S3 option) | same method | 3.5 ms | 6.2 ms | 10.7 ms |
+| NRESET rise R20 x C70 to VIH 1.57 V | 1 ms x ln(3.3/1.73) | 0.65 ms | | |
+| NRESET fall to VIL 0.65 V | TPS38 60 ohm x 100 nF x ln(3.3/0.65) / TPS3808 400 ohm x ... | 10 us (TPS38) | | 65 us (TPS3808) |
+The TPS3808 table-to-equation discrepancy (equation 1.03 s vs table 1.2 s at 180 nF) is handled by scaling the table min/max ratios onto the equation (min) and the table (max), as RES_009.
+
+### C-18.4 Release margin at -5 % (rail sitting at 3.135 V / 1.71 V after a fault)
+| Variant | Worst release | vs 3.135 / 1.71 V | vs PMIC DC min (3.234 / 1.764 V) | Verdict |
+|---|---|---|---|---|
+| S1/S2 3V3 (267 k/100 k) | 3.097 V | **+38 mV** | +137 mV | PASS |
+| S2 1V8 (100 k/100 k) | 1.676 V | **+34 mV** | +88 mV | PASS |
+| **S3 TPS3808G33** | 3.116 x 1.025 = **3.194 V** | **-59 mV (FAIL)**; typ 3.101 V passes | +40 mV | **marginal: fails the -5 % criterion; no divider can fix a fixed-threshold part** |
+| S3 option TPS3808G18 | 1.695 x 1.025 = 1.737 V | -27 mV (FAIL) | +27 mV | marginal |
+| S3 fix candidate **TPS3808G30QDBVRQ1** (same SOT-23-6, same footprint; orderable per SBVS085J Table 5 [V]) | 2.832 x 1.025 = 2.903 V | +232 mV | +331 mV | PASS; trip 2.748-2.832 V (unmonitored band up to 387 mV). **Needs user/orchestrator approval: it is a part change from the RES_009 proposal, not made silently.** pdn.cir: `VT3N=2.79` |
+S3 also has no minimum hysteresis in SBVS085J: a rail sitting at the threshold can chatter (only the 20 us transient filter and td protect). TPS38 hysteresis is specified 2 % +/-1.5 % (no chatter).
+
+### C-18.5 Glitch immunity
+| Variant / input | Ignores | Margin vs known disturbance |
+|---|---|---|
+| S1/S2 SENSE1 3V3 | excursions below trip shorter than 0.75 ms (CTS1 min) | 3V3 burst min 3.299 V vs trip max 3.036 V: 263 mV; never reaches trip |
+| S1 SENSE2 PGOOD | PGOOD low up to **24.7 ms** (CTS2 min) | worst PGOOD low after a burst dip = 13 ms (debounce max) + 50 us (dip) + 10 us (deglitch) = **13.06 ms -> margin 11.6 ms, x1.89** at the min corner; x3.2 typ |
+| S1 CTS2 recovery (10 % rule) | needs gap > 0.1 x 61.4 ms = 6.1 ms between PGOOD-low events | gap = 55 ms frame - 13.06 ms = **41.9 ms (x6.8)**. Constraint for firmware: frame period >= 13.06 + 6.1 = **19.2 ms** and at most one idle-to-burst transition per 19.2 ms (sub-frames/advanced frames would violate it) [E] |
+| S2 SENSE2 1V8 | excursions below 1.558-1.642 V shorter than 0.75 ms | 1V8_RF burst min 1.7746 V vs trip max 1.642 V: 133 mV |
+| S3 G33 SENSE | only 2-20 us (Fig 9 / tw) | 3V3 burst min 3.299 V vs trip max 3.116 V: 183 mV; **no deglitch beyond tw**; any > 20 us sag below 3.116 V resets |
+| S3 G18 SENSE | 2-20 us | 1V8_RF min 1.7746 vs 1.695 V: 80 mV |
+| TPS38 VDD (all TPS38 variants) | **nothing**: VDD < 2.7 V (UVLO) asserts both outputs at once (no CTS) | VDD = VDD_3V3; the SENSE1 trip (>= 2.84 V) is above UVLO, so only a deep fast sag (< 2.7 V, < 0.75 ms) bypasses the deglitch. Acceptable (a real 3V3 collapse). Optional RC on VDD (100 ohm + 1 uF) not included [E] |
+| PGOOD on MR / CTR (any) | **not used**: MR has no filter (RES_009 section 5) | - |
+
+### C-18.6 Response to real faults and start-up (expected; SIM_009 to confirm)
+| Event | S0 (today) | S1 | S2 | S3 (G33, + G18 option) |
+|---|---|---|---|---|
+| 1.0 V (Buck2) sustained UV | PGOOD 4-10 us | PGOOD -> CTS2: **24.7-61.4 ms** | **no hardware reset** (GPIO status only) | no hardware reset |
+| 1.2 V (Buck1) sustained UV | 4-10 us | 24.7-61.4 ms | none | none |
+| 1.8 V (Buck3 / 1V8_RF) | 4-10 us (window -40 mV on Buck3) | 24.7-61.4 ms (via PGOOD) | SENSE2: below 1.558-1.642 V + **0.75-1.88 ms** | G18 option: below 1.645-1.695 V + 2-20 us; else none |
+| 3.3 V brown-out | 4-10 us (window at 3.26 V in the model) | SENSE1: below 2.84-3.04 V + 0.75-1.88 ms; PGOOD path 24.7-61.4 ms | as S1 SENSE1 | below 3.024-3.116 V + 2-20 us |
+| Release after fault clears | 10-13 ms | release threshold + tCTR 24.6-57.8 ms (+ PGOOD 10-13 ms on the PGOOD path) | + 24.6-57.8 ms | + 21.8-68.2 ms (+ G18 3.5-10.7 ms) |
+| Start-up NRESET release from EN1 | 16-19 ms | max(3V3 at about 5.8 ms + tSD <= 2 ms + tCTR1; PGOOD 16-19 ms + tCTR2) = **about 41-77 ms** | 5.8 + tSD + tCTR = about 30-66 ms | 3V3 at about 5.9 ms + td = 28-74 ms |
+| All rails stable before release (SWRS219F 7.12.1)? | yes | yes (PGOOD gate) | 3V3+1V8 checked; 1V0/1V2 by timing only (last rail Buck1 in regulation at about 5.5 ms vs release >= 30 ms) | 3V3 only; others by timing |
+| Burst-onset reset (PG-1) | **yes at KS 1** (SIM_008) | no (x1.89 margin) | no | no |
+Boot: QSPI read starts 8 ms after NRESET release [V Fig 7-3]; boot-ready about 38-85 ms from EN1. No start-up-time REQ exists (RES_009 grep); no conflict found.
+
+### C-18.7 Behavioural model (pdn.cir, CD_017)
+- `SUPV` 0 = baseline Bpg on NRESET; 1/2/3 = variants. With `SUPV>0`, U2 PGOOD pulls **PMIC_PGOOD** (200 ohm = VOL 0.4 V at 2 mA worst) and R110 10 k pulls it up; NRESET keeps R20/C70.
+- `SDLY` 0/1/2 selects min/typ/max delays of C-18.3; `STH` 0/1/2 selects low/typ/high thresholds of C-18.2 (TPS38: SENSE-referred VITN x (1 -/+ 3.4 %) for the 3V3 divider, 2.63 % for the 1V8 divider, 1 % for PGOOD; hysteresis 2 % x (1 -/+ 1.5 %). TPS3808: VIT +/-1.5 %, H 1 / 1 / 2.5 %; TW 2 / 10 / 20 us). Worst case for burst immunity: `SDLY=0 STH=2`; for fault response: `SDLY=2 STH=0`.
+- TPS38 channel: hysteretic comparator; CTS as a normalised RC tripping at 0.72 (K = 0.28 with tau scaled so the corner delay is exact); CTR likewise; tSD 2 ms after VDD >= 2.7 V; UVLO asserts at once. Discharge rates (tau/40 CTS, tau/80 CTR) are **[E]** sized to meet the 10 % / 5 % datasheet rules; the real discharge rate is not published.
+- TPS3808: hysteretic comparator + TW integrator, linear CT timer, MR (90 k pull-up, 0.3 VDD, unfiltered), VDD < 1.8 V held asserted [E].
+- Fault hooks in BUCK: reference x `FK` from `FT` (ramp `FRMP`) and x `FKR` from `FTR`; per rail FK0/FKR0 (Buck0 3V3), FK1 (Buck1 1V2), FK2 (Buck2 1V0), FK3 (Buck3 1V8). Defaults 1: SUPV=0 with defaults equals CD_016 electrically.
+- `SINIT=1` presets supervisor timers to 'released' for the uic bench (SCEN 3); use `SINIT=0` for start-up.
+- **Designer harness check (ngspice-47, supervisor block only, ideal rails, NOT a G4 result):** S1 SDLY 0/STH 2, PGOOD low 13.06 ms: NRESET stays 3.30 V; repeated every 20 ms and 16 ms: no assertion. S1 PGOOD low 135 ms: NRESET falls 24.8 ms (SDLY 0) / 61.6 ms (SDLY 2) after PGOOD falls, rises 25.4 / 58.8 ms after it returns. S2 3V3 dip to 2.8 V: 0.59 ms ignored, 0.89 ms asserts at 0.84 ms. S2 dip to 2.7 V asserts at once (UVLO, expected). S2 1V8 to 1.5 V: asserts 1.4 ms after crossing, releases 42 ms after recovery. S3 3V3 dip 0.5 ms asserts (expected: no deglitch). Brown-out recovering to 3.135 V at STH 2: S2 releases, **S3 (G33) never releases** (C-18.4).
+- **Designer full-netlist smoke check (LTspice 26.1.1, NOT a G4 result):** pdn.cir CD_017 (sha256 `4a10aaa9f306dd37792ef1992118aca2544d92ff92527648ae92581129eebc40`), KS 1, default component corner, SCEN 3 bench with `.ic V(DB)=20m V(NRESET)=3.3`, 0.7 ms window, Kimm (SDLY 0, STH 2). FB_B2_S min 0.95974 V in every run (unchanged by SUPV). SUPV=0: NRESET min 3.3 mV (baseline PG-1 failure reproduced). SUPV=1 and SUPV=3: PMIC_PGOOD min 0.065 V (PGOOD asserts) while **NRESET min 3.2997 V**. No LTspice errors after adding 1 G leak resistors to the state nodes. ngspice-47 cannot run the full netlist (timestep too small in the buck B-sources, same with the unmodified CD_016 file), so there is no ngspice cross-check.
+
+### C-18.8 Ranking (designer, before SIM_009)
+1. **S1** - only variant that keeps a hardware reset on all four rails and removes PG-1 with x1.89 margin at the worst corner; costs: real-fault reaction on 1.0/1.2/1.8 V delayed to 25-61 ms, a frame-period constraint (>= 19.2 ms, one burst onset per 19.2 ms), 330 nF on CTS2, WSON-10.
+2. **S2** - fastest response on 3V3 and 1V8 with deglitch and good release margin; **loses hardware reset for 1.0/1.2 V** (C-17/RES_009: no internal monitor) - firmware must act on the PGOOD GPIO.
+3. **S3** - cheapest/hand-solderable, but G33 fails the -5 % release check (needs the G30 change, user approval), no deglitch, no 1.0/1.2 V coverage, 1.8 V only with a second IC that also fails the release check.

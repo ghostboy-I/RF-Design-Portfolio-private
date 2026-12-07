@@ -1,7 +1,16 @@
-* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.5-draft, task CD_014 (was CD_008, CD_007, CD_005, CD_004, CD_003), circuit-designer
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.5-draft, task CD_017 (was CD_016, CD_014, CD_008, CD_007, CD_005, CD_004, CD_003), circuit-designer
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
 *
 * ===================== CHANGE LOG =====================
+* rev 0.5-draft (CD_017, 2026-12-07) - PG-1 option (b): NRESET supervisor VARIANTS for SIM_009 (model only; not simulation verified)
+*  .param SUPV: 0 = CD_016 baseline (U2 PGOOD on NRESET, Bpg), 1 = S1 TPS38A010122DSKRQ1 (SENSE1 3V3 divider, SENSE2 = PMIC_PGOOD,
+*      CTS2 330 nF), 2 = S2 TPS38A010122DSKRQ1 (SENSE1 3V3, SENSE2 1V8 divider), 3 = S3 TPS3808G33-Q1 CT 6.8 nF C0G (+ optional G18 -> MR, S3G18=1).
+*  Corners: SDLY 0/1/2 = min/typ/max delays (TPS38 eq. 2/1/3 incl. cap tolerance; TPS3808 table-scaled), STH 0/1/2 = low/typ/high
+*      thresholds (TPS38: ref +/-1 %, R +/-1 %, ISENSE 100 nA folded into the SENSE threshold; TPS3808: +/-1.5 %, hysteresis 1/1/2.5 %).
+*  NEW nets PMIC_PGOOD (R110 10 k to VDD_3V3; U2 PGOOD moved off NRESET when SUPV>0), SUP_SENSE1 (R112 267 k / R113 100 k),
+*      SUP_SENSE2 (R114 100 k / R115 100 k from VDD_1V8_RF), SUP_MR (S3 option). R20/C70 stay on NRESET. Calculations: C-18.
+*  NEW fault hooks in BUCK (defaults = no effect): reference x FK after FT (ramp FRMP), then x FKR after FTR. Per rail FK0..FK3/FKR0..FKR3.
+*  SUPV=0 with default fault params is electrically identical to CD_016.
 * rev 0.5-draft (CD_016, 2026-12-07) - SIM_007 F-2 only: PGOOD falling-edge deglitch (TDG 7u typ, 4u/10u corners) added
 *  (Bng/Cng/Rng, Bdb discharge now gated by NG). Nothing else changed. Not simulation verified.
 * rev 0.5-draft (CD_014, 2026-12-06) - LC-1/LC-2 sense VARIANTS for simulation-engineer; not simulation verified
@@ -102,14 +111,18 @@
 .param TE=1u CH=1 TL=0.3m
 * ---- CD_014 sense / copper variant (VARIANT line; see change log table) ----
 .param RS1=0 RS2=0 RPCB10V=0.5m RPCB12V=1u RSNS=50m
+* ---- CD_017 supervisor variant (SUPV 0..3) and corners (SDLY, STH 0/1/2); fault-injection hooks (defaults: none) ----
+.param SUPV=0 SDLY=1 STH=1 S3G18=0 VT3N=3.07 SINIT=1
+.param FT=1 FTR=2 FRMP=1u FK0=1 FKR0=1 FK1=1 FKR1=1 FK2=1 FKR2=1 FK3=1 FKR3=1
 
 * ---------------- behavioural buck (SIM_001 calibrated) ----------------
-.subckt BUCK vin lx fb gnd params: VO=1 TDEL=0 SLEW=3.8k RON=25m KP=20 KI=2e5 RI=0.05 VUV=2.75
+.subckt BUCK vin lx fb gnd params: VO=1 TDEL=0 SLEW=3.8k RON=25m KP=20 KI=2e5 RI=0.05 VUV=2.75 FK=1 FKR=1
 * CD_007: soft-start timer tmr = time since VIN > VUV (VANA UVLO rising, 2.75 V max [V SNVSAW2B]); 0 in the DC operating point
 Btmr gnd tmr I=u(V(vin)-{VUV})*u(time)
 Ctmr tmr gnd 1
 Rtmr tmr gnd 1G
-Bref ref gnd V={SS}*min({VO}, u(V(tmr)-{TDEL})*max(0.35*(V(tmr)-{TDEL})/200u, 0.35+{SLEW}*(V(tmr)-{TDEL}-200u))) + (1-{SS})*{VO}
+* CD_017 fault hook: factor 1 -> FK (from FT, ramp FRMP) -> FKR (from FTR). Defaults FK=FKR=1: identical to CD_016.
+Bref ref gnd V=({SS}*min({VO}, u(V(tmr)-{TDEL})*max(0.35*(V(tmr)-{TDEL})/200u, 0.35+{SLEW}*(V(tmr)-{TDEL}-200u))) + (1-{SS})*{VO})*(1+({FK}-1)*min(1,max(0,(time-{FT})/{FRMP}))+({FKR}-{FK})*min(1,max(0,(time-{FTR})/{FRMP})))
 Bint gnd int I={KI}*(V(ref)-V(fb))*u(V(ref)-1m)
 Cint int gnd 1
 Rint int gnd 1G
@@ -152,15 +165,15 @@ XC12 VIN_5V 0 CAPR params: C=5u ESR=3m ESL=0.4n
 XC13 VIN_5V 0 CAPR params: C=5u ESR=3m ESL=0.4n
 
 * ---------------- PMIC (U2) ----------------
-XB0 VIN_5V VDD_3V3 VDD_3V3 0 BUCK params: VO=3.3 TDEL={D0} KP={KPB} KI={KIB} RI={RIB}
-XB1 VIN_5V VB1_1V2 FB_B1_S 0 BUCK params: VO=1.2 TDEL={D1} KP={KPB} KI={KIB} RI={RIB}
+XB0 VIN_5V VDD_3V3 VDD_3V3 0 BUCK params: VO=3.3 TDEL={D0} KP={KPB} KI={KIB} RI={RIB} FK={FK0} FKR={FKR0}
+XB1 VIN_5V VB1_1V2 FB_B1_S 0 BUCK params: VO=1.2 TDEL={D1} KP={KPB} KI={KIB} RI={RIB} FK={FK1} FKR={FKR1}
 * CD_014: FB select networks. RS=0 local (R47, RS1L), RS=1 remote Kelvin at U1 balls (R48, RS1R). RSNS = trace R [E].
 RS1L VB1_1V2 FB_B1_S {RSNS+RS1*1G}
 RS1R VDD_1V2 FB_B1_S {RSNS+(1-RS1)*1G}
 R47 VB2_1V0 FB_B2_S {RSNS+RS2*1G}
 R48 VDD_1V0_RF FB_B2_S {RSNS+(1-RS2)*1G}
-XB2 VIN_5V VB2_1V0 FB_B2_S 0 BUCK params: VO={VO2} TDEL={D2} KP={KPB} KI={KIB} RI={RIB}
-XB3 VIN_5V VB3_1V8 VB3_1V8 0 BUCK params: VO={VO3} TDEL={D3} KP={KPB} KI={KIB} RI={RIB}
+XB2 VIN_5V VB2_1V0 FB_B2_S 0 BUCK params: VO={VO2} TDEL={D2} KP={KPB} KI={KIB} RI={RIB} FK={FK2} FKR={FKR2}
+XB3 VIN_5V VB3_1V8 VB3_1V8 0 BUCK params: VO={VO3} TDEL={D3} KP={KPB} KI={KIB} RI={RIB} FK={FK3} FKR={FKR3}
 * local COUT 22 uF 1206 X7R, effective at bias [E]; ESL calibrated 0.9 nH (SIM_001)
 XC20 VDD_3V3 0 CAPR params: C=12u ESR=3m ESL={ESLB}
 XC21 VB1_1V2 0 CAPR params: C=19u ESR=3m ESL={ESLB}
@@ -242,7 +255,7 @@ R100 nd79 0 10m
 RPCB12 VB1_1V2 VDD_1V2 {RPCB12V}
 XC73 VDD_3V3 0 CAPR params: C=0.7u ESR=10m ESL=0.3n
 
-* ---------------- PGOOD -> NRESET (window on buck nodes; Buck2 window follows VSET) ----------------
+* ---------------- PGOOD -> NRESET (SUPV=0) or -> PMIC_PGOOD (SUPV>0); window on FB nodes; Buck2 window follows VSET ----------------
 Bok OK 0 V=u(V(VDD_3V3)-3.26)*u(3.35-V(VDD_3V3))*u(V(FB_B1_S)-1.16)*u(1.25-V(FB_B1_S))*u(V(FB_B2_S)-({VO2}-0.04))*u(({VO2}+0.05)-V(FB_B2_S))*u(V(VB3_1V8)-({VO3}-0.04))*u(({VO3}+0.05)-V(VB3_1V8))
 * CD_016 (SIM_007 F-2): falling-edge deglitch. NG integrates 1/TDG V/s while OK=0 (clamped 1.5 V), resets (tau 1 us) when OK=1.
 * Invalid confirmed when V(NG)>1 (OK low for > TDG): DB discharges (tau 1 us), PGOOD pulls NRESET and the 11 ms valid debounce restarts.
@@ -256,7 +269,95 @@ Cdb DB 0 1
 Rdb DB 0 1G
 R20 VDD_3V3 NRESET 10k
 C70 NRESET 0 100n
-Bpg NRESET 0 I=V(NRESET)/10*(1-u(V(DB)-11m))
+* CD_017: SUPV=0 keeps the CD_016 baseline (U2 PGOOD pulls NRESET). SUPV>0: U2 PGOOD pulls PMIC_PGOOD instead
+*  (VOL 0.4 V max at 2 mA [V SNVSAW2B] -> 200 ohm worst case). R110 is fitted in every variant (PGOOD status to U1 GPIO_0, H13).
+Bpg NRESET 0 I=u(0.5-{SUPV})*V(NRESET)/10*(1-u(V(DB)-11m))
+Bpgo PMIC_PGOOD 0 I=u({SUPV}-0.5)*V(PMIC_PGOOD)/200*(1-u(V(DB)-11m))
+R110 VDD_3V3 PMIC_PGOOD 10k
+* PMIC_PGOOD node capacitance (U2 pin + U1 ball + trace) [E]
+CPG PMIC_PGOOD 0 30p
+
+* ================= CD_017 NRESET SUPERVISOR VARIANTS (behavioural, built from SNVSBI8E / SBVS085J equations) =================
+* NOT a TI model; no vendor SPICE model was found (RES_009). Not simulation verified. C-18 gives every number below.
+* Divider resistors are always present (about 9 uA load each, negligible); only the selected variant drives NRESET.
+R112 VDD_3V3 SUP_SENSE1 267k
+R113 SUP_SENSE1 0 100k
+R114 VDD_1V8_RF SUP_SENSE2 100k
+R115 SUP_SENSE2 0 100k
+.func pick3(s,a,b,c) {a*(1-s)*(2-s)/2+b*s*(2-s)+c*s*(s-1)/2}
+
+* --- TPS38-Q1 channel (one per SENSEx/CTSx/CTRx/RESETx). UV, open-drain, active low. SNVSBI8E 7.5/7.6/8.3.4/8.3.5 ---
+*  F : comparator, fault when SENSE < VIT, clears when SENSE > VIT + VH (positive hysteresis on VITN, 8.3.x).
+*  S : CTS sense delay, normalised RC: charges while F=1, fault confirmed at S = 0.72 (t = -ln(0.28) tau = TCTS).
+*      Discharge tau = charge tau / 40 (full discharge within 10 % of tCTS, 8.3.5.1) [E: rate not specified].
+*  Q : confirmed-fault latch, set at S > 0.72, held while F = 1.
+*  T : start-up delay tSD 2 ms max after VDD >= UVLO 2.7 V (7.6) [E: modelled at the max for every corner].
+*  R : CTR reset delay, charges while (no fault, VDD ok, tSD done); RESET releases at R = 0.72 (t = TCTR).
+*      Discharge tau = tau / 80 (full discharge within 5 % of tCTR, 8.3.4.1) [E]. tCTR(no cap) 40 us max and
+*      tCTS(no cap) 8/17 us are ignored (< 0.1 % of the programmed delays).
+*  Output: 60 ohm to GND when asserted (VOL 300 mV at 5 mA [V]). VDD < 1.4 V (VPOR) is not modelled: output stays asserted.
+.subckt TPS38CH sns vdd rst params: VIT=0.8 VH=0.016 TCTS=1m TCTR=42m SV=0 ELO=1 EHI=1 GX=1 INIT=1
+BF 0 F I=(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}+{VH}-V(sns))*u(V(F)-0.5)-V(F))*1m
+CF F 0 1n
+RF F 0 1G
+BS 0 S I=V(F)*(1-V(S))*1.273/{TCTS}-(1-V(F))*V(S)*40*1.273/{TCTS}
+CS S 0 1 IC=0
+RS S 0 1G
+BQ 0 Q I=(u(V(S)-0.72)+(1-u(V(S)-0.72))*u(V(Q)-0.5)*u(V(F)-0.5)-V(Q))*1m
+CQ Q 0 1n IC=0
+RQ Q 0 1G
+BT 0 T I=u(V(vdd)-2.7)*u(1.5-V(T))/2m-(1-u(V(vdd)-2.7))*V(T)*1e6
+CT T 0 1 IC={1.2*INIT}
+RT T 0 1G
+BR 0 R I=(1-u(V(Q)-0.5))*u(V(T)-1)*u(V(vdd)-2.7)*(1-V(R))*1.273/{TCTR}-(1-(1-u(V(Q)-0.5))*u(V(T)-1)*u(V(vdd)-2.7))*V(R)*80*1.273/{TCTR}
+CR R 0 1 IC={INIT}
+RR R 0 1G
+BO rst 0 I=u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*V(rst)/60*(1-u(V(R)-0.72))
+.ends TPS38CH
+
+* --- TPS3808Gxx-Q1 (SBVS085J). SENSE fixed threshold, open-drain RESET, MR with 90 k pull-up, CT delay ---
+*  F : comparator with hysteresis H (fraction of VIT).  N : SENSE transient filter, fault confirmed after TW below VIT
+*      (tw / tpHL 20 us at 5 % overdrive, Fig 9: about 2 us at 50 % overdrive; TW corner 2u/10u/20u [E from the figure]).
+*  MR : asserts when V(mr) < 0.3 VDD, no filter (tw MR 1 ns, tpHL 150 ns [V]).  R : linear CT timer, release at R = 1 (t = TD).
+*  Output: 400 ohm when asserted (VOL 0.4 V at 1 mA [V]). VDD < 1.8 V: held asserted [E].
+.subckt TPS3808 sns vdd mr rst params: VIT=3.07 H=0.01 TW=10u TD=39.4m SV=0 ELO=3 EHI=3 GX=1 INIT=1
+Rmr mr vdd 90k
+BF 0 F I=(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}*(1+{H})-V(sns))*u(V(F)-0.5)-V(F))*1m
+CF F 0 1n
+RF F 0 1G
+BN 0 N I=V(F)*u(1.5-V(N))/{TW}-(1-V(F))*V(N)*1e6
+CN N 0 1 IC=0
+RN N 0 1G
+BQ 0 Q I=(u(V(N)-1)+(1-u(V(N)-1))*u(V(Q)-0.5)*u(V(F)-0.5)-V(Q))*1m
+CQ Q 0 1n IC=0
+RQ Q 0 1G
+BR 0 R I=(1-u(V(Q)-0.5))*u(V(mr)-0.3*V(vdd))*u(V(vdd)-1.8)*u(1.5-V(R))/{TD}-(1-(1-u(V(Q)-0.5))*u(V(mr)-0.3*V(vdd))*u(V(vdd)-1.8))*V(R)*1e6
+CR R 0 1 IC={1.2*INIT}
+RR R 0 1G
+BO rst 0 I=u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*V(rst)/400*(1-u(V(R)-1))
+.ends TPS3808
+
+* --- S1 / S2: U6 TPS38A010122DSKRQ1, VDD = VDD_3V3, RESET1 + RESET2 wire-ANDed on NRESET ---
+* CH1 (S1 and S2): SENSE1 = SUP_SENSE1 (267 k / 100 k), CTS1 10 nF, CTR1 33 nF. Rail trip 2.838/2.936/3.036 V -> SENSE-referred VIT x(1 -/+ 3.4 %).
+XU6A SUP_SENSE1 VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.034*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,0.75m,1.28m,1.88m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=1 EHI=2 INIT={SINIT}
+* CH2, S1: SENSE2 = PMIC_PGOOD directly (VIT 0.792/0.800/0.808), CTS2 330 nF (24.7/42.0/61.4 ms), CTR2 33 nF.
+XU6B1 PMIC_PGOOD VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.01*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,24.7m,42.0m,61.4m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=1 EHI=1 INIT={SINIT}
+* CH2, S2: SENSE2 = SUP_SENSE2 (100 k / 100 k on VDD_1V8_RF), CTS2 10 nF, CTR2 33 nF. Rail trip 1.558/1.600/1.642 V (x(1 -/+ 2.63 %)).
+XU6B2 SUP_SENSE2 VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.0263*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,0.75m,1.28m,1.88m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=2 EHI=2 INIT={SINIT}
+
+* --- S3: U6 TPS3808G33QDBVRQ1 (SENSE = VDD = VDD_3V3, CT 6.8 nF C0G: 21.8/39.4/68.2 ms), MR = SUP_MR ---
+*  VT3N = 3.07 (G33, as specified). Fix candidate needing approval: TPS3808G30QDBVRQ1, VT3N = 2.79 (C-18.4).
+*  Optional U7 TPS3808G18QDBVRQ1 (S3G18=1): SENSE = VDD_1V8_RF, VDD = VDD_3V3, CT 1 nF C0G (3.5/6.2/10.7 ms), RESET -> SUP_MR.
+XU6C VDD_3V3 VDD_3V3 SUP_MR NRESET TPS3808 params: VIT={VT3N*(1+0.015*(STH-1))} H={0.01+0.0075*STH*(STH-1)}
++ TW={pick3(SDLY,2u,10u,20u)} TD={pick3(SDLY,21.8m,39.4m,68.2m)} SV={SUPV} ELO=3 EHI=3 INIT={SINIT}
+XU7 VDD_1V8_RF VDD_3V3 U7_MR SUP_MR TPS3808 params: VIT={1.67*(1+0.015*(STH-1))} H={0.01+0.0075*STH*(STH-1)}
++ TW={pick3(SDLY,2u,10u,20u)} TD={pick3(SDLY,3.46m,6.21m,10.74m)} SV={SUPV} ELO=3 EHI=3 GX={S3G18} INIT={SINIT}
+* SINIT=1: supervisor states preset to 'released' for the uic bench runs (SCEN 3, with .ic V(NRESET)=3.3). Use SINIT=0 for start-up (SCEN 1).
+* Suggested measurements (SIM_009): .meas tran TNR_FALL WHEN V(NRESET)=0.65 FALL=1  /  .meas tran TNR_RISE WHEN V(NRESET)=1.57 RISE=LAST
+*   .meas tran NR_MIN MIN V(NRESET) FROM=0.45m TO=1.5m  /  .meas tran PG_MIN MIN V(PMIC_PGOOD)
 
 * ---------------- IWR6843 loads [E] ----------------
 .param TC=89.1u TR=59.1u

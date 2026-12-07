@@ -1,6 +1,6 @@
 # Simulation Handoff - 65GHz Radar
 
-Revision **0.5-draft** | Task **CD_014** (updates CD_009, CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
+Revision **0.5-draft** | Task **CD_017** (updates CD_014, CD_009, CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
 Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x refs), `component_selection.csv`, `pdn.cir` (all rev 0.4).
 **Nothing here is simulation verified.** The designer ran LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001-calibrated buck (component_calculations.md C-4.9). Those runs are design-space exploration, not results of record. All SIM_001 (rev 0.3) PDN results are void for rev 0.4 and must be re-run.
 
@@ -8,6 +8,7 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
+| 0.5-draft (CD_017) | New **SIM_009** request: NRESET supervisor variants (pdn.cir `SUPV` 0-3, corners `SDLY`/`STH`, rail-fault hooks `FK<n>`/`FKR<n>`/`FT`/`FTR`/`FRMP`, new nets PMIC_PGOOD, SUP_SENSE1/2, SUP_MR). SIM_007/SIM_008 test lists are not in this file; SIM_008 results are the baseline for S9-0 |
 | 0.5-draft (CD_014) | New **SIM_006** request: LC-1/LC-2 sense and copper variants in pdn.cir (RS1/RS2/RPCB10V/RPCB12V switches, new nodes VB1_1V2, FB_B1_S, FB_B2_S, RPCB12). CP-2 (U5 self-powered) has no PDN-model impact beyond ~20 mA [U] on VDD_3V3 |
 | 0.4 (CD_009) | Antenna: RX QWT now **0.380 x 0.800 mm** (EM_005 option 2, user-approved); every earlier RX QWT 0.254 x 0.720 value below is historical. Mode F nominal start 61.38 GHz, per-board CAL-1 mandatory. No PDN netlist change (pdn.cir = CD_008); SIM_005 constraints LC-3/LC-4 recorded in schematic_design.md section 6. Any future EM run uses the CD_009 RX geometry |
 | 0.4 (CD_008) | New **SIM_005** PDN test list: pdn.cir CD_008 (C79 + R100 on VDD_1V2, C44 + R99 on VDD_1V0_RF, RPCB10 0.5 mohm); Buck1 added to S13-1; revised S1 overshoot criterion (<= 1.12 V before NRESET); ceramic ESR/DCR bit added to S7-KS1; carries every set SIM_004 did not run (S2/S3/S6, S4, S7-rip, S8, S12, S13-3, S9) |
@@ -16,6 +17,63 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 | 0.4 (CD_004) | **No firmware VSET write**: VO2 = 1.000 V, VO3 = 1.800 V in every scenario (old S10 deleted). L5 DCR 1 mohm + PCB 1 mohm; L6 DCR 5 mohm, R92 deleted, C52 100 uF polymer (ESR 25-40 mohm) restored; C27 DNP option (new S10). Input: barrel source VBAR/VIN_BARREL, D1 0.30 V + 0.06 ohm, F1 0.05 ohm; USB not in the power path. New **PDN-S13 loop-stability check** (Buck2 236 uF, Buck3 204 uF). Part (b): new **EM_003** request (graded columns + 2-section feeds) |
 | 0.4 (CD_003) | Part (a) rewritten for the rev 0.4 PDN: L5/L6 replace FB1/FB2; C24/C26 (Buck2) and C25 (Buck3) added; C52 removed (C32 kept); C33 low-ESR (corner 10/25 mohm); C90/R90, C91/R91 VCO/CLK dampers; Buck2 VO2 = 1.010 V and Buck3 VO3 = 1.820 V (plus the 1.000 / 1.800 V no-write case); R92 15 mohm in series with L6; SIM_001 calibrations (KS 10, ESLB 0.9 nH, Bin) are now in pdn.cir; new scenarios PDN-S10 (VSET-write failure), PDN-S11 (remote-sense DNP option, informative), PDN-S12 (F-3 check); corners updated. Part (b): back-off now 16 dB; antenna geometry pending ANT-1 (no new EM work requested from this task) |
 | 0.3 (CD_002) | initial |
+
+---
+
+## CD_017 test list: SIM_009 - NRESET supervisor variants S1/S2/S3 (PG-1 option b; current; informs the variant choice)
+
+Base netlist: `circuit_design/pdn.cir` **CD_017**, sha256 `4a10aaa9f306dd37792ef1992118aca2544d92ff92527648ae92581129eebc40` (CD_016 was 47248b9a...). Variant Vb copper (as SIM_008: RS1=0 RS2=0 RPCB10V=0.289m RPCB12V=0.85m). Simulator: **LTspice 26.x** (state the .log version). Calculations and expected numbers: component_calculations **C-18**; nets/parts: schematic_design **3.10**.
+**Everything here is a behavioural model:** the supervisors are built from SNVSBI8E / SBVS085J equations (no TI SPICE model found), the buck is the SIM_001 voltage-mode PI (KS 10 calibrated, KS 1 slow bound). A pass is model consistency, not hardware proof.
+
+### What changed in pdn.cir (CD_016 -> CD_017)
+- New params: `SUPV` (0 baseline U2 PGOOD on NRESET; 1 = S1; 2 = S2; 3 = S3), `SDLY` 0/1/2 (min/typ/max delays), `STH` 0/1/2 (low/typ/high thresholds), `S3G18` (0/1, TPS3808G18 into MR), `VT3N` (3.07 = G33 as specified; 2.79 = G30 fix candidate), `SINIT` (1 = supervisors preset 'released' for uic benches; 0 for start-up).
+- `SUPV>0`: U2 PGOOD drives **PMIC_PGOOD** (200 ohm, R110 10 k pull-up) instead of NRESET. R20/C70 stay on NRESET.
+- Rail-fault hooks in subckt BUCK: reference x `FK<n>` from `FT` (ramp `FRMP`), then x `FKR<n>` from `FTR`; n = 0 Buck0/VDD_3V3, 1 Buck1/1V2, 2 Buck2/1V0, 3 Buck3/1V8. Defaults (1) leave the circuit identical to CD_016.
+- Template: rebuild the SIM_008 template (`mktemplate10.py` method) and add the new params. Do not edit the subckts.
+
+### Models needed
+As SIM_008, plus the in-file `TPS38CH` and `TPS3808` subckts (behavioural, [E] discharge rates; see C-18.7). No vendor models.
+
+### Nets to probe
+NRESET, PMIC_PGOOD, SUP_SENSE1, SUP_SENSE2, SUP_MR, VDD_3V3, VDD_1V8_RF, FB_B2_S, FB_B1_S, VB3_1V8, DB, NG; internal (for debugging only): `XU6A:S`, `XU6B1:S`, `XU6*:R`, `XU6C:N`.
+Suggested `.meas`: `TNR_FALL WHEN V(NRESET)=0.65 FALL=1`; `TNR_RISE WHEN V(NRESET)=1.57 RISE=LAST`; `NR_MIN MIN V(NRESET)` over the window after 1 us; `TPG_FALL WHEN V(PMIC_PGOOD)=0.8 FALL=1`; `TPG_RISE WHEN V(PMIC_PGOOD)=0.8 RISE=LAST`; rail value at `TNR_FALL` (FIND ... AT).
+
+### Supervisor corners (use these names in the report)
+| Corner | SDLY | STH | Purpose |
+|---|---|---|---|
+| Kimm (immunity worst) | 0 | 2 | shortest deglitch/delay, highest threshold: worst for burst-induced resets |
+| Ktyp | 1 | 1 | nominal |
+| Kslow (response worst) | 2 | 0 | longest deglitch, lowest threshold: worst for real-fault detection time |
+| Krel (release worst) | 2 | 2 | highest release threshold, longest delay: worst for release/boot time |
+
+### Expected values (designer, C-18; for comparison only)
+| Quantity | S1 | S2 | S3 (G33) |
+|---|---|---|---|
+| 3V3 trip / release (rail) | 2.838-3.036 / 2.894-3.097 V | same | 3.024-3.116 / 3.054-3.194 V |
+| 1V8 trip (rail) | via PGOOD (-40 mV window) | 1.558-1.642 V | G18 option 1.645-1.695 V |
+| Sense deglitch | 3V3 0.75-1.88 ms; PGOOD 24.7-61.4 ms | 3V3 / 1V8 0.75-1.88 ms | 2-20 us |
+| Reset delay after recovery | 24.6-57.8 ms | 24.6-57.8 ms | 21.8-68.2 ms (+3.5-10.7 ms G18) |
+| NRESET release from EN1 (start-up) | about 41-77 ms | about 30-66 ms | about 28-74 ms |
+
+### Scenarios and pass limits
+| ID | Scenario | Config | Pass limit (REQ-014 reset integrity unless noted) |
+|---|---|---|---|
+| S9-0 | Regression: `SUPV=0`, fault hooks default | KS 1 J4 corner TDG 4u, and KS 10 nominal, SCEN 3 bench as SIM_008 | Reproduce SIM_008 (KS 1 J4: NRESET asserts at about 0.54 ms; KS 10: none; FB_B2_S min within 0.1 mV). Any difference = model edit error: stop and return to circuit-designer |
+| S9-1a | **Burst dips at KS 1, all 64 corners**, SUPV 1/2/3, supervisor corner **Kimm** | SCEN 3 bench, TDG 4u (worst), `.ic V(DB)=20m V(NRESET)=3.3`, `SINIT=1`, 1.5 ms | NRESET never below 1.57 V (report NR_MIN; expect about 3.3 V). PMIC_PGOOD is expected to assert at about 61/64 corners in S1-S3 (status only) - report count and low start |
+| S9-1b | S1 extended: PGOOD full low time vs CTS2 | KS 1, the 8 worst corners of SIM_008 (J4 68 20 0 6 84 36 64), Kimm and Ktyp, TDG 4u, `.tran` to **30 ms** (chirps continue; PGOOD should re-release about 11.7 ms after the dip) | NRESET stays > 1.57 V to 30 ms; report PMIC_PGOOD low duration (expect <= 13.06 ms) and the margin to tCTS2 min 24.7 ms |
+| S9-1c | KS 1, UV worst case (-29 mV, SIM_008 `genuv` labelled override) | S1 only, 8 worst corners, Kimm, to 30 ms | as S9-1b |
+| S9-1d | KS 10 control | 8 corners, SUPV 1/2/3, Kimm | NRESET never below 1.57 V; PMIC_PGOOD never asserts |
+| S9-1e | Ktyp and Kslow on S9-1a | SUPV 1/2/3, 8 worst corners | as S9-1a |
+| S9-2 | **Start-up**, max-C corner (SIM_008 S8-3), `SINIT=0`, SCEN 1, **TL = 95m** (first burst after release), `.tran` to 110 ms | KS 1 and KS 10; SUPV 1/2/3 (and S3 with `S3G18=1`); SDLY 0/1/2 at STH 1, plus Krel | (i) NRESET low until every rail is in its window (1V0 0.95-1.05, 1V2 1.14-1.26, 1V8 1.71-1.9, 3V3 3.135-3.465 V) - report the margin from last rail in window to NRESET release; (ii) release time vs the expected table; (iii) VDD_1V0_RF <= 1.12 V before release (C-4.13 criterion); (iv) no re-assertion at the first burst at 95.2 ms (KS 1); (v) no NRESET chatter during the 3V3 ramp (S3: report, no minimum hysteresis). Note: TL also delays the static loads (I10s/I18s/I12/I33 start at TL); repeat KS 1 / Ktyp once with the SIM_008 TL = 20m to keep the SIM_008 loading (the 20.2 ms burst then falls inside reset, which is pessimistic for the rails) |
+| S9-3 | **Sustained rail faults**, SCEN 3 bench, `SINIT=1`, `CH=0` (one CH=1 repeat per rail at Ktyp), `FT=1m FRMP=10u FTR=81m`, `.tran` to **170 ms** | SUPV 0/1/2/3 (S3 with S3G18 = 0 and 1) x corners Kimm, Kslow; faults one at a time: **1V0** `FK2=0.90`; **1V2** `FK1=0.90`; **1V8** `FK3=0.85` and `FK3=0.93` (1.674 V: below the 1.71 V spec but above every trip = the unmonitored-band case); **3V3** `FK0=0.85` (2.805 V) | Report per run: asserts yes/no, detection time TNR_FALL - FT, release time after FTR (TNR_RISE - FTR). Expected: S1 asserts for every rail (24.7-61.4 ms via PGOOD; 3V3 0.75-1.88 ms via SENSE1); S2 asserts for 1V8 (0.85) and 3V3 only; S3 for 3V3 only (1V8 with G18). **'No assertion' on 1V0/1V2 in S2/S3 is the expected design limitation, report it as such (not a model failure)**. FK3=0.93: report (expected no assertion in S2/S3; S1 asserts via PGOOD) |
+| S9-4 | **3.3 V brown-out**, SCEN 3 bench, `CH=0`, Buck0 only | (a) slow sag `FRMP=10m FT=1m FK0=0.85`, `FTR=31m`, recover to `FKR0=0.95` (3.135 V, the -5 % limit), to 150 ms; (b) same recovering to `FKR0=0.98` (3.234 V, Buck0 DC min); (c) fast dip below TPS38 UVLO: `FK0=0.80 FRMP=10u FT=1m FTR=1.5m`; (d) shallow dip `FK0=0.93` (3.069 V) for 1 ms (`FTR=2m`). SUPV 1/2/3, corners Kimm, Ktyp, Krel | (a)/(b): NRESET asserts during the sag; **releases after recovery in every corner for S1/S2 at 3.135 V**; S3 G33 is expected **not** to release at Krel in (a) (C-18.4) - report it, then repeat (a) with `VT3N=2.79` (G30) and report. (c): TPS38 asserts at once (UVLO, no deglitch), report duration. (d): S1/S2 no assertion (above 3.036 V max trip); S3 report (inside the G33 band) |
+| S9-5 | S1 frame repetition (block-level harness, allowed: drive PMIC_PGOOD with PWL lows of 13.06 ms every 55 ms and every 19.2 ms, 10 cycles; ideal 3V3) | S1 Kimm | NRESET never below 1.57 V (checks the CTS2 10 % recovery rule; model discharge rate is [E]). Label as harness, not netlist evidence |
+| S9-6 | SW1 / MR (optional) | short NRESET to GND 100 ms via 100 ohm switch while released | NRESET recovers within 1 ms of release (no supervisor delay; SW1 stays on NRESET) |
+
+Run-time note: S9-2 and S9-3 are long (S8-3 42 ms took about 290 s). Batch them one at a time as in SIM_008; prioritise S9-0, S9-1a, S9-1b, S9-3 (Kslow), S9-4a, then the rest.
+
+### Report back to circuit-designer
+Per variant: pass/fail table per scenario and REQ-014, worst NR_MIN in S9-1, PMIC_PGOOD max low time vs 24.7 ms, detection/release times vs C-18.6, S3 G33 vs G30 release result, and any model convergence issue (B-source state nodes are stiff: if needed, reduce `CF/CQ` time constants only after asking). Recommendation of a variant is welcome but the choice is the user's.
 
 ---
 

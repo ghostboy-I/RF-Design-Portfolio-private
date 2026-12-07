@@ -1,0 +1,27 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_017",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "artifacts": [
+    "circuit_design/component_calculations.md (C-18)",
+    "circuit_design/schematic_design.md (section 3.10, proposal only; change-log row CD_017)",
+    "circuit_design/simulation_handoff.md (SIM_009 section)",
+    "circuit_design/pdn.cir (SUPV 0-3 supervisor variants, SDLY/STH corners, BUCK rail-fault hooks; sha256 4a10aaa9f306dd37792ef1992118aca2544d92ff92527648ae92581129eebc40)",
+    "handoffs/CD_017.json"
+  ],
+  "findings": [
+    {"severity": "major", "description": "S3 TPS3808G33QDBVRQ1 fails the -5 % release check: worst-case release 3.116 V x 1.025 = 3.194 V > 3.135 V (passes the Buck0 DC minimum 3.234 V by only 40 mV); no minimum hysteresis is specified. Same-footprint TPS3808G30QDBVRQ1 (release max 2.903 V) passes but is a part change that needs user/orchestrator approval (not substituted). The optional G18 also fails (1.737 V > 1.71 V)."},
+    {"severity": "major", "description": "S2 and S3 leave no hardware reset for sustained 1.0 V / 1.2 V faults (PGOOD on a U1 GPIO is status only; RES_009: no internal IWR6843 supply monitor). Only S1 keeps all four rails on the reset path."},
+    {"severity": "minor", "description": "RES_009 3V3 divider 274 k / 100 k gave worst-case release 3.15 V (above 3.135 V). Changed to 267 k / 100 k 1 %: trip 2.838-3.036 V, release max 3.097 V (+38 mV). 1V8 divider 100 k / 100 k: trip 1.558-1.642 V, release max 1.676 V (+34 mV). ISENSE 100 nA included."},
+    {"severity": "minor", "description": "S1 trade-offs: real 1.0/1.2/1.8 V faults reach NRESET only after the PGOOD sense delay, 24.7-61.4 ms (CTS2 330 nF); burst-dip immunity margin x1.89 at the min corner versus 13.06 ms worst PGOOD low; firmware constraint: frame period >= 19.2 ms and at most one idle-to-burst transition per 19.2 ms (CTS 10 % recovery rule)."},
+    {"severity": "minor", "description": "TPS38 VDD UVLO (2.7 V) asserts both outputs with no deglitch; a 3V3 dip below 2.7 V bypasses CTS1. Acceptable (real collapse); optional VDD RC not included."},
+    {"severity": "minor", "description": "Behavioural supervisor model: CTS/CTR discharge rates are [E] (sized to the 5 %/10 % datasheet rules); no TI SPICE model. Capacitor MPNs and Yageo resistor MPNs are [U verify]. IWR6843 GPIO internal pull-down value is not specified (R111 0R allows isolation)."},
+    {"severity": "info", "description": "Designer LTspice 26.1.1 smoke check (not G4): KS 1, Kimm, SCEN 3 bench: SUPV=0 NRESET min 3.3 mV (baseline reproduced); SUPV=1 and 3 NRESET min 3.2997 V while PMIC_PGOOD asserts (0.065 V). ngspice cannot run the full netlist (pre-existing, also CD_016)."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "simulation-engineer",
+  "human_approval_required": true
+}
