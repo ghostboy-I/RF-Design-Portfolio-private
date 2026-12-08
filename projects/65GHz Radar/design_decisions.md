@@ -33,3 +33,4 @@
 | 2026-12-06 | 2.5 mm component keep-out from patch copper accepted (TI guideline 4.8 mm); verify against measured pattern on board 1 | User decision (KEEPOUT) |
 | 2026-12-07 | PG-1: option (b) adopted. A voltage supervisor on VDD_3V3 drives U1 NRESET; PMIC PGOOD goes to a U1 GPIO (PMIC_PGOOD). Significant change: G3/G4 to be re-run on implementation | User decision; SIM_007/SIM_008, CD_016 |
 | 2026-12-07 | Processing chain stays on-chip: IWR6843 → CP2105 USB-UART → PC. No FPGA, and no LVDS raw-ADC capture port (DCA1000) | User decision (no-FPGA) |
+| 2026-12-07 | Build plan: user hand-assembles every board personally; first build is 1 board (fab still orders min. lot, typically 5 bare PCBs). Implication: U1 X-ray in bring-up V2 not available in-house | User decision (BUILD-1) |
