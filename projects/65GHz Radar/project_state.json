@@ -14,8 +14,8 @@
       "last_task": "CD_002"
     },
     "simulation-engineer": {
-      "status": "completed",
-      "last_task": "SIM_001, EM_001"
+      "last_task": "SIM_010",
+      "status": "blocked"
     },
     "pcb-engineer": {
       "status": "not_started"
@@ -152,6 +152,18 @@
       "id": "PG-1",
       "severity": "major",
       "description": "SIM_007: at KS1 slow-loop bound, Buck2 FB dips below PGOOD UV for 18-50 us at burst onset (> 4-10 us deglitch) -> NRESET would assert; KS10 clean (20 mV margin). Blocks G4 re-confirmation | User chose (b) supervisor on NRESET 2026-12-07; RES_009 selecting part, then CD_017",
+      "owner": "circuit-designer"
+    },
+    {
+      "id": "SIM010-PARTIAL",
+      "severity": "major",
+      "description": "SIM_010 blocked at 92/~450 runs (host memory pressure kill 2026-12-07). Missing S9-1 burst immunity, S9-5, S9-6 SW1, S9-4 c-e, most S9-3 Kimm. Restart command in handoffs/SIM_010.json report.",
+      "owner": "simulation-engineer"
+    },
+    {
+      "id": "G30-GAP",
+      "severity": "major",
+      "description": "S3 TPS3808G30 (VT3N 2.79 V) misses 3V3 sag to 2.805 V at Kslow/Ktyp; G30 not recommended",
       "owner": "circuit-designer"
     }
   ],

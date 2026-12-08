@@ -1,0 +1,496 @@
+* pdn_template12 (SIM_010, from circuit_design/pdn.cir rev 0.5-draft CD_018 sha256 f2179c572a41...)
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.5-draft, task CD_018 (was CD_017, CD_016, CD_014, CD_008, CD_007, CD_005, CD_004, CD_003), circuit-designer
+* LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
+*
+* ===================== CHANGE LOG =====================
+* rev 0.5-draft (CD_018, 2026-12-07) - SIM_009 F-1 / F-2, model only (no schematic change; not simulation verified)
+*  F-1: TPS3808 BN hard clamp u(1.5-V(N)) -> soft clamp min(1,max(0,(1.5-V(N))*20)) (TW timing unchanged below N=1.45);
+*      TPS3808 BF gated by the output selector (XU6C active only SUPV=3, XU7 only SUPV=3 and S3G18=1; otherwise inert).
+*  SINIT=0 OP: IC=0 removed from TPS38 CS/CQ and TPS3808 CN/CQ (non-uic OP conflict in xu6a:BS); uic runs unchanged.
+*  F-2: DC0 (Buck0 VVOUT_DC factor) and PGUV0 (Buck0 PGOOD UV offset) added; Bok 3V3 window referenced to 3.3*DC0. Defaults = CD_017.
+* rev 0.5-draft (CD_017, 2026-12-07) - PG-1 option (b): NRESET supervisor VARIANTS for SIM_009 (model only; not simulation verified)
+*  .param SUPV: 0 = CD_016 baseline (U2 PGOOD on NRESET, Bpg), 1 = S1 TPS38A010122DSKRQ1 (SENSE1 3V3 divider, SENSE2 = PMIC_PGOOD,
+*      CTS2 330 nF), 2 = S2 TPS38A010122DSKRQ1 (SENSE1 3V3, SENSE2 1V8 divider), 3 = S3 TPS3808G33-Q1 CT 6.8 nF C0G (+ optional G18 -> MR, S3G18=1).
+*  Corners: SDLY 0/1/2 = min/typ/max delays (TPS38 eq. 2/1/3 incl. cap tolerance; TPS3808 table-scaled), STH 0/1/2 = low/typ/high
+*      thresholds (TPS38: ref +/-1 %, R +/-1 %, ISENSE 100 nA folded into the SENSE threshold; TPS3808: +/-1.5 %, hysteresis 1/1/2.5 %).
+*  NEW nets PMIC_PGOOD (R110 10 k to VDD_3V3; U2 PGOOD moved off NRESET when SUPV>0), SUP_SENSE1 (R112 267 k / R113 100 k),
+*      SUP_SENSE2 (R114 100 k / R115 100 k from VDD_1V8_RF), SUP_MR (S3 option). R20/C70 stay on NRESET. Calculations: C-18.
+*  NEW fault hooks in BUCK (defaults = no effect): reference x FK after FT (ramp FRMP), then x FKR after FTR. Per rail FK0..FK3/FKR0..FKR3.
+*  SUPV=0 with default fault params is electrically identical to CD_016.
+* rev 0.5-draft (CD_016, 2026-12-07) - SIM_007 F-2 only: PGOOD falling-edge deglitch (TDG 7u typ, 4u/10u corners) added
+*  (Bng/Cng/Rng, Bdb discharge now gated by NG). Nothing else changed. Not simulation verified.
+* rev 0.5-draft (CD_014, 2026-12-06) - LC-1/LC-2 sense VARIANTS for simulation-engineer; not simulation verified
+*  Defaults (RS1=0 RS2=0 RPCB10V=0.5m RPCB12V=1u) reproduce the CD_008 base electrically (local sense, no 1.2 V copper).
+*  NEW sense nets FB_B1_S / FB_B2_S: Buck1/Buck2 FB inputs now on their own nodes, selected by the RS1/RS2 switches:
+*      R47  VB2_1V0    -> FB_B2_S (local, C22 Kelvin)     R48  VDD_1V0_RF -> FB_B2_S (remote, U1 VIN_13RF1 Kelvin)
+*      RS1L VB1_1V2    -> FB_B1_S (local, C21 Kelvin)     RS1R VDD_1V2    -> FB_B1_S (remote, U1 VDDIN Kelvin)
+*      RS1L/RS1R are MODEL-ONLY; if adopted they become R102 (0R local) / R103 (0R remote) in the schematic. Model node VB1_1V2 = schematic VDD_1V2 at C21.
+*      'Open' leg = 1 Gohm (behavioural FB has infinite input impedance; error < 1e-10). RSNS = sense trace resistance.
+*  NEW node VB1_1V2 (Buck1 output, C21, C79/R100) and RPCB12 (LC-2 copper) to VDD_1V2 (U1 balls, C68, C77, I12).
+*  PGOOD window (Bok) now reads the FB nodes (SNVSAW2B 7.3.x: PGOOD monitors FB_Bx), not the buck nodes.
+*  Variant table (set the .param line marked VARIANT):
+*      V0 base    : RS1=0 RS2=0 RPCB10V=0.5m   RPCB12V=1u     (CD_008 equivalent)
+*      Va1 LC-1   : RS1=0 RS2=1 RPCB10V=0.578m RPCB12V=1.7m   (Buck2 remote, Buck1 local, as-laid copper)
+*      Va2 LC-1+2 : RS1=1 RS2=1 RPCB10V=0.578m RPCB12V=1.7m   (both remote, as-laid copper)
+*      Va3 B1 only: RS1=1 RS2=0 RPCB10V=0.578m RPCB12V=1.7m   (Buck1 remote only; designer's preferred candidate)
+*      Vb  2 oz L3: RS1=0 RS2=0 RPCB10V=0.289m RPCB12V=0.85m  (local sense, inner L3 at 2 oz, plane R halved)
+*      Vl  ref    : RS1=0 RS2=0 RPCB10V=0.578m RPCB12V=1.7m   (local sense, as-laid 1 oz copper; the LC-1/LC-2 failure case)
+*  Copper is modelled as pure R; plane/via inductance is NOT modelled [U] (add 0.1-0.3 nH in series with RPCB10/RPCB12 as a corner).
+*  No ground-sense path: LP87524J FB_Bx is single-ended to AGND (no FBN pin, SNVSAW2B pin table); the model ground is ideal.
+* rev 0.4 (CD_008, 2026-12-06) - SIM_004 F-1/F-2/F-3 (KS 1 slow-loop bound), designer change; not simulation verified
+*  NEW C79 (100 uF polymer T520V107M006ATE015) + R100 10 mohm (WSL1206R0100FEA) R-C damper on VDD_1V2 at Buck1 (F-1),
+*      same structure as C28/R93. Designer LTspice KS 1 stim (i) J4 corner (ceramic C x0.8): VDD_1V2 min 1.13525 -> 1.1730 V
+*      (VSM 0.98: 1.1112 -> 1.1490 V). Buck1 behavioural loop PM (KS 10, never run in S13) 12.5 -> >= 55.7 deg.
+*      Buck1 total 22 + 2 x 4.7 + 100 = 131.4 uF nominal > 100 uF COUT-TOTAL [V SNVSAW2B 6.5]: PDN-3 deviation extended to Buck1.
+*      Rejected alternative: 3 x 22 uF ceramic (97.4 uF, inside the limit): 1.1608 V but behavioural PM only 18 deg and VSM 0.98 fails.
+*  NEW C44 (100 uF polymer T520V107M006ATE015) + R99 33 mohm WSL1206R0330FEA series damper on VDD_1V0_RF (F-2),
+*      and RPCB10 (LC-1) 0.7 -> 0.5 mohm. Designer LTspice KS 1 stim (i) J4 corner: 0.95469 -> 0.95612 V.
+*      Buck2 total 636.4 -> 736.4 uF nominal (PDN-3 grows; TI E2E still open).
+*  F-3 (KS 1 start-up overshoot 1.054 V before NRESET): no LP87524J setting exists for it (slew fixed 3.8 mV/us,
+*      SNVSAW2B 6.5 / 7.3.4.2); dispositioned against SWRS219F 7.1 abs max 1.4 V (bypass mode) with U1 held in reset
+*      (SWRS219F 7.12.1); first-board check. See component_calculations C-4.13.
+*  Refdes: XC68a/XC68b -> XC68/XC77 (duplicate C68 renumbered, schematic_design 3.3).
+* rev 0.4 (CD_007, 2026-12-04) - PDN-7 (SIM_003 F-3, F-4, F-5, F-6), user-approved fix
+*  NEW C42, C43: 2 x 100 uF polymer (KEMET T520V107M006ATE015, as C27/C33) on VDD_1V0_RF (Zout, F-4).
+*  NEW series damping resistors on all four VDD_1V0_RF polymers: R97 (C33), R98 (C27), R95 (C42), R96 (C43),
+*      33 mohm 1 % (Vishay WSL1206R0330FEA). C27/C33 are no longer tied directly to GND (own nodes n33/n27).
+*      Designer LTspice: Zout VDD_1V0_RF peak (KS 10) 22.0 -> 13.2 mohm nominal, 12.0-14.5 mohm over polymer ESR 10/25 mohm x L5 +/-20 %.
+*  RPCB10 (LC-1) PCB budget VB2_1V0 -> VDD_1V0_RF pins 1.0 -> 0.7 mohm (was the layout target; now the limit).
+*      Designer LTspice KS 1 stimulus (i), TE 100 n: 1.0 V min 0.95026 -> 0.95527 V.
+*  R94 15 -> 10 mohm (Vishay WSL1206R0100FEA) for Buck3 PM margin against R94 + C29 ESR + layout resistance (F-6).
+*  R93 = Vishay WSL1206R0150FEA 15 mohm (MPN was TBD).
+*  MODEL: BUCK soft-start timer now starts at VIN > VUV (2.75 V, VANA UVLO rising max [V SNVSAW2B]) instead of t = 0.
+*      SIM_003's 3.75-3.86 A Buck3 inrush was a model artifact: Buck3 (delay 0) started at t = 0 while VIN_5V was
+*      still ramping (peak at 31 us, VIN about 0.6 V); the real device cannot enable below VANA UVLO (SNVSAW2B 7.3.3).
+*  Buck2 total output capacitance 436.4 -> 636.4 uF nominal (PDN-3 deviation grows; inrush check C-4.12).
+* rev 0.4 (CD_005, 2026-12-04) - PDN-4/5/6 (SIM_002 findings), RES_004 parts
+*  L5 = Coilcraft XGL4020-400MEC: 40 nH +/-20 %, DCR 0.78 mohm max (was generic 33 nH / 1.0 mohm). SIM_002 V40 variant.
+*  L6 = Bourns SRP4021HMT-R15M: 150 nH, DCR 3.5 mohm max (was 5 mohm limit).
+*  NEW Buck-node R-C dampers (PDN-4, behavioural PM 21.9/14.9 deg -> about 60 deg, component_calculations C-4.11):
+*    C28 100 uF polymer (T520V107M006ATE015, ESR <= 15 mohm) + R93 15 mohm in series, VB2_1V0 to GND.
+*    C29 100 uF polymer (same part) + R94 15 mohm in series, VB3_1V8 to GND.
+*    Buck2 total 436.4 uF nominal, Buck3 303.8 uF nominal (PDN-3 deviation grows; TI E2E C-4.10.1 updated).
+*  PDN-5: C28 also lifts the KS 1 low-side minimum (nominal 0.9470 -> 0.9505 V, designer replica, not of record).
+*  C27 comment corrected (C27 is FITTED since 2026-12-03, not an option).
+* rev 0.4 (CD_004, 2026-12-03) - no-firmware rail limits (user rejected the FW-2 boot-time I2C VSET write)
+*  VO2 = 1.000 V and VO3 = 1.800 V (LP87524J OTP defaults [V SNVSAW2B]); no I2C write, R45/R46 deleted.
+*  1.0 V: L5 DCR max 3 -> 1.0 mohm; PCB budget RPCB10 2 -> 1.0 mohm (LC-1 tightened). Series R 5 -> 2 mohm.
+*  1.8 V: R92 deleted; L6 DCR max 10 -> 5 mohm (XL6 RDC 25m -> 5m); C52 100 uF polymer RESTORED, ESR 25-40 mohm
+*         (model 30 mohm nominal) as the 1.8 V filter damper (PDN-3: Buck3 becomes 203.8 uF nominal, deviation).
+*  Input: USB VBUS no longer powers the board. Source = 5 V barrel J2 -> D1 (single Schottky, 0.30 V + 0.06 ohm [E])
+*         -> F1 (hold >= 2 A PTC, 0.05 ohm [E]) -> VIN_5V. VUSB/VBUS_USB renamed VBAR/VIN_BARREL. D2 deleted.
+*  C27 second 100 uF polymer on VDD_1V0_RF: was DNP in CD_004, FITTED by the user 2026-12-03 (see CD_005 note above).
+* rev 0.4 (CD_003, 2026-12-03) - PDN only; antennas/chirp untouched (pending ANT-1)
+*  F-1  1.0 V: FB1 bead (100 nH / 6 mohm) -> L5 33 nH (+/-20 %) power inductor, DCR <= 3 mohm max (model 3 mohm);
+*       PCB VB2->pins resistance budget 3 -> 2 mohm (layout constraint LC-1);
+*       C33 polymer 40 mohm -> low-ESR polymer, ESR <= 25 mohm max (model 15 mohm nominal; corner 10/25 mohm);
+*       C30-C32 kept; C24 + C26 (2nd and 3rd 22 uF local at Buck2) added (cut the ripple source; recover the 4 MHz attenuation lost with L5);
+*       Buck2 VSET 1.000 V (OTP default) -> 1.010 V written over I2C by U1 firmware at boot (FW-2). Param VO2.
+*  F-5  1.8 V: C25 (second 22 uF local at Buck3) added; FB2 bead 100 nH -> L6 0.15 uH (DCR <= 10 mohm) + R92 15 mohm
+*       series damping resistor (total 25 mohm, modelled in XL6 RDC); C52 polymer removed (PDN-3, Buck3 capacitance);
+*       Buck3 VSET 1.800 -> 1.820 V by the same U1 I2C write (FW-2). Param VO3.
+*  F-3  VCO/CLK sub-filters: R-C dampers added: C90+R90 (VCO), C91+R91 (CLK), 4.7 uF + 0.68 ohm.
+*  Model: SIM_001 calibrations adopted as defaults (loop KS=10 -> KP 20, KI 2e5; buck-node capacitor ESL 0.9 nH;
+*       energy-conserving input current Bin; enable gating). See ltspice/simulation_plan.md section 2-3.
+* rev 0.3 (CD_002) - first PDN netlist.
+* =======================================================
+*
+* Model classification
+*   LP87524J buck  : BEHAVIORAL (no LTspice/PSpice model; TI offers SIMPLIS only). fsw, 0.47 uH, delays, slew,
+*                    PGOOD window/debounce from SNVSAW2B [V]. Loop: voltage-mode PI fitted to the datasheet
+*                    +/-40 mV load step (SIM_001 CAL_LOOP, KS=10). NOT TI's current-mode compensation.
+*   Capacitors     : GENERIC R-L-C at assumed DC-bias capacitance [E]; vendor models needed for results of record.
+*   L5, L6         : GENERIC L + DCR + parallel R (power inductor, model [E]); vendor model needed.
+*   FB3, FB4       : GENERIC low-frequency bead model (0.5 uH / 0.1 ohm / 220 ohm) [U], as rev 0.3.
+*   IWR6843 load   : BEHAVIORAL current sources; chirp profile [E] (1.4 A step on 1.0 V, 0.45 A on 1.8 V).
+*
+* Scenario select (set SCEN by editing the marked lines):
+*   SCEN=1 start-up/sequencing, averaged (SW=0, SS=1, D0=5m D1=5m D2=2m D3=0, TL=20m, .ic off, .tran 2u 30m)
+*   SCEN=2 steady-state ripple, switching (SW=1, SS=0, D*=0, CH=0, TL=0.05m, .ic on, .tran 0 0.6m 0 1n uic)
+*   SCEN=3 chirp load steps, averaged (SW=0, SS=0, D*=0, CH=1, TL=0.3m, .ic on, .tran 0 1.5m 0 20n uic) [default]
+* Buck2 / Buck3 set-points = LP87524J OTP defaults (rev 0.4 CD_004: no firmware VSET write)
+* ---- CD_014 sense / copper variant (VARIANT line; see change log table) ----
+* ---- CD_017 supervisor variant (SUPV 0..3) and corners (SDLY, STH 0/1/2); fault-injection hooks (defaults: none) ----
+* CD_018 (SIM_009 F-2): Buck0 DC level factor DC0 (VVOUT_DC +/-2 % PWM: 0.98/1/1.02) and Buck0 PGOOD UV offset PGUV0 below VVOUT_DC
+*  (-53/-40/-29 mV [V SNVSAW2B 6.5]). The PGOOD window is referenced to the part's own DC level, not to 3.300 V. Defaults = CD_017.
+
+* ---------------- behavioural buck (SIM_001 calibrated) ----------------
+.subckt BUCK vin lx fb gnd params: VO=1 TDEL=0 SLEW=3.8k RON=25m KP=20 KI=2e5 RI=0.05 VUV=2.75 FK=1 FKR=1
+* CD_007: soft-start timer tmr = time since VIN > VUV (VANA UVLO rising, 2.75 V max [V SNVSAW2B]); 0 in the DC operating point
+Btmr gnd tmr I=u(V(vin)-{VUV})*u(time)
+Ctmr tmr gnd 1
+Rtmr tmr gnd 1G
+* CD_017 fault hook: factor 1 -> FK (from FT, ramp FRMP) -> FKR (from FTR). Defaults FK=FKR=1: identical to CD_016.
+Bref ref gnd V=({SS}*min({VO}, u(V(tmr)-{TDEL})*max(0.35*(V(tmr)-{TDEL})/200u, 0.35+{SLEW}*(V(tmr)-{TDEL}-200u))) + (1-{SS})*{VO})*(1+({FK}-1)*min(1,max(0,(time-{FT})/{FRMP}))+({FKR}-{FK})*min(1,max(0,(time-{FTR})/{FRMP})))
+Bint gnd int I={KI}*(V(ref)-V(fb))*u(V(ref)-1m)
+Cint int gnd 1
+Rint int gnd 1G
+Vsen lxi lx 0
+Bduty duty gnd V=u(V(ref)-1m)*min(0.95, max(0, (V(ref)+V(int)+{KP}*(V(ref)-V(fb))-{RI}*I(Vsen))/max(V(vin),0.5)))
+Vramp ramp gnd PULSE(0 1 {1-SW} {1/FSW-1n} 0.5n 0.5n {1/FSW})
+Bsw swn gnd V={SW}*V(vin)*(0.5+0.5*tanh(500*(V(duty)-V(ramp)))) + (1-{SW})*V(vin)*V(duty)
+Rsw swn swr {RON}
+* input current (SIM_001 fix): energy conserving, soft floor below 2 V
+Bin vin gnd I={SW}*I(Vsen)*(0.5+0.5*tanh(500*(V(duty)-V(ramp))))*min(1,max(V(vin),0)/2) + (1-{SW})*V(swn)*I(Vsen)/max(V(vin),2)*min(1,max(V(vin),0)/2)
+Lb swr lxa 0.47u
+RLb lxa lxi 21m
+.ends BUCK
+
+.subckt CAPR a b params: C=1u ESR=5m ESL=0.5n
+C1 a n1 {C}
+R1 n1 n2 {ESR}
+L1 n2 b {ESL}
+.ends CAPR
+
+* inductor / bead: L + DCR, parallel R (loss)
+.subckt BEAD a b params: L=100n RDC=6m RP=50
+Lf a n1 {L} Rser=0
+Rdc n1 b {RDC}
+Rp a b {RP}
+.ends BEAD
+
+* ---------------- input: 5 V barrel J2 -> D1 -> F1 -> VIN_5V (USB is data/UART only) ----------------
+VBAR VIN_BARREL 0 PWL(0 {VSTART} {TVR} {VIN_NOM})
+* D1 Schottky (>= 5 A class) 0.30 V + 0.06 ohm [E]; F1 PTC hold >= 2 A, 0.05 ohm [E] (parts TBD, RQ-1)
+VD1 VIN_BARREL nd1 0.30
+RD1 nd1 VIN_OR 0.06
+RF1 VIN_OR VIN_5V 0.05
+XC1 VIN_OR 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL=1n
+XC2 VIN_5V 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL=1n
+XC3 VIN_5V 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL=1n
+XC10 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+XC11 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+XC12 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+XC13 VIN_5V 0 CAPR params: C={5u*CS} ESR={3m*ESRM} ESL=0.4n
+
+* ---------------- PMIC (U2) ----------------
+XB0 VIN_5V LX0 FB0 0 BUCK params: VO={3.3*DC0*VSM} TDEL={D0} KP={KPB} KI={KIB} RI={RIB} FK={FK0} FKR={FKR0} SLEW={SLEWX}
+VAM0 LX0 VDD_3V3 0
+VINJ0 FB0 VDD_3V3 0
+XB1 VIN_5V LX1 FB1 0 BUCK params: VO={1.2*VSM} TDEL={D1} KP={KPB} KI={KIB} RI={RIB} FK={FK1} FKR={FKR1} SLEW={SLEWX}
+VAM1 LX1 VB1_1V2 0
+VINJ1 FB1 FB_B1_S 0 AC {INJ1}
+* CD_014: FB select networks. RS=0 local (R47, RS1L), RS=1 remote Kelvin at U1 balls (R48, RS1R). RSNS = trace R [E].
+RS1L VB1_1V2 FB_B1_S {RSNS+RS1*1G}
+RS1R VDD_1V2 FB_B1_S {RSNS+(1-RS1)*1G}
+R47 VB2_1V0 FB_B2_S {RSNS+RS2*1G}
+R48 VDD_1V0_RF FB_B2_S {RSNS+(1-RS2)*1G}
+XB2 VIN_5V LX2 FB2 0 BUCK params: VO={VO2*VSM} TDEL={D2} KP={KPB} KI={KIB} RI={RIB} FK={FK2} FKR={FKR2} SLEW={SLEWX}
+VAM2 LX2 VB2_1V0 0
+VINJ2 FB2 FB_B2_S 0 AC {INJ2}
+XB3 VIN_5V LX3 FB3 0 BUCK params: VO={VO3*VSM} TDEL={D3} KP={KPB} KI={KIB} RI={RIB} FK={FK3} FKR={FKR3} SLEW={SLEWX}
+VAM3 LX3 VB3_1V8 0
+VINJ3 FB3 VB3_1V8 0 AC {INJ3}
+* local COUT 22 uF 1206 X7R, effective at bias [E]; ESL calibrated 0.9 nH (SIM_001)
+XC20 VDD_3V3 0 CAPR params: C={12u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC21 VB1_1V2 0 CAPR params: C={19u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC22 VB2_1V0 0 CAPR params: C={20u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC24 VB2_1V0 0 CAPR params: C={20u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC26 VB2_1V0 0 CAPR params: C={20u*CS} ESR={3m*ESRM} ESL={ESLB}
+* C28 + R93 buck-node R-C damper (CD_005, PDN-4): 100 uF polymer ESR 15 mohm (corner 10/25) + 15 mohm 1 % resistor (Vishay WSL1206R0150FEA, CD_007)
+XC28 VB2_1V0 nd28 CAPR params: C=100u ESR={PD} ESL=1.5n
+R93 nd28 0 {R93X}
+XC23 VB3_1V8 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL={ESLB}
+XC25 VB3_1V8 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL={ESLB}
+* C29 + R94 buck-node R-C damper (CD_005, PDN-4); R94 15 -> 10 mohm in CD_007 (Buck3 PM margin, F-6), Vishay WSL1206R0100FEA
+XC29 VB3_1V8 nd29 CAPR params: C=100u ESR={PD} ESL=1.5n
+R94 nd29 0 {R94X}
+
+* ---------------- 1.0 V RF rail filter (L5 + C30-C41) ----------------
+* L5 Coilcraft XGL4020-400MEC 40 nH +/-20 %, DCR 0.78 mohm max (CD_005); PCB VB2_1V0 -> pins <= 0.5 mohm (LC-1 limit, CD_008; was 0.7 CD_007, 1.0 CD_004)
+XL5 VB2_1V0 n10a BEAD params: L={40n*L5M} RDC={R5DCR*DCRM} RP=50
+RPCB10 n10a n10b {RPCB10V}
+LCU10 n10b VDD_1V0_RF {LCUX} Rser=0
+XC30 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
+XC31 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
+XC32 VDD_1V0_RF 0 CAPR params: C={18u*CS} ESR={3m*ESRM} ESL=0.5n
+* C33 low-ESR polymer 100 uF, ESR 15 mohm nominal (model corners 10/25 mohm) + R97 33 mohm series damper (CD_007)
+XC33 VDD_1V0_RF n33 CAPR params: C=100u ESR={P33} ESL=1.5n
+R97 n33 0 {RDX}
+XC34 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC35 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC36 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC37 VDD_1V0_RF 0 CAPR params: C={0.8u*CS} ESR={10m*ESRM} ESL=0.25n
+XC38 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC39 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC40 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC41 VDD_1V0_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+* C27 FITTED (user decision 2026-12-03). Buck2 total with C27 and C28 (CD_005): 436.4 uF; with C42/C43 (CD_007): 636.4 uF nominal.
+* CD_007: C27 + R98, C42 + R95, C43 + R96 (100 uF polymer + 33 mohm series damper each). Buck2 total 636.4 uF nominal.
+XC27 VDD_1V0_RF n27 CAPR params: C=100u ESR={P33} ESL=1.5n
+R98 n27 0 {RDX}
+XC42 VDD_1V0_RF n42 CAPR params: C=100u ESR={P33} ESL=1.5n
+R95 n42 0 {RDX}
+XC43 VDD_1V0_RF n43 CAPR params: C=100u ESR={P33} ESL=1.5n
+R96 n43 0 {RDX}
+* CD_008: C44 + R99 fifth R-C damped 100 uF polymer (same parts). Buck2 total 736.4 uF nominal.
+XC44 VDD_1V0_RF n44 CAPR params: C=100u ESR={P33} ESL=1.5n
+R99 n44 0 {RDX}
+
+* ---------------- 1.8 V filters (L6, FB3 VCO, FB4 CLK) ----------------
+* L6 Bourns SRP4021HMT-R15M 0.15 uH +/-20 %, DCR 3.5 mohm max (CD_005; R92 deleted in CD_004)
+XL6 VB3_1V8 n18a BEAD params: L={150n*L6M} RDC={3.5m*DCRM} RP=50
+RPCB18 n18a VDD_1V8_RF 3m
+XC50 VDD_1V8_RF 0 CAPR params: C={16u*CS} ESR={3m*ESRM} ESL=0.5n
+XC51 VDD_1V8_RF 0 CAPR params: C={16u*CS} ESR={3m*ESRM} ESL=0.5n
+* C52 100 uF polymer, ESR 25-40 mohm (model 30 mohm), 1.8 V filter damper (CD_004)
+XC52 VDD_1V8_RF 0 CAPR params: C=100u ESR={P52} ESL=1.5n
+XC53 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC54 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC55 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC56 VDD_1V8_RF 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC59 VDD_1V8_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC60 VDD_1V8_RF 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XFB3 VDD_1V8_RF VDD_1V8_VCO BEAD params: L={0.5u*FBM} RDC=0.1 RP=220
+XC61 VDD_1V8_VCO 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC62 VDD_1V8_VCO 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+* F-3 damper: C90 4.7 uF 0603 (3.5 uF effective at 1.8 V [E]) + R90 0.68 ohm
+XC90 VDD_1V8_VCO nvd CAPR params: C={3.5u*CS} ESR={3m*ESRM} ESL=0.4n
+R90 nvd 0 {R9X}
+XFB4 VDD_1V8_RF VDD_1V8_CLK BEAD params: L={0.5u*FBM} RDC=0.1 RP=220
+XC63 VDD_1V8_CLK 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.25n
+XC64 VDD_1V8_CLK 0 CAPR params: C={0.1u*CS} ESR={20m*ESRM} ESL=0.25n
+XC91 VDD_1V8_CLK nkd CAPR params: C={3.5u*CS} ESR={3m*ESRM} ESL=0.4n
+R91 nkd 0 {R9X}
+
+* ---------------- 1.2 V / 3.3 V decoupling at U1 ----------------
+XC68 VDD_1V2 0 CAPR params: C={3.5u*CS} ESR={5m*ESRM} ESL=0.4n
+XC77 VDD_1V2 0 CAPR params: C={3.5u*CS} ESR={5m*ESRM} ESL=0.4n
+* CD_008: C79 100 uF polymer (ESR 15 mohm nominal, corners 10/25) + R100 10 mohm series damper, VDD_1V2 at Buck1 next to C21
+XC79 VB1_1V2 nd79 CAPR params: C=100u ESR={PD} ESL=1.5n
+R100 nd79 0 {R100X}
+* CD_014: LC-2 copper C21 -> U1 1.2 V balls (limit 1.0 mohm, as-laid 1.7 mohm); C68/C77/I12 at the balls
+RPCB12 VB1_1V2 n12b {RPCB12V}
+LCU12 n12b VDD_1V2 {LCUX} Rser=0
+XC73 VDD_3V3 0 CAPR params: C={0.7u*CS} ESR={10m*ESRM} ESL=0.3n
+
+* ---------------- PGOOD -> NRESET (SUPV=0) or -> PMIC_PGOOD (SUPV>0); window on FB nodes; Buck2 window follows VSET ----------------
+Bok OK 0 V=u(V(VDD_3V3)-(3.3*{DC0}-{PGUV0}))*u((3.3*{DC0}+0.05)-V(VDD_3V3))*u(V(FB_B1_S)-1.16)*u(1.25-V(FB_B1_S))*u(V(FB_B2_S)-({VO2}-0.04))*u(({VO2}+0.05)-V(FB_B2_S))*u(V(VB3_1V8)-({VO3}-0.04))*u(({VO3}+0.05)-V(VB3_1V8))
+* CD_016 (SIM_007 F-2): falling-edge deglitch. NG integrates 1/TDG V/s while OK=0 (clamped 1.5 V), resets (tau 1 us) when OK=1.
+* Invalid confirmed when V(NG)>1 (OK low for > TDG): DB discharges (tau 1 us), PGOOD pulls NRESET and the 11 ms valid debounce restarts.
+* Shorter excursions hold DB (no release). SNVSAW2B: invalid filter 4-10 us (typ 7 us, 7.3.7.1 / EC table). Corners: TDG=4u / 10u.
+Bng 0 NG I=(1-V(OK))*u(1.5-V(NG))/{TDG}-V(OK)*1e6*V(NG)
+Cng NG 0 1
+Rng NG 0 1G
+Bdb 0 DB I=V(OK)-u(V(NG)-1)*1e6*V(DB)
+Cdb DB 0 1
+Rdb DB 0 1G
+R20 VDD_3V3 NRESET 10k
+C70 NRESET 0 100n
+* CD_017: SUPV=0 keeps the CD_016 baseline (U2 PGOOD pulls NRESET). SUPV>0: U2 PGOOD pulls PMIC_PGOOD instead
+*  (VOL 0.4 V max at 2 mA [V SNVSAW2B] -> 200 ohm worst case). R110 is fitted in every variant (PGOOD status to U1 GPIO_0, H13).
+Bpg NRESET 0 I=u(0.5-{SUPV})*V(NRESET)/10*(1-u(V(DB)-11m))
+Bpgo PMIC_PGOOD 0 I=u({SUPV}-0.5)*V(PMIC_PGOOD)/200*(1-u(V(DB)-11m))
+R110 VDD_3V3 PMIC_PGOOD 10k
+* PMIC_PGOOD node capacitance (U2 pin + U1 ball + trace) [E]
+CPG PMIC_PGOOD 0 30p
+
+* ================= CD_017 NRESET SUPERVISOR VARIANTS (behavioural, built from SNVSBI8E / SBVS085J equations) =================
+* NOT a TI model; no vendor SPICE model was found (RES_009). Not simulation verified. C-18 gives every number below.
+* Divider resistors are always present (about 9 uA load each, negligible); only the selected variant drives NRESET.
+R112 VDD_3V3 SUP_SENSE1 267k
+R113 SUP_SENSE1 0 100k
+R114 VDD_1V8_RF SUP_SENSE2 100k
+R115 SUP_SENSE2 0 100k
+.func pick3(s,a,b,c) {a*(1-s)*(2-s)/2+b*s*(2-s)+c*s*(s-1)/2}
+
+* --- TPS38-Q1 channel (one per SENSEx/CTSx/CTRx/RESETx). UV, open-drain, active low. SNVSBI8E 7.5/7.6/8.3.4/8.3.5 ---
+*  F : comparator, fault when SENSE < VIT, clears when SENSE > VIT + VH (positive hysteresis on VITN, 8.3.x).
+*  S : CTS sense delay, normalised RC: charges while F=1, fault confirmed at S = 0.72 (t = -ln(0.28) tau = TCTS).
+*      Discharge tau = charge tau / 40 (full discharge within 10 % of tCTS, 8.3.5.1) [E: rate not specified].
+*  Q : confirmed-fault latch, set at S > 0.72, held while F = 1.
+*  T : start-up delay tSD 2 ms max after VDD >= UVLO 2.7 V (7.6) [E: modelled at the max for every corner].
+*  R : CTR reset delay, charges while (no fault, VDD ok, tSD done); RESET releases at R = 0.72 (t = TCTR).
+*      Discharge tau = tau / 80 (full discharge within 5 % of tCTR, 8.3.4.1) [E]. tCTR(no cap) 40 us max and
+*      tCTS(no cap) 8/17 us are ignored (< 0.1 % of the programmed delays).
+*  Output: 60 ohm to GND when asserted (VOL 300 mV at 5 mA [V]). VDD < 1.4 V (VPOR) is not modelled: output stays asserted.
+.subckt TPS38CH sns vdd rst params: VIT=0.8 VH=0.016 TCTS=1m TCTR=42m SV=0 ELO=1 EHI=1 GX=1 INIT=1
+BF 0 F I=(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}+{VH}-V(sns))*u(V(F)-0.5)-V(F))*1m
+CF F 0 1n
+RF F 0 1G
+BS 0 S I=V(F)*(1-V(S))*1.273/{TCTS}-(1-V(F))*V(S)*40*1.273/{TCTS}
+CS S 0 1
+RS S 0 1G
+BQ 0 Q I=(u(V(S)-0.72)+(1-u(V(S)-0.72))*u(V(Q)-0.5)*u(V(F)-0.5)-V(Q))*1m
+CQ Q 0 1n
+RQ Q 0 1G
+BT 0 T I=u(V(vdd)-2.7)*u(1.5-V(T))/2m-(1-u(V(vdd)-2.7))*V(T)*1e6
+CT T 0 1 IC={1.2*INIT}
+RT T 0 1G
+BR 0 R I=(1-u(V(Q)-0.5))*u(V(T)-1)*u(V(vdd)-2.7)*(1-V(R))*1.273/{TCTR}-(1-(1-u(V(Q)-0.5))*u(V(T)-1)*u(V(vdd)-2.7))*V(R)*80*1.273/{TCTR}
+CR R 0 1 IC={INIT}
+RR R 0 1G
+BO rst 0 I=u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*V(rst)/60*(1-u(V(R)-0.72))
+.ends TPS38CH
+
+* --- TPS3808Gxx-Q1 (SBVS085J). SENSE fixed threshold, open-drain RESET, MR with 90 k pull-up, CT delay ---
+*  F : comparator with hysteresis H (fraction of VIT); forced 0 when the output is not selected (CD_018).
+*  N : SENSE transient filter (soft clamp at 1.45-1.5, CD_018), fault confirmed after TW below VIT
+*      (tw / tpHL 20 us at 5 % overdrive, Fig 9: about 2 us at 50 % overdrive; TW corner 2u/10u/20u [E from the figure]).
+*  MR : asserts when V(mr) < 0.3 VDD, no filter (tw MR 1 ns, tpHL 150 ns [V]).  R : linear CT timer, release at R = 1 (t = TD).
+*  Output: 400 ohm when asserted (VOL 0.4 V at 1 mA [V]). VDD < 1.8 V: held asserted [E].
+.subckt TPS3808 sns vdd mr rst params: VIT=3.07 H=0.01 TW=10u TD=39.4m SV=0 ELO=3 EHI=3 GX=1 INIT=1
+Rmr mr vdd 90k
+BF 0 F I=(u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}*(1+{H})-V(sns))*u(V(F)-0.5))-V(F))*1m
+CF F 0 1n
+RF F 0 1G
+BN 0 N I=V(F)*min(1,max(0,(1.5-V(N))*20))/{TW}-(1-V(F))*V(N)*1e6
+CN N 0 1
+RN N 0 1G
+BQ 0 Q I=(u(V(N)-1)+(1-u(V(N)-1))*u(V(Q)-0.5)*u(V(F)-0.5)-V(Q))*1m
+CQ Q 0 1n
+RQ Q 0 1G
+BR 0 R I=(1-u(V(Q)-0.5))*u(V(mr)-0.3*V(vdd))*u(V(vdd)-1.8)*u(1.5-V(R))/{TD}-(1-(1-u(V(Q)-0.5))*u(V(mr)-0.3*V(vdd))*u(V(vdd)-1.8))*V(R)*1e6
+CR R 0 1 IC={1.2*INIT}
+RR R 0 1G
+BO rst 0 I=u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*V(rst)/400*(1-u(V(R)-1))
+.ends TPS3808
+
+* --- S1 / S2: U6 TPS38A010122DSKRQ1, VDD = VDD_3V3, RESET1 + RESET2 wire-ANDed on NRESET ---
+* CH1 (S1 and S2): SENSE1 = SUP_SENSE1 (267 k / 100 k), CTS1 10 nF, CTR1 33 nF. Rail trip 2.838/2.936/3.036 V -> SENSE-referred VIT x(1 -/+ 3.4 %).
+XU6A SUP_SENSE1 VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.034*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,0.75m,1.28m,1.88m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=1 EHI=2 INIT={SINIT}
+* CH2, S1: SENSE2 = PMIC_PGOOD directly (VIT 0.792/0.800/0.808), CTS2 330 nF (24.7/42.0/61.4 ms), CTR2 33 nF.
+XU6B1 PMIC_PGOOD VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.01*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,24.7m,42.0m,61.4m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=1 EHI=1 INIT={SINIT}
+* CH2, S2: SENSE2 = SUP_SENSE2 (100 k / 100 k on VDD_1V8_RF), CTS2 10 nF, CTR2 33 nF. Rail trip 1.558/1.600/1.642 V (x(1 -/+ 2.63 %)).
+XU6B2 SUP_SENSE2 VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.0263*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,0.75m,1.28m,1.88m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=2 EHI=2 INIT={SINIT}
+
+* --- S3: U6 TPS3808G33QDBVRQ1 (SENSE = VDD = VDD_3V3, CT 6.8 nF C0G: 21.8/39.4/68.2 ms), MR = SUP_MR ---
+*  VT3N = 3.07 (G33, as specified). Fix candidate needing approval: TPS3808G30QDBVRQ1, VT3N = 2.79 (C-18.4).
+*  Optional U7 TPS3808G18QDBVRQ1 (S3G18=1): SENSE = VDD_1V8_RF, VDD = VDD_3V3, CT 1 nF C0G (3.5/6.2/10.7 ms), RESET -> SUP_MR.
+XU6C VDD_3V3 VDD_3V3 SUP_MR NRESET TPS3808 params: VIT={VT3N*(1+0.015*(STH-1))} H={0.01+0.0075*STH*(STH-1)}
++ TW={pick3(SDLY,2u,10u,20u)} TD={pick3(SDLY,21.8m,39.4m,68.2m)} SV={SUPV} ELO=3 EHI=3 INIT={SINIT}
+XU7 VDD_1V8_RF VDD_3V3 U7_MR SUP_MR TPS3808 params: VIT={1.67*(1+0.015*(STH-1))} H={0.01+0.0075*STH*(STH-1)}
++ TW={pick3(SDLY,2u,10u,20u)} TD={pick3(SDLY,3.46m,6.21m,10.74m)} SV={SUPV} ELO=3 EHI=3 GX={S3G18} INIT={SINIT}
+* SINIT=1: supervisor states preset to 'released' for the uic bench runs (SCEN 3, with .ic V(NRESET)=3.3). Use SINIT=0 for start-up (SCEN 1).
+* CD_018: SCEN 1 start-up with SINIT=0 must use '.tran ... uic' (cold start: all nodes 0 = power-off state). Without uic the DC OP
+*  still needs pseudo-transient (LTspice 26.1.1, CD_018 smoke test); with uic S9-2 runs in about 4 min.
+* Suggested measurements (SIM_009): .meas tran TNR_FALL WHEN V(NRESET)=0.65 FALL=1  /  .meas tran TNR_RISE WHEN V(NRESET)=1.57 RISE=LAST
+*   .meas tran NR_MIN MIN V(NRESET) FROM=0.45m TO=1.5m  /  .meas tran PG_MIN MIN V(PMIC_PGOOD)
+
+* ---------------- IWR6843 loads [E] ----------------
+.param TC={TCX} TR={TRX}
+I10s VDD_1V0_RF 0 PWL(0 0 {TL} 0 {TL+10u} 0.6)
+I10c VDD_1V0_RF 0 PULSE(0 {1.4*CH} {TL+TPRE} {TE} {TE} {TR-2*TE} {TC})
+I18s VDD_1V8_RF 0 PWL(0 0 {TL} 0 {TL+10u} 0.30)
+I18c VDD_1V8_RF 0 PULSE(0 {0.45*CH} {TL+TPRE} {TE} {TE} {TR-2*TE} {TC})
+I18v VDD_1V8_VCO 0 PWL(0 0 {TL} 0 {TL+10u} 0.05)
+I18k VDD_1V8_CLK 0 PWL(0 0 {TL} 0 {TL+10u} 0.03)
+I12 VDD_1V2 0 PWL(0 0 {TL} 0 {TL+10u} 0.3 {TL+0.6m} 0.3 {TL+0.6m+TE} 1.0 {TL+1.0m} 1.0 {TL+1.0m+TE} 0.1)
+I33 VDD_3V3 0 PWL(0 0 {TL} 0 {TL+10u} 0.075)
+
+* ---------------- initial conditions (SCEN 2/3; comment out for SCEN 1) ----------------
+
+* ---------------- analysis (SCEN 3 default) ----------------
+* SCEN=1: .tran 2u 30m 0 2u      SCEN=2: .tran 0 0.6m 0 1n uic (and .options method=gear only)
+
+* ---- SIM_010 rev 0.5-draft CD_018 variant Vb: S9-2 start-up max C (SIM_008 S8-3), VIN 0->5.25 in 200u, SLEW 4.4k, SINIT 0, TL 95m, KS 1, SUPV 2 G18 0 VT3N 3.07 Ktyp, uic, tran 110m
+.param SW=0
+.param SS=1
+.param FSW=4meg
+.param VIN_NOM=5.25
+.param VSTART=0
+.param TVR=200u
+.param D0=5m
+.param D1=5m
+.param D2=2m
+.param D3=0
+.param TL=95m
+.param TPRE=0.2m
+.param CH=1
+.param TE=1u
+.param TCX=89.1u
+.param TRX=59.1u
+.param KS=1
+.param RIB=0.05
+.param ESLB=0.9n
+.param VO2=1.0
+.param VO3=1.8
+.param CS=1
+.param ESRM=1
+.param P33=10m
+.param P52=25m
+.param PD=10m
+.param R93X=15m
+.param R94X=10m
+.param R100X=10m
+.param RDX=33m
+.param SLEWX=4.4k
+.param L5M=1
+.param L6M=1
+.param FBM=1
+.param DCRM=1
+.param R5DCR=0.78m
+.param VSM=1
+.param R9X=0.68
+.param INJ1=0
+.param INJ2=0
+.param INJ3=0
+.param LCUX=1f
+.param RSNS=50m
+.param TDG=4u
+.param SUPV=2
+.param SDLY=1
+.param STH=1
+.param S3G18=0
+.param VT3N=3.07
+.param SINIT=0
+.param DC0=1
+.param PGUV0=0.04
+.param FT=1
+.param FTR=2
+.param FRMP=1u
+.param FK0=1
+.param FKR0=1
+.param FK1=1
+.param FKR1=1
+.param FK2=1
+.param FKR2=1
+.param FK3=1
+.param FKR3=1
+.param RS1=0
+.param RS2=0
+.param RPCB10V=0.289m
+.param RPCB12V=0.85m
+.param KPB={2*KS} KIB={2e4*KS}
+.tran 0 110m 0 2u uic
+.options cshunt=1e-12 method=gear reltol=1e-4
+.save V(NRESET) V(PMIC_PGOOD) V(SUP_SENSE1) V(SUP_SENSE2) V(SUP_MR) V(VDD_3V3) V(VDD_1V8_RF) V(VDD_1V0_RF) V(VDD_1V2) V(FB_B2_S) V(FB_B1_S) V(VB3_1V8) V(OK) V(DB) V(NG) V(VIN_5V)
+RQ10 VDD_1V0_RF 0 100
+RQ18 VDD_1V8_RF 0 180
+RQ12 VDD_1V2 0 120
+RQ33 VDD_3V3 0 330
+.meas tran T10_IN WHEN V(VDD_1V0_RF)=0.95 RISE=1
+.meas tran T12_IN WHEN V(VDD_1V2)=1.14 RISE=1
+.meas tran T18_IN WHEN V(VDD_1V8_RF)=1.71 RISE=1
+.meas tran T33_IN WHEN V(VDD_3V3)=3.135 RISE=1
+.meas tran T_ALL_IN PARAM max(max(T10_IN,T12_IN),max(T18_IN,T33_IN))
+.meas tran TNR_REL WHEN V(NRESET)=1.57 RISE=1
+.meas tran TNR_MARGIN PARAM TNR_REL-T_ALL_IN
+.meas tran TNR_RISE2 WHEN V(NRESET)=1.57 RISE=2
+.meas tran TNR_FALLA WHEN V(NRESET)=1.57 FALL=1
+.meas tran TNR_FALL065 WHEN V(NRESET)=0.65 FALL=1
+.meas tran NR_MAX_PRE MAX V(NRESET) FROM=0 TO=T_ALL_IN
+.meas tran V10_PRE MAX V(VDD_1V0_RF)*(1-u(V(NRESET)-1.57)) FROM=0 TO=110m
+.meas tran NR_MIN_BURST MIN V(NRESET) FROM=95m TO=110m
+.meas tran NR_AT95 FIND V(NRESET) AT=95m
+.meas tran PG_MIN_BURST MIN V(PMIC_PGOOD) FROM=95m TO=110m
+.meas tran TPG_REL WHEN V(PMIC_PGOOD)=0.8 RISE=1
+.meas tran TPG_F2 WHEN V(PMIC_PGOOD)=0.8 FALL=2
+.meas tran TOK_R1 WHEN V(OK)=0.5 RISE=1
+.meas tran FB2_MIN_BURST MIN V(FB_B2_S) FROM=95m TO=110m
+.meas tran V10_MAX MAX V(VDD_1V0_RF) FROM=0 TO=110m
+.meas tran V10_ATREL FIND V(VDD_1V0_RF) WHEN V(NRESET)=1.57 RISE=1
+.meas tran V10_MINPOST MIN V(VDD_1V0_RF)+5*(1-u(V(NRESET)-1.57)) FROM=0 TO=110m
+.meas tran V12_MAX MAX V(VDD_1V2) FROM=0 TO=110m
+.meas tran V12_ATREL FIND V(VDD_1V2) WHEN V(NRESET)=1.57 RISE=1
+.meas tran V12_MINPOST MIN V(VDD_1V2)+5*(1-u(V(NRESET)-1.57)) FROM=0 TO=110m
+.meas tran V18_MAX MAX V(VDD_1V8_RF) FROM=0 TO=110m
+.meas tran V18_ATREL FIND V(VDD_1V8_RF) WHEN V(NRESET)=1.57 RISE=1
+.meas tran V18_MINPOST MIN V(VDD_1V8_RF)+5*(1-u(V(NRESET)-1.57)) FROM=0 TO=110m
+.meas tran V33_MAX MAX V(VDD_3V3) FROM=0 TO=110m
+.meas tran V33_ATREL FIND V(VDD_3V3) WHEN V(NRESET)=1.57 RISE=1
+.meas tran V33_MINPOST MIN V(VDD_3V3)+5*(1-u(V(NRESET)-1.57)) FROM=0 TO=110m
+.end
