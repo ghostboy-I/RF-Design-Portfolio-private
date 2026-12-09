@@ -10,8 +10,8 @@
       "last_task": "RES_002"
     },
     "circuit-designer": {
-      "status": "completed",
-      "last_task": "CD_002"
+      "status": "in_progress",
+      "last_task": "CD_019"
     },
     "simulation-engineer": {
       "last_task": "SIM_010",
@@ -155,10 +155,10 @@
       "owner": "circuit-designer"
     },
     {
-      "id": "SIM010-SUPV-CHOICE",
-      "severity": "info",
-      "description": "SIM_010 complete (449/451). Awaiting user choice of NRESET supervisor variant (recommended S1); then CD task, G4 re-run, PCB_003.",
-      "owner": "human"
+      "id": "SUPV-S1",
+      "severity": "major",
+      "description": "User chose S1 (2026-12-09). CD_019: adopt S1 in schematic, BOM, pdn.cir; then G4 confirm, PCB_003 (route 40 unrouted, U1 fiducials, J2/L1/L2 footprints, D1 copper), G6.",
+      "owner": "circuit-designer"
     },
     {
       "id": "G30-GAP",

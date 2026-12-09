@@ -34,3 +34,4 @@
 | 2026-12-07 | PG-1: option (b) adopted. A voltage supervisor on VDD_3V3 drives U1 NRESET; PMIC PGOOD goes to a U1 GPIO (PMIC_PGOOD). Significant change: G3/G4 to be re-run on implementation | User decision; SIM_007/SIM_008, CD_016 |
 | 2026-12-07 | Processing chain stays on-chip: IWR6843 → CP2105 USB-UART → PC. No FPGA, and no LVDS raw-ADC capture port (DCA1000) | User decision (no-FPGA) |
 | 2026-12-07 | Build plan: user hand-assembles every board personally; first build is 1 board (fab still orders min. lot, typically 5 bare PCBs). Implication: U1 X-ray in bring-up V2 not available in-house | User decision (BUILD-1) |
+| 2026-12-09 | NRESET supervisor: **S1 adopted** (TPS38A on VDD_3V3 + PMIC PGOOD into NRESET path; covers 1V0/1V2/1V8/3V3). S2, S3 (G33/G18/G30) dropped. Significant change: CD_019 to fix S1 in schematic/BOM/pdn.cir, then G4 confirm, PCB_003 | User decision; SIM_010 ranking |
