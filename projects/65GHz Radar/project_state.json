@@ -18,7 +18,8 @@
       "status": "completed"
     },
     "pcb-engineer": {
-      "status": "not_started"
+      "status": "in_progress",
+      "last_task": "PCB_003"
     },
     "design-reviewer": {
       "status": "not_started"
