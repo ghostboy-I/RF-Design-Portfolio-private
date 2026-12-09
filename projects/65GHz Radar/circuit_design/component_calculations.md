@@ -751,6 +751,8 @@ The SBL/ROM bootloader copies the application meta-image into on-chip RAM. IWR68
 Caveat: the actual 3D People Tracking binary size was **not measured** (Radar Toolbox not available here) [U]. The argument above is a bound, not a measurement. Check the `.bin` size when the toolbox is installed. A 32 Mbit MX25R3235F is footprint-compatible [U] if a dual-image layout is ever wanted.
 
 ## C-10 Reset timing
+**CD_019 (S1 adopted):** NRESET is now released by U6 (TPS38A), not by PGOOD: EN1 -> NRESET release = max(3V3 good + tSD <= 2 ms + tCTR1; PGOOD valid 16-19 ms + tCTR2) = about 41-77 ms (C-18.6; SIM_010 S9-2 Ktyp 50.50 ms). The R20 x C70 rise (0.65 ms) below is unchanged. Text below = CD_016 baseline, superseded for the release instant.
+
 
 PGOOD release follows the 11 ms (10-13 ms) debounce after the last rail enters its window [V]. NRESET: t = -R C ln(1 - VIH/VDD) = -10k x 100n x ln(1 - 1.57/3.3) = **0.65 ms** [VIH 1.57 V V]. Total EN1 -> NRESET release ~16-19 ms; MSS boot +8 ms with crystal [V]. Manual reset SW1 discharges C70 through the switch (I_pk limited by contact resistance; 100 nF x 3.3 V = 0.33 uC, harmless).
 
@@ -978,6 +980,7 @@ Not simulation verified. Inputs: SIM_007 (LTspice 26.1.1, Vb): KS 1 FB_B2_S belo
 - Model (SIM_007 F-2): pdn.cir PGOOD block now has the falling deglitch (TDG = 7 us, corners 4/10 us). Harness check (ngspice-47, block only, OK driven): 5 us invalid pulse -> NRESET held 3.23 V; 50 us pulse -> NRESET 3.3 mV, released again 11 ms after OK returns. Not a G4 result.
 
 ## C-18 (rev 0.5-draft, CD_017) PG-1 option (b): NRESET supervisor variants S1 / S2 / S3 (for SIM_009)
+**CD_019 (2026-12-09): S1 ADOPTED (user decision, SIM_010).** All S1 numbers below (3V3 divider R112/R113, PGOOD-on-SENSE2, CTS1 10 nF, CTS2 330 nF, CTR1/CTR2 33 nF) are **retained and current**. Every S2-only item (R114/R115 1V8 divider, CTS2 10 nF) and every S3 item (TPS3808G33/G18/G30, CT 6.8 nF / 1 nF) is **SUPERSEDED, kept for traceability**. See C-18.10 for the adopted-part ratings.
 **Not simulation verified. No variant is adopted;** the choice follows SIM_009. system_topology.net, gen_topology.py, component_selection.csv and kicad/ are unchanged. Model: pdn.cir `SUPV` 0/1/2/3 (C-18.7).
 Sources: TPS38-Q1 SNVSBI8E (Aug 2023) and TPS3808Gxx-Q1 SBVS085J (Jun 2017), both downloaded from ti.com this session and read as text (**[V]** below = read there); LP87524J-Q1 SNVSAW2B (local); IWR6843 SWRS219F (local); RES_009; SIM_008 (LTspice 26.1.1). **[E]** = my estimate, **[U]** = unverified.
 
@@ -1115,3 +1118,23 @@ pdn.cir CD_018 sha256 `f2179c572a4134542b99cbe63cab7e19b736671ba5d35ea0b3a1f18ae
 | S9-3 3V3 FK0 0.85, **S3 (G33) Kslow**, 170 ms | previously blocked (F-1) | completed in 356 s. NRESET falls at 1.096 ms (96 us after FT; 3V3 2.805 V at the fall), released 149.81 ms = 68.8 ms after FTR (td max 68.2 ms + R20/C70) |
 | S9-3 1V8a FK3 0.85, **S1** Kslow, 170 ms | previously blocked (XU7 always active) | completed in 361 s. XU7 inert (SUPV=1). Detected through PGOOD at 62.6 ms (61.6 ms after FT, = tCTS2 max), released 69.6 ms after FTR, as for the other S1 rail faults |
 | S9-4 (b) redefined, **S1 Krel**, DC0 0.98, PGUV0 0.029, sag FK0 0.85, recover FKR0 1 (3.234 V) | F-2 | completed in 319 s. Asserts 7.16 ms (3V3 2.935 V), PGOOD valid again 51.4 ms, **NRESET released 96.6 ms**. With the window referenced to the Buck0 DC level, S1 releases |
+
+### C-18.10 (CD_019) S1 adopted: ratings and dissipation of the implemented parts. Not simulation verified by this task.
+Values identical to C-18.2/C-18.3 (S1 rows). Derating per config/engineering_standards.md (resistors <= 50 % power, capacitors <= 50-80 % voltage). Python (`python3 -c`, this task).
+
+| Ref | Part | Stress (worst case) | Rating | Use | Verdict |
+|---|---|---|---|---|---|
+| U6 | TPS38A010122DSKRQ1 | VDD = VDD_3V3 3.366 V max (Buck0 +2 %); SENSE2 = PMIC_PGOOD <= 3.366 V; RESET sink: R20 3.3 V / 10 k = 0.33 mA + C70 discharge | VDD 2.7-65 V, SENSE/RESET 65 V [V SNVSBI8E] | 5 % | PASS. Pd < 0.1 mW (IDD uA-class x 3.3 V + 0.33 mA x VOL <= 0.3 V = 0.1 mW) |
+| R112 | 267 k 1 % 0402 | V^2: (3.366 x 267/367)^2 / 267 k = 22 uW (3.3 V: 21 uW) | 63 mW | 0.04 % | PASS |
+| R113 | 100 k 1 % 0402 | (3.366 x 100/367)^2 / 100 k = 8.4 uW | 63 mW | 0.01 % | PASS |
+| R110 | 10 k 1 % 0402 | 3.366^2 / 10 k = 1.13 mW (PGOOD low) | 63 mW | 1.8 % | PASS. PGOOD sink 0.34 mA < 2 mA VOL spec point -> VOL <= 0.4 V [V], margin >= 392 mV to SENSE2 VITN min |
+| R111 | 0 ohm 0402 | GPIO input current only (uA) | 1 A jumper class [E] | ~0 | PASS |
+| C100 | 10 nF 50 V X7R | <= VDD 3.37 V [U: CTS pin voltage not stated, assumed <= VDD] | 50 V | 7 % | PASS |
+| C101 | 330 nF 25 V X7R 0603 | <= 3.37 V | 25 V | 13 % | PASS. DC-bias loss at 3.3 V on 25 V 0603 X7R taken as 5 % inside the 0.727 C min corner (C-18.1) [E; SimSurfing check open] |
+| C102, C103 | 33 nF 50 V X7R | <= 3.37 V | 50 V | 7 % | PASS |
+| C104 | 100 nF 16 V X7R | 3.37 V | 16 V | 21 % | PASS |
+
+Correction of record: C-18.2 quoted R112 at 30 uW; the divider-share figure is 21.6 uW at 3.3 V (22 uW at 3.366 V); 30 uW was a rounded over-estimate. Both are < 0.05 % of rating; no consequence.
+
+Behavioural checks retained from SIM_010 (LTspice 26.1.1, pdn.cir CD_018 sha256 f2179c57..., SUPV=1): burst immunity S9-1b/c PGOOD low 11.02-11.05 ms vs tCTS2 min 24.7 ms (13.7 ms margin), start-up release 50.50 ms (Ktyp), every rail fault detected (24.8 ms via PGOOD, 3V3 0.85 ms), MR 1.02 ms / 101.6 ms. These are SIM_010 results, quoted, not re-derived here.
+

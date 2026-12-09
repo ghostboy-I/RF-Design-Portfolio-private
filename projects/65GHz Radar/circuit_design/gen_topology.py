@@ -89,7 +89,7 @@ S2 = "2 PMIC U2"
 u2 = {"1": "FB_B2_S", "2": "GND", "3": "GND", "4": "GND", "17": "GND", "EP": "GND",
       "5": "PMIC_SCL", "6": "PMIC_SDA", "7": "PMIC_EN", "8": "VDD_3V3", "9": "VIN_5V",
       "10": "SW_B0", "11": "GND", "12": "SW_B1", "13": "VIN_5V", "14": "VDD_1V2",
-      "15": "GND", "16": "NRESET", "18": "VIN_5V", "19": "PMIC_NINT", "20": "PMIC_NRST",
+      "15": "GND", "16": "PMIC_PGOOD", "18": "VIN_5V", "19": "PMIC_NINT", "20": "PMIC_NRST",
       "21": "VB3_1V8", "22": "VIN_5V", "23": "SW_B3", "24": "GND", "25": "SW_B2",
       "26": "VIN_5V" + U}
 add(S2, "U2", "LP87524J-Q1_quad_buck", "TI_LP87524JRNFRQ1",
@@ -193,7 +193,7 @@ ball("A1,A3,A5,A7,A9,A13,A15,B1,B3,B5,B7,B9,B14,C1,C3-C9,C14,E1-E3,F3,G1-G3,H3,J
      "L1-L3,M3,N1-N3,R1", "GND")
 for b, n in (("B4", "RF_TX1"), ("B6", "RF_TX2"), ("B8", "RF_TX3"), ("M2", "RF_RX1"),
              ("K2", "RF_RX2"), ("H2", "RF_RX3"), ("F2", "RF_RX4"), ("B15", "CLKP"),
-             ("C15", "CLKM"), ("A14", "OSC_CLKOUT"), ("R3", "NRESET"), ("N9", "WARM_RESET"),
+             ("C15", "CLKM"), ("A14", "OSC_CLKOUT"), ("R3", "NRESET"), ("H13", "PGOOD_GPIO"), ("N9", "WARM_RESET"),
              ("N6", "NERROR_OUT"), ("N7", "NERROR_IN"), ("N13", "SOP0"), ("G13", "SOP1"),
              ("P9", "SOP2"), ("P11", "QSPI_CS_N"), ("R12", "QSPI_CLK"), ("R13", "QSPI_D0"),
              ("N12", "QSPI_D1"), ("R14", "QSPI_D2"), ("P12", "QSPI_D3"), ("N5", "UART_CLI_TX"),
@@ -267,6 +267,22 @@ two(S8, "R20", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "VDD_3V3", "NRESET")
 two(S8, "C70", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "NRESET", "GND")
 add(S8, "SW1", "tactile_reset", "C&K_PTS810SJM250SMTRLFS", "Button_Switch_SMD:SW_SPST_PTS810",
     {"1": "NRESET" + U, "2": "NRESET" + U, "3": "GND" + U, "4": "GND" + U})
+# CD_019: NRESET supervisor S1 ADOPTED (user decision 2026-12-09, SIM_010; schematic_design 3.10, calc C-18).
+# U2 PGOOD moved off NRESET onto PMIC_PGOOD. S2/S3 parts (R114, R115, U7, C105, C106, TPS3808) are NOT fitted.
+add(S8, "U6", "TPS38A_dual_UV_supervisor_0.8V", "TI_TPS38A010122DSKRQ1",
+    "Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm",
+    {"1": "VDD_3V3", "2": "SUP_SENSE1", "3": "PMIC_PGOOD", "4": "NRESET", "5": "NRESET",
+     "6": "SUP_CTR1", "7": "SUP_CTS1", "8": "SUP_CTS2", "9": "SUP_CTR2", "10": "GND", "EP": "GND"},
+    "S1 (CD_019). Pin-out [V] SNVSBI8E Table 6-1 / RES_009; EP NC per DS, tied to GND here (allowed). Footprint candidate: check DSK land pattern")
+two(S8, "R112", "267k_1%", "Yageo_RC0402FR-07267KL", R0402, "VDD_3V3", "SUP_SENSE1", "3V3 divider top (C-18.2)")
+two(S8, "R113", "100k_1%", "Yageo_RC0402FR-07100KL", R0402, "SUP_SENSE1", "GND", "3V3 divider bottom")
+two(S8, "C100", "10nF_50V_X7R", "Murata_GCM155R71H103KA55D", C0402, "SUP_CTS1", "GND", "CTS1 0.75/1.28/1.88 ms")
+two(S8, "C101", "330nF_25V_X7R", "Murata_GCM188R71E334KA57D", C0603, "SUP_CTS2", "GND", "CTS2 PGOOD deglitch 24.7/42.0/61.4 ms")
+two(S8, "C102", "33nF_50V_X7R", "Murata_GCM155R71H333KA55D", C0402, "SUP_CTR1", "GND", "CTR1 24.6/42.0/57.8 ms")
+two(S8, "C103", "33nF_50V_X7R", "Murata_GCM155R71H333KA55D", C0402, "SUP_CTR2", "GND", "CTR2 24.6/42.0/57.8 ms")
+two(S8, "C104", "100nF_16V_X7R", "Murata_GRM155R71C104KA88D", C0402, "VDD_3V3", "GND", "U6 pin 1 decoupling")
+two(S8, "R110", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "VDD_3V3", "PMIC_PGOOD", "U2 PGOOD pull-up")
+two(S8, "R111", "0R", "Yageo_RC0402JR-070RL", R0402, "PMIC_PGOOD", "PGOOD_GPIO", "PGOOD status to U1 GPIO_0 H13 (isolation link)")
 two(S8, "R21", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "WARM_RESET", "VDD_3V3")
 two(S8, "R22", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "NERROR_OUT", "VDD_3V3")
 two(S8, "R24", "10k_1%", "Yageo_RC0402FR-0710KL", R0402, "NERROR_IN", "VDD_3V3")
@@ -294,7 +310,7 @@ TP = "TestPoint:TestPoint_Keystone_5015_Micro-Minature"
 for r, n in (("TP0", "GND"), ("TP14", "GND"), ("TP15", "GND"), ("TP1", "VBUS_USB"), ("TP2", "VIN_5V"),
              ("TP3", "VDD_3V3"), ("TP4", "VDD_1V2"), ("TP5", "VB2_1V0"), ("TP6", "VDD_1V0_RF"),
              ("TP7", "VB3_1V8"), ("TP8", "VDD_1V8_RF"), ("TP9", "NRESET"), ("TP10", "PMIC_NINT"),
-             ("TP11", "WARM_RESET"), ("TP12", "OSC_CLKOUT"), ("TP13", "VIN_BARREL")):
+             ("TP11", "WARM_RESET"), ("TP12", "OSC_CLKOUT"), ("TP13", "VIN_BARREL"), ("TP16", "PMIC_PGOOD")):
     add(S8, r, "test_point", "Keystone_5015", TP, {"1": n})
 
 # Nets intentionally with one connection (coupon ports are probe/connector launches)
@@ -477,7 +493,7 @@ def draw():
     # PMIC
     box(ax, 11.0, 9.2, 3.6, 7.0, "U2 LP87524J-Q1",
         "LP87524JRNFRQ1\nVIN_B0..3 9,13,22,26[U]\nVANA 18  C10-C18\nEN1 7 <- R10 VIN_5V\n"
-        "NRST 20 <- R11\nPGOOD 16 -> NRESET\nnINT 19 R14 TP10\nSDA 6 / SCL 5\n -> R12/R13, J5\nEN2,EN3,CLKIN=GND\n"
+        "NRST 20 <- R11\nPGOOD 16 -> PMIC_PGOOD\nnINT 19 R14 TP10\nSDA 6 / SCL 5\n -> R12/R13, J5\nEN2,EN3,CLKIN=GND\n"
         "fsw 4 MHz\nseq: B3 0ms, B2 2ms\n     B0/B1 5ms", fc="#fff6e0", fs=8.5)
     bucks = [("Buck3 SW_B3 L4 0.47u", "VB3_1V8 1.800 V", 15.4),
              ("Buck2 SW_B2 L3 0.47u", "VB2_1V0 1.000 V", 13.4),
@@ -540,7 +556,7 @@ def draw():
     wire(ax, [(17.0, 4.9), (23.0, 4.9), (23.0, 8.0), (23.4, 8.0)], "UART (N5, N4, F14[U])", S, ldx=0.2, fs=8)
     box(ax, 18.4, 0.4, 3.0, 2.4, "Y1 40 MHz", "CS14527-40M\nC71, C72 12 pF\npins 1 CLKP 3 CLKM", fc="#eef", fs=8)
     wire(ax, [(21.4, 1.6), (24.0, 1.6), (24.0, 5.2)], "CLKP / CLKM", S, ldx=0.2, fs=8)
-    box(ax, 13.6, 0.4, 4.2, 2.6, "Reset", "R20 10k + C70 100n\nSW1 tactile, TP9\nPGOOD (U2.16) OD\n-> NRESET -> U1 R3",
+    box(ax, 13.6, 0.4, 4.2, 2.6, "Reset", "U6 TPS38A (S1): 3V3 + PMIC_PGOOD\nR20 10k + C70 100n, SW1, TP9\nR110 10k, TP16, R111->H13\n-> NRESET -> U1 R3",
         fc="#eef", fs=8)
     wire(ax, [(17.8, 1.0), (25.0, 1.0), (25.0, 5.2)], "NRESET", S, ldx=0.3, fs=8)
     wire(ax, [(12.8, 9.2), (12.8, 2.2), (13.6, 2.2)], "PGOOD", S, lpos=1, ldx=0.1, fs=8)

@@ -1,11 +1,12 @@
 # Schematic Design (netlist level) - 65GHz Radar
 
-Project: `projects/65GHz Radar/` | Revision: **0.5-draft** | Task: **CD_017** (proposal section 3.10 only; adopted content = CD_016) (previous: CD_016, CD_015, CD_014, CD_013, CD_011, CD_009, CD_008, CD_007, CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-06
+Project: `projects/65GHz Radar/` | Revision: **0.5-draft** | Task: **CD_019** (NRESET supervisor S1 adopted, section 3.10) (previous: CD_018, CD_017, CD_016, CD_015, CD_014, CD_013, CD_011, CD_009, CD_008, CD_007, CD_006, CD_005, CD_004, CD_003; rev 0.3: CD_002) | Agent: circuit-designer | Date: 2026-12-09
 
 ## Change log
 
 | Rev | Task | Change | Reason (finding) |
 |---|---|---|---|
+| 0.5-draft | CD_019 | **Schematic change: NRESET supervisor variant S1 ADOPTED** (user decision 2026-12-09, design_decisions.md). U2 PGOOD (pin 16) moved off NRESET onto new net **PMIC_PGOOD**; NEW U6 TPS38A010122DSKRQ1 (SENSE1 = SUP_SENSE1 via R112 267 k / R113 100 k on VDD_3V3; SENSE2 = PMIC_PGOOD; RESET1/RESET2 on NRESET), C100 10 nF CTS1, C101 330 nF CTS2, C102/C103 33 nF CTR1/CTR2, C104 100 nF VDD, R110 10 k PGOOD pull-up, R111 0R to new net PGOOD_GPIO (U1 GPIO_0 ball H13), TP16. New nets PMIC_PGOOD, PGOOD_GPIO, SUP_SENSE1, SUP_CTS1, SUP_CTS2, SUP_CTR1, SUP_CTR2. S2 and S3 **superseded** (not fitted; R114, R115, U7, C105, C106 not used). Values identical to the CD_017/CD_018 S1 proposal that SIM_010 simulated (SUPV=1). Sections 2, 3.1, 4, 3.10 updated. Not simulation verified by this task; SIM_010 S1 results apply (simulation_handoff.md CD_019) | User decision S1, SIM_010 |
 | 0.5-draft | CD_017 | **No adopted schematic change (proposal only).** PG-1 option (b), user decision: NRESET supervisor. Three variants designed for SIM_009 (section 3.10): S1 TPS38A010122DSKRQ1 (3V3 divider + PMIC PGOOD on SENSE2, CTS2 330 nF), S2 TPS38A010122DSKRQ1 (3V3 + 1V8 dividers), S3 TPS3808G33QDBVRQ1 (CT 6.8 nF C0G, optional G18 -> MR). Common net change on adoption: U2 PGOOD off NRESET onto new net PMIC_PGOOD (R110 10 k, R111 0R to U1 GPIO_0 ball H13, TP16). system_topology.net / gen_topology.py / component_selection.csv / kicad unchanged until a variant is chosen. pdn.cir: SUPV variant model + rail-fault hooks. RES_009 3V3 divider 274 k changed to 267 k (release margin). S3 G33 fails the -5 % release check (C-18.4) | SIM_008 F-1, RES_009, user decision PG-1 (b) |
 | 0.5-draft | CD_016 | **No schematic change.** PG-1 (SIM_007 F-1) options evaluated (C-17): OTP cannot mask Buck2 from PGOOD (PG2_SEL 0x1 OTP, mask only by I2C); recommended: accept pending TI loop data / first-board test, with NRESET supervisor decoupling (C-17 b) prepared as fallback, **user decision required**. pdn.cir: PGOOD falling deglitch TDG 7 us added (SIM_007 F-2), model only | SIM_007 F-1/F-2 |
 | 0.5-draft | CD_015 | **R101 47 k -> 39 k** (user-approved): U5 VBUS pin 8 max 3.27 V at VBUS 5.25 V with VDD = 0 (limit VDD+3.6 V = 3.6 V; was 3.50 V), 3.39 V at a 5.5 V non-compliant host; min 2.70 V at 4.40 V > 2.5 V detect. Orchestrator edit | CD14-Q1 |
@@ -71,7 +72,7 @@ J2 5 V >= 2 A barrel --D1 Schottky--> VIN_OR --F1 PTC--> VIN_5V --(D3 TVS)
                                                           |      Buck2 1.0 V (t=2 ms; OTP 1.000 V, no firmware write) -> VB2_1V0 -> L5 -> VDD_1V0_RF (VIN_13RF1/2, VOUT_PA)
                                                           |      Buck0 3.3 V (t=5 ms)   -> VDD_3V3 (VIOIN, flash, CP2105 VDD/REGIN/VIO, pull-ups)
                                                           |      Buck1 1.2 V (t=5 ms)   -> VDD_1V2 (VDDIN, VIN_SRAM, VNWA)
-                                                          |      PGOOD (open-drain, 11 ms debounce) -> NRESET
+                                                          |      PGOOD (open-drain, 11 ms debounce) -> PMIC_PGOOD -> U6 TPS38A SENSE2 (+ VDD_3V3 on SENSE1) -> NRESET (CD_019, S1)
 J1 D+/D- -> D4 ESD -> U5 CP2105 -> UART_CLI (MSS_UARTA) / UART_DATA (MSS_UARTB TX) -> U1
 U1 IWR6843ABGABL <-> U3 MX25R1635F (QSPI), Y1 40 MHz, J3 SOP jumpers, SW1 reset, J4 debug/JTAG, J5 PMIC I2C (bench only; U1 not connected to the PMIC, CD_004)
 U1 TX1..3 / RX1..4 -> 50 ohm GCPW (L1, RO4835IND 4 mil) -> ANT_TX1..3 (4-patch), ANT_RX1..4 (6-patch)
@@ -101,7 +102,10 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | VBGAP | bandgap out | U1 B10 | C67 only [U value]; no load |
 | PMIC_EN | 5 V | R10 | U2 EN1 (pin 7) |
 | PMIC_NRST | 5 V | R11 | U2 NRST (pin 20) |
-| NRESET | 3.3 V logic, active low | R20 pull-up | U1 NRESET (R3), U2 PGOOD (pin 16, open-drain), SW1, C70, J4.5, TP9 |
+| NRESET | 3.3 V logic, active low | R20 pull-up | U1 NRESET (R3), **U6 RESET1/RESET2 (pins 4/5, open-drain)**, SW1, C70, J4.5, TP9. CD_019: U2 PGOOD removed |
+| PMIC_PGOOD (CD_019) | open-drain, 3.3 V | U2 PGOOD (pin 16) | R110 10 k pull-up to VDD_3V3, U6 SENSE2 (pin 3), R111 0R -> PGOOD_GPIO, TP16 |
+| PGOOD_GPIO (CD_019) | 3.3 V logic | R111 | U1 GPIO_0 ball H13 (input, firmware disables internal pull-down) |
+| SUP_SENSE1 / SUP_CTS1 / SUP_CTS2 / SUP_CTR1 / SUP_CTR2 (CD_019) | analog, <= 3.3 V | U6 pins 2 / 7 / 8 / 6 / 9 | R112-R113 divider; C100; C101; C102; C103 (each to GND) |
 | PMIC_NINT | open-drain | U2 nINT (pin 19) | R14 pull-up, TP10 |
 | PMIC_SDA, PMIC_SCL | 3.3 V I2C | U2 pins 6/5 | R12/R13 pull-ups, J5 only (bench). Not connected to U1 (R45/R46 deleted, CD_004) |
 | FB_B2_S | sense | R47 / R48 common node | U2 FB_B2 (pin 1); R47 (fitted) to C22 Kelvin; R48 (DNP) to VDD_1V0_RF at the U1 VIN_13RF1 group |
@@ -164,7 +168,7 @@ Separate 60 GHz test coupons CPN1..CPN3 (not connected to U1)
 | 13 | VIN_B1 | VIN_5V; C11 10 uF + C15 100 nF |
 | 14 | FB_B1 | VDD_1V2, Kelvin at C21 |
 | 15 | EN2 | GND |
-| 16 | PGOOD | NRESET (open-drain, active-high when valid: PGOOD_OD = 1, PGOOD_POL = 0 [V defaults]) |
+| 16 | PGOOD | **PMIC_PGOOD** (CD_019; was NRESET) (open-drain, active-high when valid: PGOOD_OD = 1, PGOOD_POL = 0 [V defaults]) |
 | 18 | VANA | VIN_5V (same node as VIN_Bx, as required [V]); C16 1 uF |
 | 19 | nINT | PMIC_NINT, R14 10 k to VDD_3V3 |
 | 20 | NRST | PMIC_NRST, R11 10 k to VIN_5V ("set high or shorted to VANA" [V]) |
@@ -412,12 +416,12 @@ Boot modes [V SWRS219F Table 8-1]: Functional (SOP2,1,0 = 0,0,1): jumper SOP0 on
 
 1. VIN_5V rises; VANA > UVLO; NRST high via R11 -> POR, OTP read (I2C ready after 1.2 ms [V]).
 2. EN1 high via R10 -> Buck3 1.8 V starts at 0 ms, Buck2 1.0 V at 2 ms, Buck0 3.3 V and Buck1 1.2 V at 5 ms [V default delays]. Soft start 200 us to 0.35 V, then 3.8 mV/us slew (3.23-4.4 mV/us) [V]: 3.3 V reaches regulation about 0.2 + 0.77 = 1.0 ms after its start, i.e. near 6 ms.
-3. PGOOD (open-drain, all four bucks monitored, window -40 mV/+50 mV typ) goes valid only after the 11 ms debounce (10-13 ms) [V], so no earlier than about 11 ms after the last regulator entered its window: NRESET release about 16-19 ms after EN1 [E]. This meets "all external rails stable before reset is de-asserted" [V SWRS219F 7.12.1]. SWRS219F gives no required rail order.
-4. NRESET rises with R20 x C70: threshold 1.57 V reached 0.65 ms after PGOOD release (C-10).
+3. PGOOD (open-drain, all four bucks monitored, window -40 mV/+50 mV typ) goes valid only after the 11 ms debounce (10-13 ms) [V], so no earlier than about 11 ms after the last regulator entered its window: PGOOD valid about 16-19 ms after EN1 [E]. **CD_019 (S1):** NRESET is released by U6 when both SENSE1 (3V3 > release 2.89-3.10 V) and SENSE2 (PMIC_PGOOD high) are good, after tCTR 24.6-57.8 ms: about 41-77 ms after EN1 (C-18.6; SIM_010 S9-2 Ktyp 50.50 ms). This meets "all external rails stable before reset is de-asserted" [V SWRS219F 7.12.1]. SWRS219F gives no required rail order.
+4. NRESET rises with R20 x C70: threshold 1.57 V reached 0.65 ms after U6 releases RESET1/RESET2 (C-10).
 5. Boot: QSPI read starts 8 ms after NRESET release with the crystal [V Fig 7-3].
 6. SOP: static jumpers, so setup and hold are met by construction.
 6a. **CD_008:** under the KS 1 slow-loop bound VDD_1V0_RF peaks at 1.050-1.054 V at the end of Buck2's ramp (about 2.5 ms after EN1), about 15 ms before NRESET release; U1 is in reset and VDDIN/VIOIN are not yet up. SWRS219F 7.1 abs max (1-V LDO bypass) 1.4 V; 7.4 recommended 0.95-1.05 V applies in operation; 7.12.1 requires stable rails before reset de-assertion. Criterion: <= 1.12 V (80 % of abs max) before NRESET, 0.95-1.05 V after (C-4.13.4). The LP87524J slew (3.8 mV/us) and soft start are fixed (SNVSAW2B 6.5, 7.3.4.2); no setting exists to change them.
-7. Power-down: if any monitored rail leaves its window, PGOOD pulls NRESET low (deglitch 4-10 us [V]).
+7. Power-down / faults (CD_019, S1): PGOOD (deglitch 4-10 us [V]) pulls PMIC_PGOOD low; U6 asserts NRESET only if PMIC_PGOOD stays low longer than tCTS2 24.7-61.4 ms (burst-onset PGOOD dips of <= 13.06 ms are ignored, PG-1 closed). VDD_3V3 below 2.84-3.04 V for > 0.75-1.88 ms (tCTS1) asserts directly; VDD_3V3 < 2.7 V (U6 UVLO) asserts at once. Firmware constraint: frame period >= 19.2 ms with at most one burst onset per 19.2 ms (C-18.5). Former text (CD_016): PGOOD pulled NRESET low directly.
 7a. **Deleted in CD_004 (FW-2 rejected by the user). Both rails stay at their OTP defaults 1.000 / 1.800 V; no firmware action sets any rail.** Former text, for traceability: **Rev 0.4 (FW-2):** after boot and before the RF front end is powered (before the first mmWave power-on API call), U1 firmware writes Buck2 VSET = 1.010 V and Buck3 VSET = 1.820 V over I2C (2 codes above the 1.000 V / 1.800 V OTP defaults; 5 mV steps for Buck2 [V SNVSAW2B, via CD_002]; Buck3 step size at 1.8 V [U]: confirm 1.820 V is a valid code, otherwise use the nearest code >= 1.815 V). The output slews at 3.8 mV/us, so the step takes about 3 us. PGOOD's Buck2 window follows the VSET register [U: confirm in SNVSAW2B]. Until the write, the rail runs at 1.000 V with U1's RF section off, which is within its window. If the write fails, the 1.0 V low corners miss 0.95 V by up to 2 mV and the VCO/CLK low corners miss 1.71 V by up to 9 mV in the designer sweep (C-4.5, C-4.9): degraded mode, firmware must treat a failed write as a fault. Register values are volatile (reload from OTP at every power-up) [U: confirm].
 8. VPP: left unconnected (never powered).
 
@@ -459,10 +463,12 @@ No design value changed in CD_006. Generated by `circuit_design/gen_topology.py`
 - CD_008: the former netlist-only assumptions for R36, J4 and J3 are now design decisions DD-R36 (3.7), DD-J4 (3.8) and DD-J3 (3.9). Remaining netlist assumptions: U3 uses the standard 8-pin SPI-NOR pinout [U]; U5 pins are named by function [U].
 - CD_008: duplicate refdes removed: second C68/C69 set -> **C77/C78**; TP0a/b/c -> **TP0, TP14, TP15** (CSV, this file, gen_topology.py, pdn.cir XC68/XC77). No aliases remain in the net-check.
 
-## 3.10 CD_017 PROPOSED NRESET supervisor variants (PG-1 option b) - NOT ADOPTED, pending SIM_009
-Status: proposal for simulation and comparison. The adopted schematic (sections 1-9, CSV, system_topology.net) still has U2 PGOOD on NRESET. Calculations: component_calculations.md **C-18**. Model: pdn.cir `SUPV`. Not simulation verified.
+## 3.10 NRESET supervisor (PG-1 option b): **S1 ADOPTED (CD_019, 2026-12-09)**; S2/S3 SUPERSEDED
+**CD_019 status:** variant **S1** (3.10.1 + 3.10.2) is the implemented schematic and is in component_selection.csv and system_topology.net. User decision 2026-12-09 (design_decisions.md), evidence SIM_010 (ltspice/simulation_results_sim010.md). Values unchanged from the CD_017 proposal. S2 (3.10.3) and S3 (3.10.4) are **superseded, not fitted, kept for traceability only**. Firmware: PGOOD_GPIO (H13) is input, internal pull-down disabled; frame period >= 19.2 ms, one burst onset per 19.2 ms max (C-18.5).
 
-### 3.10.1 Common net change (all variants, applied only when a variant is adopted)
+CD_017 status text (historical): proposal for simulation and comparison. The adopted schematic (sections 1-9, CSV, system_topology.net) still has U2 PGOOD on NRESET. Calculations: component_calculations.md **C-18**. Model: pdn.cir `SUPV`. Not simulation verified.
+
+### 3.10.1 Common net change (APPLIED in CD_019)
 | Net | Before (CD_016) | After |
 |---|---|---|
 | NRESET | R20 10 k pull-up, U1 NRESET (R3), **U2 PGOOD pin 16**, SW1, C70, J4.5, TP9 | R20, U1 R3, SW1, C70, J4.5, TP9 **+ supervisor RESET output(s)**; U2 PGOOD removed |
@@ -470,10 +476,10 @@ Status: proposal for simulation and comparison. The adopted schematic (sections 
 | **PGOOD_GPIO** (new) | - | R111, U1 **GPIO_0 ball H13** (pin-mux mode 0 = GPIO_13, input, firmware disables the internal pull-down; reset state: output disabled + pull-down [V SWRS219F Table 6-1]). Ball is free (section 3.4: "other GPIO NC"); VIH 2.25 V / VIL 0.62 V; pulled up from VDD_3V3 = VIOIN rail, so the non-fail-safe ball never sees voltage above VIOIN. R111 lets the GPIO be isolated if its pull-down disturbs SENSE2 |
 SW1 stays on NRESET (no programmed delay after a button press; release follows R20 x C70 = 0.65 ms). J4.5 (debugger reset) unchanged. Supervisor outputs and SW1 are open-drain/wired-AND. NERROR_IN is not used for PGOOD (optional firmware path only, RES_009 section 2).
 
-### 3.10.2 Variant S1 - TPS38A010122DSKRQ1, SENSE1 = 3V3, SENSE2 = PMIC_PGOOD
+### 3.10.2 Variant S1 - TPS38A010122DSKRQ1, SENSE1 = 3V3, SENSE2 = PMIC_PGOOD - **ADOPTED (CD_019)**
 | Ref | Value / MPN | Pins / nets |
 |---|---|---|
-| U6 | TI **TPS38A010122DSKRQ1** (WSON-10 2.5 x 2.5, AEC-Q100 G1) | 1 VDD = VDD_3V3; 2 SENSE1 = SUP_SENSE1; 3 SENSE2 = **PMIC_PGOOD**; 4 RESET1 = NRESET; 5 RESET2 = NRESET; 6 CTR1/MR = SUP_CTR1; 7 CTS1 = SUP_CTS1; 8 CTS2 = SUP_CTS2; 9 CTR2/MR = SUP_CTR2; 10 GND; pad NC (may be grounded) [V pin-out RES_009 / SNVSBI8E Table 6-1] |
+| U6 | TI **TPS38A010122DSKRQ1** (WSON-10 2.5 x 2.5, AEC-Q100 G1) | 1 VDD = VDD_3V3; 2 SENSE1 = SUP_SENSE1; 3 SENSE2 = **PMIC_PGOOD**; 4 RESET1 = NRESET; 5 RESET2 = NRESET; 6 CTR1/MR = SUP_CTR1; 7 CTS1 = SUP_CTS1; 8 CTS2 = SUP_CTS2; 9 CTR2/MR = SUP_CTR2; 10 GND; pad NC (may be grounded) [V pin-out RES_009 / SNVSBI8E Table 6-1]. **CD_019: exposed pad tied to GND** (allowed; thermal/mechanical) |
 | R112 | 267 k 1 % 0402 (Yageo RC0402FR-07267KL [U verify]) | VDD_3V3 - SUP_SENSE1 |
 | R113 | 100 k 1 % 0402 (RC0402FR-07100KL [U verify]) | SUP_SENSE1 - GND |
 | C100 | CTS1 10 nF X7R 50 V 0402 (Murata GCM155R71H103KA55D [U verify]) | SUP_CTS1 - GND |
@@ -482,10 +488,10 @@ SW1 stays on NRESET (no programmed delay after a button press; release follows R
 | C104 | 100 nF X7R 0402 (as C70 part) | VDD_3V3 - GND at U6 pin 1 |
 | R110, R111, TP16 | common (3.10.1) | |
 
-### 3.10.3 Variant S2 - TPS38A010122DSKRQ1, SENSE1 = 3V3, SENSE2 = VDD_1V8_RF
+### 3.10.3 Variant S2 - SUPERSEDED (CD_019, not fitted) - TPS38A010122DSKRQ1, SENSE1 = 3V3, SENSE2 = VDD_1V8_RF
 As S1 except: SENSE2 (pin 3) = **SUP_SENSE2**; **R114** 100 k 1 % 0402 VDD_1V8_RF - SUP_SENSE2 (Kelvin at U1 VIN_18BB side of L6, C50); **R115** 100 k 1 % 0402 SUP_SENSE2 - GND; **C101 = 10 nF** X7R (same part as C100). PMIC_PGOOD goes to R110/R111/TP16 and U1 GPIO only (status; no hardware reset for 1.0/1.2 V faults).
 
-### 3.10.4 Variant S3 - TPS3808G33QDBVRQ1 (+ optional TPS3808G18QDBVRQ1)
+### 3.10.4 Variant S3 - SUPERSEDED (CD_019, not fitted) - TPS3808G33QDBVRQ1 (+ optional TPS3808G18QDBVRQ1)
 | Ref | Value / MPN | Pins / nets |
 |---|---|---|
 | U6 | TI **TPS3808G33QDBVRQ1** (SOT-23-6) | 1 RESET = NRESET; 2 GND; 3 MR = SUP_MR (internal 90 k pull-up; NC if U7 not fitted); 4 CT = SUP_CT; 5 SENSE = VDD_3V3; 6 VDD = VDD_3V3 [V SBVS085J section 6] |
@@ -499,4 +505,6 @@ As S1 except: SENSE2 (pin 3) = **SUP_SENSE2**; **R114** 100 k 1 % 0402 VDD_1V8_R
 **S3 open point:** G33 worst-case release 3.194 V exceeds the 3.135 V rail floor (C-18.4); the same-footprint **TPS3808G30QDBVRQ1** passes. Not substituted: needs user/orchestrator approval.
 
 ### 3.10.5 Refdes reserved by CD_017
+**CD_019:** used: U6, R110-R113, C100-C104, TP16. Not used (S2/S3 only; refdes stay retired, do not reuse): R114, R115, U7, C105, C106. pdn.cir keeps R114/R115/XU6B2/XU6C/XU7 as inert model residuals only (SUPV=1).
+
 U6, U7, R110-R115, C100-C106, TP16 (all unused in the CSV and system_topology.net as of CD_016). Only the parts of the chosen variant are added at adoption; R114/R115, U7, C105, C106 exist only in S2/S3.

@@ -1,6 +1,6 @@
 # Simulation Handoff - 65GHz Radar
 
-Revision **0.5-draft** | Task **CD_018** (updates CD_017, CD_014, CD_009, CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
+Revision **0.5-draft** | Task **CD_019** (updates CD_018, CD_017, CD_014, CD_009, CD_008/CD_007/CD_005/CD_004/CD_003; supersedes the CD_002 rev 0.3 handoff) | circuit-designer -> simulation-engineer | 2026-12-06
 Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x refs), `component_selection.csv`, `pdn.cir` (all rev 0.4).
 **Nothing here is simulation verified.** The designer ran LTspice 26.1.1 sanity sweeps of the 1.0 V and 1.8 V sub-networks with the SIM_001-calibrated buck (component_calculations.md C-4.9). Those runs are design-space exploration, not results of record. All SIM_001 (rev 0.3) PDN results are void for rev 0.4 and must be re-run.
 
@@ -8,6 +8,7 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 | Rev | Change in this handoff |
 |---|---|
+| 0.5-draft (CD_019) | **S1 adopted; no new G4 run required for the supervisor** (section 'CD_019: S1 adopted' below). pdn.cir: SUPV default 0 -> 1 only (comment lines otherwise); sha256 `bccc9751210edd23963514c3ebfb359592c98d69787bb958c92413d911a59115` |
 | 0.5-draft (CD_018) | **SIM_009 re-run request** (section 'CD_018 re-run: SIM_009' below): F-1 TPS3808 model fixed (soft clamp in BN, XU6C/XU7 inert unless selected), SINIT=0 operating point fixed (no IC=0 on state caps), F-2 dispositioned: Buck0 PGOOD window now referenced to the Buck0 DC level (`DC0`, `PGUV0`); S9-4 (a)/(b) redefined. Every SIM_009 result must be repeated on the CD_018 netlist |
 | 0.5-draft (CD_017) | New **SIM_009** request: NRESET supervisor variants (pdn.cir `SUPV` 0-3, corners `SDLY`/`STH`, rail-fault hooks `FK<n>`/`FKR<n>`/`FT`/`FTR`/`FRMP`, new nets PMIC_PGOOD, SUP_SENSE1/2, SUP_MR). SIM_007/SIM_008 test lists are not in this file; SIM_008 results are the baseline for S9-0 |
 | 0.5-draft (CD_014) | New **SIM_006** request: LC-1/LC-2 sense and copper variants in pdn.cir (RS1/RS2/RPCB10V/RPCB12V switches, new nodes VB1_1V2, FB_B1_S, FB_B2_S, RPCB12). CP-2 (U5 self-powered) has no PDN-model impact beyond ~20 mA [U] on VDD_3V3 |
@@ -21,7 +22,21 @@ Inputs: `circuit_design/schematic_design.md`, `component_calculations.md` (C-x r
 
 ---
 
-## CD_018 re-run: SIM_009 on pdn.cir CD_018 (current; supersedes the CD_017 SIM_009 list below where they differ)
+## CD_019: S1 adopted (current). G4 status for the NRESET supervisor
+
+**Decision:** NRESET supervisor S1 (U6 TPS38A010122DSKRQ1: SENSE1 = VDD_3V3 via R112 267 k / R113 100 k; SENSE2 = PMIC_PGOOD; CTS1 10 nF, CTS2 330 nF, CTR1/CTR2 33 nF; R110 10 k; R20/C70 on NRESET). User decision 2026-12-09; S2/S3 superseded.
+
+**pdn.cir CD_019** sha256 `bccc9751210edd23963514c3ebfb359592c98d69787bb958c92413d911a59115` (CD_018 / SIM_010: `f2179c572a4134542b99cbe63cab7e19b736671ba5d35ea0b3a1f18aeea15e49`).
+- Diff vs CD_018 with comment lines stripped (`diff <(grep -v '^\*' old) <(grep -v '^\*' new)`): exactly one line, `.param SUPV=0 ...` -> `.param SUPV=1 ...` (SDLY, STH, S3G18, VT3N, SINIT unchanged). Every element, subcircuit, value and the S1 instances XU6A/XU6B1, Bpgo, R110, CPG, R20, C70, R112/R113 are byte-identical.
+- XU6B2 (S2) and XU6C/XU7 (S3) are kept, marked SUPERSEDED, and are inert at SUPV=1 exactly as they were in every SIM_010 S1 run (output selector 0; B-source sense inputs draw no current). They were not deleted so that the file stays element-identical to SIM_010 and `sim010/scripts/mktemplate12.py` anchors still match.
+- R114/R115 (S2 1V8 divider, 9 uA on VDD_1V8_RF) remain in pdn.cir as a model residual; they are **not on the S1 board**. Effect: 9 uA of a >= 300 mA static 1V8 load (0.003 %), conservative direction. Not considered an electrical difference for G4.
+
+**Verdict: the S1 circuit in pdn.cir CD_019 is electrically identical to what SIM_010 simulated with SUPV=1** (SIM_010 set SUPV=1 explicitly through gen12.py/gen_s95.py; the default value is not used by those benches). The hardware S1 schematic (schematic_design 3.10.1/3.10.2, system_topology.net) uses the same values, nets and refdes as the S1 model.
+- **SIM_010 S1 results stand for G4** (burst immunity S9-1a..e, start-up S9-2, rail faults S9-3, brown-out S9-4, harness S9-5, MR S9-6; LTspice 26.1.1). **No re-run is required** for the supervisor.
+- Residual items carried, not new: the two capped runs (`S94_a_S3_Kimm`, `S94_b_S2_Ktyp`) are S3/S2 only and are now moot (variants superseded). `S93_1V2_S1_Kimm` (in progress at the partial stop) is covered by the completion batch (449/451; only the two S2/S3 runs above lack a result), so every S1 run has a result.
+- Optional (not required): one confirmation run of the CD_019 file at its new default (SUPV=1, SCEN 3 bench, KS 1, Kimm) to record the new sha256 against a log; expected NR_MIN 3.2997 V, as SIM_010 S9-1a.
+
+## CD_018 re-run: SIM_009 on pdn.cir CD_018 (superseded as a request by CD_019 S1 adoption; results in SIM_010; supersedes the CD_017 SIM_009 list below where they differ)
 
 Base netlist: `circuit_design/pdn.cir` **CD_018**, sha256 `f2179c572a4134542b99cbe63cab7e19b736671ba5d35ea0b3a1f18aeea15e49` (CD_017 was 4a10aaa9...). Everything else (copper Vb, corners, nets, measurements, pass limits) is as in the CD_017 list below unless changed here. **No SIM_009 (CD_017) result may be reused** (new revision); run S9-0 again as the regression.
 

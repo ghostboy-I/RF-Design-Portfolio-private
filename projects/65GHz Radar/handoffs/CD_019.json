@@ -1,0 +1,32 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "circuit-designer",
+  "task_id": "CD_019",
+  "revision": "0.5-draft",
+  "status": "completed",
+  "artifacts": [
+    "circuit_design/schematic_design.md",
+    "circuit_design/component_selection.csv",
+    "circuit_design/component_calculations.md",
+    "circuit_design/pdn.cir",
+    "circuit_design/gen_topology.py",
+    "circuit_design/system_topology.net",
+    "circuit_design/system_topology.svg",
+    "circuit_design/system_topology_p1.svg",
+    "circuit_design/system_topology_p2.svg",
+    "circuit_design/simulation_handoff.md",
+    "revision_history.md"
+  ],
+  "findings": [
+    {"severity": "info", "description": "S1 adopted. pdn.cir CD_019 sha256 bccc9751210edd23963514c3ebfb359592c98d69787bb958c92413d911a59115; only non-comment change vs SIM_010 file (f2179c57...) is .param SUPV=0 -> 1. S1 electrically identical to SIM_010 SUPV=1; SIM_010 S1 results stand, no G4 re-run required."},
+    {"severity": "info", "description": "pdn.cir keeps inert S2/S3 instances (XU6B2, XU6C, XU7) and R114/R115 (9 uA on VDD_1V8_RF, not fitted on board) as model residuals so the file stays element-identical to SIM_010 and mktemplate12.py anchors match."},
+    {"severity": "major", "description": "G5 invalidated: kicad/pcb/radar65.kicad_pcb lacks U6, R110-R113, C100-C104, TP16; U2 pad 16 must move NRESET -> PMIC_PGOOD; U1 H13 must move unconnected -> PGOOD_GPIO; 7 new nets. PCB update required."},
+    {"severity": "minor", "description": "Pre-existing, not CD_019: SW1 pad 2 is GND on the PCB but NRESET (UNVERIFIED pin mapping) in system_topology.net; PCB-only ref MB. PCB engineer to check against PTS810 datasheet."},
+    {"severity": "minor", "description": "Open [U]: S1 passive MPNs (RC0402FR-07267KL, RC0402FR-07100KL, GCM155R71H103KA55D, GCM188R71E334KA57D, GCM155R71H333KA55D) not verified orderable; U6 WSON-10 footprint candidate; C101 DC-bias check. Firmware: H13 pull-down disable, frame period >= 19.2 ms."},
+    {"severity": "info", "description": "C-18.2 R112 dissipation corrected 30 -> 22 uW worst (no consequence)."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "pcb-engineer",
+  "human_approval_required": false
+}

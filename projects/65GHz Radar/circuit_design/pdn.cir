@@ -1,7 +1,14 @@
-* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.5-draft, task CD_018 (was CD_017, CD_016, CD_014, CD_008, CD_007, CD_005, CD_004, CD_003), circuit-designer
+* pdn.cir - 65GHz Radar PDN (IWR6843 + LP87524J-Q1), rev 0.5-draft, task CD_019 (was CD_018, CD_017, CD_016, CD_014, CD_008, CD_007, CD_005, CD_004, CD_003), circuit-designer
 * LTspice-compatible netlist (also parses in ngspice). NOT a verification result. NOT simulation verified.
 *
 * ===================== CHANGE LOG =====================
+* rev 0.5-draft (CD_019, 2026-12-09) - user decision: NRESET supervisor S1 ADOPTED (design_decisions.md 2026-12-09, SIM_010).
+*  Only element-level change: .param SUPV default 0 -> 1 (S1). No element line, subcircuit or value changed.
+*  S2 (XU6B2, R114/R115) and S3 (XU6C, XU7) instances are SUPERSEDED but kept, inert at SUPV=1 (output selector = 0; their
+*  sense inputs are B-source voltage probes drawing no current, SUP_MR has no DC path). Kept so the netlist is element-identical
+*  to the file SIM_010 ran (sha256 f2179c57...) and the SIM_010 template anchors (mktemplate12.py "XU6C VDD_3V3") still match.
+*  R114/R115 (9 uA on VDD_1V8_RF) are NOT on the S1 board; kept as a model residual (conservative, 0.003 % of the 1V8 load).
+*  SUPV=0 (CD_016 baseline) and 2/3 remain selectable for regression only; they are not hardware options any more.
 * rev 0.5-draft (CD_018, 2026-12-07) - SIM_009 F-1 / F-2, model only (no schematic change; not simulation verified)
 *  F-1: TPS3808 BN hard clamp u(1.5-V(N)) -> soft clamp min(1,max(0,(1.5-V(N))*20)) (TW timing unchanged below N=1.45);
 *      TPS3808 BF gated by the output selector (XU6C active only SUPV=3, XU7 only SUPV=3 and S3G18=1; otherwise inert).
@@ -117,7 +124,8 @@
 * ---- CD_014 sense / copper variant (VARIANT line; see change log table) ----
 .param RS1=0 RS2=0 RPCB10V=0.5m RPCB12V=1u RSNS=50m
 * ---- CD_017 supervisor variant (SUPV 0..3) and corners (SDLY, STH 0/1/2); fault-injection hooks (defaults: none) ----
-.param SUPV=0 SDLY=1 STH=1 S3G18=0 VT3N=3.07 SINIT=1
+.param SUPV=1 SDLY=1 STH=1 S3G18=0 VT3N=3.07 SINIT=1
+* CD_019: SUPV=1 (S1) is the adopted hardware. SUPV 0/2/3 = superseded variants, regression use only.
 * CD_018 (SIM_009 F-2): Buck0 DC level factor DC0 (VVOUT_DC +/-2 % PWM: 0.98/1/1.02) and Buck0 PGOOD UV offset PGUV0 below VVOUT_DC
 *  (-53/-40/-29 mV [V SNVSAW2B 6.5]). The PGOOD window is referenced to the part's own DC level, not to 3.300 V. Defaults = CD_017.
 .param DC0=1 PGUV0=0.04
@@ -290,6 +298,7 @@ CPG PMIC_PGOOD 0 30p
 * Divider resistors are always present (about 9 uA load each, negligible); only the selected variant drives NRESET.
 R112 VDD_3V3 SUP_SENSE1 267k
 R113 SUP_SENSE1 0 100k
+* R114/R115: S2 only, NOT fitted on the S1 board (CD_019); kept as model residual so S1 equals SIM_010.
 R114 VDD_1V8_RF SUP_SENSE2 100k
 R115 SUP_SENSE2 0 100k
 .func pick3(s,a,b,c) {a*(1-s)*(2-s)/2+b*s*(2-s)+c*s*(s-1)/2}
@@ -353,11 +362,11 @@ XU6A SUP_SENSE1 VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.034*(STH-1))} VH={0
 * CH2, S1: SENSE2 = PMIC_PGOOD directly (VIT 0.792/0.800/0.808), CTS2 330 nF (24.7/42.0/61.4 ms), CTR2 33 nF.
 XU6B1 PMIC_PGOOD VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.01*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
 + TCTS={pick3(SDLY,24.7m,42.0m,61.4m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=1 EHI=1 INIT={SINIT}
-* CH2, S2: SENSE2 = SUP_SENSE2 (100 k / 100 k on VDD_1V8_RF), CTS2 10 nF, CTR2 33 nF. Rail trip 1.558/1.600/1.642 V (x(1 -/+ 2.63 %)).
+* SUPERSEDED (CD_019, S2 dropped; inert at SUPV=1). CH2, S2: SENSE2 = SUP_SENSE2 (100 k / 100 k on VDD_1V8_RF), CTS2 10 nF, CTR2 33 nF. Rail trip 1.558/1.600/1.642 V (x(1 -/+ 2.63 %)).
 XU6B2 SUP_SENSE2 VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.0263*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
 + TCTS={pick3(SDLY,0.75m,1.28m,1.88m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=2 EHI=2 INIT={SINIT}
 
-* --- S3: U6 TPS3808G33QDBVRQ1 (SENSE = VDD = VDD_3V3, CT 6.8 nF C0G: 21.8/39.4/68.2 ms), MR = SUP_MR ---
+* --- SUPERSEDED (CD_019, S3 dropped; XU6C/XU7 inert at SUPV=1). S3: U6 TPS3808G33QDBVRQ1 (SENSE = VDD = VDD_3V3, CT 6.8 nF C0G: 21.8/39.4/68.2 ms), MR = SUP_MR ---
 *  VT3N = 3.07 (G33, as specified). Fix candidate needing approval: TPS3808G30QDBVRQ1, VT3N = 2.79 (C-18.4).
 *  Optional U7 TPS3808G18QDBVRQ1 (S3G18=1): SENSE = VDD_1V8_RF, VDD = VDD_3V3, CT 1 nF C0G (3.5/6.2/10.7 ms), RESET -> SUP_MR.
 XU6C VDD_3V3 VDD_3V3 SUP_MR NRESET TPS3808 params: VIT={VT3N*(1+0.015*(STH-1))} H={0.01+0.0075*STH*(STH-1)}

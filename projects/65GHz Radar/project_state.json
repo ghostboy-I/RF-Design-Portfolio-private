@@ -10,7 +10,7 @@
       "last_task": "RES_002"
     },
     "circuit-designer": {
-      "status": "in_progress",
+      "status": "completed",
       "last_task": "CD_019"
     },
     "simulation-engineer": {
@@ -157,14 +157,20 @@
     {
       "id": "SUPV-S1",
       "severity": "major",
-      "description": "User chose S1 (2026-12-09). CD_019: adopt S1 in schematic, BOM, pdn.cir; then G4 confirm, PCB_003 (route 40 unrouted, U1 fiducials, J2/L1/L2 footprints, D1 copper), G6.",
-      "owner": "circuit-designer"
+      "description": "S1 adopted (CD_019); pdn.cir identical to SIM_010 SUPV=1, G4 stands. PCB_003: add U6,R110-R113,C100-C104,TP16; U2.16->PMIC_PGOOD; U1.H13->PGOOD_GPIO; 7 new nets; route 40 unrouted; U1 fiducials; J2/L1/L2 footprints; D1 copper; SW1 pad2 vs netlist mismatch; MB ref.",
+      "owner": "pcb-engineer"
     },
     {
       "id": "G30-GAP",
       "severity": "major",
       "description": "S3 TPS3808G30 (VT3N 2.79 V) misses 3V3 sag to 2.805 V at Kslow/Ktyp; G30 not recommended",
       "owner": "circuit-designer"
+    },
+    {
+      "id": "CD019-PARTS",
+      "severity": "minor",
+      "owner": "human",
+      "description": "Confirm S1 passive PNs orderable, U6 footprint, C101 DC-bias at 3.3 V; firmware: H13 pull-down off, frame period >= 19.2 ms."
     }
   ],
   "approved_artifacts": [
