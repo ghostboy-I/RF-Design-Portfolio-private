@@ -1,5 +1,8 @@
 # Simulation Results - 65GHz Radar PDN (SIM_005)
 
+> **Revision 0.5-draft (current):** G4 record = SIM_005 PDN baseline below + `simulation_results_sim010.md` (S1 supervisor; CD_019 pdn.cir differs from SIM_010 only by the SUPV default).
+> **Scope:** PDN baseline of record (SIM_005, CD_008). Supervisor/NRESET results: `simulation_results_sim010.md`. See `INDEX.md`.
+
 **Circuit revision 0.4 candidate, CD_008** (`circuit_design/pdn.cir` sha256 c2382d20...30aa9, checked 2026-12-06: CD_007 + C79 100 uF polymer / R100 10 mohm on VDD_1V2, C44 100 uF polymer / R99 33 mohm on VDD_1V0_RF, RPCB10 0.5 mohm).
 **Simulator: LTspice 26.1.1 for Windows** (first line of every log), batch mode via `tools/ltspice/run_simulation.py` under Wine/muvm. No ngspice cross-check. Date 2026-12-06.
 Netlists rebuilt from the CD_008 netlist by `pdn07/mktemplate07.py` (parameterisation only, asserts on every CD_008 part) and `pdn07/gen07.py` (scenarios, SIM_004 methods). S0 with RPCB10 0.7 mohm reproduces SIM_004 S0 (0.99911 V) exactly, so the template is consistent with SIM_004. SIM_004 results are void for CD_008 and appear only as a comparison column.

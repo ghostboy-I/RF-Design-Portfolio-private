@@ -1,5 +1,7 @@
 # Simulation Results - SIM_008: PGOOD falling-deglitch re-run, variant Vb (S7-1f, S7-3c)
 
+> **SUPERSEDED** by `simulation_results_sim010.md` (CD_018/CD_019 netlist). Kept for traceability; see `INDEX.md`.
+
 **Circuit revision 0.5-draft, CD_016, variant Vb.** Source `circuit_design/pdn.cir` sha256 `47248b9ae550138c3f7aa830de1ceefe97291753b9fcbd3cc4f6934fb3b8923a` (checked 2026-12-07; copy in `sim008/scripts/pdn_rev0.5_cd016_orig.cir`). The only netlist difference from CD_014 is the PGOOD block (`Bng/Cng/Rng`, gated `Bdb`). Template `pdn_template10.cir` was made with `mktemplate10.py` (the SIM_006 method, parameterisation only). `TDG` is a gen param. A diff against `pdn_template08.cir` shows only the PGOOD lines.
 **Simulator: LTspice 26.1.1 for Windows** (first line of every log). Batch mode via `tools/ltspice/run_simulation.py` under Wine/muvm. No ngspice cross-check.
 **Method:** single-point netlists only, with `.step` absent (asserted in `gen10.py`). Every log was checked for `Total elapsed` by `one.py`. All `.raw` files were deleted. Every value below comes from `.meas`, never from exit codes.

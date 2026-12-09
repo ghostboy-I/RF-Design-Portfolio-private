@@ -88,10 +88,18 @@ Never upload to manufacturers, program hardware, energize equipment, rewrite git
 ## FINAL DELIVERABLES
 Requirements spec, research report, topology recommendation, schematic, calculations, BOM, SPICE project, simulation reports, KiCad project, PCB layout, ERC/DRC reports, independent review, Gerbers, drill files, final engineering report.
 
+## CONTEXT HYGIENE (avoid context rot)
+- Read order for any session or agent: `projects/<ID>/INDEX.md`, then `project_state.json`, then only the files the task needs. INDEX.md names the one current file per topic; files marked SUPERSEDED are skipped unless traceability is needed.
+- Never list, grep or read `ltspice/*/logs`, `ltspice/*/netlists`, `ltspice/*/data` or EM output folders unless the task needs a specific run; use the summary report instead.
+- Long reports keep current results at the top; superseded material goes below a marked divider, never interleaved.
+- The Obsidian `Open Issues` note is generated: after every `project_state.json` change run `python3 tools/engineering/sync_open_issues.py projects/<ID>`. Dated narrative goes in `<ID> - Open Issues Log`, not the generated note.
+- Long tasks keep `handoffs/<task>_progress.md` (checklist + "Resume here") and commit at each checkpoint so work survives a cut-off session.
+- When a newer report supersedes a file, update INDEX.md in the same commit.
+
 ## OBSIDIAN PROTOCOL (project memory)
 The Obsidian vault is the working memory for each project. Consult it instead of re-reading earlier conversation or transcripts.
 - Location: `~/Documents/Notes/RF Engineering/Projects/<PROJECT_ID>/`, with hub note `<PROJECT_ID>.md` linking topic notes (Requirements, Architecture and Decisions, Antenna Array, Power and Circuit, Link Budget and Range, Open Issues, Toolchain, Simulation Results).
-- **Start of session / after compaction:** read the hub note and Open Issues first to recover status, decisions and next steps. Do not open old conversation transcripts unless a needed detail is missing from the vault and the repo.
+- **Start of session / after compaction:** read `INDEX.md`, the hub note and Open Issues first to recover status, decisions and next steps. Do not open old conversation transcripts unless a needed detail is missing from the vault and the repo.
 - **Source of truth order:** repo files (`project_state.json`, `requirements/`, `design_decisions.md`, handoffs) for engineering data, and the vault for the narrative: status, rationale and next steps. If they disagree, the repo wins; fix the note.
 - **After every handoff, user decision or gate change:** update the relevant topic note, the hub's status/revision line and the Open Issues table, in the same step as the `project_state.json` update and commit.
 - Notes summarise and link (`[[wikilinks]]`, YAML tags); they never replace the engineering reports. Never touch `.obsidian/`.

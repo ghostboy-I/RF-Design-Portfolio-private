@@ -1,5 +1,7 @@
 # Simulation Results - SIM_006: LC-1/LC-2 sense and copper variants (decision study)
 
+> **SUPERSEDED** by `simulation_results_sim010.md` (CD_018/CD_019 netlist). Kept for traceability; see `INDEX.md`.
+
 **Circuit revision 0.5-draft, CD_014** (`circuit_design/pdn.cir` sha256 6e847ea8be32ae34..., checked 2026-12-06). Variants V0, Vl, Va1, Va2, Va3, Vb per `simulation_handoff.md` (CD_014 table).
 **Simulator: LTspice 26.1.1 for Windows** (first line of every log), batch mode via `tools/ltspice/run_simulation.py` under Wine/muvm. No ngspice cross-check. Date 2026-12-06.
 Template: `sim006/scripts/mktemplate08.py` (parameterisation only, asserts on every CD_014 part) -> `pdn_template08.cir`; scenarios `gen08.py` / `gensp.py` (SIM_005 methods). New in the template: copper inductance LCU10/LCU12 (1 fH or 0.3 nH) in series with RPCB10/RPCB12, and loop injection VINJ1/VINJ2 **between FB_Bx_S and the buck fb pin**, as the handoff requires.

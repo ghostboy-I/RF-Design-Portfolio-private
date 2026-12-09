@@ -30,6 +30,9 @@ The batch was restarted as a detached systemd user unit (`sim010.service`, with 
 
 G4 can be put to the user once a variant is chosen. The two capped runs are recorded as a residual minor item.
 
+---
+> **Everything below this line is the superseded partial-run record (92 runs). Current results are in the Completion section above.**
+
 ## Coverage (partial run, superseded by the Completion section)
 | Set | Planned | Done | Status |
 |---|---|---|---|

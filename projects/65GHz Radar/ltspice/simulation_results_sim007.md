@@ -1,5 +1,7 @@
 # Simulation Results - SIM_007: G4 record set for variant Vb (2 oz inner L3, local sense)
 
+> **SUPERSEDED** by `simulation_results_sim010.md` (CD_018/CD_019 netlist). Kept for traceability; see `INDEX.md`.
+
 **Circuit revision 0.5-draft, CD_014, variant Vb** (user-approved LC-1/LC-2 fix). Source netlist `circuit_design/pdn.cir` sha256 `6e847ea8be32ae34f1e1aa8f78fdc3e7bc7bdc097950abfbc30e8bde8ca4784c`, re-checked 2026-12-06. It is identical to the SIM_006 copy, so `pdn_template08.cir` (SIM_006 `mktemplate08.py`, parameterisation only) is reused unchanged.
 Vb switches: `RS1=0 RS2=0 RPCB10V=0.289m RPCB12V=0.85m RSNS=50m`. R47 (local) fitted, R48 DNP, RS1L fitted.
 **Simulator: LTspice 26.1.1 for Windows** (first line of every log), batch mode (`-b`) via `tools/ltspice/run_simulation.py` under Wine/muvm. No ngspice cross-check. Runs 2026-12-06/07.

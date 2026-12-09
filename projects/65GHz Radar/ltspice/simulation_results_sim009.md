@@ -1,5 +1,7 @@
 # SIM_009 - NRESET supervisor variants S1 / S2 / S3 (simulation only, no part adopted)
 
+> **SUPERSEDED** by `simulation_results_sim010.md` (CD_018/CD_019 netlist). Kept for traceability; see `INDEX.md`.
+
 | Item | Value |
 |---|---|
 | Project / task | 65GHz Radar, SIM_009 (handoff: circuit_design/simulation_handoff.md, "CD_017 test list: SIM_009") |
