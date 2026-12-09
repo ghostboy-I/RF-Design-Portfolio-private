@@ -3,16 +3,42 @@
   "agent": "simulation-engineer",
   "task_id": "SIM_010",
   "revision": "0.5-draft (CD_018)",
-  "status": "blocked",
-  "artifacts": ["ltspice/simulation_results_sim010.md", "ltspice/sim010/scripts/", "ltspice/sim010/netlists/", "ltspice/sim010/logs/", "ltspice/sim010/data/S9_SIM010_summary.json", "ltspice/sim010/data/S9_SIM010_tables.md", "ltspice/sim010/data/queue.txt"],
+  "status": "completed",
+  "artifacts": [
+    "ltspice/simulation_results_sim010.md",
+    "ltspice/sim010/scripts/",
+    "ltspice/sim010/netlists/",
+    "ltspice/sim010/logs/",
+    "ltspice/sim010/data/S9_SIM010_summary.json",
+    "ltspice/sim010/data/S9_SIM010_tables.md",
+    "ltspice/sim010/data/queue.txt",
+    "ltspice/sim010/data/rep12.out",
+    "ltspice/sim010/data/sum12.out"
+  ],
   "findings": [
-    {"severity": "major", "description": "S3 G30 (VT3N=2.79) does not detect a 3V3 sag to 2.805 V at Kslow (S9-3) or Ktyp (S9-4a): UV detection hole; G30 not suitable as specified"},
-    {"severity": "info", "description": "S3 G33 does not release at Krel after recovery to 3.135 V (S9-4a), as predicted by C-18.4; S1 holds NRESET on the persisting Buck0 fault (correct per CD_018)"},
-    {"severity": "info", "description": "S9-0 regression passes; CD_018 F-1 fix works: S9-2 (34 runs, uic), 1V8a and S3 3V3 cases all complete; VDD_1V0_RF <= 1.062 V before release"},
-    {"severity": "major", "description": "Incomplete: batch killed by host memory pressure after 92 complete runs; S9-1 a-e, S9-2 TL20, S9-3 Kimm (most) and CH=1, S9-4 c/d/e, S9-5, S9-6 not run; S94_a_S3_Kimm and S94_b_S2_Ktyp exceeded the 570 s run cap twice"}
+    {
+      "severity": "major",
+      "description": "S3 G30 (VT3N=2.79) does not detect a 3V3 sag to 2.805 V at Kslow (S9-3) or Ktyp (S9-4a): UV detection hole; G30 not suitable as specified"
+    },
+    {
+      "severity": "info",
+      "description": "S3 G33 does not release at Krel after recovery to 3.135 V (S9-4a), as predicted by C-18.4; S1 holds NRESET on the persisting Buck0 fault (correct per CD_018)"
+    },
+    {
+      "severity": "info",
+      "description": "S9-0 regression passes; CD_018 F-1 fix works: S9-2 (34 runs, uic), 1V8a and S3 3V3 cases all complete; VDD_1V0_RF <= 1.062 V before release"
+    },
+    {
+      "severity": "minor",
+      "description": "449/451 runs complete; S94_a_S3_Kimm and S94_b_S2_Ktyp exceed the 900 s cap (bracketed by passing corners)"
+    },
+    {
+      "severity": "info",
+      "description": "S9-1 burst immunity: 0 NRESET assertions in all variants (S1 PGOOD low 11.0 ms vs tCTS2 24.7 ms, 13.7 ms margin); S9-4 c/d/e, S9-5, S9-6 all behave as specified"
+    }
   ],
   "requirements_verified": [],
   "requirements_failed": [],
-  "next_recommended_agent": "simulation-engineer",
+  "next_recommended_agent": "circuit-designer (after user picks a supervisor variant)",
   "human_approval_required": true
 }

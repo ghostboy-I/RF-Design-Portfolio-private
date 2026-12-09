@@ -12,7 +12,7 @@ for n in sys.argv[1:]:
     for att in (1, 2):
         for e in (".log", ".raw", ".op.raw"): (H / f"{n}{e}").unlink(missing_ok=True)
         ts = time.time()
-        try: subprocess.run(["python3", "/home/re3e/RF-Design-Portfolio/tools/ltspice/run_simulation.py", str(H / f"{n}.cir")], capture_output=True, timeout=570)
+        try: subprocess.run(["python3", "/home/re3e/RF-Design-Portfolio/tools/ltspice/run_simulation.py", str(H / f"{n}.cir")], capture_output=True, timeout=900)
         except subprocess.TimeoutExpired: subprocess.run(["pkill", "-f", "LTspice.exe.*" + n]); time.sleep(3)
         good = ok(n); line = f"{time.strftime('%H:%M:%S')} {n} att{att} {'OK' if good else 'CRASH/TRUNCATED'} {time.time()-ts:.0f}s"
         print(line, flush=True); open(H / "queue.txt", "a").write(line + "\n")

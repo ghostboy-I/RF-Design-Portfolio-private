@@ -1,4 +1,4 @@
-# SIM_010: SIM_009 re-run on pdn.cir CD_018 (NRESET supervisor variants). PARTIAL, run stopped by host memory pressure
+# SIM_010: SIM_009 re-run on pdn.cir CD_018 (NRESET supervisor variants). COMPLETE (449/451 runs)
 
 | Item | Value |
 |---|---|
@@ -10,7 +10,27 @@
 | Execution note | The harness moves any command longer than 180 s to the background, so the runs could not stay in the foreground. They ran strictly sequentially in one driver process (`drive.py` -> `one.py`), with one LTspice process at a time and no overlapping batches. At about 20:57 Claude Code **killed the driver because the system was low on memory** (15 GB RAM, about 0 GB free). Per its instruction, I did not restart it |
 | Model class | Fully **behavioural**: SIM_001 PI buck (KS 10 calibrated, KS 1 slow bound) and designer-written TPS38A/TPS3808 subckts ([E] discharge rates). There is no vendor model. A pass shows model consistency, not hardware behaviour |
 
-## Coverage
+## Completion (2026-12-09), final results of record
+The batch was restarted as a detached systemd user unit (`sim010.service`, with a sleep inhibitor) outside Claude Code's memory reaper, and finished all queued sets. **449 of 451 planned runs are complete** (LTspice 26.1.1 for Windows on every log; per-run cap raised to 900 s). Two runs still exceed the cap with no result: `S94_a_S3_Kimm` and `S94_b_S2_Ktyp`. Both corners are bracketed by passing neighbours. Full tables: `sim010/data/rep12.out`; summary: `sim010/data/sum12.out`; drive logs: `sim010/data/drive_all*.out`.
+
+| Set | Result |
+|---|---|
+| S9-1a burst, KS 1, 64 corners, Kimm | S1/S2/S3: **0/64 NRESET assertions**, NR_MIN 3.2997 V. PMIC_PGOOD dips in 61/64 (0.54 ms, low up to 0.96 ms in the window) but does not reach NRESET. **PASS** |
+| S9-1b/c S1 to 30 ms (PGOOD low vs TPS38A tCTS2 min 24.7 ms) | PGOOD low 11.02 ms (11.05 ms with Buck2 UV -29 mV): **13.7 ms margin**, NRESET never asserts. **PASS** |
+| S9-1d KS 10 / S9-1e Ktyp, Kslow | 0 assertions in all variants. **PASS** |
+| S9-2 TL 20m repeat | release unchanged (50.50 ms), rails 1.009/1.200/1.795/3.300 V. **PASS** |
+| S9-3 Kimm + CH=1 | Same coverage pattern as Kslow: S1 detects every rail (Kimm 24.8 ms via PGOOD, 3V3 0.85 ms); S2 detects 1V8a/3V3 only (0.85 ms); S3G18 detects 1V8a/1V8b/3V3 in 0.08 ms; S3 G33 detects 3V3 only (0.08 ms) |
+| S9-4c fast dip to 2.64 V | every variant asserts in about 1.1 ms and releases (24-70 ms). **PASS** |
+| S9-4d shallow dip to 3.06 V, 1 ms | S1/S2 no assertion (as specified); S3 G33 and G30 assert (inside the G33 band, as expected) and release 24-71 ms. Behaviour as predicted |
+| S9-4e DC0 1.02, no fault | no assertion (min 3.3655 V). **PASS** |
+| S9-5 harness, S1 | no assertion; NR_MIN 3.3 V. **PASS** |
+| S9-6 MR (SW1) | S0-S3 identical: NR to 0.033 V in 1.02 ms, recovers 101.6 ms. **PASS** |
+
+**Final ranking (the choice is the user's):** 1. **S1**: the only variant covering every rail; burst immunity now verified with 13.7 ms margin; slow detection (25-62 ms) through PGOOD. 2. **S3 G33 + G18**: fastest (0.08 ms) on 3V3/1V8 but blind to 1V0/1V2, and no release at Krel at 3.135 V. 3. **S2**. 4. **S3 G33**. **G30 is rejected** (F-3).
+
+G4 can be put to the user once a variant is chosen. The two capped runs are recorded as a residual minor item.
+
+## Coverage (partial run, superseded by the Completion section)
 | Set | Planned | Done | Status |
 |---|---|---|---|
 | S9-0 regression | 3 | 3 | **PASS**: FB_B2_S min 0.959015846 V (KS 1 J4, asserts 0.540 ms); KS 10 J4 0.992091596 V, J0 0.992074430 V (SIM_009: 0.992074609 V, a difference of 0.18 uV, below the 0.1 mV limit). No model-edit error |

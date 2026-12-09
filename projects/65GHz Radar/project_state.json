@@ -15,7 +15,7 @@
     },
     "simulation-engineer": {
       "last_task": "SIM_010",
-      "status": "blocked"
+      "status": "completed"
     },
     "pcb-engineer": {
       "status": "not_started"
@@ -155,10 +155,10 @@
       "owner": "circuit-designer"
     },
     {
-      "id": "SIM010-PARTIAL",
-      "severity": "major",
-      "description": "SIM_010 blocked at 92/~450 runs (host memory pressure kill 2026-12-07). Missing S9-1 burst immunity, S9-5, S9-6 SW1, S9-4 c-e, most S9-3 Kimm. Restart command in handoffs/SIM_010.json report.",
-      "owner": "simulation-engineer"
+      "id": "SIM010-SUPV-CHOICE",
+      "severity": "info",
+      "description": "SIM_010 complete (449/451). Awaiting user choice of NRESET supervisor variant (recommended S1); then CD task, G4 re-run, PCB_003.",
+      "owner": "human"
     },
     {
       "id": "G30-GAP",

@@ -1,0 +1,40 @@
+* S95_harness_S1_Kimm_P19p2m_SIM010: SIM_010 S9-5 HARNESS (block level; NOT netlist evidence). S1 Kimm/Ktyp; PMIC_PGOOD PWL lows 13.06 ms every 19.2m, 10 cycles; ideal 3V3
+* subckt TPS38CH and XU6A/XU6B1 instance lines copied verbatim from pdn_template12.cir (CD_018 pdn.cir sha256 f2179c572a41...)
+.param SUPV=1 SDLY=0 STH=2 SINIT=1
+.func pick3(s,a,b,c) {a*(1-s)*(2-s)/2+b*s*(2-s)+c*s*(s-1)/2}
+.subckt TPS38CH sns vdd rst params: VIT=0.8 VH=0.016 TCTS=1m TCTR=42m SV=0 ELO=1 EHI=1 GX=1 INIT=1
+BF 0 F I=(u({VIT}-V(sns))+u(V(sns)-{VIT})*u({VIT}+{VH}-V(sns))*u(V(F)-0.5)-V(F))*1m
+CF F 0 1n
+RF F 0 1G
+BS 0 S I=V(F)*(1-V(S))*1.273/{TCTS}-(1-V(F))*V(S)*40*1.273/{TCTS}
+CS S 0 1
+RS S 0 1G
+BQ 0 Q I=(u(V(S)-0.72)+(1-u(V(S)-0.72))*u(V(Q)-0.5)*u(V(F)-0.5)-V(Q))*1m
+CQ Q 0 1n
+RQ Q 0 1G
+BT 0 T I=u(V(vdd)-2.7)*u(1.5-V(T))/2m-(1-u(V(vdd)-2.7))*V(T)*1e6
+CT T 0 1 IC={1.2*INIT}
+RT T 0 1G
+BR 0 R I=(1-u(V(Q)-0.5))*u(V(T)-1)*u(V(vdd)-2.7)*(1-V(R))*1.273/{TCTR}-(1-(1-u(V(Q)-0.5))*u(V(T)-1)*u(V(vdd)-2.7))*V(R)*80*1.273/{TCTR}
+CR R 0 1 IC={INIT}
+RR R 0 1G
+BO rst 0 I=u({SV}-{ELO}+0.5)*u({EHI}+0.5-{SV})*{GX}*V(rst)/60*(1-u(V(R)-0.72))
+.ends TPS38CH
+V33 VDD_3V3 0 3.3
+R112 VDD_3V3 SUP_SENSE1 267k
+R113 SUP_SENSE1 0 100k
+VPG PMIC_PGOOD 0 PWL(0 3.3 0.005 3.3 0.005001 0.055 0.01806 0.055 0.018061 3.3 0.0242 3.3 0.024201 0.055 0.03726 0.055 0.037261 3.3 0.0434 3.3 0.043401 0.055 0.05646 0.055 0.056461 3.3 0.0626 3.3 0.062601 0.055 0.07566 0.055 0.075661 3.3 0.0818 3.3 0.081801 0.055 0.09486 0.055 0.094861 3.3 0.101 3.3 0.101001 0.055 0.11406 0.055 0.114061 3.3 0.1202 3.3 0.120201 0.055 0.13326 0.055 0.133261 3.3 0.1394 3.3 0.139401 0.055 0.15246 0.055 0.152461 3.3 0.1586 3.3 0.158601 0.055 0.17166 0.055 0.171661 3.3 0.1778 3.3 0.177801 0.055 0.19086 0.055 0.190861 3.3)
+R20 VDD_3V3 NRESET 10k
+C70 NRESET 0 100n
+XU6A SUP_SENSE1 VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.034*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,0.75m,1.28m,1.88m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=1 EHI=2 INIT={SINIT}
+XU6B1 PMIC_PGOOD VDD_3V3 NRESET TPS38CH params: VIT={0.8*(1+0.01*(STH-1))} VH={0.016*(1+0.015*(STH-1))}
++ TCTS={pick3(SDLY,24.7m,42.0m,61.4m)} TCTR={pick3(SDLY,24.6m,42.0m,57.8m)} SV={SUPV} ELO=1 EHI=1 INIT={SINIT}
+.ic V(NRESET)=3.3
+.tran 0 0.277 0 20u uic
+.options method=gear reltol=1e-4
+.save V(NRESET) V(PMIC_PGOOD) V(XU6B1:S) V(XU6B1:R)
+.meas tran NR_MIN MIN V(NRESET) FROM=10u TO=0.277
+.meas tran TNR_FALL WHEN V(NRESET)=0.65 FALL=1
+.meas tran S2_MAX MAX V(XU6B1:S) FROM=0 TO=0.277
+.end
