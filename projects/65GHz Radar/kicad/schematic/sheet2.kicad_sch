@@ -136,7 +136,7 @@
 (global_label "VIN_5V" (shape passive) (at 81.28 45.72 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "aea94a93-0f77-5bab-a368-be6aaac2d281"))
 (global_label "VDD_1V2" (shape passive) (at 81.28 48.26 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "9996e278-c44e-5265-9b80-050fa7f2e33a"))
 (global_label "GND" (shape passive) (at 81.28 50.80 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "5cc9308e-3755-567e-afff-461523ab6e9c"))
-(global_label "NRESET" (shape passive) (at 81.28 53.34 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "7a18966a-5fab-59df-8f99-6fb3145422f9"))
+(global_label "PMIC_PGOOD" (shape passive) (at 81.28 53.34 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "7a18966a-5fab-59df-8f99-6fb3145422f9"))
 (global_label "VIN_5V" (shape passive) (at 81.28 55.88 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "a2c1b9c5-ed87-5b6f-8648-f75eb5c6de0f"))
 (global_label "PMIC_NINT" (shape passive) (at 81.28 58.42 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "36810502-a257-5e4e-98f3-d24274438f66"))
 (global_label "PMIC_NRST" (shape passive) (at 81.28 60.96 0) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left)) (uuid "b86e6207-806d-523c-8335-eeca3fe0a39c"))

@@ -43,6 +43,8 @@ def _assign():
             fp, st, src = "radar65:Macronix_USON-8-1EP_2x3mm_P0.5mm_EP0.2x1.6mm_ESTIMATED", "ESTIMATED-LAND", "PCB_002: package outline [V] Macronix MX25R1635F Rev 1.6 s.19-3 p.81 (D 2.0, E 3.0, e 0.5, b 0.25, L 0.40-0.50, EP 1.6x0.2); NO land pattern in the datasheet -> lands are an IPC-7351-style ESTIMATE (RES_007 2.1): 0.25 x 0.70 mm, toe +0.2 mm, EP 1.6x0.2 land, no vias/traces under EP. Replace with Macronix CAD land when available (PARTS-1)"
         elif ref == "U5":
             fp, st, src = "radar65:SiliconLabs_QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm", "VERIFIED-MIRROR", "PCB_002: CP2105 DS Rev 1.2 Tables 8/9 pp.10-11 via RES_007 mirror [V-mirror]: C1=C2 3.95 (3.90-4.00), e 0.5, X1 0.25 (0.20-0.30), Y1 0.70 (0.65-0.75), EP 2.75 (2.70-2.80), NSMD mask +0.06, stencil 0.125, EP paste 2x2 x 1.10 mm on 1.30 pitch; pins 1-24 per DS Table 7 / Fig 2 (CD_013 netlist)"
+        elif ref == "U6":
+            fp, st, src = "radar65:TI_DSK0010C_WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm", V, "PCB_003: TI SNVSBI8E (TPS38-Q1, rev Aug 2023) DSK0010C outline 4225178/A and Example Board Layout: 10x 0.25 x 0.6 mm pads, pitch 0.5, 2.3 mm over pads (pad centres +/-1.15, pad-EP gap 0.25), EP 1.2 x 2.0 (pad EP, NC in silicon, tied to GND per DS 6), NSMD mask 0.07 max, EP paste 1.13 x 1.79 (84 %). Pin 1 top-left, 1-5 down the left side, 6-10 up the right side. KiCad WSON-10 (TPS63030 DSK) not used: its pads are 0.825 long at +/-1.21"
         elif name == "L_Murata_DFE252012F":
             fp, st, src = "radar65:L_Murata_DFE252012F_2.5x2.0mm", UV, "PLACEHOLDER (flagged, PARTS-1, Murata reference specification pending from user): body 2.5x2.0 (1008) [V, -R33M sheet]; generic land 0.9x2.2 @ +/-1.0 mm [U]. Netlist MPN reads DFE252012PD-R47M=P2 (PD series) while the land/name is F series: confirm series with the datasheet"
         elif name == "L_Coilcraft_XGL4020":
@@ -89,7 +91,25 @@ def rpad(num, x, y, w, h, layers='"F.Cu" "F.Mask" "F.Paste"', shape="rect", extr
 def crt(x0, y0, x1, y1, layer="F.CrtYd", w=0.05, fill="no"):
     return f'(fp_rect (start {x0:.3f} {y0:.3f}) (end {x1:.3f} {y1:.3f}) (stroke (width {w}) (type solid)) (fill {fill}) (layer "{layer}"))'
 
+def build_dsk():
+    """PCB_003: TPS38-Q1 DSK0010C land (TI SNVSBI8E, 4225178/A Example Board Layout)."""
+    m = ' (solder_mask_margin 0.05) (roundrect_rratio 0.2)'
+    p = []
+    for k in range(5):
+        y = -1.0 + 0.5 * k
+        p.append(rpad(k + 1, -1.15, y, 0.6, 0.25, shape="roundrect", extra=m))
+        p.append(rpad(10 - k, 1.15, y, 0.6, 0.25, shape="roundrect", extra=m))
+    p.append(rpad("EP", 0, 0, 1.2, 2.0, layers='"F.Cu" "F.Mask"', extra=" (solder_mask_margin 0.05)"))
+    p.append('(pad "" smd rect (at 0 0) (size 1.13 1.79) (layers "F.Paste"))')
+    g = [crt(-1.75, -1.55, 1.75, 1.55), crt(-1.25, -1.25, 1.25, 1.25, "F.Fab", 0.1),
+         '(fp_line (start -0.8 -1.45) (end 0.8 -1.45) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))',
+         '(fp_line (start -0.8 1.45) (end 0.8 1.45) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))',
+         '(fp_circle (center -1.5 -1.45) (end -1.42 -1.45) (stroke (width 0.16) (type solid)) (fill yes) (layer "F.SilkS"))']
+    fpfile("TI_DSK0010C_WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm",
+           "TI DSK0010C WSON-10 2.5x2.5 (TPS38-Q1 SNVSBI8E 4225178/A): pads 0.25x0.6 P0.5, centres +/-1.15 (2.3 c-c), EP 1.2x2.0 (NC, tied GND), paste EP 1.13x1.79", p, g)
+
 def build_all():
+    build_dsk()
     LIBDIR.mkdir(parents=True, exist_ok=True)
     rows = "ABCDEFGHJKLMNPR"
     balls = [l.strip() for l in open(Path(__file__).with_name("iwr6843_abl0161_balls.txt")) if l.strip() and not l.startswith("#")]
