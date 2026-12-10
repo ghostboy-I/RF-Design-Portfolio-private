@@ -12,4 +12,4 @@ Baseline DRC (start, 2026-12-09): 40 unconnected, 199 solder_mask_bridge (intent
 
 Current unconnected (DRC): 42; violations 460 (199 mask bridge intentional, 101 silk/copper, 72 via_dangling, 43 connection_width, 1 clearance + 1 hole_clearance pre-existing C12/PMIC_SDA); parity 0
 
-Resume here: step 4 (run pcb003_04_fab.py), then step 5 outputs (preliminary, NOT for fab while 42 unconnected).
+Resume here: step 5 outputs (ERC, DRC, BOM, Gerber, drill; preliminary, NOT for fab while 42 unconnected), then handoff PCB_003.json.

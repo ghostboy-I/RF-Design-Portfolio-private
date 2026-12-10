@@ -156,7 +156,7 @@
 (symbol (lib_id "radar65:J_PJ-202AH_3p") (at 71.12 86.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "88b97383-abb9-5646-8267-600000934469")
 (property "Reference" "J2" (at 71.12 80.01 0) (effects (font (size 1.27 1.27))))
 (property "Value" "DC_barrel_5V_>=2A_centre+" (at 71.12 92.71 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal" (at 71.12 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "radar65:BarrelJack_SameSky_PJ-202AH_Horizontal" (at 71.12 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 71.12 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "CUI Devices (Same Sky)" (at 71.12 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "MPN" "CUI_PJ-202AH" (at 71.12 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
