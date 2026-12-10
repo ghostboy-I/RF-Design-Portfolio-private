@@ -1,0 +1,12 @@
+{
+ "pruned_nets": [
+  "JTAG_TCK",
+  "JTAG_TDI",
+  "JTAG_TMS",
+  "NERROR_IN",
+  "PGOOD_GPIO",
+  "QSPI_CS_N",
+  "QSPI_D1",
+  "UART_DATA_TX"
+ ]
+}

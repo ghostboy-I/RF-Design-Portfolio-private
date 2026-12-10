@@ -45,6 +45,7 @@ class Router:
     def __init__(self, b):
         self.b = b
         self.nets = {}
+        self.pwr_ids = {self.nid(p.GetNetname()) for p in b.GetPads() if p.GetNetname() and p.GetNet().GetNetClassName() in ("PWR", "PWR_HI")}
         # copper owner maps per layer, rasterised with two inflations: [0] inside-BGA, [1] outside
         self.own = {k: [np.zeros((NY, NX), np.int32), np.zeros((NY, NX), np.int32)] for k in LAYS + ["I"]}   # "I": L2/L4/L5 copper (via obstacles only)
         self.novia = np.zeros((NY, NX), bool)
@@ -70,7 +71,7 @@ class Router:
         for idx, infl in enumerate((C_IN, C_OUT)):
             g = self.own[k][idx]
             # extra half-width of the routed track is added in the free test via per-width dilation
-            R = infl
+            R = infl + (0.02 if o in self.pwr_ids else 0.0)     # PWR netclass clearance 0.12 (DRC applies it inside U1_ESCAPE too)
             if shape[0] == "disc":
                 _, x, y, r = shape; xr = r + R
                 x0, y0, x1, y1 = x - xr, y - xr, x + xr, y + xr
@@ -223,6 +224,7 @@ class Router:
     def route(self, n, pa, la, pb, lb, w, margin=9.0, budget=3_000_000):
         from scipy.ndimage import binary_dilation as dil
         o = self.nid(n)
+        ex = 0.02 if o in self.pwr_ids else 0.0
         wx0, wx1 = max(X0, min(pa[0], pb[0]) - margin), min(X1, max(pa[0], pb[0]) + margin)
         wy0, wy1 = max(Y0, min(pa[1], pb[1]) - margin), min(Y1, max(pa[1], pb[1]) + margin)
         i0, i1, j0, j1 = ci(wx0), ci(wx1), cj(wy0), cj(wy1)
@@ -231,8 +233,8 @@ class Router:
         free, viab = {}, self.novia[sl] | inb | self.hm[sl]
         for k in LAYS:
             fin = self.own[k][0][sl]; fout = self.own[k][1][sl]
-            bi = dil((fin != 0) & (fin != o), self._disk(W_IN / 2))
-            bo = dil((fout != 0) & (fout != o), self._disk(w / 2))
+            bi = dil((fin != 0) & (fin != o), self._disk(W_IN / 2 + ex))
+            bo = dil((fout != 0) & (fout != o), self._disk(w / 2 + ex))
             free[k] = np.where(inb, ~bi, ~bo)
             viab |= dil((fout != 0) & (fout != o), self._disk(VIA_D / 2))
         fI = self.own["I"][1][sl]
@@ -241,7 +243,7 @@ class Router:
         si, sj, ti, tj = ci(pa[0]) - i0, cj(pa[1]) - j0, ci(pb[0]) - i0, cj(pb[1]) - j0
         for k in LAYS:      # own pad / via copper near the end points is always enterable
             for (x_, y_) in ((si, sj), (ti, tj)):
-                r = 16
+                r = 2      # was 16: allowed own-inflated cells too close to neighbours (PCB_003 clearance fix)
                 sub = self.own[k][0][j0 + max(0, y_ - r):j0 + y_ + r + 1, i0 + max(0, x_ - r):i0 + x_ + r + 1]
                 free[k][max(0, y_ - r):y_ + r + 1, max(0, x_ - r):x_ + r + 1] |= (sub == o)
         starts = [(k, si, sj) for k in la]
