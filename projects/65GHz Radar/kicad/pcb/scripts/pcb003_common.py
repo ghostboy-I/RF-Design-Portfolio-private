@@ -1,5 +1,6 @@
 """PCB_003 shared helpers: board load/save, KiCad-netlist pad nets, track/via helpers. Units mm."""
-import json, re, subprocess, sys, tempfile
+import gc, json, re, subprocess, sys, tempfile
+gc.disable()   # SWIG wrappers of items removed from the board crash the cyclic GC (KiCad 10.0.8); scripts are short-lived
 from pathlib import Path
 import pcbnew as P
 
@@ -62,8 +63,16 @@ def via(b, x, y, netname, d=0.45, drill=0.2):
     return v
 
 
+def fpref(b, ref):
+    """footprint by reference (BOARD.FindFootprintByReference returns an uncast SwigPyObject after deletions)"""
+    for f in b.GetFootprints():
+        if f.GetReference() == ref:
+            return f
+    return None
+
+
 def pad_xy(b, ref, pad):
-    fp = b.FindFootprintByReference(ref)
+    fp = fpref(b, ref)
     for p in fp.Pads():
         if p.GetNumber() == pad:
             c = p.GetPosition(); return P.ToMM(c.x), P.ToMM(c.y)
@@ -76,9 +85,12 @@ TAG = "pcb003"   # every PCB_003 track/via is put in a group named pcb003:<step>
 def clear_group(b, name):
     for g in list(b.Groups()):
         if g.GetName() == name:
-            for it in list(g.GetItems()):
-                b.Remove(it)
+            ids = {it.m_Uuid.AsString() for it in g.GetItems()}
+            g.RemoveAll()
             b.Remove(g)
+            for it in list(b.GetTracks()) + list(b.Zones()) + list(b.GetDrawings()):
+                if it.m_Uuid.AsString() in ids:
+                    b.Delete(it)   # b.Remove() breaks SWIG type casts afterwards (KiCad 10.0.8)
 
 
 def group(b, name, items):

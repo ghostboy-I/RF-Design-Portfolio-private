@@ -14,3 +14,6 @@
   (condition "A.Via_Type == 'Micro'")
   (constraint hole_size (min 0.1))
   (constraint via_diameter (min 0.25)))
+(rule "U1 BGA escape (PCB_003)"
+  (condition "A.intersectsArea('U1_ESCAPE') || B.intersectsArea('U1_ESCAPE')")
+  (constraint clearance (min 0.1)))

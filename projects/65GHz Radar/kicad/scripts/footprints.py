@@ -46,7 +46,7 @@ def _assign():
         elif ref == "U6":
             fp, st, src = "radar65:TI_DSK0010C_WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm", V, "PCB_003: TI SNVSBI8E (TPS38-Q1, rev Aug 2023) DSK0010C outline 4225178/A and Example Board Layout: 10x 0.25 x 0.6 mm pads, pitch 0.5, 2.3 mm over pads (pad centres +/-1.15, pad-EP gap 0.25), EP 1.2 x 2.0 (pad EP, NC in silicon, tied to GND per DS 6), NSMD mask 0.07 max, EP paste 1.13 x 1.79 (84 %). Pin 1 top-left, 1-5 down the left side, 6-10 up the right side. KiCad WSON-10 (TPS63030 DSK) not used: its pads are 0.825 long at +/-1.21"
         elif name == "L_Murata_DFE252012F":
-            fp, st, src = "radar65:L_Murata_DFE252012F_2.5x2.0mm", UV, "PLACEHOLDER (flagged, PARTS-1, Murata reference specification pending from user): body 2.5x2.0 (1008) [V, -R33M sheet]; generic land 0.9x2.2 @ +/-1.0 mm [U]. Netlist MPN reads DFE252012PD-R47M=P2 (PD series) while the land/name is F series: confirm series with the datasheet"
+            fp, st, src = "radar65:L_Murata_DFE252012F_2.5x2.0mm", V, "PCB_003: Murata Reference Specification DFE252012F (Spec No. J(E)TE243A-0017D-01, docs/datasheets/DFE252012F-R47M_spec.pdf) p.5 Recommended PCB pattern: pads 0.8 x 2.0 mm, gap 1.2, outer 2.8 (centres +/-1.0). Netlist MPN reads DFE252012PD-R47M=P2 (PD series) while the spec is the F series: circuit-designer to confirm the MPN (open)"
         elif name == "L_Coilcraft_XGL4020":
             fp, st, src = "radar65:L_Coilcraft_XGL4020_4.0x4.0mm", "VERIFIED-INFERENCE", "PCB_002: Coilcraft Doc 1529-3 rev 02/19/26 Recommended Land Pattern (RES_007 2.3): pads 0.98 x 3.40 mm, 2.37 mm centre-to-centre (read as pitch, gap 1.39; inference [E], confirm against Coilcraft CAD footprint)"
         elif name == "L_Bourns_SRP4020TA":
@@ -54,7 +54,7 @@ def _assign():
         elif name == "TestPoint_Keystone_5015_Micro-Minature":
             fp, src = std("TestPoint", "TestPoint_Keystone_5015_Micro_Mini"), "KiCad 10 library name of the netlist candidate (renamed in KiCad 10, same part 5015)"
         elif ref == "J2":
-            fp, st, src = cand, UV, "PLACEHOLDER (flagged, PARTS-1, PJ-202AH datasheet pending from user): PJ-102AH land used; pin size 2.0 vs 2.1 mm and hole sizes unconfirmed"
+            fp, st, src = "radar65:BarrelJack_SameSky_PJ-202AH_Horizontal", V, "PCB_003: Same Sky PJ-202AH datasheet 07/24/2025 (docs/datasheets/PJ-202AH_datasheet.pdf) p.2 Recommended PCB Layout: centre pin 2.0 mm; pins 1-2 6.00 apart, pin 3 centred 4.70 off-axis, 10.70 to the plug end; slots 1.0 x 3.5 (pin 1), 1.0 x 3.0 (pins 2, 3); pads = slot + 0.5 mm ring. Outline/pin positions identical to the KiCad PJ-102AH footprint (checked), which had 1.6 mm round holes that do not fit the PJ-202AH blades"
         elif ref == "SW1":
             fp, st, src = cand, UV, "KiCad PTS810 land has paired pads 1/1 and 2/2; netlist pins 1,2 -> pad 1 and 3,4 -> pad 2 (pin numbers [U] in netlist)"
         elif ref.startswith("ANT_RX"):
@@ -108,8 +108,40 @@ def build_dsk():
     fpfile("TI_DSK0010C_WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm",
            "TI DSK0010C WSON-10 2.5x2.5 (TPS38-Q1 SNVSBI8E 4225178/A): pads 0.25x0.6 P0.5, centres +/-1.15 (2.3 c-c), EP 1.2x2.0 (NC, tied GND), paste EP 1.13x1.79", p, g)
 
+def build_pj202():
+    """PCB_003: Same Sky PJ-202AH from the KiCad PJ-102AH outline (same pin geometry) with the datasheet slots.
+    Same Sky PJ-202AH datasheet 07/24/2025 p.2 Recommended PCB Layout: pin 1 and pin 2 6.00 apart, pin 3 centred
+    and 4.70 off the 1-2 axis; slots 1.00 wide, pin 1 3.50 long, pins 2/3 3.00 long (1/2 across the 1-2 axis,
+    3 along it); centre pin 2.0 mm. Annular ring 0.5 mm."""
+    import re as _re
+    src = open(f"{SYS}/Connector_BarrelJack.pretty/BarrelJack_CUI_PJ-102AH_Horizontal.kicad_mod").read()
+    name = "BarrelJack_SameSky_PJ-202AH_Horizontal"
+    src = src.replace('(footprint "BarrelJack_CUI_PJ-102AH_Horizontal"', f'(footprint "{name}"', 1)
+    src = _re.sub(r'\(descr "[^"]*"\)', '(descr "Same Sky PJ-202AH DC jack, 2.0 mm pin, slots per datasheet 07/24/2025 (PCB_003)")', src, 1)
+    # drop the round-hole pads (balanced-paren scan) and append slotted ones
+    out, i = [], 0
+    while True:
+        k = src.find("(pad ", i)
+        if k < 0:
+            out.append(src[i:]); break
+        out.append(src[i:k]); d = 0; j = k
+        while True:
+            if src[j] == "(": d += 1
+            elif src[j] == ")":
+                d -= 1
+                if d == 0: break
+            j += 1
+        i = j + 1
+    body = "".join(out).rstrip()
+    assert body.endswith(")")
+    pads = ['(pad "1" thru_hole oval (at 0 0) (size 4.5 2.0) (drill oval 3.5 1.0) (layers "*.Cu" "*.Mask"))',
+            '(pad "2" thru_hole oval (at 0 6) (size 4.0 2.0) (drill oval 3.0 1.0) (layers "*.Cu" "*.Mask"))',
+            '(pad "3" thru_hole oval (at 4.7 3) (size 2.0 4.0) (drill oval 1.0 3.0) (layers "*.Cu" "*.Mask"))']
+    (LIBDIR / f"{name}.kicad_mod").write_text(body[:-1] + "\n" + "\n".join(pads) + "\n)\n")
+
 def build_all():
     build_dsk()
+    build_pj202()
     LIBDIR.mkdir(parents=True, exist_ok=True)
     rows = "ABCDEFGHJKLMNPR"
     balls = [l.strip() for l in open(Path(__file__).with_name("iwr6843_abl0161_balls.txt")) if l.strip() and not l.startswith("#")]
@@ -144,7 +176,7 @@ def build_all():
          '(fp_circle (center -2.45 -2.55) (end -2.35 -2.55) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS"))']
     fpfile("Texas_RNF0026C_VQFN-HR-26_4x4.5mm_P0.5mm", "TI RNF0026C VQFN-HR-26 4.0x4.5 mm, land per SNVSAW2B 4223207/B example board layout; EP = pin 27 (thermal pad), 3 x 0.2 mm vias per TI drawing", p, g)
     # two-terminal inductors
-    for name, d, w, h, x, bx, by in [("L_Murata_DFE252012F_2.5x2.0mm", "PLACEHOLDER land (PARTS-1, Murata reference spec pending)", 0.9, 2.2, 1.0, 1.25, 1.0),
+    for name, d, w, h, x, bx, by in [("L_Murata_DFE252012F_2.5x2.0mm", "Murata DFE252012F Reference Specification J(E)TE243A-0017D-01 p.5 Recommended PCB pattern: 0.8 x 2.0 pads, gap 1.2, outer 2.8 (PCB_003). No copper/vias under the coil except the electrodes (spec Precautions 2a)", 0.8, 2.0, 1.0, 1.25, 1.0),
                                        ("L_Coilcraft_XGL4020_4.0x4.0mm", "Coilcraft XGL4020 recommended land, Doc 1529-3 rev 02/19/26: 0.98 x 3.40 pads, 2.37 mm pitch (pitch reading inferred)", 0.98, 3.40, 1.185, 2.0, 2.0),
                                        ("L_Bourns_SRP4021HMT_4.2x4.0mm", "Bourns SRP4021HMT recommended layout: 3.5 wide, 5.2 outer span, 2.2 gap", 1.5, 3.5, 1.85, 2.1, 2.0)]:
         fpfile(name, d, [rpad(1, -x, 0, w, h), rpad(2, x, 0, w, h)],

@@ -7,14 +7,14 @@
 Idempotent: existing footprints are moved back to the table position, nets re-applied."""
 import json
 import pcbnew as P
-from pcb003_common import load, save, knet, net, V2, NP, F, K
+from pcb003_common import fpref, load, save, knet, net, V2, NP, F, K
 
 PL = {   # ref: (x, y, rot, side)   free top-side pocket below U1 found from a courtyard/copper occupancy scan
     "U6":   (116.6, 147.6, 0, "F"),
     "R112": (113.85, 144.6, 0, "F"), "R113": (113.85, 145.6, 0, "F"), "C104": (113.85, 146.6, 0, "F"),
     "R110": (113.85, 147.6, 0, "F"), "R111": (113.85, 148.6, 0, "F"),
-    "C103": (119.6, 145.6, 0, "F"), "C100": (119.6, 146.6, 0, "F"), "C102": (119.6, 147.6, 0, "F"),
-    "C101": (119.9, 149.0, 0, "F"),
+    "C103": (119.6, 145.6, 0, "F"), "C101": (119.9, 146.85, 0, "F"), "C100": (119.6, 148.1, 0, "F"),
+    "C102": (119.6, 149.1, 0, "F"),   # top-to-bottom order matches U6 pins 9, 8, 7, 6
     "TP16": (110.6, 148.0, 0, "F"),
 }
 
@@ -26,7 +26,7 @@ def main():
     paths = json.load(open(K / "scripts" / "sym_paths.json"))
     kn = knet()
     for ref, (x, y, rot, side) in PL.items():
-        fp = b.FindFootprintByReference(ref)
+        fp = fpref(b, ref)
         if fp is None:
             lib, _, nm = F.FP_ASSIGN[ref][0].partition(":")
             lp = str(F.LIBDIR) if lib == "radar65" else f"{F.SYS}/{lib}.pretty"
@@ -45,7 +45,7 @@ def main():
             fp.Reference().SetVisible(False)
     # pad nets + paths for every netlist component
     for ref, c in C.items():
-        fp = b.FindFootprintByReference(ref)
+        fp = fpref(b, ref)
         if fp is None:
             raise SystemExit(f"{ref} missing on board")
         fp.SetPath(P.KIID_PATH(paths[ref]))
@@ -56,6 +56,11 @@ def main():
                 if pad.GetNetname() != n:
                     print(f"net change {ref}.{pad.GetNumber()}: {pad.GetNetname() or '-'} -> {n}")
                 pad.SetNet(net(b, n))
+    # repair: coupon-tab GND tie strips (L2/L5, x = 120) must stay GND (a trial route via once renamed them)
+    for t in b.GetTracks():
+        if t.GetClass() == "PCB_TRACK" and t.GetLayer() in (P.In1_Cu, P.In4_Cu) and \
+                abs(P.ToMM(t.GetStart().x) - 120.0) < 1e-3 and abs(P.ToMM(t.GetEnd().x) - 120.0) < 1e-3:
+            t.SetNet(net(b, "GND"))
     P.ZONE_FILLER(b).Fill(b.Zones())
     save(b)
 
