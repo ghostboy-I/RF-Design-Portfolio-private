@@ -1,0 +1,19 @@
+{
+  "project_id": "65GHz Radar",
+  "agent": "pcb-engineer",
+  "task_id": "PCB_003",
+  "revision": "0.5-draft",
+  "status": "requires_review",
+  "artifacts": ["kicad/pcb/radar65.kicad_pcb", "kicad/schematic/sheet1.kicad_sch", "kicad/pcb/scripts/pcb003_03_route.py", "kicad/pcb/scripts/pcb003_05_prune.py", "kicad/reports/pcb003_route_log.json", "kicad/reports/pcb003_prune_log.json", "verification/erc_report.json", "verification/erc_report.rpt", "verification/drc_report.json", "verification/drc_report.rpt", "manufacturing/bom.csv", "manufacturing/positions.csv", "manufacturing/gerbers/", "manufacturing/drill_files/", "manufacturing/fabrication_notes.md", "handoffs/PCB_003_progress.md"],
+  "findings": [
+    {"severity": "critical", "description": "42 unconnected items remain (QSPI/QSPI_F, JTAG, UART, USB_DP/DM/CC1, PMIC I2C/NINT/PGOOD, SOP0-2, NERROR_IN/OUT, PGOOD_GPIO, SUP_CTR2/SUP_SENSE1, VDD_3V3 x4, VDD_1V8_RF, U5_RST_N, GND). Script router cannot clear the 0.65 mm BGA escape at 0.10/0.10 with 0.35 mm via-in-pad (zero margin; PWR 0.12 makes it infeasible). Needs manual routing or approved freerouting. Fab outputs are preliminary only."},
+    {"severity": "minor", "description": "Pre-existing clearance + hole_clearance: C12 pad 2 (GND, B.Cu) vs PMIC_SDA via at (106.1,133.75)."},
+    {"severity": "minor", "description": "DRC rule 'U1 BGA escape' (0.10) does not override PWR netclass 0.12 near PWR vias; check rule priority in radar65.kicad_dru."},
+    {"severity": "minor", "description": "4 lib_footprint_mismatch (J1, J3, J4, J5) vs KiCad library copies; 101+ silk_over_copper, 72 via_dangling, 43 connection_width (pre-existing classes)."},
+    {"severity": "info", "description": "SW1/MB disposition: board correct (SW1 pad pairs NRESET/GND via PADMAP); MB = breakaway mouse-bite NPTH, board-only, kept. PTS810 terminal numbering stays [U] for circuit-designer."}
+  ],
+  "requirements_verified": [],
+  "requirements_failed": [],
+  "next_recommended_agent": "pcb-engineer",
+  "human_approval_required": true
+}

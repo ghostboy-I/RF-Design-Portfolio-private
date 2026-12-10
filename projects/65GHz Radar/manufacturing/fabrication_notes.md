@@ -1,4 +1,6 @@
-# Fabrication notes - 65GHz Radar, rev 0.5-draft (PCB_002)
+# Fabrication notes - 65GHz Radar, rev 0.5-draft (PCB_003)
+
+**PCB_003 (2026-12-10): outputs regenerated. Still PRELIMINARY / NOT RELEASED: 42 unconnected items remain (DRC), so the copper is incomplete.** S1 supervisor added; U1 fiducials FID1-3 (1 mm, 2 mm mask) added; J2 = PJ-202AH slotted land; L1/L2 DFE252012F land; VIN_OR (D1) copper 6.4 cm2 over F/L3/L4/B. DRC: 464 violations (199 intentional RF mask-free solder_mask_bridge; 1 clearance + 1 hole_clearance pre-existing C12 pad 2 vs PMIC_SDA via), parity 0. ERC: 0 errors, 5 warnings (CPN global labels).
 
 **Status: PRELIMINARY. NOT RELEASED FOR FABRICATION.** Open blockers remain (see the PCB_002 handoff and the list at the end). These Gerbers and drill files are for fab DFM review and quoting only. Do not upload or order without human approval (G7).
 
