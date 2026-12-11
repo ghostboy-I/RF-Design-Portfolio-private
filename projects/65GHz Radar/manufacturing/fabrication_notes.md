@@ -52,7 +52,7 @@ Aspect ratio of the through vias: 1.205 / 0.20 = 6.0:1. PCB_002 adds VIPPO throu
 |---|---|---|
 | Track / space (general) | 0.15 / 0.10 mm (clearance 0.10 mm min; 0.12-0.16 mm on power classes) | digital |
 | **Track / space (U1 BGA escape)** | **0.10 / 0.10 mm** inside the U1 escape area (116.6-127.4 x 127.6-138.4 mm): 0.65 mm pitch with 0.35 mm via-in-pad leaves 0.30 mm, which only fits 0.10 + 2 x 0.10 | U1 escape, all signal layers |
-| **Track 0.10 mm outside the escape area (deviation, PCB_004)** | 68 segments, ~170 mm total, on low-speed nets (JTAG, QSPI, PMIC I2C/NINT/PGOOD, SOP, NERROR, UART, U5_RST_N, USB_CC1/DP short pieces) where 0.15 mm would violate clearance; list in kicad/reports/pcb004_widen.json. Needs reviewer/orchestrator disposition (pcb_standards.md says 0.15 mm) | see report |
+| **Track 0.10 mm outside the escape area (deviation, PCB_004)** | 68 segments, ~163 mm total, on low-speed nets (JTAG, QSPI, PMIC I2C/NINT/PGOOD, SOP, NERROR, UART, U5_RST_N, USB_CC1/DP short pieces) where 0.15 mm would violate clearance; list in kicad/reports/pcb004_widen.json. Needs reviewer/orchestrator disposition (pcb_standards.md says 0.15 mm) | see report |
 | **Antenna series lines** | **0.059 mm (59 um)** | RX6/TX4 columns, L1. FAB-2 / ANT-FAB-1 |
 | TX feed section S2 | 0.085 mm | TX columns |
 | GCPW signal / gap | 0.218 / 0.100 mm | all RF feeds, coupons |

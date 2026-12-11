@@ -51,7 +51,7 @@
   },
   {
    "severity": "minor",
-   "description": "Deviation: 68 track segments (~170 mm) outside the U1 escape area stay at 0.10 mm (pcb_standards 0.15) because 0.15 violates clearance there; low-speed nets only. 390 segments were widened back to 0.15. List in kicad/reports/pcb004_widen.json. Needs disposition."
+   "description": "Deviation: 68 track segments (~163 mm) outside the U1 escape area stay at 0.10 mm (pcb_standards 0.15) because 0.15 violates clearance there; low-speed nets only. 390 segments were widened back to 0.15. List in kicad/reports/pcb004_widen.json. Needs disposition."
   },
   {
    "severity": "minor",

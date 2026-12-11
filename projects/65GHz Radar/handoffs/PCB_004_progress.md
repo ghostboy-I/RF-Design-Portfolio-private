@@ -16,6 +16,6 @@ Start: 42 unconnected, 1 clearance + 1 hole_clearance (C12/PMIC_SDA), parity 0 (
 | 3b | USB_DM J1.A7: via-in-pad attempts shorted USB_DP (L3) / UART_CLI_TX (B.Cu) under the pad; reverted. Needs manual rework of DP/UART_CLI_TX at J1 | open |
 | 3c | SOP1 detour removed and SOP0/SOP1 rerouted at C_IN 0.125 (router 0.10 gives 0.0953 between parallel staircases); VDD_3V3, VDD_1V8_RF (FB3-FB4) relinked; QSPI_D1 ripped locally; freerouting run8 (-mp 6): UART_DATA_TX, VDD_1V8_RF done | done |
 | 3 | Remaining 9: JTAG_TCK, PGOOD_GPIO, QSPI_CS_N, QSPI_D1, QSPI_D1_F, QSPI_D3, SUP_SENSE1, UART_CLI_RX_U5, USB_DM | stopped: A* and freerouting cannot reach them without rerouting neighbours (GUI) |
-| 4 | pcb004_12_widen.py: 390 segments 0.10 -> 0.15, 68 kept at 0.10 (~170 mm, kicad/reports/pcb004_widen.json); dru units also in kicad/project; ERC 0 err/5 warn; DRC 9 unconnected, 0 clearance/hole/short, parity 0; BOM, positions, Gerbers, drill regenerated; fabrication_notes.md updated | done |
+| 4 | pcb004_12_widen.py: 390 segments 0.10 -> 0.15, 68 kept at 0.10 (~163 mm, kicad/reports/pcb004_widen.json); dru units also in kicad/project; ERC 0 err/5 warn; DRC 9 unconnected, 0 clearance/hole/short, parity 0; BOM, positions, Gerbers, drill regenerated; fabrication_notes.md updated | done |
 
 Resume here: PCB_004 handed off (requires_review). Next: interactive routing of the 9 items (see handoffs/PCB_004.json), then rerun pcb004_12_widen.py, ERC/DRC, export_bom.py.
