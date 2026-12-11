@@ -12,7 +12,10 @@ Start: 42 unconnected, 1 clearance + 1 hole_clearance (C12/PMIC_SDA), parity 0 (
 | 2c | pcb004_03_rip.py: ripped 237 PCB_003 stub segments on 11 low-speed nets (SOP0/1, SUP_SENSE1, UART_CLI_TX/RX_U5, PGOOD_GPIO, UART_DATA_TX, JTAG_TCK, QSPI_CS_N, QSPI_D3, QSPI_D1_F); via-in-pad kept. Run5/6 timed out (fallback strategy) at 15 unrouted; run7 -mp 8 | in progress |
 | 2d | A* finish (pcb004_04_route.py wrapper of pcb003_03_route, unique group per run; pcb004_05_prune.py DRC gate; pcb004_07_seq.py one net per run). Found: router diagonal steps give 0.0953 < 0.10 inside U1 box (C_IN 0.11 default, 0.10 optional); prune log lines were masked by SWIG leak spam (fixed). U5_VBUS F.Cu loop rerouted (pcb004_06_rip_local.py) to free U5.12/13. Routed: VIN_5V, U5_VBUS, UART_CLI_TX_U5, VDD_3V3 x2, SOP0, SOP1 | done |
 | 2e | GND split = C32.2 (B-side VDD_1V0_RF decap) GND stub ended on an F-L2 microvia (never reached L6/L2 via B). pcb004_08_gnd.py: through via 0.40/0.20 at (121.41, 122.99) + 0.6 mm B.Cu 0.25 track. GND unconnected cleared | done |
-| 3 | Remaining 11: USB_DM, VDD_1V8_RF, VDD_3V3, SUP_SENSE1, UART_CLI_RX_U5, PGOOD_GPIO, UART_DATA_TX, JTAG_TCK, QSPI_CS_N, QSPI_D3, QSPI_D1_F; C12/PMIC_SDA | in progress |
-| 4 | DRC/ERC, outputs | pending |
+| 3a | C12 moved -0.15 mm in x (pcb004_09_c12.py, track ends follow): C12/PMIC_SDA clearance + hole_clearance resolved | done |
+| 3b | USB_DM J1.A7: via-in-pad attempts shorted USB_DP (L3) / UART_CLI_TX (B.Cu) under the pad; reverted. Needs manual rework of DP/UART_CLI_TX at J1 | open |
+| 3c | SOP1 detour removed and SOP0/SOP1 rerouted at C_IN 0.125 (router 0.10 gives 0.0953 between parallel staircases); VDD_3V3, VDD_1V8_RF (FB3-FB4) relinked; QSPI_D1 ripped locally; freerouting run8 (-mp 6): UART_DATA_TX, VDD_1V8_RF done | done |
+| 3 | Remaining 9: JTAG_TCK, PGOOD_GPIO, QSPI_CS_N, QSPI_D1, QSPI_D1_F, QSPI_D3, SUP_SENSE1, UART_CLI_RX_U5, USB_DM | in progress |
+| 4 | pcb004_12_widen.py (0.10 -> 0.15 outside U1 box), DRC/ERC, outputs | pending |
 
-Resume here: 12 unconnected (11 nets). Clearance only the pre-existing C12/PMIC_SDA. Next: per-net inspection (scratchpad plot helper), local rip/reroute.
+Resume here: 9 unconnected, clearance 0. Next: remaining nets, then widen, then outputs.
