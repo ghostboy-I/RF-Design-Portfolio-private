@@ -2,7 +2,7 @@
 """PCB_004 step 4b (copy of pcb003_05_prune.py for group pcb004:route): DRC gate for the auto-router output. Any net whose pcb003:route items take part in a clearance /
 hole_clearance / shorting / crossing violation has ALL its pcb003:route items removed (it goes back to 'unconnected'
 and is reported for manual routing). Loops until the router output is clearance-clean. Logs to reports/pcb004_prune_log.json."""
-import json, subprocess
+import json, os, subprocess
 import pcbnew as P
 from pcb003_common import PCB, K
 
@@ -15,6 +15,8 @@ def main():
     for _ in range(10):
         b = P.LoadBoard(str(PCB))
         grp = [g for g in b.Groups() if g.GetName().startswith("pcb004:route")]
+        if os.environ.get("PCB004_PRUNE_NEWEST") and grp:   # sequential mode: only the latest run may be removed
+            grp = [max(grp, key=lambda g: g.GetName())]
         if not grp:
             break
         items = {str(i.m_Uuid.AsString()): (g, i) for g in grp for i in g.GetItems()}
