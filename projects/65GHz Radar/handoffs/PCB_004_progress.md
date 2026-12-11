@@ -10,7 +10,9 @@ Start: 42 unconnected, 1 clearance + 1 hole_clearance (C12/PMIC_SDA), parity 0 (
 | 2a | ROOT CAUSE of escape-rule 'priority' issue: radar65.kicad_dru had no units; KiCad 10 rejects the file and kicad-cli DRC silently ran with no custom rules. pcb004_00_dru_units.py adds 'mm' (values unchanged) | done |
 | 2b | Run4 (PWR 0.12): clean clearance, 18 unconnected; applied to board. SES import note: '23 items skipped' warning is benign (all layers/vias import). | done |
 | 2c | pcb004_03_rip.py: ripped 237 PCB_003 stub segments on 11 low-speed nets (SOP0/1, SUP_SENSE1, UART_CLI_TX/RX_U5, PGOOD_GPIO, UART_DATA_TX, JTAG_TCK, QSPI_CS_N, QSPI_D3, QSPI_D1_F); via-in-pad kept. Run5/6 timed out (fallback strategy) at 15 unrouted; run7 -mp 8 | in progress |
-| 3 | C12/PMIC_SDA (via-in-pad U2.6 vs C12 pad 2 GND, B.Cu); GND L2/L6 cluster split | pending |
+| 2d | A* finish (pcb004_04_route.py wrapper of pcb003_03_route, unique group per run; pcb004_05_prune.py DRC gate; pcb004_07_seq.py one net per run). Found: router diagonal steps give 0.0953 < 0.10 inside U1 box (C_IN 0.11 default, 0.10 optional); prune log lines were masked by SWIG leak spam (fixed). U5_VBUS F.Cu loop rerouted (pcb004_06_rip_local.py) to free U5.12/13. Routed: VIN_5V, U5_VBUS, UART_CLI_TX_U5, VDD_3V3 x2, SOP0, SOP1 | done |
+| 2e | GND split = C32.2 (B-side VDD_1V0_RF decap) GND stub ended on an F-L2 microvia (never reached L6/L2 via B). pcb004_08_gnd.py: through via 0.40/0.20 at (121.41, 122.99) + 0.6 mm B.Cu 0.25 track. GND unconnected cleared | done |
+| 3 | Remaining 11: USB_DM, VDD_1V8_RF, VDD_3V3, SUP_SENSE1, UART_CLI_RX_U5, PGOOD_GPIO, UART_DATA_TX, JTAG_TCK, QSPI_CS_N, QSPI_D3, QSPI_D1_F; C12/PMIC_SDA | in progress |
 | 4 | DRC/ERC, outputs | pending |
 
-Resume here: board currently has the 11 nets RIPPED (unrouted). Run freerouting on kicad/pcb/freerouting/radar65.dsn (-mp 8), then python3 pcb004_02_ses.py (imports + refills zones), DRC.
+Resume here: 12 unconnected (11 nets). Clearance only the pre-existing C12/PMIC_SDA. Next: per-net inspection (scratchpad plot helper), local rip/reroute.

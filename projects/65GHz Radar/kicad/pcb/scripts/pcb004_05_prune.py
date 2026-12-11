@@ -14,10 +14,10 @@ def main():
     pruned = []
     for _ in range(10):
         b = P.LoadBoard(str(PCB))
-        grp = [g for g in b.Groups() if g.GetName() == "pcb004:route"]
+        grp = [g for g in b.Groups() if g.GetName().startswith("pcb004:route")]
         if not grp:
             break
-        items = {str(i.m_Uuid.AsString()): i for i in grp[0].GetItems()}
+        items = {str(i.m_Uuid.AsString()): (g, i) for g in grp for i in g.GetItems()}
         subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "-o", OUT, str(PCB)], capture_output=True)
         d = json.load(open(OUT))
         nets = set()
@@ -25,12 +25,12 @@ def main():
             if v["type"] in BAD:
                 for it in v["items"]:
                     if it["uuid"] in items:
-                        nets.add(items[it["uuid"]].GetNetname())
+                        nets.add(items[it["uuid"]][1].GetNetname())
         if not nets:
             break
-        for i in list(items.values()):
+        for g, i in list(items.values()):
             if i.GetNetname() in nets:
-                grp[0].RemoveItem(i); b.Remove(i)
+                g.RemoveItem(i); b.Remove(i)
         pruned += sorted(nets)
         P.ZONE_FILLER(b).Fill(b.Zones())
         b.Save(str(PCB))
