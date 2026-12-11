@@ -1,0 +1,6 @@
+{
+ "pruned_nets": [
+  "JTAG_TCK",
+  "SOP0"
+ ]
+}
