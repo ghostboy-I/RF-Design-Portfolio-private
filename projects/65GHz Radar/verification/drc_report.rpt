@@ -1,40 +1,36 @@
 ** Drc report for radar65.kicad_pcb **
-** Created on 2026-12-10T03:37:21 **
+** Created on 2026-12-10T21:28:49 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 464 DRC violations **
-[clearance]: Clearance violation (netclass 'Default' clearance 0.1000 mm; actual 0.0029 mm)
-    Rule: netclass 'Default'; error
-    @(105.2000 mm, 134.0500 mm): Pad 2 [GND] of C12 on B.Cu
-    @(106.1000 mm, 133.7500 mm): Via [PMIC_SDA] on F.Cu - B.Cu
-[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.1500 mm; actual 0.0779 mm)
-    Rule: board setup constraints hole; error
-    @(105.2000 mm, 134.0500 mm): Pad 2 [GND] of C12 on B.Cu
-    @(106.1000 mm, 133.7500 mm): Via [PMIC_SDA] on F.Cu - B.Cu
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(138.3060 mm, 114.8170 mm): Rectangle of ANT_TX3 on F.Mask
-    @(141.6090 mm, 132.5000 mm): Track [RF_TX3] on F.Cu, length 3.5000 mm
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(121.6500 mm, 104.0590 mm): Rectangle of ANT_RX4 on F.Mask
-    @(122.5510 mm, 122.2220 mm): Track [RF_RX3] on F.Cu, length 0.5000 mm
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
     @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
-    @(122.5510 mm, 122.2220 mm): Track [RF_RX3] on F.Cu, length 0.5000 mm
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(114.4440 mm, 104.0590 mm): Rectangle of ANT_RX1 on F.Mask
-    @(117.7470 mm, 122.2220 mm): Track [RF_RX1] on F.Cu, length 0.5000 mm
+    @(117.7470 mm, 107.1625 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
     @(128.6970 mm, 114.8170 mm): Rectangle of ANT_TX1 on F.Mask
-    @(132.0000 mm, 129.9000 mm): Track [RF_TX1] on F.Cu, length 0.9000 mm
+    @(127.3799 mm, 125.2691 mm): Track [VDD_1V8_RF] on F.Cu, length 2.2626 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.7000 mm, 129.1000 mm): Track [RF_RX2] on F.Cu, length 6.3270 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(130.8000 mm, 129.0000 mm): Rectangle on F.Mask
+    @(125.9000 mm, 130.4000 mm): Track [RF_TX1] on F.Cu, length 5.6000 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(114.4440 mm, 104.0590 mm): Rectangle of ANT_RX1 on F.Mask
+    @(120.1490 mm, 122.2220 mm): Track [RF_RX2] on F.Cu, length 0.5000 mm
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
     @(133.5010 mm, 112.4150 mm): Rectangle of ANT_TX2 on F.Mask
     @(136.8040 mm, 131.2000 mm): Track [RF_TX2] on F.Cu, length 4.6020 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.3060 mm, 114.8170 mm): Rectangle of ANT_TX3 on F.Mask
+    @(141.6090 mm, 132.5000 mm): Track [RF_TX3] on F.Cu, length 3.5000 mm
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
     @(126.6630 mm, 157.1970 mm): Rectangle of CPN1 on F.Mask
@@ -42,771 +38,767 @@
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
     @(119.2480 mm, 104.0590 mm): Rectangle of ANT_RX3 on F.Mask
+    @(120.1490 mm, 122.2220 mm): Track [RF_RX2] on F.Cu, length 0.5000 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(121.6500 mm, 104.0590 mm): Rectangle of ANT_RX4 on F.Mask
     @(122.5510 mm, 122.2220 mm): Track [RF_RX3] on F.Cu, length 0.5000 mm
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 129.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.7000 mm, 129.1000 mm): Track [RF_RX2] on F.Cu, length 6.3270 mm
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 130.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.1320 mm, 123.8152 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 129.3500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 126.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 130.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 125.3500 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 130.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 127.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 129.3500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 123.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 130.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.4868 mm, 123.5264 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 129.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 125.3500 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
-    @(142.3590 mm, 129.3500 mm): Pad GND [GND] of ANT_TX3 on F.Cu
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.8768 mm, 124.0096 mm): Micro via [GND] on F.Cu - L2_GND_RF
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(140.4090 mm, 129.0000 mm): Rectangle on F.Mask
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 124.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.0111 mm, 126.8976 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.6077 mm, 126.6088 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 126.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.6331 mm, 123.1432 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.2547 mm, 126.0312 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 125.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 126.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 123.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 123.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.7956 mm, 123.7208 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.5426 mm, 127.2808 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.2387 mm, 126.9920 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.3359 mm, 125.7424 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.7420 mm, 124.2984 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.4080 mm, 122.9877 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 125.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.3757 mm, 122.9489 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.2431 mm, 122.6601 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.5940 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.9044 mm, 123.7208 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.2200 mm, 126.5200 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.0669 mm, 123.1432 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 126.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.3243 mm, 122.9489 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.0500 mm, 122.3050 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 126.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(116.5438 mm, 122.2977 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.5519 mm, 122.8544 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.4569 mm, 122.6601 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 124.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.9100 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.0000 mm, 126.0000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.0553 mm, 125.5480 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.1574 mm, 127.2808 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.1060 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.4613 mm, 126.9920 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.0000 mm, 126.8000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.8877 mm, 123.3733 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.1481 mm, 122.8544 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.0508 mm, 124.1040 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.5080 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.8000 mm, 125.2000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.8865 mm, 124.2545 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 123.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.3199 mm, 126.7032 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.9470 mm, 125.2700 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.4707 mm, 122.5656 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.6608 mm, 124.5872 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.3801 mm, 126.7032 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.3641 mm, 125.7424 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.7304 mm, 124.3928 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.5635 mm, 125.8368 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.4823 mm, 126.1256 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.3120 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 123.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.6500 mm, 126.9000 mm): Via [UART_CLI_RX] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 125.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.7406 mm, 124.5370 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.9856 mm, 123.4320 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.3880 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.7702 mm, 127.1864 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 126.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 124.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.6889 mm, 126.8976 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.6447 mm, 125.5480 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 127.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.2945 mm, 123.2377 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.5796 mm, 124.8760 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.8522 mm, 122.4131 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 126.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3599 mm, 122.9208 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.1735 mm, 126.3200 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.7842 mm, 122.4965 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 125.3500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 126.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.1365 mm, 125.8368 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.2177 mm, 126.1256 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.4984 mm, 125.1648 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.6492 mm, 124.1040 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.2989 mm, 126.4144 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.8478 mm, 122.4131 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 123.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3401 mm, 122.9208 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 124.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.8514 mm, 127.4752 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 124.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 127.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 124.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.5265 mm, 126.3200 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 123.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.3590 mm, 127.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 124.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.8884 mm, 124.6816 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.8072 mm, 124.9704 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.0923 mm, 126.6088 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.9696 mm, 124.3928 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.2016 mm, 125.1648 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.1619 mm, 122.3713 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.0392 mm, 124.5872 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.4453 mm, 126.0312 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 124.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.3410 mm, 123.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.0590 mm, 125.3500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.9298 mm, 127.1864 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.5680 mm, 123.8152 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.9158 mm, 122.4965 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.2132 mm, 123.5264 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.9580 mm, 124.2984 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(121.6410 mm, 125.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.1920 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.4011 mm, 126.4144 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.9000 mm, 125.9000 mm): Via [GND] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.8928 mm, 124.9704 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.8232 mm, 124.0096 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.7900 mm, 122.0720 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.8486 mm, 127.4752 mm): Micro via [GND] on F.Cu - L2_GND_RF
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(119.7732 mm, 123.0088 mm): Via [NERROR_OUT] on F.Cu - B.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(118.4970 mm, 122.0720 mm): Pad GND [GND] of ANT_RX1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(117.7470 mm, 121.6470 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(123.3010 mm, 122.0720 mm): Pad GND [GND] of ANT_RX3 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(122.5510 mm, 121.6470 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(125.7030 mm, 122.0720 mm): Pad GND [GND] of ANT_RX4 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.8990 mm, 122.0720 mm): Pad GND [GND] of ANT_RX2 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(124.9530 mm, 121.6470 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
+    @(120.1490 mm, 121.6470 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(116.5470 mm, 121.7220 mm): Rectangle on F.Mask
     @(100.3000 mm, 100.3000 mm): Zone 'L1_GND_coplanar' [GND] on F.Cu, priority 0
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.0500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 107.1625 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.1630 mm, 130.1500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 108.4445 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.1733 mm, 132.4280 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 109.7325 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.4689 mm, 133.1478 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 111.0205 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 107.1625 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 132.0500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 112.3150 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(139.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 113.6095 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 114.9100 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(139.5500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 116.2105 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(140.7500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 122.2220 mm): Track [RF_RX2] on F.Cu, length 0.5000 mm
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.5500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 117.5175 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.0500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 118.8245 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.7500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 120.1375 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 129.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 121.1720 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.4500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 121.6470 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 116.2105 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 117.5175 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.6500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 118.8245 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 120.1375 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.7500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 121.1720 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.1500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 121.6470 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.9500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 108.4445 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 131.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 109.7325 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.9500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 111.0205 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 112.3150 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 113.6095 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 114.9100 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.0500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.2500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 131.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(139.8500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 130.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.3590 mm, 129.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.2500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.1630 mm, 129.5500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.0500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.6500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.6500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.0500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.3683 mm, 131.1279 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.6500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.6500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.1500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 130.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.6500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(138.3500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.6639 mm, 131.8478 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(140.4500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(138.0500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.9500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.5500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 130.8500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.0500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.8500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.4500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.4450 mm, 130.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.1500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(138.9500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.4500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.0500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.9500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.9500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.0500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.5643 mm, 129.8279 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.0500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.7500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.1500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.1500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 130.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.4500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.4500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.1630 mm, 130.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 129.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.1630 mm, 131.0500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.6500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.9500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.7500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.9500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
     @(100.3000 mm, 100.3000 mm): Zone 'L1_GND_coplanar' [GND] on F.Cu, priority 0
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 131.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 107.1625 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 108.4445 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.0500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 109.7325 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(125.9000 mm, 131.7000 mm): Track [RF_TX2] on F.Cu, length 10.4040 mm
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 111.0205 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.1500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 107.1625 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 131.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 112.3150 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.1500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 113.6095 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(140.4500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 114.9100 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.0500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 116.2105 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 122.2220 mm): Track [RF_RX2] on F.Cu, length 0.5000 mm
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 117.5175 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.0500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 118.8245 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(139.8500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 120.1375 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.4450 mm, 129.5500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 121.1720 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.4500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(117.7470 mm, 121.6470 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.4500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 116.2105 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(138.3500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 117.5175 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.6500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 118.8245 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 132.3500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 120.1375 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.8500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 121.1720 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.4450 mm, 130.1500 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 121.6470 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.1500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 108.4445 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.1500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 109.7325 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.0500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 111.0205 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [solder_mask_bridge]: Front solder mask aperture bridges items with different nets
     Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.5500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.4450 mm, 130.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.9500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.5500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.2500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(140.7500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.9500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.8599 mm, 130.5478 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(138.9500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.0500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.1500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.2500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(138.0500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.9500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.0500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.1630 mm, 130.1500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.1733 mm, 132.4280 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.4689 mm, 133.1478 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 132.0500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(139.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(139.5500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(140.7500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.5500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.0500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.7500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 129.9500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(131.4500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.4500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.6500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(128.1500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.7500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(134.1500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.9500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 131.4500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.9500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(129.6500 mm, 130.7590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.0500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.2500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.9680 mm, 131.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(139.8500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(141.2500 mm, 130.2500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(132.3590 mm, 129.7500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(136.5500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(133.2500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 133.3590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(137.1630 mm, 129.5500 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.0500 mm, 132.6410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.6500 mm, 131.3410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(130.5500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(127.5500 mm, 130.0410 mm): Micro via [GND] on F.Cu - L2_GND_RF
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(127.0000 mm, 129.6000 mm): Rectangle on F.Mask
-    @(135.6500 mm, 132.0590 mm): Micro via [GND] on F.Cu - L2_GND_RF
+    @(116.8460 mm, 104.0590 mm): Rectangle of ANT_RX2 on F.Mask
+    @(120.1490 mm, 112.3150 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(124.9418 mm, 146.0192 mm): Via [VIN_5V] on F.Cu - B.Cu
@@ -920,12 +912,6 @@
     @(118.7500 mm, 131.7000 mm): Via [NERROR_OUT] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(118.7500 mm, 136.2500 mm): Via [SOP0] on F.Cu - B.Cu
-[via_dangling]: Via is not connected or connected on only one layer
-    Local override; warning
-    @(122.6500 mm, 136.2500 mm): Via [SOP1] on F.Cu - B.Cu
-[via_dangling]: Via is not connected or connected on only one layer
-    Local override; warning
     @(100.8757 mm, 138.3243 mm): Via [VB2_1V0] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
@@ -933,6 +919,9 @@
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(111.0850 mm, 118.8000 mm): Via [VB2_1V0] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(113.8500 mm, 106.5000 mm): Via [U5_VBUS] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(122.0000 mm, 136.2500 mm): Via [PGOOD_GPIO] on F.Cu - B.Cu
@@ -992,16 +981,16 @@
     @(119.3300 mm, 144.6000 mm): Via [VDD_1V8_RF] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(116.4896 mm, 123.5309 mm): Via [VDD_1V8_RF] on F.Cu - B.Cu
-[via_dangling]: Via is not connected or connected on only one layer
-    Local override; warning
-    @(117.2500 mm, 145.8800 mm): Via [VDD_1V8_RF] on F.Cu - B.Cu
-[via_dangling]: Via is not connected or connected on only one layer
-    Local override; warning
     @(123.3000 mm, 136.9000 mm): Via [UART_DATA_TX] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(118.7500 mm, 134.3000 mm): Via [JTAG_TMS] on F.Cu - B.Cu
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(130.4003 mm, 139.0319 mm): Track [QSPI_D1] on F.Cu, length 1.1373 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(123.6251 mm, 136.4300 mm): Track [QSPI_D1] on F.Cu, length 0.2143 mm
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(118.7500 mm, 135.6000 mm): Via [QSPI_D1] on F.Cu - B.Cu
@@ -1023,54 +1012,66 @@
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(117.4500 mm, 136.9000 mm): Via [QSPI_D2] on F.Cu - B.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (L4_PWR)
-    Rule: board setup constraints; warning
-    @(116.2000 mm, 130.8000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
-    @(111.3000 mm, 104.0000 mm): Zone 'L4_VDD_1V0_RF' [VDD_1V0_RF] on L4_PWR, priority 3
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
-    Rule: board setup constraints; warning
-    @(113.8000 mm, 130.0000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
-    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(111.8975 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-    @(113.2045 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(114.5115 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-    @(113.2045 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(115.8120 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-    @(117.1125 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(118.4070 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-    @(119.7015 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(120.9895 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
-    @(122.2775 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
     @(120.1490 mm, 120.1375 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
     @(120.1490 mm, 118.8245 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
+    @(111.8975 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+    @(113.2045 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(113.2045 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+    @(114.5115 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(115.8120 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+    @(117.1125 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(119.7015 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+    @(118.4070 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(120.9895 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+    @(122.2775 mm, 160.5000 mm): Pad P1 [CPN1_P1] of CPN1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(124.9530 mm, 120.1375 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+    @(124.9530 mm, 118.8245 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(124.9530 mm, 117.5175 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+    @(124.9530 mm, 116.2105 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(124.9530 mm, 114.9100 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+    @(124.9530 mm, 113.6095 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(113.8000 mm, 116.4000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+    @(112.5000 mm, 116.6000 mm): Zone 'L1_VDD_1V0_RF_L5out' [VDD_1V0_RF] on F.Cu, priority 5
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(124.9530 mm, 112.3150 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+    @(124.9530 mm, 111.0205 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(124.9530 mm, 109.7325 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+    @(124.9530 mm, 108.4445 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(113.8000 mm, 121.2000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+    @(112.5000 mm, 116.6000 mm): Zone 'L1_VDD_1V0_RF_L5out' [VDD_1V0_RF] on F.Cu, priority 5
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
     @(120.1490 mm, 117.5175 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
     @(120.1490 mm, 116.2105 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
-    Rule: board setup constraints; warning
-    @(113.8000 mm, 127.6000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
-    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
     @(120.1490 mm, 114.9100 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
     @(120.1490 mm, 113.6095 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
-    Rule: board setup constraints; warning
-    @(113.8000 mm, 126.0000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
-    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
     @(120.1490 mm, 112.3150 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
@@ -1079,66 +1080,18 @@
     Rule: board setup constraints; warning
     @(120.1490 mm, 108.4445 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
     @(120.1490 mm, 109.7325 mm): Pad FEED [RF_RX2] of ANT_RX2 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
     Rule: board setup constraints; warning
-    @(122.5510 mm, 120.1375 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-    @(122.5510 mm, 118.8245 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    @(113.8000 mm, 130.0000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
     Rule: board setup constraints; warning
-    @(122.5510 mm, 117.5175 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-    @(122.5510 mm, 116.2105 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    @(113.8000 mm, 127.6000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
     Rule: board setup constraints; warning
-    @(124.9530 mm, 120.1375 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-    @(124.9530 mm, 118.8245 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(122.5510 mm, 114.9100 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-    @(122.5510 mm, 113.6095 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(124.9530 mm, 117.5175 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-    @(124.9530 mm, 116.2105 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(124.9530 mm, 113.6095 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-    @(124.9530 mm, 114.9100 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(122.5510 mm, 112.3150 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-    @(122.5510 mm, 111.0205 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(124.9530 mm, 112.3150 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-    @(124.9530 mm, 111.0205 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(124.9530 mm, 108.4445 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-    @(124.9530 mm, 109.7325 mm): Pad FEED [RF_RX4] of ANT_RX4 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(122.5510 mm, 109.7325 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-    @(122.5510 mm, 108.4445 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(117.7470 mm, 120.1375 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-    @(117.7470 mm, 118.8245 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(117.7470 mm, 117.5175 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-    @(117.7470 mm, 116.2105 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(117.7470 mm, 114.9100 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-    @(117.7470 mm, 113.6095 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(117.7470 mm, 112.3150 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-    @(117.7470 mm, 111.0205 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
-    @(117.7470 mm, 109.7325 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
-    @(117.7470 mm, 108.4445 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+    @(113.8000 mm, 126.0000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0850 mm) (F.Cu)
     Rule: board setup constraints; warning
     @(132.0000 mm, 128.2730 mm): Pad FEED [RF_TX1] of ANT_TX1 on F.Cu
@@ -1155,18 +1108,30 @@
     Rule: board setup constraints; warning
     @(132.0000 mm, 120.5015 mm): Pad FEED [RF_TX1] of ANT_TX1 on F.Cu
     @(132.0000 mm, 119.2095 mm): Pad FEED [RF_TX1] of ANT_TX1 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (F.Cu)
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
     Rule: board setup constraints; warning
-    @(113.8000 mm, 116.4000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
-    @(112.5000 mm, 116.6000 mm): Zone 'L1_VDD_1V0_RF_L5out' [VDD_1V0_RF] on F.Cu, priority 5
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (F.Cu)
+    @(113.8000 mm, 124.4000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (B.Cu)
     Rule: board setup constraints; warning
     @(113.8000 mm, 121.2000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
-    @(112.5000 mm, 116.6000 mm): Zone 'L1_VDD_1V0_RF_L5out' [VDD_1V0_RF] on F.Cu, priority 5
+    @(114.0000 mm, 116.2000 mm): Zone 'L6_VDD_1V0_RF' [VDD_1V0_RF] on B.Cu, priority 2
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0850 mm) (F.Cu)
     Rule: board setup constraints; warning
     @(136.8040 mm, 125.8710 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
     @(136.8040 mm, 124.6060 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(136.8040 mm, 123.2920 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+    @(136.8040 mm, 121.9875 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(136.8040 mm, 120.6895 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+    @(136.8040 mm, 119.3915 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(136.8040 mm, 118.0995 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+    @(136.8040 mm, 116.8075 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0850 mm) (F.Cu)
     Rule: board setup constraints; warning
     @(141.6090 mm, 127.0080 mm): Pad FEED [RF_TX3] of ANT_TX3 on F.Cu
@@ -1177,24 +1142,59 @@
     @(141.6090 mm, 124.3895 mm): Pad FEED [RF_TX3] of ANT_TX3 on F.Cu
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
-    @(136.8040 mm, 123.2920 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
-    @(136.8040 mm, 121.9875 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
-[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
-    Rule: board setup constraints; warning
     @(141.6090 mm, 123.0915 mm): Pad FEED [RF_TX3] of ANT_TX3 on F.Cu
     @(141.6090 mm, 121.7935 mm): Pad FEED [RF_TX3] of ANT_TX3 on F.Cu
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
-    @(141.6090 mm, 120.5015 mm): Pad FEED [RF_TX3] of ANT_TX3 on F.Cu
     @(141.6090 mm, 119.2095 mm): Pad FEED [RF_TX3] of ANT_TX3 on F.Cu
+    @(141.6090 mm, 120.5015 mm): Pad FEED [RF_TX3] of ANT_TX3 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0796 mm) (L4_PWR)
+    Rule: board setup constraints; warning
+    @(116.2000 mm, 130.8000 mm): Via [VDD_1V0_RF] on F.Cu - B.Cu
+    @(111.3000 mm, 104.0000 mm): Zone 'L4_VDD_1V0_RF' [VDD_1V0_RF] on L4_PWR, priority 3
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
-    @(136.8040 mm, 120.6895 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
-    @(136.8040 mm, 119.3915 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+    @(122.5510 mm, 120.1375 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+    @(122.5510 mm, 118.8245 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
 [connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
     Rule: board setup constraints; warning
-    @(136.8040 mm, 118.0995 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
-    @(136.8040 mm, 116.8075 mm): Pad FEED [RF_TX2] of ANT_TX2 on F.Cu
+    @(117.7470 mm, 120.1375 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+    @(117.7470 mm, 118.8245 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(122.5510 mm, 117.5175 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+    @(122.5510 mm, 116.2105 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(117.7470 mm, 117.5175 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+    @(117.7470 mm, 116.2105 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(122.5510 mm, 114.9100 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+    @(122.5510 mm, 113.6095 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(117.7470 mm, 114.9100 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+    @(117.7470 mm, 113.6095 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(117.7470 mm, 112.3150 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+    @(117.7470 mm, 111.0205 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(117.7470 mm, 109.7325 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+    @(117.7470 mm, 108.4445 mm): Pad FEED [RF_RX1] of ANT_RX1 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(122.5510 mm, 112.3150 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+    @(122.5510 mm, 111.0205 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0590 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(122.5510 mm, 109.7325 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+    @(122.5510 mm, 108.4445 mm): Pad FEED [RF_RX3] of ANT_RX3 on F.Cu
+[connection_width]: Copper connection too narrow (board setup constraints minimum connection width 0.1000 mm; actual 0.0876 mm) (F.Cu)
+    Rule: board setup constraints; warning
+    @(100.3000 mm, 100.3000 mm): Zone 'L1_GND_coplanar' [GND] on F.Cu, priority 0
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(100.0000 mm, 100.0000 mm): Rectangle on Edge.Cuts
@@ -1784,127 +1784,27 @@
     @(125.0000 mm, 142.4000 mm): Reference field of U3
     @(124.0000 mm, 142.4000 mm): Pad EP [GND] of U3 on B.Cu
 
-** Found 42 unconnected pads **
+** Found 9 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(100.3000 mm, 100.3000 mm): Zone 'L6_GND_pour' [GND] on B.Cu, priority 0
-    @(100.3000 mm, 100.3000 mm): Zone 'L2_GND_solid' [GND] on L2_GND_RF, priority 0
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(105.6000 mm, 139.6000 mm): Track [VDD_3V3] on F.Cu, length 0.8300 mm
-    @(105.8000 mm, 137.9500 mm): Track [VDD_3V3] on B.Cu, length 1.7000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(112.3750 mm, 145.2750 mm): Track [VDD_3V3] on F.Cu, length 0.0250 mm
-    @(113.3400 mm, 144.6000 mm): Pad 1 [VDD_3V3] of R112 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(117.8000 mm, 138.0500 mm): Track [VDD_3V3] on B.Cu, length 0.1000 mm
-    @(114.3500 mm, 143.9250 mm): Track [VDD_3V3] on F.Cu, length 0.5250 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(129.5500 mm, 139.8000 mm): Track [VDD_3V3] on F.Cu, length 3.4500 mm
-    @(140.3500 mm, 136.7600 mm): Via [VDD_3V3] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(152.5133 mm, 134.6680 mm): Track [SOP2] on F.Cu, length 0.0224 mm
-    @(118.1000 mm, 133.6500 mm): Via [SOP2] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(143.2000 mm, 136.1000 mm): Track [NERROR_OUT] on F.Cu, length 0.0100 mm
-    @(118.7500 mm, 131.7000 mm): Pad N6 [NERROR_OUT] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(118.7500 mm, 136.2500 mm): Via [SOP0] on F.Cu - B.Cu
-    @(143.8000 mm, 138.3500 mm): Track [SOP0] on F.Cu, length 0.3536 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(142.7677 mm, 138.2043 mm): Track [SOP1] on F.Cu, length 0.0182 mm
-    @(122.6500 mm, 136.2500 mm): Pad G13 [SOP1] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(113.3250 mm, 145.5750 mm): Track [SUP_SENSE1] on F.Cu, length 0.0354 mm
+    @(113.3400 mm, 145.6000 mm): Track [SUP_SENSE1] on F.Cu, length 0.6596 mm
     @(115.4500 mm, 147.1000 mm): Pad 2 [SUP_SENSE1] of U6 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(106.7800 mm, 107.2500 mm): Track [USB_DP] on F.Cu, length 0.0200 mm
-    @(109.0509 mm, 106.5470 mm): Pad 3 [USB_DP] of U5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.0509 mm, 106.5470 mm): Pad 3 [USB_DP] of U5 on F.Cu
-    @(109.4603 mm, 103.4803 mm): Pad 3 [USB_DP] of D4 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.7800 mm, 106.7500 mm): Pad B7 [USB_DM] of J1 on F.Cu
+    @(106.8000 mm, 106.7500 mm): Track [USB_DM] on F.Cu, length 0.0200 mm
     @(106.7800 mm, 107.7500 mm): Pad A7 [USB_DM] of J1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.1500 mm, 116.3100 mm): Pad 1 [U5_RST_N] of R44 on F.Cu
-    @(110.7759 mm, 108.7720 mm): Pad 9 [U5_RST_N] of U5 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(101.8650 mm, 113.4146 mm): Pad 2 [UART_CLI_TX_U5] of R40 on B.Cu
-    @(112.2759 mm, 108.7720 mm): Pad 12 [UART_CLI_TX_U5] of U5 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(104.8925 mm, 113.6133 mm): Pad 1 [UART_CLI_RX_U5] of R41 on B.Cu
     @(113.0009 mm, 108.0470 mm): Pad 13 [UART_CLI_RX_U5] of U5 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(109.9000 mm, 133.7500 mm): Pad 16 [PMIC_PGOOD] of U2 on F.Cu
-    @(110.6000 mm, 148.0000 mm): Pad 1 [PMIC_PGOOD] of TP16 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(114.3500 mm, 147.6000 mm): Track [PMIC_PGOOD] on F.Cu, length 0.0100 mm
-    @(112.9500 mm, 148.2000 mm): Track [PMIC_PGOOD] on F.Cu, length 0.5657 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(114.3600 mm, 148.6000 mm): Pad 2 [PGOOD_GPIO] of R111 on F.Cu
-    @(122.0000 mm, 136.2500 mm): Via [PGOOD_GPIO] on F.Cu - B.Cu
+    @(122.0000 mm, 136.2500 mm): Pad H13 [PGOOD_GPIO] of U1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(118.7500 mm, 132.3500 mm): Pad N7 [NERROR_IN] of U1 on F.Cu
-    @(144.4000 mm, 134.3600 mm): Pad 1 [NERROR_IN] of R24 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(117.7500 mm, 147.1000 mm): Pad 9 [SUP_CTR2] of U6 on F.Cu
-    @(119.1200 mm, 145.6000 mm): Pad 1 [SUP_CTR2] of C103 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(151.2000 mm, 123.6800 mm): PTH pad 3 [PMIC_SCL] of J5
-    @(106.1000 mm, 133.2500 mm): Via [PMIC_SCL] on F.Cu - B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(151.2000 mm, 126.2200 mm): PTH pad 4 [PMIC_SDA] of J5
-    @(106.1000 mm, 133.7500 mm): Track [PMIC_SDA] on L3_SIG_PWR, length 0.2828 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(106.7800 mm, 106.2500 mm): Pad A5 [USB_CC1] of J1 on F.Cu
-    @(109.0544 mm, 112.8006 mm): Pad 1 [USB_CC1] of R1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(116.4896 mm, 124.6609 mm): Track [VDD_1V8_RF] on B.Cu, length 2.1300 mm
-    @(120.4000 mm, 131.0500 mm): Track [VDD_1V8_RF] on B.Cu, length 0.3000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(109.4600 mm, 110.6000 mm): Pad 1 [UART_DATA_TX] of R42 on B.Cu
-    @(123.3000 mm, 136.9000 mm): Pad F14 [UART_DATA_TX] of U1 on F.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(123.3000 mm, 136.9000 mm): Pad F14 [UART_DATA_TX] of U1 on F.Cu
-    @(157.5400 mm, 110.6800 mm): PTH pad 6 [UART_DATA_TX] of J4
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(157.5400 mm, 108.1400 mm): PTH pad 4 [UART_CLI_RX] of J4
-    @(118.5000 mm, 127.4000 mm): Track [UART_CLI_RX] on B.Cu, length 2.5000 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(118.7500 mm, 134.3000 mm): Pad N10 [JTAG_TMS] of U1 on F.Cu
-    @(157.5400 mm, 113.2200 mm): PTH pad 8 [JTAG_TMS] of J4
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(118.7500 mm, 135.6000 mm): Pad N12 [QSPI_D1] of U1 on F.Cu
-    @(120.0000 mm, 145.9100 mm): Pad 1 [QSPI_D1] of R33 on B.Cu
+    @(130.4003 mm, 139.0319 mm): Track [QSPI_D1] on F.Cu, length 1.1373 mm
+    @(123.6251 mm, 136.4300 mm): Track [QSPI_D1] on F.Cu, length 0.2143 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(118.1000 mm, 134.3000 mm): Pad P10 [JTAG_TCK] of U1 on F.Cu
@@ -1919,40 +1819,8 @@
     @(124.1500 mm, 145.9100 mm): Pad 1 [QSPI_D3] of R35 on B.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(117.4500 mm, 134.9500 mm): Pad R11 [JTAG_TDI] of U1 on F.Cu
-    @(155.0000 mm, 115.7600 mm): PTH pad 9 [JTAG_TDI] of J4
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(117.4500 mm, 136.2500 mm): Via [QSPI_D0] on F.Cu - B.Cu
-    @(122.9823 mm, 145.8833 mm): Pad 1 [QSPI_D0] of R32 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(117.4500 mm, 136.9000 mm): Via [QSPI_D2] on F.Cu - B.Cu
-    @(121.2000 mm, 145.9100 mm): Pad 1 [QSPI_D2] of R34 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(114.8985 mm, 140.0626 mm): Pad 1 [PMIC_NINT] of TP10 on F.Cu
-    @(110.5750 mm, 132.0750 mm): Track [PMIC_NINT] on L3_SIG_PWR, length 3.6770 mm
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(124.1500 mm, 144.8900 mm): Pad 2 [QSPI_D3_F] of R35 on B.Cu
-    @(124.2500 mm, 141.0500 mm): Pad 7 [QSPI_D3_F] of U3 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(120.0000 mm, 142.6900 mm): Pad 2 [QSPI_CS_N_F] of R30 on B.Cu
-    @(124.7500 mm, 143.7500 mm): Pad 1 [QSPI_CS_N_F] of U3 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(120.0000 mm, 144.8900 mm): Pad 2 [QSPI_D1_F] of R33 on B.Cu
     @(124.2500 mm, 143.7500 mm): Pad 2 [QSPI_D1_F] of U3 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(121.2000 mm, 144.8900 mm): Pad 2 [QSPI_D2_F] of R34 on B.Cu
-    @(123.7500 mm, 143.7500 mm): Pad 3 [QSPI_D2_F] of U3 on B.Cu
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(121.2000 mm, 142.6900 mm): Pad 2 [QSPI_CLK_F] of R31 on B.Cu
-    @(123.7500 mm, 141.0500 mm): Pad 6 [QSPI_CLK_F] of U3 on B.Cu
 
 ** Found 0 Footprint errors **
 

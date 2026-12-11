@@ -2,18 +2,18 @@
 # PCB_001 custom rules (65GHz Radar rev 0.5-draft)
 (rule "RF GCPW gap"
   (condition "A.NetClass == 'RF_60GHz' && B.Net == 'GND' && A.Type != 'Pad'")
-  (constraint clearance (min 0.1)))
+  (constraint clearance (min 0.1mm)))
 (rule "Antenna copper width (pads, 59 um series line)"
   (condition "A.Type == 'Pad' && A.NetClass == 'RF_60GHz'")
-  (constraint track_width (min 0.059)))
+  (constraint track_width (min 0.059mm)))
 (rule "BGA via-in-pad: through via 0.20/0.35 inside 0.32 land"
   (condition "A.Type == 'Via' && A.insideCourtyard('U1')")
-  (constraint hole_to_hole (min 0.3))
-  (constraint annular_width (min 0.075)))
+  (constraint hole_to_hole (min 0.3mm))
+  (constraint annular_width (min 0.075mm)))
 (rule "Microvia fence"
   (condition "A.Via_Type == 'Micro'")
-  (constraint hole_size (min 0.1))
-  (constraint via_diameter (min 0.25)))
+  (constraint hole_size (min 0.1mm))
+  (constraint via_diameter (min 0.25mm)))
 (rule "U1 BGA escape (PCB_003)"
   (condition "A.intersectsArea('U1_ESCAPE') || B.intersectsArea('U1_ESCAPE')")
-  (constraint clearance (min 0.1)))
+  (constraint clearance (min 0.1mm)))

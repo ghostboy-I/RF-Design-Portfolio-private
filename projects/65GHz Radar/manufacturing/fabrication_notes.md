@@ -1,4 +1,6 @@
-# Fabrication notes - 65GHz Radar, rev 0.5-draft (PCB_003)
+# Fabrication notes - 65GHz Radar, rev 0.5-draft (PCB_004)
+
+**PCB_004 (2026-12-10): outputs regenerated. Still PRELIMINARY / NOT RELEASED: 9 unconnected items remain (JTAG_TCK, QSPI_CS_N, QSPI_D3, QSPI_D1, QSPI_D1_F, PGOOD_GPIO, SUP_SENSE1, UART_CLI_RX_U5, USB_DM), so the copper is incomplete.** Routing: Freerouting 2.6.0 (headless, existing copper locked) plus the PCB_003 grid router, DRC-gated. DRC: 0 clearance, 0 hole_clearance, 0 shorts, parity 0; 464 violations (199 intentional RF mask-free solder_mask_bridge, 106 silk_over_copper, 36 silk_overlap, 46 connection_width, 69 via_dangling, 2 track_dangling = cut ends of QSPI_D1, 4 lib_footprint_mismatch, 2 silk_edge_clearance). ERC: 0 errors, 5 warnings. Changes: C12 moved 0.15 mm (-x) off the U2.6 via-in-pad (old clearance error fixed); C32 pad 2 GND (was floating on an L6 island via an F-L2 microvia) now has a 0.40/0.20 through via at (121.41, 122.99) + 0.6 mm B.Cu track; radar65.kicad_dru now has units (KiCad 10 had silently ignored the whole custom-rule file before PCB_004, so earlier DRC reports did not apply the U1 escape, GCPW gap, via-in-pad or microvia rules).
 
 **PCB_003 (2026-12-10): outputs regenerated. Still PRELIMINARY / NOT RELEASED: 42 unconnected items remain (DRC), so the copper is incomplete.** S1 supervisor added; U1 fiducials FID1-3 (1 mm, 2 mm mask) added; J2 = PJ-202AH slotted land; L1/L2 DFE252012F land; VIN_OR (D1) copper 6.4 cm2 over F/L3/L4/B. DRC: 464 violations (199 intentional RF mask-free solder_mask_bridge; 1 clearance + 1 hole_clearance pre-existing C12 pad 2 vs PMIC_SDA via), parity 0. ERC: 0 errors, 5 warnings (CPN global labels).
 
@@ -48,7 +50,9 @@ Aspect ratio of the through vias: 1.205 / 0.20 = 6.0:1. PCB_002 adds VIPPO throu
 ## 4. Minimum features (the fab must confirm capability)
 | Feature | Value | Where |
 |---|---|---|
-| Track / space (general) | 0.15 / 0.10 mm (clearance 0.10 mm min; 0.12-0.16 mm on power classes) | digital, BGA escape |
+| Track / space (general) | 0.15 / 0.10 mm (clearance 0.10 mm min; 0.12-0.16 mm on power classes) | digital |
+| **Track / space (U1 BGA escape)** | **0.10 / 0.10 mm** inside the U1 escape area (116.6-127.4 x 127.6-138.4 mm): 0.65 mm pitch with 0.35 mm via-in-pad leaves 0.30 mm, which only fits 0.10 + 2 x 0.10 | U1 escape, all signal layers |
+| **Track 0.10 mm outside the escape area (deviation, PCB_004)** | 68 segments, ~170 mm total, on low-speed nets (JTAG, QSPI, PMIC I2C/NINT/PGOOD, SOP, NERROR, UART, U5_RST_N, USB_CC1/DP short pieces) where 0.15 mm would violate clearance; list in kicad/reports/pcb004_widen.json. Needs reviewer/orchestrator disposition (pcb_standards.md says 0.15 mm) | see report |
 | **Antenna series lines** | **0.059 mm (59 um)** | RX6/TX4 columns, L1. FAB-2 / ANT-FAB-1 |
 | TX feed section S2 | 0.085 mm | TX columns |
 | GCPW signal / gap | 0.218 / 0.100 mm | all RF feeds, coupons |
@@ -87,4 +91,4 @@ Requested fab report: cross-section of L1-L2 (core thickness, Cu thickness), mea
 - **Component keep-out 2.5 mm** from the patch copper (TI guideline 4.8 mm). Accepted.
 
 ## 8. Not ready for fabrication (blockers)
-See the PCB_002 handoff for the authoritative list. In short: PARTS-1 lands still open (J2 PJ-202AH and L1/L2 DFE252012F are placeholders pending datasheets; U3 land is estimated; XGL4020/SRP4021HMT read with one geometric inference each), LC-1 extracted 0.438 mohm at 20 C but 0.506 mohm at 60 C copper (kicad/reports/pdn_extraction.json), 40 unconnected signal items remain (routing incomplete), and the hybrid fab is unconfirmed (FAB-2). The 60 GHz coupons (section 6) are mandatory for CAL-1 and must stay on the panel.
+See the PCB_002 handoff for the authoritative list. In short: PARTS-1 lands still open (J2 PJ-202AH and L1/L2 DFE252012F are placeholders pending datasheets; U3 land is estimated; XGL4020/SRP4021HMT read with one geometric inference each), LC-1 extracted 0.438 mohm at 20 C but 0.506 mohm at 60 C copper (kicad/reports/pdn_extraction.json), 9 unconnected signal items remain after PCB_004 (routing incomplete; need interactive rerouting of neighbours: U1 column P escape, USB_DM at J1.A7 boxed between USB_DP pads with USB_DP on L3 and UART_CLI_TX on B.Cu underneath, SUP_SENSE1 inside the VDD_3V3 loop at R112/R113, UART_CLI_RX_U5 at R41), and the hybrid fab is unconfirmed (FAB-2). The 60 GHz coupons (section 6) are mandatory for CAL-1 and must stay on the panel.

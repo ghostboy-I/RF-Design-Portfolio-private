@@ -4,9 +4,10 @@ the PCB_003 "escape rule priority" issue: the U1 escape, RF GCPW gap, via-in-pad
 applied. Values are unchanged; only 'mm' is added."""
 import re
 from pathlib import Path
-p = Path(__file__).resolve().parents[1] / "radar65.kicad_dru"
-t = p.read_text()
-n = re.sub(r"\((min|max|opt) ([0-9.]+)\)", r"(\1 \2mm)", t)
-p.write_text(n)
-print("units added:", len(re.findall(r"\((?:min|max|opt) [0-9.]+mm\)", n)))
+K = Path(__file__).resolve().parents[2]
+for p in (K / "pcb" / "radar65.kicad_dru", K / "project" / "radar65.kicad_dru"):
+    t = p.read_text()
+    n = re.sub(r"\((min|max|opt) ([0-9.]+)\)", r"(\1 \2mm)", t)
+    p.write_text(n)
+    print(p.parent.name, "units:", len(re.findall(r"\((?:min|max|opt) [0-9.]+mm\)", n)))
 # verification: kicad-cli DRC report now names "U1 BGA escape" / custom rules (see verification/drc_report.rpt)

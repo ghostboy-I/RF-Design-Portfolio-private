@@ -1,0 +1,95 @@
+{
+ "project_id": "65GHz Radar",
+ "agent": "pcb-engineer",
+ "task_id": "PCB_004",
+ "revision": "0.5-draft",
+ "status": "requires_review",
+ "artifacts": [
+  "kicad/pcb/radar65.kicad_pcb",
+  "kicad/pcb/radar65.kicad_dru",
+  "kicad/project/radar65.kicad_dru",
+  "kicad/pcb/scripts/pcb004_00_dru_units.py",
+  "kicad/pcb/scripts/pcb004_01_dsn.py",
+  "kicad/pcb/scripts/pcb004_02_ses.py",
+  "kicad/pcb/scripts/pcb004_03_rip.py",
+  "kicad/pcb/scripts/pcb004_04_route.py",
+  "kicad/pcb/scripts/pcb004_05_prune.py",
+  "kicad/pcb/scripts/pcb004_06_rip_local.py",
+  "kicad/pcb/scripts/pcb004_07_seq.py",
+  "kicad/pcb/scripts/pcb004_08_gnd.py",
+  "kicad/pcb/scripts/pcb004_09_c12.py",
+  "kicad/pcb/scripts/pcb004_10_ungroup.py",
+  "kicad/pcb/scripts/pcb004_11_usbdm.py",
+  "kicad/pcb/scripts/pcb004_12_widen.py",
+  "kicad/pcb/freerouting/",
+  "kicad/reports/pcb004_widen.json",
+  "kicad/reports/pcb004_prune_log.json",
+  "kicad/reports/pcb004_rip_local.log",
+  "verification/erc_report.json",
+  "verification/erc_report.rpt",
+  "verification/drc_report.json",
+  "verification/drc_report.rpt",
+  "manufacturing/bom.csv",
+  "manufacturing/positions.csv",
+  "manufacturing/gerbers/",
+  "manufacturing/drill_files/",
+  "manufacturing/fabrication_notes.md",
+  "handoffs/PCB_004_progress.md"
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "description": "9 unconnected items remain (JTAG_TCK, QSPI_CS_N, QSPI_D3 [U1 column P escape boxed in], QSPI_D1, QSPI_D1_F, PGOOD_GPIO, SUP_SENSE1, UART_CLI_RX_U5, USB_DM). Need interactive (GUI) rerouting of neighbouring nets. Fab outputs are preliminary, NOT for fabrication."
+  },
+  {
+   "severity": "major",
+   "description": "radar65.kicad_dru had no units; KiCad 10 rejected the file and kicad-cli DRC silently ran without ANY custom rules (U1 escape, RF GCPW gap, BGA via-in-pad, microvia). This was the real cause of the PCB_003 'escape rule priority' issue. Fixed (values unchanged). All DRC reports before PCB_004 did not apply these rules."
+  },
+  {
+   "severity": "major",
+   "description": "C32 (VDD_1V0_RF decoupling, B.Cu) pad 2 GND was floating: its stub ended on an F.Cu-L2 microvia, so it never reached the GND planes (the long-standing 'GND L2 vs L6' unconnected item). Fixed with a 0.40/0.20 through via at (121.41, 122.99) + 0.6 mm B.Cu track. Reviewer should check other B-side pads for the same pattern (DRC now shows none)."
+  },
+  {
+   "severity": "minor",
+   "description": "Deviation: 68 track segments (~170 mm) outside the U1 escape area stay at 0.10 mm (pcb_standards 0.15) because 0.15 violates clearance there; low-speed nets only. 390 segments were widened back to 0.15. List in kicad/reports/pcb004_widen.json. Needs disposition."
+  },
+  {
+   "severity": "minor",
+   "description": "C12 moved 0.15 mm in -x (B.Cu) to clear the U2.6 PMIC_SDA via-in-pad; clearance and hole_clearance are now 0. Placement change only, no value or footprint change."
+  },
+  {
+   "severity": "minor",
+   "description": "USB_DP short segments widened 0.10 -> 0.15 to match USB_DM (0.15). USB is full-speed (CP2105)."
+  },
+  {
+   "severity": "info",
+   "description": "Freerouting 2.6.0 (official GitHub jar, sha256 a2929fe3...5729, verified against the release digest) at ~/opt/freerouting, run with system OpenJDK 27. The DSN uses routing-only rule overrides (Default width 0.10); board netclasses are unchanged. Freerouting stalled at 15-21 unrouted on this board. The '23 session items skipped' warning on SES import is benign."
+  }
+ ],
+ "requirements_verified": [],
+ "requirements_failed": [],
+ "drc_summary": {
+  "unconnected": 9,
+  "clearance": 0,
+  "hole_clearance": 0,
+  "shorting_items": 0,
+  "parity": 0,
+  "total_violations": 464,
+  "by_type": {
+   "solder_mask_bridge": 199,
+   "silk_over_copper": 106,
+   "via_dangling": 69,
+   "connection_width": 46,
+   "silk_overlap": 36,
+   "lib_footprint_mismatch": 4,
+   "silk_edge_clearance": 2,
+   "track_dangling": 2
+  }
+ },
+ "erc_summary": {
+  "errors": 0,
+  "warnings": 5
+ },
+ "next_recommended_agent": "pcb-engineer (interactive GUI routing of the 9 remaining items), then design-reviewer",
+ "human_approval_required": false
+}

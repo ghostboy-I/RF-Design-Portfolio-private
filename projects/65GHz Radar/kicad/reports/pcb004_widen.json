@@ -1,0 +1,31 @@
+{
+ "widened": 390,
+ "kept_010": 68,
+ "kept_010_length_mm_by_net": {
+  "JTAG_TDI": 23.07,
+  "JTAG_TMS": 9.43,
+  "NERROR_IN": 16.18,
+  "NERROR_OUT": 18.56,
+  "PMIC_NINT": 0.87,
+  "PMIC_PGOOD": 2.28,
+  "PMIC_SCL": 8.12,
+  "PMIC_SDA": 8.8,
+  "QSPI_CLK_F": 2.44,
+  "QSPI_CS_N_F": 2.38,
+  "QSPI_D0": 2.16,
+  "QSPI_D1": 7.62,
+  "QSPI_D2": 8.38,
+  "QSPI_D2_F": 1.52,
+  "QSPI_D3_F": 2.66,
+  "SOP0": 0.1,
+  "SOP1": 7.06,
+  "SOP2": 13.11,
+  "SUP_CTR2": 1.78,
+  "SUP_SENSE1": 0.81,
+  "U5_RST_N": 8.77,
+  "UART_CLI_RX": 9.73,
+  "UART_DATA_TX": 1.4,
+  "USB_CC1": 2.86,
+  "USB_DP": 3.04
+ }
+}
