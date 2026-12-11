@@ -179,7 +179,19 @@
       "id": "PCB003-ROUTE",
       "severity": "critical",
       "owner": "pcb-engineer",
-      "description": "42 unconnected (U1 0.65mm BGA escape infeasible for script router); needs manual KiCad routing, freerouting (human approval) or breakout redesign. Fab outputs preliminary."
+      "description": "PCB_004 Freerouting: 9 unconnected remain (JTAG_TCK, QSPI_CS_N, QSPI_D3, QSPI_D1, QSPI_D1_F, PGOOD_GPIO, SUP_SENSE1, UART_CLI_RX_U5, USB_DM); need GUI hand-routing. 0 clearance/short errors. Fab outputs preliminary."
+    },
+    {
+      "id": "PCB004-W010",
+      "severity": "minor",
+      "owner": "design-reviewer",
+      "description": "68 segments (~163 mm, low-speed) at 0.10 mm outside U1 escape vs 0.15 mm standard; list in kicad/reports/pcb004_widen.json"
+    },
+    {
+      "id": "PCB004-DRU",
+      "severity": "major",
+      "owner": "design-reviewer",
+      "description": "radar65.kicad_dru lacked units so custom rules were ignored in all DRC before PCB_004; fixed, earlier DRC results must be re-read"
     }
   ],
   "approved_artifacts": [
