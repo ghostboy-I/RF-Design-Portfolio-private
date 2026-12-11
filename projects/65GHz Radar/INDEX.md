@@ -15,9 +15,9 @@ Do **not** list or grep `ltspice/*/logs`, `ltspice/*/netlists`, `ltspice/*/data`
 | SPICE netlist (PDN) | `circuit_design/pdn.cir` (CD_019, sha256 bccc9751…) | `ltspice/pdn0x/` |
 | Latest simulation results | `ltspice/simulation_results_sim010.md` (S1 supervisor, top "Completion" section) | `ltspice/simulation_results.md` (SIM_005 PDN baseline, still the PDN record), `simulation_results_sim006-009.md` |
 | Antenna / EM | `research/antenna_research_report.md`, `openems/` reports | |
-| PCB | `kicad/pcb/radar65.kicad_pcb`; in progress: `handoffs/PCB_003_progress.md` | |
+| PCB | `kicad/pcb/radar65.kicad_pcb`; in progress: `handoffs/PCB_004_progress.md`; manual routing of last 9 nets: `docs/manual_routing_9.md` | |
 | ERC/DRC | `verification/*_report.rpt` | |
-| Latest handoff per discipline | `handoffs/` (highest number: CD_019, SIM_010, PCB_003) | older handoffs |
+| Latest handoff per discipline | `handoffs/` (highest number: CD_019, SIM_010, PCB_004) | older handoffs |
 | Bring-up, PC setup | `docs/bringup_procedure.md`, `docs/pc_setup_and_operation.md` | |
 | Learning | `learning/learning_resources.md` | |
 | Full-board views | `docs/diagrams/system_connectivity.png`, `ltspice/full_board/full_board.asc`, `docs/3d/` | |
